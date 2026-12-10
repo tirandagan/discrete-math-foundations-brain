@@ -9,4 +9,5 @@
           o-o-o
 
      Discrete Math Foundations Brain  .  Stevens CS 810-B
+     Author: Tiran Dagan
 ```
