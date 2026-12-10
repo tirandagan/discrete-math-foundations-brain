@@ -8,7 +8,7 @@
 
 It follows the Fall 2026 course (instructor William Hendrix) lecture by lecture, from propositional logic to the halting problem. The reference text is Kenneth Rosen's *Discrete Mathematics and Its Applications* (8th edition).
 
-> **Status:** maturity `demo-verified` (Brainstein audit 89/100). 26 lecture notes, 70 concept cards, 7 homework walkthroughs, 86 SVG infographics (25 animated), 76 dated sources. It is an unofficial study aid, not affiliated with Stevens or the instructor.
+> **Status:** maturity `market-ready`; the Brainstein audit scores it 97 (SSS+) with all 38 domain evals passing. 26 lecture notes, 70 concept cards, 7 homework walkthroughs, 86 SVG infographics (25 animated), 76 dated sources. It is an unofficial study aid, not affiliated with Stevens or the instructor.
 
 ## Why this is different from asking a chatbot
 
