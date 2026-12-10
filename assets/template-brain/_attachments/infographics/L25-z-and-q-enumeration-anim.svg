@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l25a-title l25a-desc">
+  <title id="l25a-title">Listing the integers and the rationals: both are countable</title>
+  <desc id="l25a-desc">Left: the integers listed as 0, -1, 1, -2, 2, ... by the bijection f(n) = n/2 for even n and (-1-n)/2 for odd n; a marker hops along the number line in that order. Right: positive fractions p/q arranged in a grid, visited along anti-diagonals in a zig-zag; fractions equal to one already listed (2/2, 2/4, 3/3, 4/2) are skipped. Every positive rational appears at a finite position.</desc>
+  <defs>
+    <filter id="l25a-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l25a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="780" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Countable means "can be listed": ℤ and ℚ</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">A set is countable when it is finite or there is a bijection with ℕ = {0, 1, 2, …}. A clever order is all it takes.</text>
+
+  <rect x="48" y="120" width="512" height="580" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l25a-shadow)"/>
+  <text x="72" y="154" font-size="18" font-weight="700" fill="#1F2937">1 · The integers: zig-zag around 0</text>
+  <line x1="76" y1="330" x2="532" y2="330" stroke="#1F2937" stroke-width="2"/>
+  <path d="M304,322 Q278.0,279.44 252,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M252,322 Q304.0,264.88 356,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M356,322 Q278.0,250.32 200,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M200,322 Q304.0,235.76 408,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M408,322 Q278.0,221.2 148,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M148,322 Q304.0,206.64 460,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M460,322 Q278.0,192.07999999999998 96,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <path d="M96,322 Q304.0,177.51999999999998 512,322" fill="none" stroke="#C7D2FE" stroke-width="2" marker-end="url(#l25a-arrow)"/>
+  <line x1="96" y1="323" x2="96" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="96" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">−4</text>
+  <rect x="74" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="96" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=7</text>
+  <line x1="148" y1="323" x2="148" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="148" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">−3</text>
+  <rect x="126" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="148" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=5</text>
+  <line x1="200" y1="323" x2="200" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="200" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">−2</text>
+  <rect x="178" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="200" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=3</text>
+  <line x1="252" y1="323" x2="252" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="252" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">−1</text>
+  <rect x="230" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="252" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=1</text>
+  <line x1="304" y1="323" x2="304" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="304" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="282" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="304" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=0</text>
+  <line x1="356" y1="323" x2="356" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="356" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <rect x="334" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="356" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=2</text>
+  <line x1="408" y1="323" x2="408" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="408" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">2</text>
+  <rect x="386" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="408" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=4</text>
+  <line x1="460" y1="323" x2="460" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="460" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">3</text>
+  <rect x="438" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="460" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=6</text>
+  <line x1="512" y1="323" x2="512" y2="337" stroke="#1F2937" stroke-width="2"/>
+  <text x="512" y="362" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">4</text>
+  <rect x="490" y="374" width="44" height="26" rx="8" fill="#EEF2FF"/>
+  <text x="512" y="392" font-size="13" text-anchor="middle" fill="#4F46E5">n=8</text>
+  <circle cx="304" cy="330" r="11" fill="#4F46E5" stroke="#FFFFFF" stroke-width="3">
+    <animate attributeName="cx" dur="10s" repeatCount="indefinite" calcMode="discrete" values="304;252;356;200;408;148;460;96;512" keyTimes="0;0.1;0.2;0.3;0.4;0.5;0.6;0.7;0.8"/>
+  </circle>
+  <text x="72" y="430" font-size="14" fill="#6B7280">The badge under each integer is its position n in the list.</text>
+  <rect x="72" y="452" width="464" height="92" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="92" y="484" font-size="16" font-weight="700" fill="#1F2937">The bijection f : ℕ → ℤ from lecture</text>
+  <text x="92" y="520" font-size="20" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(n) = n/2 if n even,   (−1 − n)/2 if n odd</text>
+  <g font-size="16" text-anchor="middle" fill="#1F2937">
+    <rect x="72" y="562" width="464" height="34" rx="10" fill="#F3F4F6"/>
+    <text x="110" y="585" font-weight="700">n</text>
+    <text x="110" y="625" font-weight="700">f(n)</text>
+    <text x="170" y="585">0</text>
+    <text x="170" y="625">0</text>
+    <text x="228" y="585">1</text>
+    <text x="228" y="625">−1</text>
+    <text x="286" y="585">2</text>
+    <text x="286" y="625">1</text>
+    <text x="344" y="585">3</text>
+    <text x="344" y="625">−2</text>
+    <text x="402" y="585">4</text>
+    <text x="402" y="625">2</text>
+    <text x="460" y="585">5</text>
+    <text x="460" y="625">−3</text>
+    <text x="518" y="585">6</text>
+    <text x="518" y="625">3</text>
+  </g>
+  <text x="72" y="672" font-size="14" fill="#6B7280">Even n land on 0, 1, 2, …; odd n land on −1, −2, −3, …</text>
+  <rect x="584" y="120" width="568" height="580" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l25a-shadow)"/>
+  <text x="608" y="154" font-size="18" font-weight="700" fill="#1F2937">2 · Positive rationals: Cantor's zig-zag</text>
+  <g font-size="14" fill="#6B7280" text-anchor="middle">
+    <text x="680" y="180">p = 1</text>
+    <text x="776" y="180">p = 2</text>
+    <text x="872" y="180">p = 3</text>
+    <text x="968" y="180">p = 4</text>
+    <text x="1064" y="180">p = 5</text>
+    <text x="618" y="239">q = 1</text>
+    <text x="618" y="309">q = 2</text>
+    <text x="618" y="379">q = 3</text>
+    <text x="618" y="449">q = 4</text>
+    <text x="618" y="519">q = 5</text>
+  </g>
+  <path d="M680,234 L776,234 L680,304 L680,374 L776,304 L872,234 L968,234 L872,304 L776,374 L680,444 L680,514 L776,444 L872,374 L968,304 L1064,234" fill="none" stroke="#0D9488" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" opacity="0.75" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="0">
+    <animate attributeName="stroke-dashoffset" dur="10s" repeatCount="indefinite" values="1;0;0" keyTimes="0;0.8;1"/>
+  </path>
+  <rect x="646" y="212" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="680" y="241" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">1/1</text>
+  <text x="710" y="208" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#1</text>
+  <rect x="646" y="282" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="680" y="311" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">1/2</text>
+  <text x="710" y="278" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#3</text>
+  <rect x="646" y="352" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="680" y="381" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">1/3</text>
+  <text x="710" y="348" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#4</text>
+  <rect x="646" y="422" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="680" y="451" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">1/4</text>
+  <text x="710" y="418" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#9</text>
+  <rect x="646" y="492" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="680" y="521" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">1/5</text>
+  <text x="710" y="488" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#10</text>
+  <rect x="742" y="212" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="776" y="241" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">2/1</text>
+  <text x="806" y="208" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#2</text>
+  <rect x="742" y="282" width="68" height="44" rx="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="776" y="311" font-size="19" text-anchor="middle" fill="#E11D48" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">2/2</text>
+  <line x1="756" y1="305" x2="796" y2="305" stroke="#E11D48" stroke-width="2"/>
+  <rect x="742" y="352" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="776" y="381" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">2/3</text>
+  <text x="806" y="348" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#8</text>
+  <rect x="742" y="422" width="68" height="44" rx="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="776" y="451" font-size="19" text-anchor="middle" fill="#E11D48" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">2/4</text>
+  <line x1="756" y1="445" x2="796" y2="445" stroke="#E11D48" stroke-width="2"/>
+  <rect x="742" y="492" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="776" y="521" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">2/5</text>
+  <rect x="838" y="212" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="872" y="241" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">3/1</text>
+  <text x="902" y="208" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#5</text>
+  <rect x="838" y="282" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="872" y="311" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">3/2</text>
+  <text x="902" y="278" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#7</text>
+  <rect x="838" y="352" width="68" height="44" rx="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="872" y="381" font-size="19" text-anchor="middle" fill="#E11D48" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">3/3</text>
+  <line x1="852" y1="375" x2="892" y2="375" stroke="#E11D48" stroke-width="2"/>
+  <rect x="838" y="422" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="872" y="451" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">3/4</text>
+  <rect x="838" y="492" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="872" y="521" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">3/5</text>
+  <rect x="934" y="212" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="968" y="241" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">4/1</text>
+  <text x="998" y="208" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#6</text>
+  <rect x="934" y="282" width="68" height="44" rx="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="968" y="311" font-size="19" text-anchor="middle" fill="#E11D48" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">4/2</text>
+  <line x1="948" y1="305" x2="988" y2="305" stroke="#E11D48" stroke-width="2"/>
+  <rect x="934" y="352" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="968" y="381" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">4/3</text>
+  <rect x="934" y="422" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="968" y="451" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">4/4</text>
+  <rect x="934" y="492" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="968" y="521" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">4/5</text>
+  <rect x="1030" y="212" width="68" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="1064" y="241" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">5/1</text>
+  <text x="1094" y="208" font-size="12" text-anchor="end" fill="#0D9488" font-weight="700">#11</text>
+  <rect x="1030" y="282" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="1064" y="311" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">5/2</text>
+  <rect x="1030" y="352" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="1064" y="381" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">5/3</text>
+  <rect x="1030" y="422" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="1064" y="451" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">5/4</text>
+  <rect x="1030" y="492" width="68" height="44" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="1064" y="521" font-size="19" text-anchor="middle" fill="#9CA3AF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">5/5</text>
+  <circle cx="680" cy="234" r="6" fill="#0D9488" stroke="#FFFFFF" stroke-width="2" opacity="0.9">
+    <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.8;1" path="M0,0 L96,0 L0,70 L0,140 L96,70 L192,0 L288,0 L192,70 L96,140 L0,210 L0,280 L96,210 L192,140 L288,70 L384,0"/>
+  </circle>
+  <text x="608" y="594" font-size="15" font-weight="700" fill="#1F2937">List so far:</text>
+  <text x="704" y="594" font-size="17" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">1, 2, 1/2, 1/3, 3, 4, 3/2, 2/3, 1/4, 1/5, 5, …</text>
+  <rect x="608" y="610" width="18" height="14" rx="4" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5"/>
+  <text x="634" y="622" font-size="14" fill="#6B7280">skipped: equal to a fraction already listed (2/2 = 1)</text>
+  <text x="608" y="652" font-size="14" fill="#6B7280">For all of ℚ, interleave: 0, r₁, −r₁, r₂, −r₂, … (lecture: proof omitted;</text>
+  <text x="608" y="672" font-size="14" fill="#6B7280">this zig-zag is the classic argument, Rosen §2.5).</text>
+  <text x="48" y="744" font-size="13" fill="#6B7280">CS 810-B · L25 Countability and Diagonalization · Rosen §2.5</text>
+</svg>

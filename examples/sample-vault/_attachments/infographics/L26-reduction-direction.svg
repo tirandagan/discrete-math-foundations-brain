@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l26b-title l26b-desc">
+  <title id="l26b-title">Reductions: which way the arrow points</title>
+  <desc id="l26b-desc">To prove a new problem B undecidable, reduce a known undecidable problem A to B: show that a decider for B would yield a decider for A. Then if B were decidable, A would be too, which is false. Reducing B to A proves nothing. The course chain: Ld (unrecognizable by diagonalization) to Lu, Lu to the halting problem Lh, and Lu to any nontrivial property LP (Rice's theorem).</desc>
+  <defs>
+    <filter id="l26b-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l26b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/>
+    </marker>
+    <marker id="l26b-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#9CA3AF"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="840" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Reductions: reduce the known-hard problem TO the new one</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">The proof is a contradiction: a solver for the new problem would hand you a solver for a problem known to have none.</text>
+
+  <rect x="48" y="118" width="1104" height="300" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26b-shadow)"/>
+  <text x="72" y="152" font-size="17" font-weight="700" fill="#1F2937">The right direction</text>
+
+  <rect x="96" y="176" width="300" height="104" rx="18" fill="#FFE4E6" stroke="#E11D48" stroke-width="2.5"/>
+  <text x="246" y="216" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2937">A</text>
+  <text x="246" y="244" font-size="15" text-anchor="middle" fill="#1F2937">known undecidable</text>
+  <text x="246" y="266" font-size="14" text-anchor="middle" fill="#6B7280">(for example L<tspan font-size="70%" baseline-shift="sub">u</tspan>)</text>
+
+  <line x1="404" y1="228" x2="796" y2="228" stroke="#1F2937" stroke-width="3" marker-end="url(#l26b-arrow)"/>
+  <text x="600" y="212" font-size="17" font-weight="700" text-anchor="middle" fill="#1F2937">A reduces to B</text>
+  <text x="600" y="256" font-size="15" text-anchor="middle" fill="#6B7280">build a decider for A that calls</text>
+  <text x="600" y="276" font-size="15" text-anchor="middle" fill="#6B7280">a supposed decider for B</text>
+
+  <rect x="804" y="176" width="300" height="104" rx="18" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="954" y="216" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2937">B</text>
+  <text x="954" y="244" font-size="15" text-anchor="middle" fill="#1F2937">the new problem</text>
+  <text x="954" y="266" font-size="14" text-anchor="middle" fill="#6B7280">(for example L<tspan font-size="70%" baseline-shift="sub">h</tspan>)</text>
+
+  <rect x="96" y="304" width="1008" height="90" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="120" y="338" font-size="18" fill="#1F2937"><tspan font-weight="700">If B were decidable, then A would be decidable.</tspan>  A is not, so B is not.</text>
+  <text x="120" y="368" font-size="15" fill="#1F2937">Logically: you prove (B decidable → A decidable) and use its contrapositive, (A undecidable → B undecidable).</text>
+
+  <!-- wrong way -->
+  <rect x="48" y="438" width="1104" height="124" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26b-shadow)"/>
+  <text x="72" y="472" font-size="17" font-weight="700" fill="#E11D48">The wrong direction</text>
+  <rect x="96" y="490" width="120" height="50" rx="14" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="156" y="521" font-size="18" font-weight="700" text-anchor="middle" fill="#6B7280">B</text>
+  <line x1="222" y1="515" x2="376" y2="515" stroke="#9CA3AF" stroke-width="3" marker-end="url(#l26b-arrow-muted)"/>
+  <rect x="384" y="490" width="120" height="50" rx="14" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="444" y="521" font-size="18" font-weight="700" text-anchor="middle" fill="#6B7280">A</text>
+  <line x1="280" y1="496" x2="318" y2="534" stroke="#E11D48" stroke-width="4"/>
+  <line x1="318" y1="496" x2="280" y2="534" stroke="#E11D48" stroke-width="4"/>
+  <text x="536" y="510" font-size="15" fill="#1F2937">Solving B with a decider for A only says "B is no harder than A".</text>
+  <text x="536" y="534" font-size="15" fill="#1F2937">A hard subroutine can solve easy problems too, so nothing follows about B.</text>
+
+  <!-- course chain -->
+  <rect x="48" y="582" width="1104" height="210" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26b-shadow)"/>
+  <text x="72" y="614" font-size="17" font-weight="700" fill="#1F2937">The chain built in L26 (arrow = "reduces to")</text>
+  <rect x="80" y="630" width="230" height="84" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="195" y="660" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">d</tspan></text>
+  <text x="195" y="684" font-size="14" text-anchor="middle" fill="#1F2937">unrecognizable</text>
+  <text x="195" y="704" font-size="13" text-anchor="middle" fill="#6B7280">diagonalization</text>
+  <rect x="360" y="630" width="230" height="84" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="475" y="660" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">u</tspan></text>
+  <text x="475" y="684" font-size="14" text-anchor="middle" fill="#1F2937">undecidable</text>
+  <text x="475" y="704" font-size="13" text-anchor="middle" fill="#6B7280">M<tspan font-size="70%" baseline-shift="sub">d</tspan> uses M<tspan font-size="70%" baseline-shift="sub">u</tspan></text>
+  <rect x="640" y="630" width="230" height="84" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="755" y="660" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">h</tspan></text>
+  <text x="755" y="684" font-size="14" text-anchor="middle" fill="#1F2937">undecidable</text>
+  <text x="755" y="704" font-size="13" text-anchor="middle" fill="#6B7280">M<tspan font-size="70%" baseline-shift="sub">u</tspan> uses M<tspan font-size="70%" baseline-shift="sub">h</tspan></text>
+  <rect x="920" y="630" width="230" height="84" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="1035" y="660" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">P</tspan></text>
+  <text x="1035" y="684" font-size="14" text-anchor="middle" fill="#1F2937">undecidable</text>
+  <text x="1035" y="704" font-size="13" text-anchor="middle" fill="#6B7280">Rice: M<tspan font-size="70%" baseline-shift="sub">u</tspan> uses M<tspan font-size="70%" baseline-shift="sub">P</tspan></text>
+  <line x1="314" y1="672" x2="356" y2="672" stroke="#1F2937" stroke-width="3" marker-end="url(#l26b-arrow)"/>
+  <line x1="594" y1="672" x2="636" y2="672" stroke="#1F2937" stroke-width="3" marker-end="url(#l26b-arrow)"/>
+  <path d="M475,716 C475,772 1035,772 1035,720" fill="none" stroke="#1F2937" stroke-width="3" marker-end="url(#l26b-arrow)"/>
+  <rect x="640" y="752" width="280" height="28" rx="10" fill="#FFFFFF"/>
+  <text x="780" y="772" font-size="14" text-anchor="middle" fill="#1F2937">Rice's theorem: L<tspan font-size="70%" baseline-shift="sub">u</tspan> reduces to L<tspan font-size="70%" baseline-shift="sub">P</tspan></text>
+  <text x="48" y="822" font-size="13" fill="#6B7280">CS 810-B · L26 Computability and Reductions · Rosen §13.5</text>
+</svg>

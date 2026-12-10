@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" role="img" aria-labelledby="l19sp-title l19sp-desc">
+<title id="l19sp-title">Sum rule versus product rule</title>
+<desc id="l19sp-desc">Left panel: a dessert is a pie with one of 3 fillings OR a cake with one of 2 icings; the two branches are disjoint, so the leaf counts add to 5. Right panel: a 3-bit string is a first bit AND a second bit AND a third bit; every node has the same number of children, so the counts multiply to 8. A bottom strip gives the question to ask: one choice from disjoint options means add, a sequence of choices means multiply.</desc>
+<defs><filter id="l19sp-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l19sp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Add for OR, multiply for AND</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Both rules are leaf-counting rules for a counting tree: add across disjoint branches, multiply along stages.</text>
+<rect x="48" y="120" width="536" height="520" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l19sp-shadow)"/>
+<rect x="616" y="120" width="536" height="520" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l19sp-shadow)"/>
+<text x="72" y="156" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0D9488">Sum rule: pick ONE option</text>
+<text x="72" y="182" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#6B7280">Pie (3 fillings) or cake (2 icings)?</text>
+<text x="640" y="156" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#4F46E5">Product rule: a SEQUENCE of choices</text>
+<text x="640" y="182" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#6B7280">Binary strings of length 3: bit, then bit, then bit</text>
+<path d="M160 400 C191.0 400 191.0 300 222 300" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M160 400 C191.0 400 191.0 500 222 500" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M318 300 C354.0 300 354.0 230 390 230" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M318 300 C354.0 300 354.0 300 390 300" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M318 300 C354.0 300 354.0 370 390 370" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M318 500 C354.0 500 354.0 470 390 470" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M318 500 C354.0 500 354.0 530 390 530" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<rect x="80.0" y="381.0" width="80" height="38" rx="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="120" y="405" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">dessert</text>
+<rect x="222.0" y="281.0" width="96" height="38" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="270" y="305" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">pie</text>
+<rect x="222.0" y="481.0" width="96" height="38" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="270" y="505" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">cake</text>
+<rect x="390.0" y="211.0" width="100" height="38" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<text x="440" y="235" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">apple</text>
+<rect x="390.0" y="281.0" width="100" height="38" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<text x="440" y="305" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">cherry</text>
+<rect x="390.0" y="351.0" width="100" height="38" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<text x="440" y="375" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">pecan</text>
+<rect x="390.0" y="451.0" width="100" height="38" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<text x="440" y="475" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">chocolate</text>
+<rect x="390.0" y="511.0" width="100" height="38" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<text x="440" y="535" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">vanilla</text>
+<circle cx="318" cy="281" r="13" fill="#0D9488"/>
+<text x="318" y="286" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<circle cx="318" cy="481" r="13" fill="#0D9488"/>
+<text x="318" y="486" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<rect x="72" y="575" width="488" height="48" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="316" y="606" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">disjoint branches:  3 + 2 = 5 desserts</text>
+<path d="M702 415 C735.0 415 735.0 305 768 305" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M702 415 C735.0 415 735.0 525 768 525" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M812 305 C845.0 305 845.0 258 878 258" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M812 305 C845.0 305 845.0 352 878 352" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M812 525 C845.0 525 845.0 478 878 478" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M812 525 C845.0 525 845.0 572 878 572" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 258 C964.0 258 964.0 238 1006 238" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 258 C964.0 258 964.0 278 1006 278" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 352 C964.0 352 964.0 332 1006 332" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 352 C964.0 352 964.0 372 1006 372" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 478 C964.0 478 964.0 458 1006 458" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 478 C964.0 478 964.0 498 1006 498" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 572 C964.0 572 964.0 552 1006 552" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<path d="M922 572 C964.0 572 964.0 592 1006 592" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="680" cy="415" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="680" y="420" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">∅</text>
+<circle cx="790" cy="305" r="20" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="790" y="310" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">0</text>
+<circle cx="790" cy="525" r="20" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="790" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">1</text>
+<circle cx="900" cy="258" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="900" y="263" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">00</text>
+<circle cx="900" cy="352" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="900" y="357" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">01</text>
+<circle cx="900" cy="478" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="900" y="483" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">10</text>
+<circle cx="900" cy="572" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="900" y="577" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937">11</text>
+<rect x="1006" y="223" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="243" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">000</text>
+<rect x="1006" y="263" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="283" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">001</text>
+<rect x="1006" y="317" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="337" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">010</text>
+<rect x="1006" y="357" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="377" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">011</text>
+<rect x="1006" y="443" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="463" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">100</text>
+<rect x="1006" y="483" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="503" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">101</text>
+<rect x="1006" y="537" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="557" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">110</text>
+<rect x="1006" y="577" width="68" height="30" rx="10" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1040" y="597" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">111</text>
+<text x="790" y="210" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5">×2</text>
+<text x="900" y="210" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5">×2</text>
+<text x="1040" y="210" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5">×2</text>
+<rect x="1088" y="390" width="48" height="50" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="1112" y="422" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#4F46E5">8</text>
+<text x="1112" y="460" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280">leaves</text>
+<text x="884" y="626" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#4F46E5">every node at a level has the same number of children: 2 · 2 · 2 = 8</text>
+<rect x="48" y="664" width="1104" height="80" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l19sp-shadow)"/>
+<text x="72" y="696" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Ask: does one outcome use ONE of the options (add) or ALL of the stages (multiply)?</text>
+<text x="72" y="724" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">If the number of choices at a stage depends on earlier picks, the product rule fails: draw the tree and add leaves (sum rule).</text>
+<text x="48" y="770" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L19 Combinatorics · Rosen §6.1</text>
+</svg>

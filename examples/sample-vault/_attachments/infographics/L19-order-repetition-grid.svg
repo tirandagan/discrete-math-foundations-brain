@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="l19og-title l19og-desc">
+<title id="l19og-title">Order matters versus repetition allowed: the four counting formulas</title>
+<desc id="l19og-desc">A two by two grid. Columns: order matters, order does not matter. Rows: no repetition, repetition allowed. With n = 8 kinds and k = 3 picks the four cells give 336 k-permutations, 56 combinations, 512 strings, and 120 multisets. An arrow divides 336 by 3! to get 56; a note explains that 512 divided by 3! is not an integer, so repetition needs stars and bars. A bottom strip shows multiset permutations n!/(n1! n2! ...).</desc>
+<defs><filter id="l19og-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l19og-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Two questions pick the formula</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Does order matter? Is repetition allowed? Same example in every cell: n = 8 kinds, k = 3 picks.</text>
+<rect x="250" y="118" width="424" height="40" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="462.0" y="144" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">Order matters (sequences)</text>
+<rect x="690" y="118" width="424" height="40" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="902.0" y="144" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#0D9488">Order does not matter (sets)</text>
+<rect x="48" y="186" width="186" height="198" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<text x="141" y="281.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">No repetition</text>
+<text x="141" y="305.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280">each item at most once</text>
+<rect x="48" y="416" width="186" height="198" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+<text x="141" y="511.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Repetition allowed</text>
+<text x="141" y="535.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280">items may repeat</text>
+<rect x="250" y="186" width="424" height="198" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l19og-shadow)"/>
+<text x="274" y="222" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5">k-permutations</text>
+<text x="274" y="264" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="24" font-weight="400" fill="#1F2937">(n)<tspan baseline-shift="sub" font-size="16">k</tspan> = n! / (n − k)!</text>
+<rect x="274" y="284" width="200" height="40" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="374" y="311" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#1F2937">8 · 7 · 6 = 336</text>
+<text x="274" y="356" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">podium: gold, silver, bronze from 8 runners</text>
+<rect x="690" y="186" width="424" height="198" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l19og-shadow)"/>
+<text x="714" y="222" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">combinations</text>
+<text x="714" y="264" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="24" font-weight="400" fill="#1F2937">C(n, k) = n! / (k! (n − k)!)</text>
+<rect x="714" y="284" width="200" height="40" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="814" y="311" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#1F2937">C(8, 3) = 56</text>
+<text x="714" y="356" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">a 3-person committee from 8 people</text>
+<rect x="250" y="416" width="424" height="198" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l19og-shadow)"/>
+<text x="274" y="452" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5">strings (with repetition)</text>
+<text x="274" y="494" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="24" font-weight="400" fill="#1F2937">nᵏ</text>
+<rect x="274" y="514" width="200" height="40" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="374" y="541" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#1F2937">8³ = 512</text>
+<text x="274" y="586" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">3-letter codes over an 8-letter alphabet</text>
+<rect x="690" y="416" width="424" height="198" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l19og-shadow)"/>
+<text x="714" y="452" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">multisets (stars and bars)</text>
+<text x="714" y="494" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="24" font-weight="400" fill="#1F2937">C(n + k − 1, k)</text>
+<rect x="714" y="514" width="200" height="40" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="814" y="541" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#1F2937">C(10, 3) = 120</text>
+<text x="714" y="586" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">3 donuts from 8 kinds, repeats allowed</text>
+<path d="M500 304 L700 304" stroke="#D97706" stroke-width="3" fill="none" marker-end="url(#l19og-arrow)"/>
+<rect x="512" y="262" width="140" height="30" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="582" y="283" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#D97706">÷ 3! = ÷ 6</text>
+<rect x="512" y="492" width="140" height="30" rx="10" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+<text x="582" y="513" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#E11D48">512 / 6 ✗</text>
+<text x="512" y="550" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#E11D48">not an integer:</text>
+<text x="512" y="568" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#E11D48">repeats break ÷ k!</text>
+<rect x="48" y="642" width="1104" height="112" rx="16" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#l19og-shadow)"/>
+<text x="72" y="676" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#7C3AED">Arranging items where some copies look alike (multinomial coefficient)</text>
+<text x="72" y="714" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="24" font-weight="400" fill="#1F2937">n! / (n<tspan baseline-shift="sub" font-size="16">1</tspan>! n<tspan baseline-shift="sub" font-size="16">2</tspan>! ⋯ n<tspan baseline-shift="sub" font-size="16">k</tspan>!)</text>
+<text x="360" y="708" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937">Example: the letters of BANANA give 6! / (1! 3! 2!) = 60 distinct words.</text>
+<text x="360" y="734" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">Order all n items, then divide out the shuffles of identical copies (division rule).</text>
+<text x="48" y="790" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L19 Combinatorics · Rosen §6.3, §6.5</text>
+</svg>

@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" role="img" aria-labelledby="l07g-title l07g-desc" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="l07g-title">Function arrow gallery: not a function, one-to-one, onto, bijection</title>
+  <desc id="l07g-desc">Four arrow diagrams from a domain D to a codomain C. First, not a function: one domain element has two arrows and another has none. Second, one-to-one but not onto: three elements map to four, leaving one codomain element unhit. Third, onto but not one-to-one: four elements map to three, with two arrows landing on the same element. Fourth, a bijection: four elements paired perfectly with four. A strip at the bottom states the one-to-one and onto tests in symbols.</desc>
+  <defs>
+    <style>
+      .l07g-m { font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif; font-style: italic; }
+    </style>
+    <filter id="l07g-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l07g-arrK" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#1F2937"/>
+    </marker>
+    <marker id="l07g-arrR" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#E11D48"/>
+    </marker>
+    <marker id="l07g-arrT" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="720" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Four arrow diagrams, four verdicts</text>
+  <text x="48" y="92" font-size="17" fill="#6B7280">A function sends every element of D to exactly one element of C. One-to-one and onto are extra properties on top.</text>
+
+  <!-- Panel 1: not a function -->
+  <g transform="translate(48,116)">
+    <rect width="258" height="484" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l07g-shadow)"/>
+    <text x="20" y="36" font-size="17" font-weight="700" fill="#1F2937">Not a function</text>
+    <text x="20" y="60" font-size="13" fill="#6B7280">breaks the definition itself</text>
+    <ellipse cx="64" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <ellipse cx="194" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="64" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">D</text>
+    <text x="194" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">C</text>
+    <line x1="72" y1="170" x2="185" y2="170" stroke="#E11D48" stroke-width="2" marker-end="url(#l07g-arrR)"/>
+    <line x1="72" y1="172" x2="186" y2="226" stroke="#E11D48" stroke-width="2" marker-end="url(#l07g-arrR)"/>
+    <line x1="72" y1="290" x2="185" y2="290" stroke="#1F2937" stroke-width="2" marker-end="url(#l07g-arrK)"/>
+    <circle cx="64" cy="230" r="13" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="84" y="250" font-size="12" font-weight="700" fill="#E11D48">no image</text>
+    <g fill="#1F2937">
+      <circle cx="64" cy="170" r="7"/><circle cx="64" cy="230" r="7"/><circle cx="64" cy="290" r="7"/>
+      <circle cx="194" cy="170" r="7"/><circle cx="194" cy="230" r="7"/><circle cx="194" cy="290" r="7"/>
+    </g>
+    <g font-size="13" class="l07g-m" fill="#6B7280">
+      <text x="48" y="175" text-anchor="end">d₁</text><text x="48" y="235" text-anchor="end">d₂</text><text x="48" y="295" text-anchor="end">d₃</text>
+      <text x="208" y="175">c₁</text><text x="208" y="235">c₂</text><text x="208" y="295">c₃</text>
+    </g>
+    <text x="20" y="394" font-size="15" font-weight="700" fill="#1F2937">function? <tspan fill="#E11D48">✗</tspan></text>
+    <text x="20" y="420" font-size="13" fill="#6B7280">d₁: two images; d₂: none;</text>
+    <text x="20" y="442" font-size="13" fill="#6B7280">each x needs exactly one f(x)</text>
+  </g>
+
+  <!-- Panel 2: one-to-one, not onto -->
+  <g transform="translate(330,116)">
+    <rect width="258" height="484" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l07g-shadow)"/>
+    <text x="20" y="36" font-size="17" font-weight="700" fill="#1F2937">One-to-one, not onto</text>
+    <text x="20" y="60" font-size="13" fill="#6B7280">no sharing, but a gap</text>
+    <ellipse cx="64" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <ellipse cx="194" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="64" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">D</text>
+    <text x="194" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">C</text>
+    <line x1="72" y1="169" x2="186" y2="152" stroke="#1F2937" stroke-width="2" marker-end="url(#l07g-arrK)"/>
+    <line x1="72" y1="229" x2="186" y2="212" stroke="#1F2937" stroke-width="2" marker-end="url(#l07g-arrK)"/>
+    <line x1="72" y1="292" x2="186" y2="328" stroke="#1F2937" stroke-width="2" marker-end="url(#l07g-arrK)"/>
+    <circle cx="194" cy="270" r="13" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="174" y="275" font-size="12" font-weight="700" text-anchor="end" fill="#E11D48">unhit</text>
+    <g fill="#1F2937">
+      <circle cx="64" cy="170" r="7"/><circle cx="64" cy="230" r="7"/><circle cx="64" cy="290" r="7"/>
+      <circle cx="194" cy="150" r="7"/><circle cx="194" cy="210" r="7"/><circle cx="194" cy="270" r="7"/><circle cx="194" cy="330" r="7"/>
+    </g>
+    <g font-size="13" class="l07g-m" fill="#6B7280">
+      <text x="48" y="175" text-anchor="end">d₁</text><text x="48" y="235" text-anchor="end">d₂</text><text x="48" y="295" text-anchor="end">d₃</text>
+      <text x="208" y="155">c₁</text><text x="208" y="215">c₂</text><text x="208" y="275">c₃</text><text x="208" y="335">c₄</text>
+    </g>
+    <text x="20" y="394" font-size="15" font-weight="700" fill="#1F2937">1-1 <tspan fill="#0D9488">✓</tspan><tspan dx="16">onto</tspan><tspan fill="#E11D48" dx="7">✗</tspan></text>
+    <text x="20" y="420" font-size="13" fill="#6B7280">no two arrows share a target;</text>
+    <text x="20" y="442" font-size="13" fill="#6B7280">c₃ <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∉</tspan> range, so range <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">≠</tspan> C</text>
+  </g>
+
+  <!-- Panel 3: onto, not one-to-one -->
+  <g transform="translate(612,116)">
+    <rect width="258" height="484" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l07g-shadow)"/>
+    <text x="20" y="36" font-size="17" font-weight="700" fill="#1F2937">Onto, not one-to-one</text>
+    <text x="20" y="60" font-size="13" fill="#6B7280">everything hit, but shared</text>
+    <ellipse cx="64" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <ellipse cx="194" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="64" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">D</text>
+    <text x="194" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">C</text>
+    <line x1="72" y1="151" x2="186" y2="168" stroke="#1F2937" stroke-width="2" marker-end="url(#l07g-arrK)"/>
+    <line x1="72" y1="211" x2="186" y2="228" stroke="#E11D48" stroke-width="2" marker-end="url(#l07g-arrR)"/>
+    <line x1="72" y1="269" x2="186" y2="232" stroke="#E11D48" stroke-width="2" marker-end="url(#l07g-arrR)"/>
+    <line x1="72" y1="329" x2="186" y2="292" stroke="#1F2937" stroke-width="2" marker-end="url(#l07g-arrK)"/>
+    <g fill="#1F2937">
+      <circle cx="64" cy="150" r="7"/><circle cx="64" cy="210" r="7"/><circle cx="64" cy="270" r="7"/><circle cx="64" cy="330" r="7"/>
+      <circle cx="194" cy="170" r="7"/><circle cx="194" cy="230" r="7"/><circle cx="194" cy="290" r="7"/>
+    </g>
+    <g font-size="13" class="l07g-m" fill="#6B7280">
+      <text x="48" y="155" text-anchor="end">d₁</text><text x="48" y="215" text-anchor="end">d₂</text><text x="48" y="275" text-anchor="end">d₃</text><text x="48" y="335" text-anchor="end">d₄</text>
+      <text x="208" y="175">c₁</text><text x="208" y="235">c₂</text><text x="208" y="295">c₃</text>
+    </g>
+    <text x="20" y="394" font-size="15" font-weight="700" fill="#1F2937">1-1 <tspan fill="#E11D48">✗</tspan><tspan dx="16">onto</tspan><tspan fill="#0D9488" dx="7">✓</tspan></text>
+    <text x="20" y="420" font-size="13" fill="#6B7280">f(d₂) = f(d₃) but d₂ <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">≠</tspan> d₃;</text>
+    <text x="20" y="442" font-size="13" fill="#6B7280">every element of C is hit</text>
+  </g>
+
+  <!-- Panel 4: bijection -->
+  <g transform="translate(894,116)">
+    <rect width="258" height="484" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l07g-shadow)"/>
+    <text x="20" y="36" font-size="17" font-weight="700" fill="#1F2937">Bijection</text>
+    <text x="20" y="60" font-size="13" fill="#6B7280">one-to-one correspondence</text>
+    <ellipse cx="64" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <ellipse cx="194" cy="230" rx="44" ry="130" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="64" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">D</text>
+    <text x="194" y="90" font-size="18" text-anchor="middle" class="l07g-m" fill="#4F46E5">C</text>
+    <line x1="72" y1="150" x2="185" y2="150" stroke="#0D9488" stroke-width="2.5" marker-end="url(#l07g-arrT)"/>
+    <line x1="72" y1="210" x2="185" y2="210" stroke="#0D9488" stroke-width="2.5" marker-end="url(#l07g-arrT)"/>
+    <line x1="72" y1="270" x2="185" y2="270" stroke="#0D9488" stroke-width="2.5" marker-end="url(#l07g-arrT)"/>
+    <line x1="72" y1="330" x2="185" y2="330" stroke="#0D9488" stroke-width="2.5" marker-end="url(#l07g-arrT)"/>
+    <g fill="#1F2937">
+      <circle cx="64" cy="150" r="7"/><circle cx="64" cy="210" r="7"/><circle cx="64" cy="270" r="7"/><circle cx="64" cy="330" r="7"/>
+      <circle cx="194" cy="150" r="7"/><circle cx="194" cy="210" r="7"/><circle cx="194" cy="270" r="7"/><circle cx="194" cy="330" r="7"/>
+    </g>
+    <g font-size="13" class="l07g-m" fill="#6B7280">
+      <text x="48" y="155" text-anchor="end">d₁</text><text x="48" y="215" text-anchor="end">d₂</text><text x="48" y="275" text-anchor="end">d₃</text><text x="48" y="335" text-anchor="end">d₄</text>
+      <text x="208" y="155">c₁</text><text x="208" y="215">c₂</text><text x="208" y="275">c₃</text><text x="208" y="335">c₄</text>
+    </g>
+    <text x="20" y="394" font-size="15" font-weight="700" fill="#1F2937">1-1 <tspan fill="#0D9488">✓</tspan><tspan dx="16">onto</tspan><tspan fill="#0D9488" dx="7">✓</tspan></text>
+    <text x="20" y="420" font-size="13" fill="#6B7280">a perfect pairing: bijection,</text>
+    <text x="20" y="442" font-size="13" fill="#6B7280">so |D| = |C| = 4</text>
+  </g>
+
+  <!-- Test strip -->
+  <rect x="48" y="620" width="1104" height="56" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="72" y="654" font-size="16" fill="#1F2937"><tspan font-weight="700" fill="#4F46E5">One-to-one:</tspan><tspan class="l07g-m" dx="7">∀x, y ∈ D, f(x) = f(y) → x = y</tspan></text>
+  <line x1="600" y1="632" x2="600" y2="664" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="624" y="654" font-size="16" fill="#1F2937"><tspan font-weight="700" fill="#4F46E5">Onto:</tspan><tspan class="l07g-m" dx="7">∀y ∈ C, ∃x ∈ D, f(x) = y</tspan></text>
+
+  <text x="48" y="704" font-size="13" fill="#6B7280">CS 810-B · L07 Functions and Cardinality · Rosen §2.3</text>
+</svg>

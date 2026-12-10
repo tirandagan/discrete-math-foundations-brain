@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="sfc-title sfc-desc">
+<title id="sfc-title">Counting formula card</title>
+<desc id="sfc-desc">A two-by-two grid answers which counting formula to use from two questions, does order matter and are repeats allowed, with worked numbers, plus side strips for multinomials, inclusion-exclusion and the LRCC recipe.</desc>
+<defs><filter id="sfc-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#111827" flood-opacity="0.12"/></filter><marker id="sfc-arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker><marker id="sfc-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker><marker id="sfc-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker><marker id="sfc-arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker><marker id="sfc-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker><marker id="sfc-arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0284C7"/></marker><marker id="sfc-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker><marker id="sfc-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">Formula card: two questions pick the counting formula</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">Ask “does order matter?” and “are repeats allowed?” first. Indigo = ordered, teal = unordered, amber = rules.</text>
+<text x="404" y="150" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">Repeats allowed?</text>
+<text x="286.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#6B7280" text-anchor="middle">No</text>
+<text x="522.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#6B7280" text-anchor="middle">Yes</text>
+<text x="64" y="400" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="start">Order</text>
+<text x="64" y="420" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="start">matters?</text>
+<text x="150" y="300.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#6B7280" text-anchor="end">Yes</text>
+<text x="150" y="510.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#6B7280" text-anchor="end">No</text>
+<rect x="174" y="196" width="224" height="198" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#sfc-shadow)"/>
+<text x="190" y="224" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">k-permutation</text>
+<text x="190" y="262" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">P(n, k) = n! / (n − k)!</text>
+<text x="190" y="300" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">Podium (gold, silver,</text>
+<text x="190" y="320" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">bronze) from 8:</text>
+<text x="190" y="340" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">P(8, 3) = 336</text>
+<rect x="410" y="196" width="224" height="198" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#sfc-shadow)"/>
+<text x="426" y="224" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">Sequence with repeats</text>
+<text x="426" y="262" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">nᵏ</text>
+<text x="426" y="300" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">4-digit PIN:</text>
+<text x="426" y="320" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">10⁴ = 10,000</text>
+<rect x="174" y="406" width="224" height="198" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#sfc-shadow)"/>
+<text x="190" y="434" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0D9488" text-anchor="start">Combination</text>
+<text x="190" y="472" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">C(n, k) = n! / (k!(n − k)!)</text>
+<text x="190" y="510" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">Committee of 3</text>
+<text x="190" y="530" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">from 10:</text>
+<text x="190" y="550" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">C(10, 3) = 120</text>
+<rect x="410" y="406" width="224" height="198" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#sfc-shadow)"/>
+<text x="426" y="434" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0D9488" text-anchor="start">Stars and bars</text>
+<text x="426" y="472" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">C(n + k − 1, k − 1)</text>
+<text x="426" y="510" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">n = 5 balls, k = 3</text>
+<text x="426" y="530" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">colors:</text>
+<text x="426" y="550" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#1F2937" text-anchor="start">C(7, 2) = 21</text>
+<rect x="700" y="150" width="452" height="112" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#sfc-shadow)"/>
+<rect x="700" y="150" width="8" height="112" rx="4" fill="#D97706"/>
+<text x="724" y="180" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1F2937" text-anchor="start">Multinomial (repeated letters)</text>
+<text x="724" y="212" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">n! / (n₁! n₂! ⋯ nᵣ!)</text>
+<text x="724" y="242" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">BOOKKEEPER: 10! / (2! 2! 3!) = 151,200</text>
+<rect x="700" y="278" width="452" height="112" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#sfc-shadow)"/>
+<rect x="700" y="278" width="8" height="112" rx="4" fill="#D97706"/>
+<text x="724" y="308" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1F2937" text-anchor="start">Inclusion-exclusion</text>
+<text x="724" y="340" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">|A ∪ B ∪ C| = Σ|A| − Σ|A ∩ B| + |A ∩ B ∩ C|</text>
+<text x="724" y="370" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">1..1000 divisible by 3, 5 or 7: 543</text>
+<rect x="700" y="406" width="452" height="112" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#sfc-shadow)"/>
+<rect x="700" y="406" width="8" height="112" rx="4" fill="#D97706"/>
+<text x="724" y="436" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1F2937" text-anchor="start">Complement and division</text>
+<text x="724" y="468" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">at least one = total − none;  n!/n</text>
+<text x="724" y="498" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">6 people round a table: 5! = 120</text>
+<rect x="700" y="534" width="452" height="112" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#sfc-shadow)"/>
+<rect x="700" y="534" width="8" height="112" rx="4" fill="#D97706"/>
+<text x="724" y="564" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1F2937" text-anchor="start">LRCC recipe</text>
+<text x="724" y="596" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">CP → roots → general form → solve dᵢ</text>
+<text x="724" y="626" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">aₙ = 6aₙ₋₁ − 9aₙ₋₂ → (d₁ + d₂n)3ⁿ</text>
+<text x="64" y="680" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">Before any formula: are the objects distinguishable? Does one choice</text>
+<text x="64" y="700" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">depend on another (product rule) or exclude it (sum rule)? If you</text>
+<text x="64" y="720" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">cannot decide, draw the counting tree for a tiny case and count leaves.</text>
+<text x="48" y="792" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · Formula card · L19-L22 · Rosen 6.1, 6.3, 6.5, 8.2, 8.5 · all numbers checked with python3</text>
+</svg>

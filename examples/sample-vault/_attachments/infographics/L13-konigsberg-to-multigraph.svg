@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="l13c-title l13c-desc">
+<title id="l13c-title">Königsberg: from bridges to a multigraph</title>
+<desc id="l13c-desc">Left: a stylized map of Königsberg with the river, the Kneiphof island, the eastern land, the north and south banks, and seven bridges. Right: the multigraph with four vertices K, N, S, E and parallel edges; degrees 5, 3, 3, 3 are all odd, so no walk crosses every bridge exactly once.</desc>
+<defs>
+<filter id="l13c-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l13c-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Königsberg: from bridges to a multigraph</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Land masses become vertices, bridges become edges, and only degrees matter</text>
+<rect x="48" y="124" width="540" height="540" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l13c-shadow)"/>
+<rect x="612" y="124" width="540" height="540" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l13c-shadow)"/>
+<circle cx="86" cy="160" r="14" fill="#1F2937"/>
+<text x="86" y="165" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="110.0" y="166.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700">The city: land and bridges</text>
+<rect x="72.0" y="290.0" width="492.0" height="200.0" rx="18" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>
+<text x="88.0" y="316.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#0284C7" font-weight="600" font-style="italic">river</text>
+<path d="M110 460 q8 -6 16 0 t16 0" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.6"/>
+<path d="M370 312 q8 -6 16 0 t16 0" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.6"/>
+<path d="M370 470 q8 -6 16 0 t16 0" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.6"/>
+<path d="M130 350 q8 -6 16 0 t16 0" fill="none" stroke="#0284C7" stroke-width="1.5" opacity="0.6"/>
+<ellipse cx="230" cy="390" rx="82" ry="46" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<path d="M564 336 L452 336 Q420 336 420 368 L420 412 Q420 444 452 444 L564 444 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="230.0" y="396.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#4F46E5" font-weight="700" text-anchor="middle">Kneiphof</text>
+<text x="500.0" y="396.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#4F46E5" font-weight="700" text-anchor="middle">East</text>
+<text x="318.0" y="254.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700" text-anchor="middle">North bank</text>
+<text x="318.0" y="540.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700" text-anchor="middle">South bank</text>
+<rect x="183.0" y="282.0" width="14.0" height="68.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="203.0" y="321.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700">1</text>
+<rect x="263.0" y="282.0" width="14.0" height="68.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="283.0" y="321.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700">2</text>
+<rect x="183.0" y="430.0" width="14.0" height="68.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="203.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700">3</text>
+<rect x="263.0" y="430.0" width="14.0" height="68.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="283.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700">4</text>
+<rect x="483.0" y="282.0" width="14.0" height="60.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="503.0" y="317.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700">6</text>
+<rect x="483.0" y="438.0" width="14.0" height="60.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="503.0" y="473.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700">7</text>
+<rect x="308.0" y="383.0" width="116.0" height="14.0" rx="5" fill="#D97706" stroke="none" stroke-width="2"/>
+<text x="366.0" y="376.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="700" text-anchor="middle">5</text>
+<text x="318.0" y="612.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">7 bridges (amber) join 4 land masses (indigo).</text>
+<text x="318.0" y="634.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Question: is there a walk using each bridge once?</text>
+<circle cx="650" cy="160" r="14" fill="#1F2937"/>
+<text x="650" y="165" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="674.0" y="166.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700">The multigraph</text>
+<rect x="636.0" y="182.0" width="378.4" height="26.0" rx="13" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="825.2" y="199.7" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#D97706" font-weight="600" text-anchor="middle">multigraph: parallel edges allowed (not simple)</text>
+<path d="M744 420 Q856.7 384.0 880 268" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M744 420 Q767.3 304.0 880 268" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M744 420 Q767.3 536.0 880 572" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M744 420 Q856.7 456.0 880 572" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M744 420 Q895.0 420.0 1046 420" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M880 268 Q963.0 344.0 1046 420" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M880 572 Q963.0 496.0 1046 420" fill="none" stroke="#D97706" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="880.0" cy="268.0" r="25" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="880.0" y="274.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle">N</text>
+<circle cx="744.0" cy="420.0" r="25" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="744.0" y="426.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle">K</text>
+<circle cx="880.0" cy="572.0" r="25" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="880.0" y="578.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle">S</text>
+<circle cx="1046.0" cy="420.0" r="25" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="1046.0" y="426.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="middle">E</text>
+<circle cx="694" cy="420" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.5"/>
+<text x="694.0" y="425.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">5</text>
+<circle cx="826" cy="250" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.5"/>
+<text x="826.0" y="255.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">3</text>
+<circle cx="826" cy="590" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.5"/>
+<text x="826.0" y="595.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">3</text>
+<circle cx="1096" cy="420" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="1.5"/>
+<text x="1096.0" y="425.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">3</text>
+<text x="882.0" y="634.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">deg: K 5 · N 3 · S 3 · E 3, all odd (circled)</text>
+<text x="600.0" y="702.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="600" text-anchor="middle">Four odd-degree land masses, so no walk crosses every bridge exactly once (Euler, 1736).</text>
+<text x="48" y="732" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L13 Graph Theory · Rosen §10.1, 10.5</text>
+</svg>

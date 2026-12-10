@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="l13a-title l13a-desc">
+<title id="l13a-title">Anatomy of a graph</title>
+<desc id="l13a-desc">A graph on vertices a to g with 8 edges. Vertex d is highlighted with its neighborhood b, c, e, so deg(d) = 3. Callouts name a vertex, an edge, an adjacent pair and an incident vertex-edge pair; a side panel lists order 7, size 8, max degree 3, min degree 1 and the degree table summing to 16 = 2 times 8.</desc>
+<defs>
+<filter id="l13a-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l13a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Anatomy of a graph</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Vertices, edges, degree and the neighborhood N(v), all on one small graph</text>
+<rect x="48" y="124" width="700" height="560" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l13a-shadow)"/>
+<rect x="772" y="124" width="380" height="560" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l13a-shadow)"/>
+<text x="72.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700">The graph G</text>
+<circle cx="310" cy="215" r="33" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="210" cy="450" r="33" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4"/>
+<circle cx="560" cy="500" r="33" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="150.0" y1="270.0" x2="310.0" y2="215.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="270.0" x2="210.0" y2="450.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="310.0" y1="215.0" x2="400.0" y2="400.0" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+<line x1="310.0" y1="215.0" x2="540.0" y2="265.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="210.0" y1="450.0" x2="400.0" y2="400.0" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+<line x1="400.0" y1="400.0" x2="560.0" y2="500.0" stroke="#4F46E5" stroke-width="4" stroke-linecap="round"/>
+<line x1="560.0" y1="500.0" x2="540.0" y2="265.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="540.0" y1="265.0" x2="676.0" y2="212.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="150.0" cy="270.0" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="150.0" y="276.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle">a</text>
+<circle cx="310.0" cy="215.0" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="310.0" y="221.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle">b</text>
+<circle cx="210.0" cy="450.0" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="210.0" y="456.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle">c</text>
+<circle cx="400.0" cy="400.0" r="22" fill="#4F46E5" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="400.0" y="406.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">d</text>
+<circle cx="560.0" cy="500.0" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="560.0" y="506.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle">e</text>
+<circle cx="540.0" cy="265.0" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="540.0" y="271.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle">f</text>
+<circle cx="676.0" cy="212.0" r="22" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+<text x="676.0" y="218.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle">g</text>
+<text x="72.0" y="196.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" font-weight="600">vertex</text>
+<line x1="100.0" y1="204.0" x2="136.0" y2="250.0" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l13a-arrow)"/>
+<text x="536.0" y="166.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" font-weight="600">edge (f, g)</text>
+<line x1="590.0" y1="174.0" x2="606.0" y2="232.0" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l13a-arrow)"/>
+<text x="378.0" y="306.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" font-weight="600">adjacent: b and d</text>
+<text x="520.0" y="566.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" font-weight="600" text-anchor="middle">incident: edge (d, e) and vertex e</text>
+<line x1="548.0" y1="550.0" x2="556.0" y2="530.0" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l13a-arrow)"/>
+<text x="676.0" y="262.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#D97706" font-weight="700" text-anchor="middle">δ = 1</text>
+<text x="72.0" y="630.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="22" fill="#4F46E5" font-style="italic">N(d) = {b, c, e}</text>
+<text x="300.0" y="630.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="22" fill="#4F46E5" font-style="italic">deg(d) = |N(d)| = 3</text>
+<circle cx="84" cy="660" r="9" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 3"/>
+<text x="100.0" y="665.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">dashed halo = neighbors of d</text>
+<circle cx="352" cy="660" r="9" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="368.0" y="665.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">minimum-degree vertex</text>
+<text x="796.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700">Measurements</text>
+<text x="796.0" y="210.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#6B7280">Order</text>
+<text x="920.0" y="210.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" fill="#1F2937" font-style="italic">|V| = 7</text>
+<line x1="796.0" y1="224.0" x2="1128.0" y2="224.0" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round"/>
+<text x="796.0" y="250.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#6B7280">Size</text>
+<text x="920.0" y="250.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" fill="#1F2937" font-style="italic">|E| = 8</text>
+<line x1="796.0" y1="264.0" x2="1128.0" y2="264.0" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round"/>
+<text x="796.0" y="290.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#6B7280">Max degree</text>
+<text x="920.0" y="290.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" fill="#1F2937" font-style="italic">Δ = 3  (b, d, f)</text>
+<line x1="796.0" y1="304.0" x2="1128.0" y2="304.0" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round"/>
+<text x="796.0" y="330.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#6B7280">Min degree</text>
+<text x="920.0" y="330.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" fill="#1F2937" font-style="italic">δ = 1  (g)</text>
+<line x1="796.0" y1="344.0" x2="1128.0" y2="344.0" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round"/>
+<text x="796.0" y="392.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#1F2937" font-weight="700">Degree of each vertex</text>
+<rect x="796.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="796.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="817.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">a</text>
+<text x="817.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">2</text>
+<rect x="842.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="842.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="863.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">b</text>
+<text x="863.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">3</text>
+<rect x="888.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="888.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="909.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">c</text>
+<text x="909.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">2</text>
+<rect x="934.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="934.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="955.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">d</text>
+<text x="955.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">3</text>
+<rect x="980.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="980.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1001.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">e</text>
+<text x="1001.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">2</text>
+<rect x="1026.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<rect x="1026.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1047.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">f</text>
+<text x="1047.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">3</text>
+<rect x="1072.0" y="408.0" width="42.0" height="34.0" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<rect x="1072.0" y="446.0" width="42.0" height="34.0" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="1093.0" y="431.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#1F2937" text-anchor="middle" font-style="italic">g</text>
+<text x="1093.0" y="469.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">1</text>
+<text x="796.0" y="530.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" fill="#1F2937" font-style="italic">Σ deg(v) = 2+3+2+3+2+3+1</text>
+<text x="796.0" y="562.0" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" fill="#1F2937" font-style="italic">= 16 = 2 · |E|</text>
+<text x="796.0" y="616.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">Handshake Lemma: each edge adds 1</text>
+<text x="796.0" y="636.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">to the degree of both of its ends.</text>
+<text x="48" y="732" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L13 Graph Theory · Rosen §10.1-10.2</text>
+</svg>

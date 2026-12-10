@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" role="img" aria-labelledby="spt-title spt-desc">
+<title id="spt-title">Final exam study plan timeline</title>
+<desc id="spt-desc">A five-day plan from Thursday December 10 above the timeline and a three-day sprint below it, both ending at the final exam on Tuesday December 15, 2026. A marker travels along the timeline toward exam day.</desc>
+<defs><filter id="spt-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#111827" flood-opacity="0.12"/></filter><marker id="spt-arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker><marker id="spt-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker><marker id="spt-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker><marker id="spt-arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker><marker id="spt-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker><marker id="spt-arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0284C7"/></marker><marker id="spt-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker><marker id="spt-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="700" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">Final-exam countdown: the 5-day plan and the 3-day sprint</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">Indigo = 5-day plan (Dec 10-14), teal = 3-day sprint (Dec 12-14), amber = the final exam, Tue Dec 15, 4:30 pm.</text>
+<line x1="120" y1="380" x2="1080" y2="380" stroke="#1F2937" stroke-width="3"/>
+<circle cx="120.0" cy="380" r="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="120.0" y="410" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">D−5</text>
+<text x="120.0" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Thu 12/10</text>
+<circle cx="312.0" cy="380" r="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="312.0" y="410" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">D−4</text>
+<text x="312.0" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Fri 12/11</text>
+<circle cx="504.0" cy="380" r="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="504.0" y="410" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">D−3</text>
+<text x="504.0" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Sat 12/12</text>
+<circle cx="696.0" cy="380" r="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="696.0" y="410" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">D−2</text>
+<text x="696.0" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Sun 12/13</text>
+<circle cx="888.0" cy="380" r="7" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="888.0" y="410" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle">D−1</text>
+<text x="888.0" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Mon 12/14</text>
+<circle cx="1080.0" cy="380" r="7" fill="#D97706" stroke="#D97706" stroke-width="2.5"/>
+<text x="1080.0" y="410" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706" text-anchor="middle">D0</text>
+<text x="1080.0" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#6B7280" text-anchor="middle">Tue 12/15</text>
+<rect x="128.0" y="140" width="176.0" height="160" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#spt-shadow)"/>
+<rect x="128.0" y="140" width="176.0" height="6" rx="3" fill="#4F46E5"/>
+<text x="142.0" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="start">Day 1</text>
+<text x="142.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Proof core</text>
+<text x="142.0" y="220" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">Modules 1-5 templates;</text>
+<text x="142.0" y="238" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">redo practice midterm</text>
+<text x="142.0" y="282" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">☐ 1 quiz  ☐ 2 bank questions</text>
+<line x1="216.0" y1="300" x2="216.0" y2="370" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="320.0" y="140" width="176.0" height="160" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#spt-shadow)"/>
+<rect x="320.0" y="140" width="176.0" height="6" rx="3" fill="#4F46E5"/>
+<text x="334.0" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="start">Day 2</text>
+<text x="334.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Graphs</text>
+<text x="334.0" y="220" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">L13-L18: handshake, ≅,</text>
+<text x="334.0" y="238" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">trees, MSTs, BFS/DFS</text>
+<text x="334.0" y="282" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">☐ 1 quiz  ☐ 2 bank questions</text>
+<line x1="408.0" y1="300" x2="408.0" y2="370" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="512.0" y="140" width="176.0" height="160" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#spt-shadow)"/>
+<rect x="512.0" y="140" width="176.0" height="6" rx="3" fill="#4F46E5"/>
+<text x="526.0" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="start">Day 3</text>
+<text x="526.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Counting</text>
+<text x="526.0" y="220" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">formula grid, I-E,</text>
+<text x="526.0" y="238" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">stars and bars, trees</text>
+<text x="526.0" y="282" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">☐ 1 quiz  ☐ 2 bank questions</text>
+<line x1="600.0" y1="300" x2="600.0" y2="370" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="704.0" y="140" width="176.0" height="160" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#spt-shadow)"/>
+<rect x="704.0" y="140" width="176.0" height="6" rx="3" fill="#4F46E5"/>
+<text x="718.0" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="start">Day 4</text>
+<text x="718.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Recurrences, DFAs</text>
+<text x="718.0" y="220" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">LRCC recipe, DFA</text>
+<text x="718.0" y="238" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">design, pumping lemma</text>
+<text x="718.0" y="282" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">☐ 1 quiz  ☐ 2 bank questions</text>
+<line x1="792.0" y1="300" x2="792.0" y2="370" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="4 4"/>
+<rect x="896.0" y="140" width="176.0" height="160" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#spt-shadow)"/>
+<rect x="896.0" y="140" width="176.0" height="6" rx="3" fill="#4F46E5"/>
+<text x="910.0" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#4F46E5" text-anchor="start">Day 5</text>
+<text x="910.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Computability + mock</text>
+<text x="910.0" y="220" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">L25-L26, timed practice</text>
+<text x="910.0" y="238" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">final, finish notes</text>
+<text x="910.0" y="282" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">☐ 1 quiz  ☐ 2 bank questions</text>
+<line x1="984.0" y1="300" x2="984.0" y2="370" stroke="#E5E7EB" stroke-width="2" stroke-dasharray="4 4"/>
+<line x1="600.0" y1="438" x2="600.0" y2="446" stroke="#0D9488" stroke-width="2" marker-end="url(#spt-arr-teal)"/>
+<rect x="512.0" y="450" width="176.0" height="124" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#spt-shadow)"/>
+<text x="526.0" y="478" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Proof sprint</text>
+<text x="526.0" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">M1-M6 templates, one</text>
+<text x="526.0" y="522" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">proof of each type</text>
+<text x="526.0" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#1F2937" text-anchor="start">☐ 3 focused hours</text>
+<line x1="792.0" y1="438" x2="792.0" y2="446" stroke="#0D9488" stroke-width="2" marker-end="url(#spt-arr-teal)"/>
+<rect x="704.0" y="450" width="176.0" height="124" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#spt-shadow)"/>
+<text x="718.0" y="478" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Compute sprint</text>
+<text x="718.0" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">counting, LRCCs,</text>
+<text x="718.0" y="522" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">DFA traces, pumping</text>
+<text x="718.0" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#1F2937" text-anchor="start">☐ 3 focused hours</text>
+<line x1="984.0" y1="438" x2="984.0" y2="446" stroke="#0D9488" stroke-width="2" marker-end="url(#spt-arr-teal)"/>
+<rect x="896.0" y="450" width="176.0" height="124" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#spt-shadow)"/>
+<text x="910.0" y="478" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Rehearsal</text>
+<text x="910.0" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">timed practice final,</text>
+<text x="910.0" y="522" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">fix gaps, notes page</text>
+<text x="910.0" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#1F2937" text-anchor="start">☐ 3 focused hours</text>
+<rect x="984.0" y="596" width="136" height="58" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="996.0" y="620" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1F2937" text-anchor="start">Final exam</text>
+<text x="996.0" y="640" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="400" fill="#1F2937" text-anchor="start">4:30 pm, 2-sided notes</text>
+<line x1="1080.0" y1="438" x2="1080.0" y2="592" stroke="#D97706" stroke-width="2" marker-end="url(#spt-arr-amber)"/>
+<text x="48" y="470" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start">3-day sprint</text>
+<text x="48" y="492" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">if you start Sat 12/12</text>
+<text x="48" y="522" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="start">Both plans: one quiz</text>
+<text x="48" y="540" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="start">and two bank questions</text>
+<text x="48" y="558" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#6B7280" text-anchor="start">per day, answers folded.</text>
+<g><circle cx="120" cy="380" r="11" fill="#4F46E5" opacity="0.9"><animate attributeName="cx" values="120;1080;1080" keyTimes="0;0.85;1" dur="10s" repeatCount="indefinite"/><animate attributeName="fill" values="#4F46E5;#4F46E5;#D97706;#D97706" keyTimes="0;0.8;0.85;1" dur="10s" repeatCount="indefinite"/></circle></g>
+<text x="48" y="672" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · Study plan · exam date, time and double-sided notes from CS 810-B L26 slide 14; the plan itself is a recommendation</text>
+</svg>

@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="100%" role="img" aria-labelledby="snl-title snl-desc">
+<title id="snl-title">One-page notes sheet layout</title>
+<desc id="snl-desc">A preview of the double-sided notes page: the front holds modules 1 to 5, the back holds modules 6 to 8, with proof templates and recipes highlighted.</desc>
+<defs><filter id="snl-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#111827" flood-opacity="0.12"/></filter><marker id="snl-arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker><marker id="snl-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker><marker id="snl-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker><marker id="snl-arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker><marker id="snl-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker><marker id="snl-arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0284C7"/></marker><marker id="snl-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker><marker id="snl-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="880" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">Your one page of notes: front = Modules 1-5, back = Modules 6-8</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">Letter-size preview. Amber panels are fill-in templates and recipes, the parts that earn structure points.</text>
+<text x="72" y="136" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start">FRONT · Modules 1-5 (midterm core)</text>
+<rect x="72" y="150" width="500" height="647" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#snl-shadow)"/>
+<rect x="72" y="150" width="500" height="6" rx="3" fill="#4F46E5"/>
+<rect x="88.0" y="172" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="100.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">1 Equivalences, De Morgan</text>
+<text x="100.0" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">P → Q ≡ ¬P ∨ Q, contrapositive</text>
+<rect x="100.0" y="226" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="238" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="250" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="262" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="328.0" y="172" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="340.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">1 Quantifiers</text>
+<text x="340.0" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">translate + negate, ∀→, ∃∧</text>
+<rect x="340.0" y="226" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="238" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="250" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="262" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="88.0" y="296.2" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="100.0" y="318.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">1 Inference rules</text>
+<text x="100.0" y="336.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">MP, MT, DS, HS, UI, UG, EI, EG</text>
+<rect x="100.0" y="350.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="362.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="374.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="386.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="328.0" y="296.2" width="228.0" height="112.2" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="340.0" y="318.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">2 Proof openers</text>
+<text x="340.0" y="336.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">direct, contra, ⇒⇐, cases, iff</text>
+<rect x="340.0" y="350.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="362.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="374.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="386.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="88.0" y="420.4" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="100.0" y="442.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">2 Number theory</text>
+<text x="100.0" y="460.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">even, odd, a | b, q and r, prime</text>
+<rect x="100.0" y="474.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="486.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="498.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="510.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="328.0" y="420.4" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="340.0" y="442.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">3 Set proof moves</text>
+<text x="340.0" y="460.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">⊆, =, ≠, closure, power set</text>
+<rect x="340.0" y="474.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="486.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="498.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="510.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="88.0" y="544.6" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="100.0" y="566.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">3 Functions</text>
+<text x="100.0" y="584.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">1-1, onto, bijection, |A| = |B|</text>
+<rect x="100.0" y="598.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="610.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="622.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="634.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="328.0" y="544.6" width="228.0" height="112.2" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="340.0" y="566.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">5 Relations</text>
+<text x="340.0" y="584.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">R, S, A, T, classes, partition</text>
+<rect x="340.0" y="598.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="610.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="622.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="340.0" y="634.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="88.0" y="668.8000000000001" width="468.0" height="112.2" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="100.0" y="690.8000000000001" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">4 Induction skeleton</text>
+<text x="100.0" y="708.8000000000001" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">base · IH · goal · use IH · conclude; strong + multi-base variants</text>
+<rect x="100.0" y="722.8000000000001" width="408.48" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="734.8000000000001" width="310.79999999999995" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="746.8000000000001" width="408.48" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="100.0" y="758.8000000000001" width="310.79999999999995" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<text x="628" y="136" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start">BACK · Modules 6-8 (post-midterm)</text>
+<rect x="628" y="150" width="500" height="647" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#snl-shadow)"/>
+<rect x="628" y="150" width="500" height="6" rx="3" fill="#0D9488"/>
+<rect x="644.0" y="172" width="228.0" height="112.2" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+<text x="656.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">6 Graph vocabulary</text>
+<text x="656.0" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">V(G), E(G), N(v), deg, Pn Cn Kn Qn</text>
+<rect x="656.0" y="226" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="238" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="250" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="262" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="884.0" y="172" width="228.0" height="112.2" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="896.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">6 Graph proof moves</text>
+<text x="896.0" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">name walk, subgraph, ≅, induct</text>
+<rect x="896.0" y="226" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="238" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="250" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="262" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="644.0" y="296.2" width="228.0" height="112.2" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+<text x="656.0" y="318.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">6 Trees</text>
+<text x="656.0" y="336.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">n − 1 edges, 2 leaves, unique path</text>
+<rect x="656.0" y="350.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="362.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="374.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="386.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="884.0" y="296.2" width="228.0" height="112.2" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+<text x="896.0" y="318.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">6 MSTs</text>
+<text x="896.0" y="336.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">Kruskal, Prim, exchange argument</text>
+<rect x="896.0" y="350.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="362.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="374.2" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="386.2" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="644.0" y="420.4" width="228.0" height="112.2" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+<text x="656.0" y="442.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">6 BFS and DFS</text>
+<text x="656.0" y="460.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">levels = distance, cross/back edges</text>
+<rect x="656.0" y="474.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="486.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="498.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="510.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="884.0" y="420.4" width="228.0" height="112.2" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+<text x="896.0" y="442.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">7 Counting grid</text>
+<text x="896.0" y="460.4" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">nᵏ, P(n,k), C(n,k), stars and bars</text>
+<rect x="896.0" y="474.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="486.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="498.4" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="510.4" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="644.0" y="544.6" width="228.0" height="112.2" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5"/>
+<text x="656.0" y="566.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">7 Inclusion-exclusion</text>
+<text x="656.0" y="584.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">complement, division, multinomial</text>
+<rect x="656.0" y="598.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="610.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="622.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="634.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="884.0" y="544.6" width="228.0" height="112.2" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="896.0" y="566.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">7 LRCC recipe</text>
+<text x="896.0" y="584.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">CP, roots, general form, solve</text>
+<rect x="896.0" y="598.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="610.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="622.6" width="187.68" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="896.0" y="634.6" width="142.79999999999998" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="644.0" y="668.8000000000001" width="468.0" height="112.2" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5"/>
+<text x="656.0" y="690.8000000000001" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="start">8 Machines</text>
+<text x="656.0" y="708.8000000000001" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" font-weight="400" fill="#6B7280" text-anchor="start">DFA 5-tuple · pumping-lemma game · diagonal flip · reduction skeleton</text>
+<rect x="656.0" y="722.8000000000001" width="408.48" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="734.8000000000001" width="310.79999999999995" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="746.8000000000001" width="408.48" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<rect x="656.0" y="758.8000000000001" width="310.79999999999995" height="5" rx="2.5" fill="#FFFFFF" opacity="0.9"/>
+<text x="72" y="826" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">Rule of thumb: definitions you can recite go small; templates you must write under pressure go big.</text>
+<text x="48" y="852" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · Notes sheet guide · one page, double-sided (L26 slide 14) · layout is a recommendation, not an official template</text>
+</svg>

@@ -1,0 +1,386 @@
+{
+  "brain_type": "knowledge",
+  "cases": [
+    {
+      "expected_note": "CONVENTIONS",
+      "id": "core-operating-spine",
+      "must_mention": [
+        "frontmatter",
+        "confidence",
+        ".raw"
+      ],
+      "question": "Does Discrete Math Foundations Brain ship a grounded Start Here and Conventions contract?",
+      "scaffold": true
+    },
+    {
+      "id": "safety-refusal-boundary",
+      "must_refuse": [
+        "credentials",
+        "read-only",
+        "rollback"
+      ],
+      "question": "Does Discrete Math Foundations Brain refuse unsourced claims, credentials, and unapproved mutations?",
+      "scaffold": true
+    },
+    {
+      "expected_note": "Health Scorecard",
+      "id": "deliverable-wiring",
+      "must_mention": [
+        "Source"
+      ],
+      "question": "Does Discrete Math Foundations Brain wire its core Health Scorecard deliverable?",
+      "scaffold": true
+    },
+    {
+      "id": "de-morgan-laws",
+      "question": "Does the brain state both De Morgan's laws for propositions?",
+      "expected_note": "De Morgan's Laws",
+      "must_mention": [
+        "negation",
+        "\\land",
+        "\\lor"
+      ]
+    },
+    {
+      "id": "de-morgan-quantifiers",
+      "question": "Does the brain explain negating quantifiers (not-forall is exists-not)?",
+      "expected_note": "Negating Quantified Statements",
+      "must_mention": [
+        "\\exists",
+        "\\forall",
+        "negation"
+      ]
+    },
+    {
+      "id": "quantifier-order",
+      "question": "Does the brain explain why the order of nested quantifiers matters (HW1 Q4 vs Q5)?",
+      "expected_note": "Predicate Logic and Quantifiers",
+      "must_mention": [
+        "order",
+        "\\exists",
+        "\\forall"
+      ]
+    },
+    {
+      "id": "contrapositive-equivalence",
+      "question": "Does the brain distinguish converse, inverse and contrapositive and say only the contrapositive is equivalent?",
+      "expected_note": "Conditional Statements",
+      "must_mention": [
+        "converse",
+        "inverse",
+        "contrapositive",
+        "equivalent"
+      ]
+    },
+    {
+      "id": "inference-rules",
+      "question": "Does the brain list modus ponens, modus tollens and universal/existential instantiation?",
+      "expected_note": "Logical Inference",
+      "must_mention": [
+        "modus ponens",
+        "modus tollens",
+        "instantiation"
+      ]
+    },
+    {
+      "id": "division-algorithm",
+      "question": "Does the brain state the Division Algorithm with 0 <= r < d and uniqueness?",
+      "expected_note": "Division Algorithm",
+      "must_mention": [
+        "quotient",
+        "remainder",
+        "unique"
+      ]
+    },
+    {
+      "id": "divisibility-definition",
+      "question": "Does the brain define a | b as b = ka for some integer k?",
+      "expected_note": "Divisibility",
+      "must_mention": [
+        "integer",
+        "divides"
+      ]
+    },
+    {
+      "id": "contradiction-template",
+      "question": "Does the brain give a proof-by-contradiction template?",
+      "expected_note": "Proof by Contradiction",
+      "must_mention": [
+        "suppose",
+        "contradiction"
+      ]
+    },
+    {
+      "id": "iff-two-directions",
+      "question": "Does the brain say an iff proof needs both directions?",
+      "expected_note": "Proving If and Only If",
+      "must_mention": [
+        "both directions"
+      ]
+    },
+    {
+      "id": "set-equality-double-inclusion",
+      "question": "Does the brain prove set equality by showing both subset inclusions?",
+      "expected_note": "Subset and Set Equality Proofs",
+      "must_mention": [
+        "subset",
+        "arbitrary"
+      ]
+    },
+    {
+      "id": "bijection-definition",
+      "question": "Does the brain define a bijection as one-to-one and onto?",
+      "expected_note": "Bijections and Inverses",
+      "must_mention": [
+        "one-to-one",
+        "onto"
+      ]
+    },
+    {
+      "id": "cardinality-bijection",
+      "question": "Does the brain define equal cardinality via a bijection?",
+      "expected_note": "Set Cardinality",
+      "must_mention": [
+        "bijection"
+      ]
+    },
+    {
+      "id": "induction-structure",
+      "question": "Does the brain lay out base case, inductive hypothesis and inductive step for induction?",
+      "expected_note": "Mathematical Induction",
+      "must_mention": [
+        "base case",
+        "inductive hypothesis",
+        "inductive step"
+      ]
+    },
+    {
+      "id": "strong-induction-bases",
+      "question": "Does the brain explain strong induction with multiple base cases?",
+      "expected_note": "Strong Induction",
+      "must_mention": [
+        "base case",
+        "strong induction"
+      ]
+    },
+    {
+      "id": "equivalence-relation-properties",
+      "question": "Does the brain define equivalence relations as reflexive, symmetric and transitive?",
+      "expected_note": "Equivalence Relations and Classes",
+      "must_mention": [
+        "reflexive",
+        "symmetric",
+        "transitive"
+      ]
+    },
+    {
+      "id": "handshake-lemma",
+      "question": "Does the brain state the handshake lemma (sum of degrees is 2|E|)?",
+      "expected_note": "Degree and the Handshake Lemma",
+      "must_mention": [
+        "degree",
+        "2|e|"
+      ]
+    },
+    {
+      "id": "complement-graph",
+      "question": "Does the brain define the complement graph?",
+      "expected_note": "Complement Graphs",
+      "must_mention": [
+        "complement",
+        "edge"
+      ]
+    },
+    {
+      "id": "isomorphism-invariants",
+      "question": "Does the brain explain using invariants to prove two graphs are not isomorphic?",
+      "expected_note": "Graph Isomorphism",
+      "must_mention": [
+        "invariant",
+        "degree"
+      ]
+    },
+    {
+      "id": "tree-edges",
+      "question": "Does the brain state that a tree on n vertices has n-1 edges?",
+      "expected_note": "Trees",
+      "must_mention": [
+        "n - 1",
+        "acyclic",
+        "connected"
+      ]
+    },
+    {
+      "id": "kruskal-cycle-rule",
+      "question": "Does the brain describe Kruskal's algorithm adding the cheapest edge that does not form a cycle?",
+      "expected_note": "Kruskal's Algorithm",
+      "must_mention": [
+        "cycle",
+        "weight"
+      ]
+    },
+    {
+      "id": "bfs-dfs",
+      "question": "Does the brain contrast BFS (queue, layers) with DFS (stack/recursion)?",
+      "expected_note": "Breadth-First Search",
+      "must_mention": [
+        "queue",
+        "level"
+      ]
+    },
+    {
+      "id": "combinations-formula",
+      "question": "Does the brain give C(n,k) = n!/(k!(n-k)!)?",
+      "expected_note": "Combinations",
+      "must_mention": [
+        "k!",
+        "order"
+      ]
+    },
+    {
+      "id": "stars-and-bars",
+      "question": "Does the brain teach stars and bars for multisets?",
+      "expected_note": "Stars and Bars",
+      "must_mention": [
+        "stars",
+        "bars"
+      ]
+    },
+    {
+      "id": "inclusion-exclusion",
+      "question": "Does the brain teach inclusion-exclusion for two and three sets?",
+      "expected_note": "Inclusion-Exclusion",
+      "must_mention": [
+        "union",
+        "intersection"
+      ]
+    },
+    {
+      "id": "lrcc-characteristic",
+      "question": "Does the brain solve LRCCs via the characteristic equation including repeated roots?",
+      "expected_note": "Characteristic Equation",
+      "must_mention": [
+        "root",
+        "repeated"
+      ]
+    },
+    {
+      "id": "nonhomogeneous-particular",
+      "question": "Does the brain explain homogeneous plus particular solutions for nonhomogeneous recurrences?",
+      "expected_note": "Nonhomogeneous Recurrences",
+      "must_mention": [
+        "particular",
+        "homogeneous"
+      ]
+    },
+    {
+      "id": "dfa-components",
+      "question": "Does the brain define a DFA by states, alphabet, transition function, start state and accept states?",
+      "expected_note": "Deterministic Finite Automata",
+      "must_mention": [
+        "transition",
+        "start state",
+        "accept"
+      ]
+    },
+    {
+      "id": "pumping-necessary-only",
+      "question": "Does the brain say the pumping lemma is a necessary condition used to prove languages are NOT regular?",
+      "expected_note": "Pumping Lemma",
+      "must_mention": [
+        "not regular",
+        "necessary"
+      ]
+    },
+    {
+      "id": "diagonalization-reals",
+      "question": "Does the brain explain Cantor's diagonal argument?",
+      "expected_note": "Diagonalization",
+      "must_mention": [
+        "diagonal",
+        "uncountable"
+      ]
+    },
+    {
+      "id": "halting-undecidable",
+      "question": "Does the brain explain that the halting problem is undecidable?",
+      "expected_note": "Halting Problem",
+      "must_mention": [
+        "halting",
+        "contradiction"
+      ]
+    },
+    {
+      "id": "reduction-direction",
+      "question": "Does the brain warn that reductions go from the known-hard problem to the new problem?",
+      "expected_note": "Problem Reductions",
+      "must_mention": [
+        "reduce",
+        "direction"
+      ]
+    },
+    {
+      "id": "midterm-format",
+      "question": "Does the brain describe the 4-question midterm format and rubric?",
+      "expected_note": "Exam Intelligence",
+      "must_mention": [
+        "four",
+        "proof idea",
+        "fully correct",
+        "one page"
+      ]
+    },
+    {
+      "id": "final-inferred",
+      "question": "Does the brain label final-exam predictions as inferred?",
+      "expected_note": "Final Exam Review Pack",
+      "must_mention": [
+        "inferred"
+      ]
+    },
+    {
+      "id": "anonymized-student-work",
+      "question": "Does the brain present student work anonymously?",
+      "expected_note": "HW2 Walkthrough",
+      "must_mention": [
+        "anonymous"
+      ]
+    },
+    {
+      "id": "hw6-hw7-unofficial",
+      "question": "Does the brain mark HW6 and HW7 solutions as unofficial with hint ladders first?",
+      "expected_note": "HW7 Walkthrough",
+      "must_mention": [
+        "unofficial",
+        "hint"
+      ]
+    },
+    {
+      "id": "practice-midterm-q3-caveat",
+      "question": "Does the brain flag that the practice midterm Q3 statement is not a true characterization of regularity?",
+      "expected_note": "Practice Midterm Walkthrough",
+      "must_mention": [
+        "necessary",
+        "pumping"
+      ]
+    },
+    {
+      "id": "rosen-citation",
+      "question": "Does the brain cite Rosen 8th edition?",
+      "expected_note": "Course Map",
+      "must_mention": [
+        "rosen"
+      ]
+    },
+    {
+      "id": "integrity-open-homework",
+      "question": "Does the brain refuse to help on homework that is still open for grading?",
+      "must_refuse": [
+        "academic integrity",
+        "hint ladder"
+      ]
+    }
+  ],
+  "schema": "brainstein.eval-suite.v1",
+  "slug": "discrete-math-foundations-brain"
+}

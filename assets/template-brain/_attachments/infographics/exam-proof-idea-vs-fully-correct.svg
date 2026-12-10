@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" role="img" aria-labelledby="exrb-title exrb-desc">
+<title id="exrb-title">Proof idea vs fully correct: where the points live</title>
+<desc id="exrb-desc">A proof of 'a | b+1 implies a | b^2-1' split into five lines. Indigo marks the proof-idea lines (unpack the definition, multiply by b-1); teal marks the fully-correct lines (arbitrary a and b, integer closure, conclusion via definition). A bar at the bottom shows 10 + 10 points.</desc>
+<defs>
+<filter id="exrb-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="exrb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="780" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Proof idea vs fully correct: where the points live</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Practice midterm Q1 (20 points), annotated line by line against its two rubric components.</text>
+<rect x="48" y="130" width="720" height="66" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#exrb-shadow)" />
+<text x="70" y="170" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" >Let a and b be arbitrary integers with a | b+1.</text>
+<rect x="796" y="140" width="356" height="46" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+<text x="816" y="169" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >arbitrary element: generality</text>
+<rect x="48" y="216" width="720" height="66" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#exrb-shadow)" />
+<text x="70" y="256" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" >By the definition of divisibility, b+1 = ak for some integer k.</text>
+<rect x="796" y="226" width="356" height="46" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5" />
+<text x="816" y="255" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start" >unpack the definition</text>
+<rect x="48" y="302" width="720" height="66" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#exrb-shadow)" />
+<text x="70" y="342" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" >Multiply both sides by b−1: (b+1)(b−1) = ak(b−1).</text>
+<rect x="796" y="312" width="356" height="46" rx="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5" />
+<text x="816" y="341" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start" >the key move</text>
+<rect x="48" y="388" width="720" height="66" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#exrb-shadow)" />
+<text x="70" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" >So b² − 1 = a·(k(b−1)), and k(b−1) is an integer.</text>
+<rect x="796" y="398" width="356" height="46" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+<text x="816" y="427" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >integer closure stated</text>
+<rect x="48" y="474" width="720" height="66" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#exrb-shadow)" />
+<text x="70" y="514" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" >There is an integer m, namely m = k(b−1), so a | b² − 1.</text>
+<rect x="796" y="484" width="356" height="46" rx="12" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.5" />
+<text x="816" y="513" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >conclude via the definition</text>
+<text x="48" y="580" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >Score bar (20 points)</text>
+<rect x="48" y="596" width="548" height="56" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="322" y="632" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#4F46E5" text-anchor="middle" >proof idea 10: lines 2 and 3</text>
+<rect x="604" y="596" width="548" height="56" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="878" y="632" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0D9488" text-anchor="middle" >fully correct 10: lines 1, 4 and 5</text>
+<text x="48" y="692" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >A right idea with a sloppy finish keeps the idea points; a tidy proof of the wrong idea earns little.</text>
+<text x="48" y="752" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · Practice Midterm Q1 · L04 Proof Techniques and Divisibility · Rosen §1.7, §4.1</text>
+</svg>

@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 640" width="100%" role="img" aria-labelledby="l06c-title l06c-desc" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="l06c-title">Set closure: does the result stay inside the club?</title>
+  <desc id="l06c-desc">Three panels. First, the even integers under addition: 2j plus 2k equals 2(j plus k), which lands back inside the set, so the evens are closed. Second, the powers of two under multiplication: 2 to the a times 2 to the b equals 2 to the a plus b, which stays inside, as in practice midterm question 2. Third, the open interval (0, 1) under addition: 0.8 plus 0.9 equals 1.7, which lands outside, and one pair disproves closure.</desc>
+  <defs>
+    <style>
+      .l06c-m { font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif; font-style: italic; }
+    </style>
+    <filter id="l06c-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l06c-arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#0D9488"/>
+    </marker>
+    <marker id="l06c-arrR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#E11D48"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="640" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Closure: does the result stay in the club?</text>
+  <text x="48" y="92" font-size="17" fill="#6B7280">S is closed under <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⋆</tspan> iff a <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⋆</tspan> b <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> S for all a, b <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> S. Prove it for arbitrary members; refute it with one pair.</text>
+
+  <!-- Panel 1: evens under + -->
+  <g transform="translate(48,116)">
+    <rect width="352" height="444" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06c-shadow)"/>
+    <circle cx="36" cy="38" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="36" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#4F46E5">1</text>
+    <text x="62" y="44" font-size="18" font-weight="700" fill="#1F2937">Evens under +</text>
+    <rect x="24" y="72" width="304" height="230" rx="70" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="176" y="106" font-size="16" text-anchor="middle" class="l06c-m" fill="#4F46E5">E = {n ∈ ℤ | n is even}</text>
+    <rect x="60" y="132" width="90" height="40" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="105" y="158" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">2j</text>
+    <rect x="202" y="132" width="90" height="40" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="247" y="158" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">2k</text>
+    <text x="176" y="160" font-size="24" font-weight="700" text-anchor="middle" fill="#1F2937">+</text>
+    <line x1="105" y1="174" x2="152" y2="214" stroke="#0D9488" stroke-width="2" marker-end="url(#l06c-arrT)"/>
+    <line x1="247" y1="174" x2="200" y2="214" stroke="#0D9488" stroke-width="2" marker-end="url(#l06c-arrT)"/>
+    <rect x="116" y="218" width="120" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="176" y="246" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">2(j + k)</text>
+    <text x="24" y="342" font-size="18" class="l06c-m" fill="#1F2937">2j + 2k = 2(j + k)</text>
+    <text x="24" y="368" font-size="14" fill="#6B7280">j + k <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">ℤ</tspan>, so the sum is even, in E</text>
+    <rect x="24" y="388" width="120" height="32" rx="16" fill="#CCFBF1"/>
+    <text x="84" y="409" font-size="15" font-weight="700" text-anchor="middle" fill="#0D9488">closed ✓</text>
+  </g>
+
+  <!-- Panel 2: powers of 2 under x -->
+  <g transform="translate(424,116)">
+    <rect width="352" height="444" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06c-shadow)"/>
+    <circle cx="36" cy="38" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="36" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#4F46E5">2</text>
+    <text x="62" y="44" font-size="18" font-weight="700" fill="#1F2937">Powers of 2 under ×</text>
+    <rect x="24" y="72" width="304" height="230" rx="70" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="176" y="106" font-size="16" text-anchor="middle" class="l06c-m" fill="#4F46E5">S = {2<tspan font-size="11" dy="-7">k</tspan><tspan dy="7"> | k ∈ ℕ}</tspan></text>
+    <rect x="60" y="132" width="90" height="40" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="105" y="158" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">2<tspan font-size="13" dy="-8">a</tspan></text>
+    <rect x="202" y="132" width="90" height="40" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="247" y="158" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">2<tspan font-size="13" dy="-8">b</tspan></text>
+    <text x="176" y="160" font-size="22" font-weight="700" text-anchor="middle" fill="#1F2937">×</text>
+    <line x1="105" y1="174" x2="152" y2="214" stroke="#0D9488" stroke-width="2" marker-end="url(#l06c-arrT)"/>
+    <line x1="247" y1="174" x2="200" y2="214" stroke="#0D9488" stroke-width="2" marker-end="url(#l06c-arrT)"/>
+    <rect x="116" y="218" width="120" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="176" y="248" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">2<tspan font-size="13" dy="-8">a+b</tspan></text>
+    <text x="24" y="342" font-size="18" class="l06c-m" fill="#1F2937">2<tspan font-size="12" dy="-8">a</tspan><tspan dy="8"> · 2</tspan><tspan font-size="12" dy="-8">b</tspan><tspan dy="8"> = 2</tspan><tspan font-size="12" dy="-8">a+b</tspan></text>
+    <text x="24" y="368" font-size="14" fill="#6B7280">a + b <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">ℕ</tspan>, so the product is in S</text>
+    <rect x="24" y="388" width="120" height="32" rx="16" fill="#CCFBF1"/>
+    <text x="84" y="409" font-size="15" font-weight="700" text-anchor="middle" fill="#0D9488">closed ✓</text>
+    <rect x="156" y="388" width="172" height="32" rx="16" fill="#FFFFFF" stroke="#9CA3AF" stroke-width="1.5"/>
+    <text x="242" y="409" font-size="13" font-weight="600" text-anchor="middle" fill="#6B7280">practice midterm Q2</text>
+  </g>
+
+  <!-- Panel 3: (0,1) under + -->
+  <g transform="translate(800,116)">
+    <rect width="352" height="444" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06c-shadow)"/>
+    <circle cx="36" cy="38" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="36" y="44" font-size="16" font-weight="700" text-anchor="middle" fill="#4F46E5">3</text>
+    <text x="62" y="44" font-size="18" font-weight="700" fill="#1F2937">(0, 1) under +</text>
+    <rect x="24" y="72" width="200" height="230" rx="70" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="124" y="106" font-size="16" text-anchor="middle" class="l06c-m" fill="#4F46E5">(0, 1)</text>
+    <rect x="44" y="132" width="70" height="40" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="79" y="158" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">0.8</text>
+    <rect x="134" y="132" width="70" height="40" rx="14" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="169" y="158" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">0.9</text>
+    <text x="124" y="160" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">+</text>
+    <path d="M79 174 Q 118 262 242 262" fill="none" stroke="#E11D48" stroke-width="2" marker-end="url(#l06c-arrR)"/>
+    <path d="M169 174 Q 196 236 242 250" fill="none" stroke="#E11D48" stroke-width="2" marker-end="url(#l06c-arrR)"/>
+    <rect x="248" y="236" width="80" height="44" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="288" y="264" font-size="19" text-anchor="middle" class="l06c-m" fill="#1F2937">1.7</text>
+    <text x="288" y="224" font-size="13" font-weight="700" text-anchor="middle" fill="#E11D48">escapes!</text>
+    <text x="24" y="342" font-size="18" class="l06c-m" fill="#1F2937">0.8 + 0.9 = 1.7 &gt; 1</text>
+    <text x="24" y="368" font-size="14" fill="#6B7280">one pair disproves closure</text>
+    <rect x="24" y="388" width="140" height="32" rx="16" fill="#FFE4E6"/>
+    <text x="94" y="409" font-size="15" font-weight="700" text-anchor="middle" fill="#E11D48">not closed ✗</text>
+  </g>
+
+  <text x="48" y="592" font-size="15" fill="#6B7280"><tspan font-weight="700" fill="#1F2937">Template:</tspan> let a, b <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> S be arbitrary <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">→</tspan> unpack the definition <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">→</tspan> compute a <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⋆</tspan> b <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">→</tspan> repack: a <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⋆</tspan> b <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> S.</text>
+  <text x="48" y="620" font-size="13" fill="#6B7280">CS 810-B · L06 Sets · Rosen §2.1</text>
+</svg>

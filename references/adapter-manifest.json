@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "status": "scaffold",
+  "domain": "Logic, proofs and foundational discrete mathematics at the graduate bridge-course level, following Stevens CS 810-B Logic, Proofs, and Foundational Math (Fall 2026, instructor William Hendrix) with Kenneth Rosen's Discrete Mathematics and Its Applications (8th edition) as the reference text: propositional logic, truth tables, equivalences and De Morgan's laws; predicate calculus, nested quantifiers and logical inference; direct proofs, proof by example, divisibility and the Division Algorithm; indirect proofs (contrapositive, contradiction, cases, if-and-only-if); sets, set-builder notation, subsets, closure, power sets; functions, one-to-one, onto, bijections and cardinality; mathematical induction and strong induction; relations and equivalence relations; graph theory, subgraphs, complement graphs, isomorphism, trees, spanning trees, minimum spanning trees (Kruskal, Prim) and traversals (BFS, DFS); combinatorics (counting trees, product and sum rules, permutations, combinations, inclusion-exclusion); recurrences and linear recurrences with constant coefficients (homogeneous and nonhomogeneous); deterministic finite automata, regular languages, the pumping lemma; countability, diagonalization, computability and problem reductions; taught through story-driven notes, SVG infographics, worked homework solutions, exam-pattern analysis and study guides",
+  "generic_only": true,
+  "raw_input_types": [
+    "CS 810-B Fall 2026 lecture slides L1 to L26 (plain, .marked in-class worked versions, and .short) supplied by the operator, indexed by filename and never re-hosted publicly",
+    "CS 810-B homework assignments HW1 to HW7 and instructor sample solutions HW1 to HW5",
+    "CS 810-B practice midterm and practice midterm solution, and the midterm review lecture",
+    "The operator's own graded homework submissions (anonymized before use)",
+    "The operator's own cheat sheets"
+  ],
+  "rules": {
+    "domain_adapted_requires": [
+      "one real domain importer or ingestion path",
+      "one domain-specific synthesis module",
+      "one report renderer",
+      "one fixture per supported input type",
+      "tests for importer, synthesis, rendering, malformed input, and missing credentials"
+    ]
+  },
+  "input_schemas": [],
+  "importers": [],
+  "synthesis_modules": [],
+  "report_renderers": [],
+  "fixtures": [],
+  "tests": []
+}

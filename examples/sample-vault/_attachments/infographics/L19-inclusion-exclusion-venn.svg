@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" role="img" aria-labelledby="l19ie-title l19ie-desc">
+<title id="l19ie-title">Inclusion-exclusion for three sets</title>
+<desc id="l19ie-desc">Four Venn diagrams of sets A, B, C. Panel 1 adds the three sets: regions in one set are counted once, in two sets twice, in all three three times. Panel 2 subtracts the three pairwise intersections: those regions are removed 0, 1 and 3 times. Panel 3 adds back the triple intersection once. Panel 4 shows the net count is 1 in every region. A bottom example counts integers from 1 to 100 divisible by 2, 3 or 5: 50 + 33 + 20 minus 16 minus 10 minus 6 plus 3 equals 74.</desc>
+<defs><filter id="l19ie-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l19ie-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Inclusion-exclusion: add, subtract, add back</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Numbers in the regions count how many times each region has been counted (or removed) at that step.</text>
+<rect x="48" y="124" width="264" height="430" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ie-shadow)"/>
+<circle cx="76" cy="154" r="14" fill="#4F46E5"/>
+<text x="76" y="159" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="98" y="160" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">Step 1</text>
+<text x="180.0" y="196" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="600" fill="#1F2937">+ |A| + |B| + |C|</text>
+<circle cx="144.0" cy="329" r="70" fill="#EEF2FF" fill-opacity="0.75" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="216.0" cy="329" r="70" fill="#EEF2FF" fill-opacity="0.75" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="180.0" cy="393" r="70" fill="#EEF2FF" fill-opacity="0.75" stroke="#4F46E5" stroke-width="2"/>
+<text x="82.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">A</text>
+<text x="278.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">B</text>
+<text x="180.0" y="487" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">C</text>
+<text x="112.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="248.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="180.0" y="440" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="180.0" y="302" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">2</text>
+<text x="138.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">2</text>
+<text x="222.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">2</text>
+<text x="180.0" y="362" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">3</text>
+<text x="320.0" y="364" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1F2937"></text>
+<rect x="328" y="124" width="264" height="430" rx="16" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" filter="url(#l19ie-shadow)"/>
+<circle cx="356" cy="154" r="14" fill="#E11D48"/>
+<text x="356" y="159" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="378" y="160" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#E11D48">Step 2</text>
+<text x="460.0" y="196" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="600" fill="#1F2937">− |A∩B| − |A∩C| − |B∩C|</text>
+<circle cx="424.0" cy="329" r="70" fill="#FFE4E6" fill-opacity="0.75" stroke="#E11D48" stroke-width="2"/>
+<circle cx="496.0" cy="329" r="70" fill="#FFE4E6" fill-opacity="0.75" stroke="#E11D48" stroke-width="2"/>
+<circle cx="460.0" cy="393" r="70" fill="#FFE4E6" fill-opacity="0.75" stroke="#E11D48" stroke-width="2"/>
+<text x="362.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">A</text>
+<text x="558.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">B</text>
+<text x="460.0" y="487" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">C</text>
+<text x="392.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="528.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="460.0" y="440" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="460.0" y="302" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="418.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="502.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="460.0" y="362" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">3</text>
+<text x="600.0" y="364" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1F2937"></text>
+<rect x="608" y="124" width="264" height="430" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ie-shadow)"/>
+<circle cx="636" cy="154" r="14" fill="#4F46E5"/>
+<text x="636" y="159" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="658" y="160" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">Step 3</text>
+<text x="740.0" y="196" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="600" fill="#1F2937">+ |A∩B∩C|</text>
+<circle cx="704.0" cy="329" r="70" fill="#EEF2FF" fill-opacity="0.75" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="776.0" cy="329" r="70" fill="#EEF2FF" fill-opacity="0.75" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="740.0" cy="393" r="70" fill="#EEF2FF" fill-opacity="0.75" stroke="#4F46E5" stroke-width="2"/>
+<text x="642.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">A</text>
+<text x="838.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">B</text>
+<text x="740.0" y="487" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">C</text>
+<text x="672.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="808.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="740.0" y="440" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="740.0" y="302" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="698.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="782.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#6B7280">0</text>
+<text x="740.0" y="362" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="880.0" y="364" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#1F2937"></text>
+<rect x="888" y="124" width="264" height="430" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l19ie-shadow)"/>
+<circle cx="916" cy="154" r="14" fill="#0D9488"/>
+<text x="916" y="159" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="938" y="160" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#0D9488">Result</text>
+<text x="1020.0" y="196" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="600" fill="#1F2937">net count</text>
+<circle cx="984.0" cy="329" r="70" fill="#CCFBF1" fill-opacity="0.75" stroke="#0D9488" stroke-width="2"/>
+<circle cx="1056.0" cy="329" r="70" fill="#CCFBF1" fill-opacity="0.75" stroke="#0D9488" stroke-width="2"/>
+<circle cx="1020.0" cy="393" r="70" fill="#CCFBF1" fill-opacity="0.75" stroke="#0D9488" stroke-width="2"/>
+<text x="922.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">A</text>
+<text x="1118.0" y="271" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">B</text>
+<text x="1020.0" y="487" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">C</text>
+<text x="952.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="1088.0" y="322" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="1020.0" y="440" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="1020.0" y="302" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="978.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="1062.0" y="388" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<text x="1020.0" y="362" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#1F2937">1</text>
+<rect x="48" y="574" width="1104" height="64" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l19ie-shadow)"/>
+<text x="72" y="612" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1F2937">A region inside exactly j sets is counted C(j,1) − C(j,2) + C(j,3) times:</text>
+<text x="700" y="612" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0D9488">j = 1: 1</text>
+<text x="800" y="612" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0D9488">j = 2: 2 − 1 = 1</text>
+<text x="960" y="612" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0D9488">j = 3: 3 − 3 + 1 = 1</text>
+<rect x="48" y="654" width="1104" height="86" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l19ie-shadow)"/>
+<text x="72" y="688" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Example: integers 1 to 100 divisible by 2, 3 or 5</text>
+<text x="72" y="722" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" font-weight="700" fill="#1F2937">50 + 33 + 20 − 16 − 10 − 6 + 3 = 74</text>
+<text x="440" y="720" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#6B7280">(⌊100/6⌋ = 16, ⌊100/10⌋ = 10, ⌊100/15⌋ = 6, ⌊100/30⌋ = 3)</text>
+<text x="48" y="770" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L19 Combinatorics · Rosen §8.5</text>
+</svg>

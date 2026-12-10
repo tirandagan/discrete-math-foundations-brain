@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="l06p-title l06p-desc" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="l06p-title">The power set of {a, b, c} as a Hasse cube</title>
+  <desc id="l06p-desc">Hasse diagram of the power set of {a, b, c} ordered by subset: the empty set at the bottom, the three singletons, the three pairs, and {a, b, c} at the top, with each edge labelled by the element it adds. Darker shading means a larger subset. A side panel shows that the power set has 2 to the n equals 8 members, and lists true and false statements that separate element-of from subset-of.</desc>
+  <defs>
+    <style>
+      .l06p-m { font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif; font-style: italic; }
+    </style>
+    <filter id="l06p-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">The power set of {a, b, c} is a cube</text>
+  <text x="48" y="92" font-size="17" fill="#6B7280">Hasse diagram of <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">𝒫</tspan>({a, b, c}) ordered by <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan>: 8 subsets on 4 levels, and each edge adds exactly one element.</text>
+
+  <!-- Level labels -->
+  <text x="48" y="168" font-size="16" class="l06p-m" fill="#1F2937">|A| = 3</text>
+  <text x="48" y="188" font-size="13" fill="#6B7280">1 subset</text>
+  <text x="48" y="318" font-size="16" class="l06p-m" fill="#1F2937">|A| = 2</text>
+  <text x="48" y="338" font-size="13" fill="#6B7280">3 subsets</text>
+  <text x="48" y="468" font-size="16" class="l06p-m" fill="#1F2937">|A| = 1</text>
+  <text x="48" y="488" font-size="13" fill="#6B7280">3 subsets</text>
+  <text x="48" y="618" font-size="16" class="l06p-m" fill="#1F2937">|A| = 0</text>
+  <text x="48" y="638" font-size="13" fill="#6B7280">1 subset</text>
+
+  <!-- Edges -->
+  <g stroke="#9CA3AF" stroke-width="2" fill="none">
+    <line x1="400" y1="594" x2="200" y2="496"/>
+    <line x1="400" y1="594" x2="400" y2="496"/>
+    <line x1="400" y1="594" x2="600" y2="496"/>
+    <line x1="200" y1="444" x2="200" y2="346"/>
+    <line x1="200" y1="444" x2="400" y2="346"/>
+    <line x1="400" y1="444" x2="200" y2="346"/>
+    <line x1="400" y1="444" x2="600" y2="346"/>
+    <line x1="600" y1="444" x2="400" y2="346"/>
+    <line x1="600" y1="444" x2="600" y2="346"/>
+    <line x1="200" y1="294" x2="400" y2="196"/>
+    <line x1="400" y1="294" x2="400" y2="196"/>
+    <line x1="600" y1="294" x2="400" y2="196"/>
+  </g>
+
+  <!-- Edge labels -->
+  <g font-size="14" text-anchor="middle" fill="#6B7280">
+    <rect x="315" y="550" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="330" y="565" class="l06p-m">+a</text>
+    <rect x="385" y="550" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="400" y="565" class="l06p-m">+b</text>
+    <rect x="455" y="550" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="470" y="565" class="l06p-m">+c</text>
+    <rect x="185" y="400" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="200" y="415" class="l06p-m">+b</text>
+    <rect x="255" y="400" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="270" y="415" class="l06p-m">+c</text>
+    <rect x="315" y="400" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="330" y="415" class="l06p-m">+a</text>
+    <rect x="455" y="400" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="470" y="415" class="l06p-m">+c</text>
+    <rect x="515" y="400" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="530" y="415" class="l06p-m">+a</text>
+    <rect x="585" y="400" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="600" y="415" class="l06p-m">+b</text>
+    <rect x="255" y="250" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="270" y="265" class="l06p-m">+c</text>
+    <rect x="385" y="250" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="400" y="265" class="l06p-m">+b</text>
+    <rect x="515" y="250" width="30" height="20" rx="10" fill="#FBFAF7"/><text x="530" y="265" class="l06p-m">+a</text>
+  </g>
+
+  <!-- Nodes -->
+  <g stroke="#4F46E5" stroke-width="2" filter="url(#l06p-shadow)">
+    <rect x="338" y="144" width="124" height="52" rx="16" fill="#C7C4F7"/>
+    <rect x="138" y="294" width="124" height="52" rx="16" fill="#DAD8FA"/>
+    <rect x="338" y="294" width="124" height="52" rx="16" fill="#DAD8FA"/>
+    <rect x="538" y="294" width="124" height="52" rx="16" fill="#DAD8FA"/>
+    <rect x="138" y="444" width="124" height="52" rx="16" fill="#EEF2FF"/>
+    <rect x="338" y="444" width="124" height="52" rx="16" fill="#EEF2FF"/>
+    <rect x="538" y="444" width="124" height="52" rx="16" fill="#EEF2FF"/>
+    <rect x="338" y="594" width="124" height="52" rx="16" fill="#FFFFFF"/>
+  </g>
+  <g font-size="20" text-anchor="middle" fill="#1F2937" class="l06p-m">
+    <text x="400" y="177">{a, b, c}</text>
+    <text x="200" y="327">{a, b}</text>
+    <text x="400" y="327">{a, c}</text>
+    <text x="600" y="327">{b, c}</text>
+    <text x="200" y="477">{a}</text>
+    <text x="400" y="477">{b}</text>
+    <text x="600" y="477">{c}</text>
+    <text x="400" y="627"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∅</tspan></text>
+  </g>
+  <text x="484" y="176" font-size="13" fill="#4F46E5" font-weight="600">top: S itself</text>
+  <text x="484" y="626" font-size="13" fill="#4F46E5" font-weight="600">bottom: <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∅</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan> every set</text>
+
+  <!-- Side panel -->
+  <rect x="760" y="116" width="392" height="596" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06p-shadow)"/>
+  <text x="784" y="152" font-size="18" font-weight="700" fill="#1F2937">How many subsets?</text>
+  <text x="784" y="196" font-size="26" class="l06p-m" fill="#4F46E5">|𝒫(S)| = 2<tspan font-size="17" dy="-11">n</tspan><tspan dy="11"> = 2</tspan><tspan font-size="17" dy="-11">3</tspan><tspan dy="11"> = 8</tspan></text>
+  <text x="784" y="228" font-size="14" fill="#6B7280">each of a, b, c is either in or out:</text>
+  <text x="784" y="248" font-size="14" fill="#6B7280">2 · 2 · 2 = 8; level sizes 1, 3, 3, 1</text>
+  <line x1="784" y1="270" x2="1128" y2="270" stroke="#E5E7EB" stroke-width="2"/>
+
+  <text x="784" y="304" font-size="18" font-weight="700" fill="#1F2937"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> versus <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan>: the classic trap</text>
+  <text x="784" y="326" font-size="13" fill="#6B7280">with S = {a, b, c}</text>
+
+  <g font-size="15" font-weight="700" text-anchor="middle">
+    <circle cx="800" cy="356" r="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="800" y="361" fill="#0D9488">✓</text>
+    <circle cx="800" cy="392" r="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="800" y="397" fill="#0D9488">✓</text>
+    <circle cx="800" cy="428" r="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="800" y="433" fill="#0D9488">✓</text>
+    <circle cx="800" cy="464" r="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="800" y="469" fill="#0D9488">✓</text>
+    <circle cx="800" cy="500" r="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="800" y="505" fill="#0D9488">✓</text>
+    <circle cx="800" cy="536" r="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="800" y="541" fill="#E11D48">✗</text>
+    <circle cx="800" cy="572" r="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="800" y="577" fill="#E11D48">✗</text>
+  </g>
+  <g font-size="18" class="l06p-m" fill="#1F2937">
+    <text x="826" y="362">a <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> S</text>
+    <text x="826" y="398">{a} <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan> S</text>
+    <text x="826" y="434">{a} <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">𝒫</tspan>(S)</text>
+    <text x="826" y="470"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∅</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">𝒫</tspan>(S)</text>
+    <text x="826" y="506"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∅</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan> S</text>
+    <text x="826" y="542">a <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">𝒫</tspan>(S)</text>
+    <text x="826" y="578">{a} <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> S</text>
+  </g>
+  <g font-size="13" fill="#6B7280">
+    <text x="972" y="361">a is an element</text>
+    <text x="972" y="397">a set inside S</text>
+    <text x="972" y="433">subsets are members</text>
+    <text x="972" y="469"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∅</tspan> is a subset of S</text>
+    <text x="972" y="505">vacuously true</text>
+    <text x="972" y="541">a is not a subset</text>
+    <text x="972" y="577">S holds a, not {a}</text>
+  </g>
+  <line x1="784" y1="602" x2="1128" y2="602" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="784" y="632" font-size="15" font-weight="700" fill="#1F2937">Reading the cube</text>
+  <text x="784" y="656" font-size="14" fill="#6B7280">Each edge up adds one element: up = <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan>.</text>
+  <text x="784" y="678" font-size="14" fill="#6B7280">(<tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">𝒫</tspan>(S), <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan>) is a partial order (Rosen §9.6).</text>
+
+  <text x="48" y="740" font-size="13" fill="#6B7280">CS 810-B · L06 Sets · Rosen §2.1, §9.6</text>
+</svg>

@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="100%" role="img" aria-labelledby="l03b-title l03b-desc">
+<title id="l03b-title">One example or every case?</title>
+<desc id="l03b-desc">Side-by-side comparison of a bad proof that checks x = 1, y = 2 and so only reaches an existential statement, versus a proof for arbitrary reals x at most y that reaches the universal claim; plus when a single example does settle a claim.</desc>
+<defs>
+<filter id="l03b-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l03b-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l03b-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l03b-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l03b-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l03b-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l03b-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l03b-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l03b-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l03b-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="840" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l03b-t" font-size="30" fill="#1F2937" font-weight="700" >One example or every case?</text>
+<text x="48" y="94" class="l03b-t" font-size="17" fill="#6B7280" >Claim: if x and y are reals with x ≤ y, then x ≤ (x + y)/2 ≤ y. Same algebra, very different logic.</text>
+<rect x="48" y="120" width="540" height="462" rx="18" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" filter="url(#l03b-shadow)" />
+<rect x="72" y="140" width="250" height="36" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="197" y="164" class="l03b-t" font-size="15" fill="#E11D48" font-weight="700" text-anchor="middle" >Bad: one example</text>
+<text x="72" y="210" class="l03b-t" font-size="15" fill="#1F2937" >Let x = 1 and y = 2.</text>
+<text x="72" y="236" class="l03b-t" font-size="15" fill="#1F2937" >(x + y)/2 = 3/2 = 1.5</text>
+<text x="72" y="262" class="l03b-t" font-size="15" fill="#1F2937" >1 ≤ 1.5 ≤ 2, so it works.</text>
+<polygon points="92,436 282,312 92,312" fill="#FBFAF7" stroke="none"/>
+<line x1="92" y1="436" x2="288" y2="436" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l03b-arr-ink)" />
+<line x1="92" y1="436" x2="92" y2="306" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l03b-arr-ink)" />
+<line x1="92" y1="436" x2="282" y2="312" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4" />
+<text x="284" y="456" class="l03b-m" font-size="13" fill="#6B7280" text-anchor="end" >x</text>
+<text x="82" y="318" class="l03b-m" font-size="13" fill="#6B7280" text-anchor="end" >y</text>
+<text x="104" y="334" class="l03b-t" font-size="13" fill="#6B7280" font-weight="700" >x ≤ y</text>
+<circle cx="112" cy="414" r="3.5" fill="#E5E7EB" />
+<circle cx="112" cy="388" r="3.5" fill="#E5E7EB" />
+<circle cx="112" cy="362" r="3.5" fill="#E5E7EB" />
+<circle cx="142" cy="388" r="3.5" fill="#E5E7EB" />
+<circle cx="142" cy="362" r="3.5" fill="#E5E7EB" />
+<circle cx="172" cy="362" r="3.5" fill="#E5E7EB" />
+<circle cx="142" cy="362" r="7" fill="#E11D48" />
+<text x="72" y="480" class="l03b-t" font-size="13" fill="#E11D48" font-weight="700" >only the single point (1, 2)</text>
+<rect x="318" y="304" width="246" height="44" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="441" y="331" class="l03b-t" font-size="13" fill="#E11D48" font-weight="700" text-anchor="middle" >existential generalization</text>
+<line x1="441" y1="350" x2="441" y2="370" stroke="#E11D48" stroke-width="2" stroke-linecap="round" marker-end="url(#l03b-arr-rose)" />
+<rect x="318" y="374" width="246" height="64" rx="14" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+<text x="441" y="400" class="l03b-m" font-size="16" fill="#1F2937" text-anchor="middle" >∃x ∃y</text>
+<text x="441" y="424" class="l03b-m" font-size="16" fill="#1F2937" text-anchor="middle" >x ≤ (x + y)/2 ≤ y</text>
+<rect x="72" y="498" width="492" height="60" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="318" y="534" class="l03b-t" font-size="15" fill="#1F2937" font-weight="600" text-anchor="middle" >Shows one pair works: the ∀ claim stays unproved.</text>
+<rect x="612" y="120" width="540" height="462" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l03b-shadow)" />
+<rect x="636" y="140" width="250" height="36" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="761" y="164" class="l03b-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >Good: arbitrary pair</text>
+<text x="636" y="210" class="l03b-t" font-size="15" fill="#1F2937" >Let x and y be arbitrary reals with x ≤ y.</text>
+<text x="636" y="236" class="l03b-t" font-size="15" fill="#1F2937" >x + x ≤ x + y, so x ≤ (x + y)/2.</text>
+<text x="636" y="262" class="l03b-t" font-size="15" fill="#1F2937" >x + y ≤ y + y, so (x + y)/2 ≤ y.</text>
+<polygon points="656,436 846,312 656,312" fill="#CCFBF1" stroke="none"/>
+<line x1="656" y1="436" x2="852" y2="436" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l03b-arr-ink)" />
+<line x1="656" y1="436" x2="656" y2="306" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" marker-end="url(#l03b-arr-ink)" />
+<line x1="656" y1="436" x2="846" y2="312" stroke="#6B7280" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4" />
+<text x="848" y="456" class="l03b-m" font-size="13" fill="#6B7280" text-anchor="end" >x</text>
+<text x="646" y="318" class="l03b-m" font-size="13" fill="#6B7280" text-anchor="end" >y</text>
+<text x="668" y="334" class="l03b-t" font-size="13" fill="#0D9488" font-weight="700" >x ≤ y</text>
+<text x="636" y="480" class="l03b-t" font-size="13" fill="#0D9488" font-weight="700" >every pair (x, y) in the region</text>
+<rect x="882" y="304" width="246" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="1005" y="331" class="l03b-t" font-size="13" fill="#0D9488" font-weight="700" text-anchor="middle" >universal generalization</text>
+<line x1="1005" y1="350" x2="1005" y2="370" stroke="#0D9488" stroke-width="2" stroke-linecap="round" marker-end="url(#l03b-arr-teal)" />
+<rect x="882" y="374" width="246" height="64" rx="14" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" />
+<text x="1005" y="400" class="l03b-m" font-size="16" fill="#1F2937" text-anchor="middle" >∀x ∀y (x ≤ y →</text>
+<text x="1005" y="424" class="l03b-m" font-size="16" fill="#1F2937" text-anchor="middle" >x ≤ (x + y)/2 ≤ y)</text>
+<rect x="636" y="498" width="492" height="60" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="882" y="534" class="l03b-t" font-size="15" fill="#1F2937" font-weight="600" text-anchor="middle" >Covers every pair at once: the claim is proved.</text>
+<text x="48" y="626" class="l03b-t" font-size="17" fill="#1F2937" font-weight="700" >When does a single example settle it?</text>
+<rect x="48" y="644" width="352" height="124" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="68" y="676" class="l03b-t" font-size="15" fill="#0D9488" font-weight="700" >One example proves ∃x P(x)</text>
+<text x="68" y="706" class="l03b-t" font-size="14" fill="#1F2937" >2 is even and prime, so some</text>
+<text x="68" y="728" class="l03b-t" font-size="14" fill="#1F2937" >number is both.</text>
+<rect x="424" y="644" width="352" height="124" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="444" y="676" class="l03b-t" font-size="15" fill="#0D9488" font-weight="700" >One counterexample kills ∀x P(x)</text>
+<text x="444" y="706" class="l03b-t" font-size="14" fill="#1F2937" >“∀x <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-weight="400">∈</tspan> <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-weight="400">ℝ</tspan>, x² &gt; 0” fails at x = 0.</text>
+<text x="444" y="728" class="l03b-t" font-size="14" fill="#1F2937" ></text>
+<rect x="800" y="644" width="352" height="124" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="820" y="676" class="l03b-t" font-size="15" fill="#E11D48" font-weight="700" >No pile of examples proves ∀x P(x)</text>
+<text x="820" y="706" class="l03b-t" font-size="14" fill="#1F2937" >Checking 1, 2, 3, … never ends;</text>
+<text x="820" y="728" class="l03b-t" font-size="14" fill="#1F2937" >argue for an arbitrary x.</text>
+<text x="48" y="812" class="l03b-t" font-size="13" fill="#6B7280" >CS 810-B · L03 Introduction to Proofs · Rosen §1.7, 1.8</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" role="img" aria-labelledby="l19ct-title l19ct-desc">
+<title id="l19ct-title">Counting tree for paying 20 cents with ordered coins</title>
+<desc id="l19ct-desc">A rooted tree whose root is 0 cents. Each edge adds a nickel, dime or quarter. Branches that would overshoot 20 cents are pruned. The five leaves that reach exactly 20 cents are the five ordered payments NNNN, NND, NDN, DNN and DD. Badges on internal nodes show that each node has as many leaves as its children combined (the sum rule).</desc>
+<defs><filter id="l19ct-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter></defs>
+<rect width="1200" height="780" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Counting tree: pay 20¢ when the order of coins matters</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Each edge is the next coin (N = 5¢, D = 10¢, Q = 25¢). A node shows the running total; prune any branch that overshoots.</text>
+<path d="M176 375 C230.0 375 230.0 250 284 250" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="230.0" cy="312.5" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="230.0" y="317.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M176 375 C230.0 375 230.0 490 284 490" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="230.0" cy="432.5" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="230.0" y="437.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">D</text>
+<path d="M176 375 C230.0 375 230.0 630 284 630" fill="none" stroke="#E11D48" stroke-width="2" stroke-dasharray="7 6"/>
+<circle cx="230.0" cy="502.5" r="15" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+<text x="230.0" y="507.5" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#E11D48">Q</text>
+<path d="M396 250 C450.0 250 450.0 210 504 210" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="450.0" cy="230.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="450.0" y="235.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M396 250 C450.0 250 450.0 330 504 330" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="450.0" cy="290.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="450.0" y="295.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">D</text>
+<path d="M616 210 C670.0 210 670.0 170 724 170" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="670.0" cy="190.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="670.0" y="195.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M836 170 C890.0 170 890.0 170 944 170" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="890.0" cy="170.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="890.0" y="175.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M616 210 C670.0 210 670.0 250 724 250" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="670.0" cy="230.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="670.0" y="235.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">D</text>
+<path d="M616 330 C670.0 330 670.0 330 724 330" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="670.0" cy="330.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="670.0" y="335.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M396 490 C450.0 490 450.0 450 504 450" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="450.0" cy="470.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="450.0" y="475.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M616 450 C670.0 450 670.0 450 724 450" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="670.0" cy="450.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="670.0" y="455.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">N</text>
+<path d="M396 490 C450.0 490 450.0 530 504 530" fill="none" stroke="#9CA3AF" stroke-width="2"/>
+<circle cx="450.0" cy="510.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="450.0" y="515.0" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#D97706">D</text>
+<rect x="64" y="353" width="112" height="44" rx="14" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="120" y="381" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">0¢</text>
+<circle cx="172" cy="351" r="12" fill="#4F46E5"/>
+<text x="172" y="356" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">5</text>
+<rect x="284" y="228" width="112" height="44" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="340" y="256" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">5¢</text>
+<circle cx="392" cy="226" r="12" fill="#4F46E5"/>
+<text x="392" y="231" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">3</text>
+<rect x="284" y="468" width="112" height="44" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="340" y="496" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">10¢</text>
+<circle cx="392" cy="466" r="12" fill="#4F46E5"/>
+<text x="392" y="471" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+<rect x="284" y="608" width="112" height="44" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="340" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">25¢</text>
+<text x="412" y="636" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#E11D48">overshoots 20¢: pruned</text>
+<rect x="504" y="188" width="112" height="44" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="560" y="216" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">10¢</text>
+<circle cx="612" cy="186" r="12" fill="#4F46E5"/>
+<text x="612" y="191" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">2</text>
+<rect x="504" y="308" width="112" height="44" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="560" y="336" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">15¢</text>
+<circle cx="612" cy="306" r="12" fill="#4F46E5"/>
+<text x="612" y="311" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+<rect x="724" y="148" width="112" height="44" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="780" y="176" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">15¢</text>
+<circle cx="832" cy="146" r="12" fill="#4F46E5"/>
+<text x="832" y="151" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+<rect x="944" y="148" width="112" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="1000" y="176" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">20¢</text>
+<text x="1072" y="176" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">N, N, N, N</text>
+<rect x="724" y="228" width="112" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="780" y="256" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">20¢</text>
+<text x="852" y="256" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">N, N, D</text>
+<rect x="724" y="308" width="112" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="780" y="336" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">20¢</text>
+<text x="852" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">N, D, N</text>
+<rect x="504" y="428" width="112" height="44" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="560" y="456" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">15¢</text>
+<circle cx="612" cy="426" r="12" fill="#4F46E5"/>
+<text x="612" y="431" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">1</text>
+<rect x="724" y="428" width="112" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="780" y="456" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">20¢</text>
+<text x="852" y="456" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">D, N, N</text>
+<rect x="504" y="508" width="112" height="44" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="560" y="536" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">20¢</text>
+<text x="632" y="536" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">D, D</text>
+<rect x="640" y="580" width="512" height="140" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l19ct-shadow)"/>
+<text x="664" y="612" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">Read the tree</text>
+<circle cx="672" cy="638" r="7" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="688" y="643" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Leaf = one ordered payment. 5 leaves, so 5 ways.</text>
+<circle cx="672" cy="666" r="7" fill="#4F46E5"/><text x="688" y="671" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Badge = leaves below a node = sum of its children (sum rule).</text>
+<circle cx="672" cy="694" r="7" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="688" y="699" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Dashed = pruned: a Q (25¢) never fits under 20¢.</text>
+<text x="48" y="744" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L19 Combinatorics · Rosen §6.1 · parallel example (20¢), not a homework answer</text>
+</svg>

@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="100%" role="img" aria-labelledby="scm-title scm-desc">
+<title id="scm-title">CS 810-B course map</title>
+<desc id="scm-desc">Eight modules and twenty-six lectures drawn as one route: formal logic, proof, sets and functions, induction and relations lead to the midterm; graphs, counting and recurrences, and automata and computability lead to the final exam.</desc>
+<defs><filter id="scm-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#111827" flood-opacity="0.12"/></filter><marker id="scm-arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker><marker id="scm-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker><marker id="scm-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker><marker id="scm-arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker><marker id="scm-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker><marker id="scm-arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0284C7"/></marker><marker id="scm-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker><marker id="scm-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="1000" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">CS 810-B course map: 26 lectures, 8 modules, one story</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">Each module answers one question and hands its tools to the next. Indigo = midterm scope, teal = after the midterm.</text>
+<line x1="292" y1="276.0" x2="326" y2="276.0" stroke="#4F46E5" stroke-width="3" marker-end="url(#scm-arr-indigo)"/>
+<line x1="574" y1="276.0" x2="608" y2="276.0" stroke="#4F46E5" stroke-width="3" marker-end="url(#scm-arr-indigo)"/>
+<line x1="856" y1="276.0" x2="890" y2="276.0" stroke="#4F46E5" stroke-width="3" marker-end="url(#scm-arr-indigo)"/>
+<path d="M1014.0 428 L1014.0 504" fill="none" stroke="#4F46E5" stroke-width="3" marker-end="url(#scm-arr-indigo)"/>
+<text x="1002.0" y="473.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="end">L10 bridges strong induction and relations</text>
+<line x1="890" y1="660.0" x2="860" y2="660.0" stroke="#D97706" stroke-width="3" marker-end="url(#scm-arr-amber)"/>
+<line x1="608" y1="660.0" x2="578" y2="660.0" stroke="#0D9488" stroke-width="3" marker-end="url(#scm-arr-teal)"/>
+<line x1="326" y1="660.0" x2="296" y2="660.0" stroke="#0D9488" stroke-width="3" marker-end="url(#scm-arr-teal)"/>
+<rect x="48" y="128" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="48" y="128" width="240" height="8" rx="4" fill="#4F46E5"/>
+<circle cx="78" cy="166" r="16" fill="#4F46E5"/>
+<text x="78" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="102" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Formal logic</text>
+<text x="64" y="198" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="start">Module 1 · L01-L02</text>
+<text x="64" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">What follows from what?</text>
+<rect x="232" y="148" width="12" height="12" rx="3" fill="#4F46E5"/>
+<rect x="246" y="148" width="12" height="12" rx="3" fill="#4F46E5"/>
+<rect x="260" y="148" width="12" height="12" rx="3" fill="#EEF2FF"/>
+<rect x="232" y="162" width="12" height="12" rx="3" fill="#4F46E5"/>
+<rect x="246" y="162" width="12" height="12" rx="3" fill="#EEF2FF"/>
+<rect x="260" y="162" width="12" height="12" rx="3" fill="#4F46E5"/>
+<rect x="232" y="176" width="12" height="12" rx="3" fill="#4F46E5"/>
+<rect x="246" y="176" width="12" height="12" rx="3" fill="#EEF2FF"/>
+<rect x="260" y="176" width="12" height="12" rx="3" fill="#EEF2FF"/>
+<rect x="64" y="232" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="76" y="246.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L01 Propositional logic</text>
+<rect x="64" y="255" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="76" y="269.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L02 Predicates, inference</text>
+<text x="64" y="362" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">¬(P ∧ Q) ≡ ¬P ∨ ¬Q</text>
+<line x1="64" y1="376" x2="272" y2="376" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="64" y="396" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#4F46E5" text-anchor="start">Tools: truth tables, De Morgan</text>
+<text x="64" y="413" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 1.1-1.6</text>
+<rect x="330" y="128" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="330" y="128" width="240" height="8" rx="4" fill="#4F46E5"/>
+<circle cx="360" cy="166" r="16" fill="#4F46E5"/>
+<text x="360" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="384" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Proof</text>
+<text x="346" y="198" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="start">Module 2 · L03-L05</text>
+<text x="346" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">How do I convince a reader?</text>
+<circle cx="534" cy="156" r="5" fill="#4F46E5"/>
+<circle cx="522" cy="178" r="5" fill="#4F46E5"/>
+<circle cx="546" cy="178" r="5" fill="#4F46E5"/>
+<rect x="346" y="232" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="358" y="246.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L03 Introduction to proofs</text>
+<rect x="346" y="255" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="358" y="269.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L04 Techniques, divisors</text>
+<rect x="346" y="278" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="358" y="292.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L05 Indirect proofs</text>
+<text x="346" y="362" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">a = qd + r,  0 ≤ r &lt; d</text>
+<line x1="346" y1="376" x2="554" y2="376" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="346" y="396" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#4F46E5" text-anchor="start">Tools: direct, cases, indirect</text>
+<text x="346" y="413" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 1.7-1.8, 4.1</text>
+<rect x="612" y="128" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="612" y="128" width="240" height="8" rx="4" fill="#4F46E5"/>
+<circle cx="642" cy="166" r="16" fill="#4F46E5"/>
+<text x="642" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="666" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Foundations</text>
+<text x="628" y="198" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="start">Module 3 · L06-L07</text>
+<text x="628" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">What are the objects?</text>
+<circle cx="810" cy="168" r="13" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" fill-opacity="0.8"/>
+<circle cx="823" cy="168" r="13" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" fill-opacity="0.6"/>
+<rect x="628" y="232" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="640" y="246.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L06 Sets</text>
+<rect x="628" y="255" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="640" y="269.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L07 Functions, cardinality</text>
+<text x="628" y="362" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">|A| = |B| ⇔ ∃ bijection</text>
+<line x1="628" y1="376" x2="836" y2="376" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="628" y="396" font-family="Inter, 'Segoe UI', system-ui, -apple-system, 'STIX Two Math', 'Cambria Math', 'Apple Symbols', sans-serif" font-size="12.5" font-weight="600" fill="#4F46E5" text-anchor="start">Tools: ⊆ chasing, 1-1, onto</text>
+<text x="628" y="413" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 2.1-2.3, 2.5</text>
+<rect x="894" y="128" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="894" y="128" width="240" height="8" rx="4" fill="#4F46E5"/>
+<circle cx="924" cy="166" r="16" fill="#4F46E5"/>
+<text x="924" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="948" y="172" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Induction</text>
+<text x="910" y="198" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="start">Module 4 · L08-L10</text>
+<text x="910" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">How do I prove it for all n?</text>
+<rect x="1078" y="154" width="7" height="30" rx="2" fill="#4F46E5" transform="rotate(0 1081 184)"/>
+<rect x="1088" y="154" width="7" height="30" rx="2" fill="#4F46E5" transform="rotate(14 1091 184)"/>
+<rect x="1098" y="154" width="7" height="30" rx="2" fill="#4F46E5" transform="rotate(28 1101 184)"/>
+<rect x="1108" y="154" width="7" height="30" rx="2" fill="#4F46E5" transform="rotate(42 1111 184)"/>
+<rect x="910" y="232" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="922" y="246.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L08 Mathematical induction</text>
+<rect x="910" y="255" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="922" y="269.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L09 Strong induction</text>
+<rect x="910" y="278" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="922" y="292.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L10 Strong ind., relations</text>
+<text x="910" y="362" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">P(b),  P(k) → P(k+1)</text>
+<line x1="910" y1="376" x2="1118" y2="376" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="910" y="396" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#4F46E5" text-anchor="start">Tools: base case + step</text>
+<text x="910" y="413" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 5.1-5.2</text>
+<rect x="894" y="512" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="894" y="512" width="240" height="8" rx="4" fill="#4F46E5"/>
+<circle cx="924" cy="550" r="16" fill="#4F46E5"/>
+<text x="924" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="948" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Relations</text>
+<text x="910" y="582" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#4F46E5" text-anchor="start">Module 5 · L11-L12</text>
+<text x="910" y="602" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">How do objects relate?</text>
+<rect x="1078" y="534" width="40" height="36" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<line x1="1093" y1="534" x2="1093" y2="570" stroke="#4F46E5" stroke-width="2"/>
+<line x1="1093" y1="552" x2="1118" y2="552" stroke="#4F46E5" stroke-width="2"/>
+<rect x="910" y="616" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="922" y="630.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L11 Equivalence relations</text>
+<rect x="910" y="639" width="208" height="20" rx="10" fill="#EEF2FF"/>
+<text x="922" y="653.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L12 Midterm review</text>
+<text x="910" y="746" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">equivalence ⇒ partition</text>
+<line x1="910" y1="760" x2="1118" y2="760" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="910" y="780" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#4F46E5" text-anchor="start">Tools: R / S / A / T templates</text>
+<text x="910" y="797" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 9.1, 9.5</text>
+<rect x="612" y="512" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="612" y="512" width="240" height="8" rx="4" fill="#0D9488"/>
+<circle cx="642" cy="550" r="16" fill="#0D9488"/>
+<text x="642" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">6</text>
+<text x="666" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Graphs</text>
+<text x="628" y="582" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0D9488" text-anchor="start">Module 6 · L13-L18</text>
+<text x="628" y="602" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">What is a network, exactly?</text>
+<line x1="802" y1="540" x2="830" y2="538" stroke="#0D9488" stroke-width="2"/>
+<line x1="802" y1="540" x2="816" y2="554" stroke="#0D9488" stroke-width="2"/>
+<line x1="830" y1="538" x2="816" y2="554" stroke="#0D9488" stroke-width="2"/>
+<line x1="816" y1="554" x2="802" y2="568" stroke="#0D9488" stroke-width="2"/>
+<line x1="816" y1="554" x2="830" y2="568" stroke="#0D9488" stroke-width="2"/>
+<line x1="802" y1="568" x2="830" y2="568" stroke="#0D9488" stroke-width="2"/>
+<circle cx="802" cy="540" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="830" cy="538" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="816" cy="554" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="802" cy="568" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="830" cy="568" r="4" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<rect x="628" y="616" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="640" y="630.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L13 Graph theory</text>
+<rect x="628" y="639" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="640" y="653.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L14 Subgraphs, isomorphism</text>
+<rect x="628" y="662" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="640" y="676.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L15 Isomorphisms, trees</text>
+<rect x="628" y="685" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="640" y="699.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L16 Spanning trees, MSTs</text>
+<rect x="628" y="708" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="640" y="722.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L17 MST algorithms, proofs</text>
+<rect x="628" y="731" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="640" y="745.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L18 Graph traversals</text>
+<line x1="628" y1="760" x2="836" y2="760" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="628" y="780" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0D9488" text-anchor="start">Tools: name paths, invariants</text>
+<text x="628" y="797" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 10.1-10.4, 11.1-11.5</text>
+<rect x="330" y="512" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="330" y="512" width="240" height="8" rx="4" fill="#0D9488"/>
+<circle cx="360" cy="550" r="16" fill="#0D9488"/>
+<text x="360" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">7</text>
+<text x="384" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Counting</text>
+<text x="346" y="582" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0D9488" text-anchor="start">Module 7 · L19-L22</text>
+<text x="346" y="602" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">How many ways? Then recursively.</text>
+<line x1="534" y1="537" x2="520" y2="552" stroke="#0D9488" stroke-width="2"/>
+<line x1="534" y1="537" x2="548" y2="552" stroke="#0D9488" stroke-width="2"/>
+<line x1="520" y1="552" x2="515" y2="568" stroke="#0D9488" stroke-width="2"/>
+<line x1="520" y1="552" x2="526" y2="568" stroke="#0D9488" stroke-width="2"/>
+<line x1="548" y1="552" x2="542" y2="568" stroke="#0D9488" stroke-width="2"/>
+<line x1="548" y1="552" x2="553" y2="568" stroke="#0D9488" stroke-width="2"/>
+<circle cx="534" cy="537" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="520" cy="552" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="548" cy="552" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="515" cy="568" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="526" cy="568" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="542" cy="568" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="553" cy="568" r="3.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<rect x="346" y="616" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="358" y="630.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L19 Combinatorics</text>
+<rect x="346" y="639" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="358" y="653.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L20 Recurrences</text>
+<rect x="346" y="662" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="358" y="676.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L21 LRCCs</text>
+<rect x="346" y="685" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="358" y="699.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L22 Nonhomogeneous LRCCs</text>
+<text x="346" y="746" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">C(n, k) = n! / (k!(n−k)!)</text>
+<line x1="346" y1="760" x2="554" y2="760" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="346" y="780" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0D9488" text-anchor="start">Tools: counting tree, LRCCs</text>
+<text x="346" y="797" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 6.1-6.5, 8.1-8.2, 8.5</text>
+<rect x="48" y="512" width="240" height="296" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#scm-shadow)"/>
+<rect x="48" y="512" width="240" height="8" rx="4" fill="#0D9488"/>
+<circle cx="78" cy="550" r="16" fill="#0D9488"/>
+<text x="78" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">8</text>
+<text x="102" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start">Computation</text>
+<text x="64" y="582" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12" font-weight="600" fill="#0D9488" text-anchor="start">Module 8 · L23-L26</text>
+<text x="64" y="602" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start" font-style="italic">What can automata decide?</text>
+<circle cx="241" cy="554" r="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="263" cy="554" r="8" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+<circle cx="263" cy="554" r="5" fill="none" stroke="#0D9488" stroke-width="1.5"/>
+<path d="M246 547 Q252 539 258 547" fill="none" stroke="#0D9488" stroke-width="2"/>
+<path d="M258 561 Q252 569 246 561" fill="none" stroke="#0D9488" stroke-width="2"/>
+<rect x="64" y="616" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="76" y="630.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L23 Finite automata</text>
+<rect x="64" y="639" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="76" y="653.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L24 Pumping lemma</text>
+<rect x="64" y="662" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="76" y="676.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L25 Countability</text>
+<rect x="64" y="685" width="208" height="20" rx="10" fill="#CCFBF1"/>
+<text x="76" y="699.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="start">L26 Computability</text>
+<text x="64" y="746" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic">xyⁱz ∈ L for all i ≥ 0</text>
+<line x1="64" y1="760" x2="272" y2="760" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="64" y="780" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#0D9488" text-anchor="start">Tools: pumping game, diagonal</text>
+<text x="64" y="797" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="400" fill="#6B7280" text-anchor="start">Rosen 13.3-13.5</text>
+<rect x="860.0" y="647.0" width="26" height="26" fill="#D97706" transform="rotate(45 873.0 660.0)"/>
+<text x="873.0" y="665.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">M</text>
+<rect x="612" y="830" width="522" height="52" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="630" y="852" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1F2937" text-anchor="start">Midterm (after L12): 4 questions, one page of notes</text>
+<text x="630" y="872" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">formal logic · non-induction proof · induction proof · set/function/relation</text>
+<path d="M873.0 680.0 L873.0 818 L720 818 L720 828" fill="none" stroke="#D97706" stroke-width="2" stroke-dasharray="5 5"/>
+<rect x="48" y="830" width="522" height="52" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="66" y="852" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#1F2937" text-anchor="start">Final exam (Tue Dec 15, L26 slide 14): double-sided notes</text>
+<text x="66" y="872" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="400" fill="#1F2937" text-anchor="start">Scope and question mix inferred: midterm types plus graphs, counting, machines</text>
+<line x1="168.0" y1="812" x2="168.0" y2="826" stroke="#D97706" stroke-width="3" marker-end="url(#scm-arr-amber)"/>
+<text x="48" y="916" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">One story: logic gives the rules, proof gives the method, sets and functions give the objects, and induction reaches</text>
+<text x="48" y="938" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">every n. Relations, graphs, counting and machines are all places where that same toolkit gets used.</text>
+<text x="48" y="972" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · Course map · L01-L26 · Rosen 8th ed. · final-exam date and notes rule: L26 slide 14; question mix inferred</text>
+</svg>

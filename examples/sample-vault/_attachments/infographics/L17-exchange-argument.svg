@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" role="img" aria-labelledby="l17x-title l17x-desc">
+<title id="l17x-title">Maximum counterexample: swap one edge</title>
+<desc id="l17x-desc">Three panels: Kruskal's tree T and the MST M sharing the most edges with it; adding an edge e of T minus M to M creates one cycle whose heaviest edge e prime is swapped out; the result is an MST sharing more edges with T, a contradiction.</desc>
+<defs><filter id="l17x-shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter></defs>
+<rect width="1200" height="680" rx="28" fill="#FBFAF7"/>
+<text x="48.0" y="64.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" fill="#1F2937" font-weight="700" text-anchor="start" >Maximum counterexample: swap one edge</text>
+<text x="48.0" y="94.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280" font-weight="400" text-anchor="start" >The L17 correctness proof: pick the MST M that agrees with Kruskal's tree T as much as possible, then agree with T a little more.</text>
+<rect x="48.0" y="124.0" width="360.0" height="420.0" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l17x-shadow)" />
+<circle cx="78" cy="154" r="15" fill="#1F2937"/><text x="78.0" y="159.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle" >1</text>
+<text x="102.0" y="160.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#1F2937" font-weight="700" text-anchor="start" >T (Kruskal) vs. M (closest MST)</text>
+<line x1="122" y1="252" x2="232" y2="226" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="247" y1="322" x2="237" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="122" y1="252" x2="132" y2="346" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="232" y1="226" x2="342" y2="256" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="357" y1="354" x2="237" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="132" y1="346" x2="247" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="342" y1="256" x2="357" y2="354" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="232" y1="226" x2="247" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="132" y1="346" x2="237" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="342" y1="256" x2="247" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="122" y1="252" x2="232" y2="226" stroke="#0D9488" stroke-width="9" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="122" y1="252" x2="232" y2="226" stroke="#4F46E5" stroke-width="3" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="232" y1="226" x2="342" y2="256" stroke="#0D9488" stroke-width="9" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="232" y1="226" x2="342" y2="256" stroke="#4F46E5" stroke-width="3" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="122" y1="252" x2="132" y2="346" stroke="#0D9488" stroke-width="9" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="122" y1="252" x2="132" y2="346" stroke="#4F46E5" stroke-width="3" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="247" y1="322" x2="237" y2="410" stroke="#0D9488" stroke-width="9" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="247" y1="322" x2="237" y2="410" stroke="#4F46E5" stroke-width="3" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="342" y1="256" x2="357" y2="354" stroke="#0D9488" stroke-width="9" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="342" y1="256" x2="357" y2="354" stroke="#4F46E5" stroke-width="3" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="132" y1="346" x2="237" y2="410" stroke="#4F46E5" stroke-width="5" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="232" y1="226" x2="247" y2="322" stroke="#0D9488" stroke-width="7" stroke-opacity="1" stroke-linecap="round"/>
+<circle cx="122" cy="252" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="232" cy="226" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="342" cy="256" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="132" cy="346" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="247" cy="322" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="357" cy="354" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="237" cy="410" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<rect x="259.5" y="257.5" width="28.0" height="25.0" rx="12.5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" /><text x="273.5" y="275.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#0D9488" font-weight="600" text-anchor="middle" >e</text>
+<text x="72.0" y="452.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Thick teal: in T. Indigo: in M.</text>
+<text x="72.0" y="476.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Both: teal with indigo core.</text>
+<text x="72.0" y="500.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Some edge e lies in T − M, as T ≠ M</text>
+<text x="72.0" y="524.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >and both have n − 1 edges.</text>
+<rect x="420.0" y="124.0" width="360.0" height="420.0" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l17x-shadow)" />
+<circle cx="450" cy="154" r="15" fill="#1F2937"/><text x="450.0" y="159.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle" >2</text>
+<text x="474.0" y="160.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#1F2937" font-weight="700" text-anchor="start" >M + e has exactly one cycle</text>
+<line x1="494" y1="252" x2="604" y2="226" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="619" y1="322" x2="609" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="494" y1="252" x2="504" y2="346" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="604" y1="226" x2="714" y2="256" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="729" y1="354" x2="609" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="504" y1="346" x2="619" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="714" y1="256" x2="729" y2="354" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="604" y1="226" x2="619" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="504" y1="346" x2="609" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="714" y1="256" x2="619" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="604" y1="226" x2="619" y2="322" stroke="#FFE4E6" stroke-width="18" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="619" y1="322" x2="609" y2="410" stroke="#FFE4E6" stroke-width="18" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="504" y1="346" x2="609" y2="410" stroke="#FFE4E6" stroke-width="18" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="494" y1="252" x2="504" y2="346" stroke="#FFE4E6" stroke-width="18" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="494" y1="252" x2="604" y2="226" stroke="#FFE4E6" stroke-width="18" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="494" y1="252" x2="604" y2="226" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="604" y1="226" x2="714" y2="256" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="494" y1="252" x2="504" y2="346" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="504" y1="346" x2="609" y2="410" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="619" y1="322" x2="609" y2="410" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="714" y1="256" x2="729" y2="354" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="604" y1="226" x2="619" y2="322" stroke="#0D9488" stroke-width="6" stroke-opacity="1" stroke-linecap="round" stroke-dasharray="9 6"/>
+<circle cx="494" cy="252" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="604" cy="226" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="714" cy="256" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="504" cy="346" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="619" cy="322" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="729" cy="354" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="609" cy="410" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<rect x="631.5" y="257.5" width="28.0" height="25.0" rx="12.5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" /><text x="645.5" y="275.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#0D9488" font-weight="600" text-anchor="middle" >e</text>
+<rect x="500.2" y="361.5" width="32.6" height="25.0" rx="12.5" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.5" /><text x="516.5" y="379.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#E11D48" font-weight="600" text-anchor="middle" >e′</text>
+<text x="444.0" y="452.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Adding e to a tree closes one cycle.</text>
+<text x="444.0" y="476.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Let e′ be its heaviest edge.</text>
+<text x="444.0" y="500.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Kruskal took e over e′, so</text>
+<text x="444.0" y="524.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >w(e) ≤ w(e′) and e′ ≠ e.</text>
+<rect x="792.0" y="124.0" width="360.0" height="420.0" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l17x-shadow)" />
+<circle cx="822" cy="154" r="15" fill="#1F2937"/><text x="822.0" y="159.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#FFFFFF" font-weight="700" text-anchor="middle" >3</text>
+<text x="846.0" y="160.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#1F2937" font-weight="700" text-anchor="start" >M + e − e′: still an MST</text>
+<line x1="866" y1="252" x2="976" y2="226" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="991" y1="322" x2="981" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="866" y1="252" x2="876" y2="346" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="976" y1="226" x2="1086" y2="256" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="1101" y1="354" x2="981" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="876" y1="346" x2="991" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="1086" y1="256" x2="1101" y2="354" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="976" y1="226" x2="991" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="876" y1="346" x2="981" y2="410" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="1086" y1="256" x2="991" y2="322" stroke="#6B7280" stroke-width="2" stroke-opacity="0.25" stroke-linecap="round"/>
+<line x1="866" y1="252" x2="976" y2="226" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="976" y1="226" x2="1086" y2="256" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="866" y1="252" x2="876" y2="346" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="991" y1="322" x2="981" y2="410" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="1086" y1="256" x2="1101" y2="354" stroke="#4F46E5" stroke-width="4" stroke-opacity="1" stroke-linecap="round"/>
+<line x1="876" y1="346" x2="981" y2="410" stroke="#E11D48" stroke-width="2.5" stroke-opacity="0.7" stroke-linecap="round" stroke-dasharray="5 6"/>
+<line x1="976" y1="226" x2="991" y2="322" stroke="#0D9488" stroke-width="6" stroke-opacity="1" stroke-linecap="round"/>
+<circle cx="866" cy="252" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="976" cy="226" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="1086" cy="256" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="876" cy="346" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="991" cy="322" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="1101" cy="354" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<circle cx="981" cy="410" r="12" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<rect x="1003.5" y="257.5" width="28.0" height="25.0" rx="12.5" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" /><text x="1017.5" y="275.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#0D9488" font-weight="600" text-anchor="middle" >e</text>
+<rect x="872.2" y="361.5" width="32.6" height="25.0" rx="12.5" fill="#FFFFFF" stroke="#E11D48" stroke-width="1.5" /><text x="888.5" y="379.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#E11D48" font-weight="600" text-anchor="middle" >e′</text>
+<text x="816.0" y="452.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >Remove e′: the cycle breaks, nothing</text>
+<text x="816.0" y="476.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >disconnects, still n − 1 edges.</text>
+<text x="816.0" y="500.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="400" text-anchor="start" >w(M + e − e′) ≤ w(M), and it shares</text>
+<text x="816.0" y="524.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#E11D48" font-weight="600" text-anchor="start" >one more edge with T.  ⇒⇐</text>
+<rect x="48.0" y="562.0" width="1104.0" height="52.0" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="600.0" y="594.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="600" text-anchor="middle" >M was chosen to share the most edges with T, yet M + e − e′ shares more. So no such M exists: T is an MST.</text>
+<text x="48.0" y="650.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280" font-weight="400" text-anchor="start" >CS 810-B · L17 MST Algorithms and Correctness · Rosen §11.5</text>
+</svg>

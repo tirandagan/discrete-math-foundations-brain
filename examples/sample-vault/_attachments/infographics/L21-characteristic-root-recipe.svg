@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="100%" role="img" aria-labelledby="l21cr-title l21cr-desc">
+<title id="l21cr-title">Characteristic root recipe for linear recurrences</title>
+<desc id="l21cr-desc">A flowchart. From the recurrence, write the characteristic polynomial, find its roots, then for each root ask whether it is repeated. A simple root r contributes d r^n; a root of multiplicity m contributes (d1 + d2 n + ... + dm n^(m-1)) r^n. Add the blocks to get k unknown constants and solve with k initial conditions. Three example cards on the right: x^2 - 5x + 6 with roots 2 and 3; x^2 - 4x + 4 with the double root 2; and (x+2)^2 (x-3)^4 with general form (d1 + d2 n)(-2)^n + (d3 + d4 n + d5 n^2 + d6 n^3) 3^n.</desc>
+<defs><filter id="l21cr-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l21cr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="900" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">From roots to the general form</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">One block of terms per distinct root; a repeated root gets extra powers of n. Complex roots are not needed in CS 810-B.</text>
+<rect x="48" y="124" width="600" height="104" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<circle cx="78" cy="154" r="14" fill="#4F46E5"/>
+<text x="78" y="159" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="104" y="160" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5">Characteristic polynomial</text>
+<text x="104" y="192" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">c(x) = x<tspan baseline-shift="super" font-size="12">k</tspan> − c<tspan baseline-shift="sub" font-size="12">1</tspan>x<tspan baseline-shift="super" font-size="12">k−1</tspan> − ⋯ − c<tspan baseline-shift="sub" font-size="12">k</tspan></text>
+<text x="104" y="220" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">degree = farthest-back term; ignore any f(n)</text>
+<line x1="348.0" y1="228" x2="348.0" y2="250" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<rect x="48" y="254" width="600" height="104" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<circle cx="78" cy="284" r="14" fill="#4F46E5"/>
+<text x="78" y="289" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="104" y="290" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5">Find every root (with multiplicity)</text>
+<text x="104" y="322" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">factor; try divisors of the constant term</text>
+<text x="104" y="350" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">synthetic division, then multiply back to check</text>
+<line x1="348.0" y1="358" x2="348.0" y2="382" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<path d="M348.0 384 L498.0 430 L348.0 476 L198.0 430 Z" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="348.0" y="426" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Is root r repeated?</text>
+<text x="348.0" y="448" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280">(multiplicity m)</text>
+<path d="M198.0 430 L118 430 L118 486" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<path d="M498.0 430 L578 430 L578 486" fill="none" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<text x="134" y="420" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488">no (m = 1)</text>
+<text x="562" y="420" text-anchor="end" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#E11D48">yes (m ≥ 2)</text>
+<rect x="48" y="492" width="280" height="92" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<text x="188" y="526" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488">one term</text>
+<text x="188" y="562" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="24" font-weight="400" fill="#1F2937">d·r<tspan baseline-shift="super" font-size="16">n</tspan></text>
+<rect x="348" y="492" width="300" height="92" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<text x="498" y="526" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#E11D48">m terms: extra powers of n</text>
+<text x="498" y="562" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" font-weight="400" fill="#1F2937">(d<tspan baseline-shift="sub" font-size="13">1</tspan> + d<tspan baseline-shift="sub" font-size="13">2</tspan>n + ⋯ + d<tspan baseline-shift="sub" font-size="13">m</tspan>n<tspan baseline-shift="super" font-size="13">m−1</tspan>) r<tspan baseline-shift="super" font-size="13">n</tspan></text>
+<line x1="188" y1="584" x2="188" y2="614" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<line x1="498" y1="584" x2="498" y2="614" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<rect x="48" y="618" width="600" height="104" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<circle cx="78" cy="648" r="14" fill="#4F46E5"/>
+<text x="78" y="653" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="104" y="654" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5">Add the blocks: exactly k unknowns</text>
+<text x="104" y="686" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">k = degree of c(x) = total multiplicity</text>
+<text x="104" y="714" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">general form a<tspan baseline-shift="sub" font-size="12">n</tspan> = sum of all blocks</text>
+<line x1="348.0" y1="722" x2="348.0" y2="744" stroke="#6B7280" stroke-width="2" marker-end="url(#l21cr-arrow)"/>
+<rect x="48" y="748" width="600" height="76" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<circle cx="78" cy="778" r="14" fill="#0D9488"/>
+<text x="78" y="783" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="104" y="784" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">Solve with k initial conditions</text>
+<text x="104" y="816" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="400" fill="#1F2937">plug n = 0, 1, …, k − 1; solve the linear system</text>
+<rect x="680" y="124" width="472" height="170" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<text x="704" y="158" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">Distinct roots</text>
+<text x="704" y="196" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">a<tspan baseline-shift="sub" font-size="14">n</tspan> = 5a<tspan baseline-shift="sub" font-size="14">n−1</tspan> − 6a<tspan baseline-shift="sub" font-size="14">n−2</tspan></text>
+<text x="704" y="230" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">x<tspan baseline-shift="super" font-size="14">2</tspan> − 5x + 6 = (x − 2)(x − 3)</text>
+<text x="704" y="264" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">a<tspan baseline-shift="sub" font-size="14">n</tspan> = d<tspan baseline-shift="sub" font-size="14">1</tspan>2<tspan baseline-shift="super" font-size="14">n</tspan> + d<tspan baseline-shift="sub" font-size="14">2</tspan>3<tspan baseline-shift="super" font-size="14">n</tspan></text>
+<rect x="680" y="310" width="472" height="170" rx="16" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<text x="704" y="344" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#E11D48">Repeated root</text>
+<text x="704" y="382" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">a<tspan baseline-shift="sub" font-size="14">n</tspan> = 4a<tspan baseline-shift="sub" font-size="14">n−1</tspan> − 4a<tspan baseline-shift="sub" font-size="14">n−2</tspan></text>
+<text x="704" y="416" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">x<tspan baseline-shift="super" font-size="14">2</tspan> − 4x + 4 = (x − 2)<tspan baseline-shift="super" font-size="14">2</tspan></text>
+<text x="704" y="450" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">a<tspan baseline-shift="sub" font-size="14">n</tspan> = (d<tspan baseline-shift="sub" font-size="14">1</tspan> + d<tspan baseline-shift="sub" font-size="14">2</tspan>n)2<tspan baseline-shift="super" font-size="14">n</tspan></text>
+<rect x="680" y="496" width="472" height="170" rx="16" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#l21cr-shadow)"/>
+<text x="704" y="530" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#7C3AED">Mixed multiplicities</text>
+<text x="704" y="568" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">c(x) = (x + 2)<tspan baseline-shift="super" font-size="14">2</tspan>(x − 3)<tspan baseline-shift="super" font-size="14">4</tspan>   (k = 6)</text>
+<text x="704" y="602" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">(d<tspan baseline-shift="sub" font-size="14">1</tspan> + d<tspan baseline-shift="sub" font-size="14">2</tspan>n)(−2)<tspan baseline-shift="super" font-size="14">n</tspan></text>
+<text x="704" y="636" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">+ (d<tspan baseline-shift="sub" font-size="14">3</tspan> + d<tspan baseline-shift="sub" font-size="14">4</tspan>n + d<tspan baseline-shift="sub" font-size="14">5</tspan>n<tspan baseline-shift="super" font-size="14">2</tspan> + d<tspan baseline-shift="sub" font-size="14">6</tspan>n<tspan baseline-shift="super" font-size="14">3</tspan>)3<tspan baseline-shift="super" font-size="14">n</tspan></text>
+<rect x="680" y="682" width="472" height="118" rx="16" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+<text x="704" y="716" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Count check</text>
+<text x="704" y="746" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937">The number of d constants must equal the degree k.</text>
+<text x="704" y="772" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">Too few constants means a repeated root was missed.</text>
+<text x="48" y="870" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L21 Linear Recurrences with Constant Coefficients, L22 · Rosen §8.2 (Theorems 1 to 4)</text>
+</svg>

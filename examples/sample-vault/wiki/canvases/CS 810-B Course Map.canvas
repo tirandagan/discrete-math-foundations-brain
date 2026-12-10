@@ -1,0 +1,611 @@
+{
+  "nodes": [
+    {
+      "id": "group-m1",
+      "type": "group",
+      "label": "Module 1 \u00b7 Formal logic",
+      "x": 0,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "color": "5"
+    },
+    {
+      "id": "lec-01",
+      "type": "file",
+      "file": "wiki/lectures/L01 Propositional Logic.md",
+      "x": 30,
+      "y": 50,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-02",
+      "type": "file",
+      "file": "wiki/lectures/L02 Predicate Logic and Inference.md",
+      "x": 30,
+      "y": 140,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m2",
+      "type": "group",
+      "label": "Module 2 \u00b7 Proof",
+      "x": 520,
+      "y": 0,
+      "width": 440,
+      "height": 350,
+      "color": "5"
+    },
+    {
+      "id": "lec-03",
+      "type": "file",
+      "file": "wiki/lectures/L03 Introduction to Proofs.md",
+      "x": 550,
+      "y": 50,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-04",
+      "type": "file",
+      "file": "wiki/lectures/L04 Proof Techniques and Divisibility.md",
+      "x": 550,
+      "y": 140,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-05",
+      "type": "file",
+      "file": "wiki/lectures/L05 Indirect Proofs.md",
+      "x": 550,
+      "y": 230,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m3",
+      "type": "group",
+      "label": "Module 3 \u00b7 Foundations",
+      "x": 1040,
+      "y": 0,
+      "width": 440,
+      "height": 300,
+      "color": "5"
+    },
+    {
+      "id": "lec-06",
+      "type": "file",
+      "file": "wiki/lectures/L06 Sets.md",
+      "x": 1070,
+      "y": 50,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-07",
+      "type": "file",
+      "file": "wiki/lectures/L07 Functions and Cardinality.md",
+      "x": 1070,
+      "y": 140,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m4",
+      "type": "group",
+      "label": "Module 4 \u00b7 Induction",
+      "x": 1560,
+      "y": 0,
+      "width": 440,
+      "height": 350,
+      "color": "5"
+    },
+    {
+      "id": "lec-08",
+      "type": "file",
+      "file": "wiki/lectures/L08 Mathematical Induction.md",
+      "x": 1590,
+      "y": 50,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-09",
+      "type": "file",
+      "file": "wiki/lectures/L09 Strong Induction.md",
+      "x": 1590,
+      "y": 140,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-10",
+      "type": "file",
+      "file": "wiki/lectures/L10 Strong Induction and Relations.md",
+      "x": 1590,
+      "y": 230,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m5",
+      "type": "group",
+      "label": "Module 5 \u00b7 Relations + midterm review",
+      "x": 0,
+      "y": 720,
+      "width": 440,
+      "height": 300,
+      "color": "5"
+    },
+    {
+      "id": "lec-11",
+      "type": "file",
+      "file": "wiki/lectures/L11 Equivalence Relations.md",
+      "x": 30,
+      "y": 770,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-12",
+      "type": "file",
+      "file": "wiki/lectures/L12 Midterm Review.md",
+      "x": 30,
+      "y": 860,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m6",
+      "type": "group",
+      "label": "Module 6 \u00b7 Graphs",
+      "x": 520,
+      "y": 720,
+      "width": 440,
+      "height": 620,
+      "color": "4"
+    },
+    {
+      "id": "lec-13",
+      "type": "file",
+      "file": "wiki/lectures/L13 Graph Theory.md",
+      "x": 550,
+      "y": 770,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-14",
+      "type": "file",
+      "file": "wiki/lectures/L14 Subgraphs and Isomorphism.md",
+      "x": 550,
+      "y": 860,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-15",
+      "type": "file",
+      "file": "wiki/lectures/L15 Isomorphisms and Trees.md",
+      "x": 550,
+      "y": 950,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-16",
+      "type": "file",
+      "file": "wiki/lectures/L16 Spanning Trees and MSTs.md",
+      "x": 550,
+      "y": 1040,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-17",
+      "type": "file",
+      "file": "wiki/lectures/L17 MST Algorithms and Correctness.md",
+      "x": 550,
+      "y": 1130,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-18",
+      "type": "file",
+      "file": "wiki/lectures/L18 Graph Traversals.md",
+      "x": 550,
+      "y": 1220,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m7",
+      "type": "group",
+      "label": "Module 7 \u00b7 Counting + recurrences",
+      "x": 1040,
+      "y": 720,
+      "width": 440,
+      "height": 440,
+      "color": "4"
+    },
+    {
+      "id": "lec-19",
+      "type": "file",
+      "file": "wiki/lectures/L19 Combinatorics.md",
+      "x": 1070,
+      "y": 770,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-20",
+      "type": "file",
+      "file": "wiki/lectures/L20 Recurrences.md",
+      "x": 1070,
+      "y": 860,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-21",
+      "type": "file",
+      "file": "wiki/lectures/L21 Linear Recurrences with Constant Coefficients.md",
+      "x": 1070,
+      "y": 950,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-22",
+      "type": "file",
+      "file": "wiki/lectures/L22 Nonhomogeneous Recurrences.md",
+      "x": 1070,
+      "y": 1040,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "group-m8",
+      "type": "group",
+      "label": "Module 8 \u00b7 Automata + computability",
+      "x": 1560,
+      "y": 720,
+      "width": 440,
+      "height": 440,
+      "color": "4"
+    },
+    {
+      "id": "lec-23",
+      "type": "file",
+      "file": "wiki/lectures/L23 Deterministic Finite Automata.md",
+      "x": 1590,
+      "y": 770,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-24",
+      "type": "file",
+      "file": "wiki/lectures/L24 Regular Languages and the Pumping Lemma.md",
+      "x": 1590,
+      "y": 860,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-25",
+      "type": "file",
+      "file": "wiki/lectures/L25 Countability and Diagonalization.md",
+      "x": 1590,
+      "y": 950,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "lec-26",
+      "type": "file",
+      "file": "wiki/lectures/L26 Computability and Reductions.md",
+      "x": 1590,
+      "y": 1040,
+      "width": 380,
+      "height": 64
+    },
+    {
+      "id": "course-map-note",
+      "type": "file",
+      "file": "wiki/study/Course Map.md",
+      "x": 0,
+      "y": -260,
+      "width": 400,
+      "height": 180,
+      "color": "6"
+    },
+    {
+      "id": "legend",
+      "type": "text",
+      "text": "## CS 810-B Course Map\nArrows point from a prerequisite lecture to the lecture that uses it.\nOrange groups (1-5) = midterm scope; green groups (6-8) = after the midterm.\nFinal exam: Tue Dec 15, 2026, 4:30 pm, one double-sided notes page (L26 slide 14).",
+      "x": 480,
+      "y": -260,
+      "width": 560,
+      "height": 180
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-01-02",
+      "fromNode": "lec-01",
+      "fromSide": "bottom",
+      "toNode": "lec-02",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-02-03",
+      "fromNode": "lec-02",
+      "fromSide": "bottom",
+      "toNode": "lec-03",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-03-04",
+      "fromNode": "lec-03",
+      "fromSide": "bottom",
+      "toNode": "lec-04",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-04-05",
+      "fromNode": "lec-04",
+      "fromSide": "bottom",
+      "toNode": "lec-05",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-05-06",
+      "fromNode": "lec-05",
+      "fromSide": "bottom",
+      "toNode": "lec-06",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-06-07",
+      "fromNode": "lec-06",
+      "fromSide": "bottom",
+      "toNode": "lec-07",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-05-08",
+      "fromNode": "lec-05",
+      "fromSide": "right",
+      "toNode": "lec-08",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-08-09",
+      "fromNode": "lec-08",
+      "fromSide": "bottom",
+      "toNode": "lec-09",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-09-10",
+      "fromNode": "lec-09",
+      "fromSide": "bottom",
+      "toNode": "lec-10",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-10-11",
+      "fromNode": "lec-10",
+      "fromSide": "bottom",
+      "toNode": "lec-11",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-11-12",
+      "fromNode": "lec-11",
+      "fromSide": "bottom",
+      "toNode": "lec-12",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-06-10",
+      "fromNode": "lec-06",
+      "fromSide": "right",
+      "toNode": "lec-10",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-08-13",
+      "fromNode": "lec-08",
+      "fromSide": "right",
+      "toNode": "lec-13",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-10-13",
+      "fromNode": "lec-10",
+      "fromSide": "right",
+      "toNode": "lec-13",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-13-14",
+      "fromNode": "lec-13",
+      "fromSide": "bottom",
+      "toNode": "lec-14",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-14-15",
+      "fromNode": "lec-14",
+      "fromSide": "bottom",
+      "toNode": "lec-15",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-07-15",
+      "fromNode": "lec-07",
+      "fromSide": "right",
+      "toNode": "lec-15",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-15-16",
+      "fromNode": "lec-15",
+      "fromSide": "bottom",
+      "toNode": "lec-16",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-16-17",
+      "fromNode": "lec-16",
+      "fromSide": "bottom",
+      "toNode": "lec-17",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-13-18",
+      "fromNode": "lec-13",
+      "fromSide": "right",
+      "toNode": "lec-18",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-16-18",
+      "fromNode": "lec-16",
+      "fromSide": "right",
+      "toNode": "lec-18",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-06-19",
+      "fromNode": "lec-06",
+      "fromSide": "right",
+      "toNode": "lec-19",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-19-20",
+      "fromNode": "lec-19",
+      "fromSide": "bottom",
+      "toNode": "lec-20",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-09-20",
+      "fromNode": "lec-09",
+      "fromSide": "right",
+      "toNode": "lec-20",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-20-21",
+      "fromNode": "lec-20",
+      "fromSide": "bottom",
+      "toNode": "lec-21",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-21-22",
+      "fromNode": "lec-21",
+      "fromSide": "bottom",
+      "toNode": "lec-22",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-06-23",
+      "fromNode": "lec-06",
+      "fromSide": "right",
+      "toNode": "lec-23",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-08-23",
+      "fromNode": "lec-08",
+      "fromSide": "right",
+      "toNode": "lec-23",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-23-24",
+      "fromNode": "lec-23",
+      "fromSide": "bottom",
+      "toNode": "lec-24",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-02-24",
+      "fromNode": "lec-02",
+      "fromSide": "right",
+      "toNode": "lec-24",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-07-25",
+      "fromNode": "lec-07",
+      "fromSide": "right",
+      "toNode": "lec-25",
+      "toSide": "left",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-24-25",
+      "fromNode": "lec-24",
+      "fromSide": "bottom",
+      "toNode": "lec-25",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-25-26",
+      "fromNode": "lec-25",
+      "fromSide": "bottom",
+      "toNode": "lec-26",
+      "toSide": "top",
+      "toEnd": "arrow"
+    },
+    {
+      "id": "e-05-26",
+      "fromNode": "lec-05",
+      "fromSide": "right",
+      "toNode": "lec-26",
+      "toSide": "left",
+      "toEnd": "arrow"
+    }
+  ]
+}

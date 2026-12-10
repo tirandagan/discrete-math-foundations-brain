@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" role="img" aria-labelledby="l08d-title l08d-desc" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="l08d-title">Induction as a falling domino chain</title>
+  <desc id="l08d-desc">Animated row of dominoes labelled P(0) through P(7), followed by a ghost domino for the rest. A push labelled base case knocks over P(0); each domino then tips into the next, illustrating the inductive step: if P(k) falls, P(k+1) falls. Fallen dominoes turn teal. A box states that the base case plus the inductive step prove P(n) for every n at least b.</desc>
+  <defs>
+    <style>
+      .l08d-m { font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif; font-style: italic; }
+    </style>
+    <filter id="l08d-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l08d-arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="l08d-arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 1 L10 5 L0 9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="600" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Induction is a domino chain</text>
+  <text x="48" y="92" font-size="17" fill="#6B7280">Knock over the first domino, and make sure every domino topples the next one. Then all of them fall.</text>
+
+  <!-- Inductive step arc -->
+  <text x="607" y="182" font-size="16" font-weight="700" text-anchor="middle" fill="#4F46E5">inductive step: if P(k) falls, then P(k+1) falls</text>
+  <path d="M552 238 Q 607 196 660 236" fill="none" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#l08d-arrI)"/>
+
+  <!-- Base case push -->
+  <text x="72" y="226" font-size="15" font-weight="700" fill="#D97706">base case</text>
+  <text x="72" y="244" font-size="13" fill="#6B7280">prove P(0) directly</text>
+  <g>
+    <rect x="76" y="262" width="70" height="36" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="111" y="285" font-size="14" font-weight="700" text-anchor="middle" fill="#D97706">push</text>
+    <line x1="148" y1="280" x2="190" y2="280" stroke="#D97706" stroke-width="2.5" marker-end="url(#l08d-arrA)"/>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;8 0;0 0;0 0" keyTimes="0;0.05;0.1;0.14;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <line x1="72" y1="421" x2="1152" y2="421" stroke="#9CA3AF" stroke-width="2"/>
+
+  <rect x="200" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 244 420;0 244 420;23 244 420;23 244 420;0 244 420;0 244 420" keyTimes="0;0.10;0.14;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.10;0.14;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="222" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(0)</text>
+  <rect x="310" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 354 420;0 354 420;23 354 420;23 354 420;0 354 420;0 354 420" keyTimes="0;0.16;0.20;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.16;0.20;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="332" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(1)</text>
+  <rect x="420" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 464 420;0 464 420;23 464 420;23 464 420;0 464 420;0 464 420" keyTimes="0;0.22;0.26;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.22;0.26;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="442" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(2)</text>
+  <rect x="530" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 574 420;0 574 420;23 574 420;23 574 420;0 574 420;0 574 420" keyTimes="0;0.28;0.32;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.28;0.32;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="552" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(3)</text>
+  <rect x="640" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 684 420;0 684 420;23 684 420;23 684 420;0 684 420;0 684 420" keyTimes="0;0.34;0.38;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.34;0.38;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="662" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(4)</text>
+  <rect x="750" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 794 420;0 794 420;23 794 420;23 794 420;0 794 420;0 794 420" keyTimes="0;0.40;0.44;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.40;0.44;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="772" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(5)</text>
+  <rect x="860" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 904 420;0 904 420;23 904 420;23 904 420;0 904 420;0 904 420" keyTimes="0;0.46;0.50;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.46;0.50;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="882" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(6)</text>
+  <rect x="970" y="250" width="44" height="170" rx="8" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" filter="url(#l08d-shadow)">
+    <animateTransform attributeName="transform" type="rotate" values="0 1014 420;0 1014 420;23 1014 420;23 1014 420;0 1014 420;0 1014 420" keyTimes="0;0.52;0.56;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#FFFFFF;#FFFFFF;#CCFBF1;#CCFBF1;#FFFFFF;#FFFFFF" keyTimes="0;0.52;0.56;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="992" y="454" font-size="18" text-anchor="middle" class="l08d-m" fill="#1F2937">P(7)</text>
+  <rect x="1080" y="250" width="44" height="170" rx="8" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="6 5">
+    <animateTransform attributeName="transform" type="rotate" values="0 1124 420;0 1124 420;23 1124 420;23 1124 420;0 1124 420;0 1124 420" keyTimes="0;0.58;0.62;0.9;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </rect>
+  <text x="1102" y="454" font-size="18" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="552" y="476" font-size="13" font-weight="600" text-anchor="middle" fill="#4F46E5">k</text>
+  <text x="662" y="476" font-size="13" font-weight="600" text-anchor="middle" fill="#4F46E5">k + 1</text>
+
+  <rect x="240" y="496" width="720" height="52" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="600" y="529" font-size="20" text-anchor="middle" fill="#1F2937"><tspan font-weight="700" fill="#0D9488">Conclusion:</tspan><tspan class="l08d-m" dx="7">P(b) ∧ ∀k ≥ b (P(k) → P(k+1)) ⇒ ∀n ≥ b, P(n)</tspan></text>
+
+  <text x="48" y="580" font-size="13" fill="#6B7280">CS 810-B · L08 Mathematical Induction · Rosen §5.1</text>
+</svg>

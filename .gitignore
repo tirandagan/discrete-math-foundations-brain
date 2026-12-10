@@ -1,0 +1,25 @@
+.venv/
+venv/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+!.env.example
+.raw/secrets/
+*.secret
+.brainstein-upgrade.json
+**/.obsidian/workspace.json
+**/.obsidian/workspace-mobile.json
+
+# Course materials belong to the instructor; keep them local only (see ../cs810b-math-foundations-private)
+assets/template-brain/.raw/sources/cs810b/
+examples/sample-vault/.raw/sources/cs810b/
+
+# Personal Obsidian config when the repo root is opened as a vault
+/.obsidian/

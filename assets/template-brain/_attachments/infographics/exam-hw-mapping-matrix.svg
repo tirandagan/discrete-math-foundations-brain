@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" role="img" aria-labelledby="exmx-title exmx-desc">
+<title id="exmx-title">Homework to exam mapping matrix</title>
+<desc id="exmx-desc">A grid with homeworks as rows and exam question types as columns. HW1-HW2 feed formal logic; HW3 non-induction proofs; HW4 sets and functions; HW5 induction; HW6 graph proofs; HW7 graphs, counting and recurrences. The last three columns are inferred final-exam types.</desc>
+<defs>
+<filter id="exmx-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="exmx-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Homework to exam mapping matrix</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Dot size = how strongly an assignment trains a question type (3 = core, 1 = touches it).</text>
+<rect x="754" y="116" width="392" height="558" rx="16" fill="#EDE9FE" stroke="#7C3AED" stroke-width="1.5" />
+<text x="950.0" y="140" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#7C3AED" text-anchor="middle" >inferred final-exam types</text>
+<text x="314.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Formal logic</text>
+<text x="442.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Non-induction</text>
+<text x="570.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Induction</text>
+<text x="698.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Set/fn/rel</text>
+<text x="826.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Graph proofs</text>
+<text x="954.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Counting</text>
+<text x="1082.0" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="middle" >Recurrences</text>
+<rect x="48" y="206" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="240" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW1</text>
+<circle cx="314.0" cy="234" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="442.0" cy="234" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="570.0" cy="234" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="698.0" cy="234" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="826.0" cy="234" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="954.0" cy="234" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="1082.0" cy="234" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<rect x="48" y="268" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="302" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW2</text>
+<circle cx="314.0" cy="296" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="442.0" cy="296" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="570.0" cy="296" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="698.0" cy="296" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="826.0" cy="296" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="954.0" cy="296" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="1082.0" cy="296" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<rect x="48" y="330" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="364" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW3</text>
+<circle cx="314.0" cy="358" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="442.0" cy="358" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="570.0" cy="358" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="698.0" cy="358" r="11" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="826.0" cy="358" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="954.0" cy="358" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="1082.0" cy="358" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<rect x="48" y="392" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="426" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW4</text>
+<circle cx="314.0" cy="420" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="442.0" cy="420" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="570.0" cy="420" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="698.0" cy="420" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="826.0" cy="420" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="954.0" cy="420" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="1082.0" cy="420" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<rect x="48" y="454" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="488" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW5</text>
+<circle cx="314.0" cy="482" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="442.0" cy="482" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="570.0" cy="482" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="698.0" cy="482" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="826.0" cy="482" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="954.0" cy="482" r="11" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<circle cx="1082.0" cy="482" r="11" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<rect x="48" y="516" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="550" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW6</text>
+<circle cx="314.0" cy="544" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="442.0" cy="544" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="570.0" cy="544" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="698.0" cy="544" r="11" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="826.0" cy="544" r="21" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<circle cx="954.0" cy="544" r="11" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<circle cx="1082.0" cy="544" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<rect x="48" y="578" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="612" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >HW7</text>
+<circle cx="314.0" cy="606" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="442.0" cy="606" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="570.0" cy="606" r="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="698.0" cy="606" r="11" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="826.0" cy="606" r="21" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<circle cx="954.0" cy="606" r="21" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<circle cx="1082.0" cy="606" r="21" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<rect x="48" y="640" width="1104" height="52" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1" />
+<text x="70" y="674" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >Practice midterm</text>
+<circle cx="314.0" cy="668" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="442.0" cy="668" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="570.0" cy="668" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="698.0" cy="668" r="21" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<circle cx="826.0" cy="668" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="954.0" cy="668" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<circle cx="1082.0" cy="668" r="3" fill="#E5E7EB" stroke="#E5E7EB" stroke-width="1" />
+<text x="48" y="740" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >Midterm columns follow L12; graph, counting and recurrence columns are an inference from HW6-HW7 and lectures 13-22.</text>
+<text x="48" y="772" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · Homework 1-7 and Practice Midterm · midterm types from L12; final columns inferred</text>
+</svg>

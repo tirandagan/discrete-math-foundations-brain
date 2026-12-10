@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "discrete-math-foundations-brain"
+version = "1.0.0"
+description = "Discrete Math Foundations Brain Obsidian brain template and script layer."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+authors = [{name = "Tiran Dagan"}]
+dependencies = []
+
+[project.scripts]
+discrete-math-foundations-brain = "discrete_math_foundations_brain.cli:main"
+
+[tool.setuptools]
+packages = ["discrete_math_foundations_brain"]

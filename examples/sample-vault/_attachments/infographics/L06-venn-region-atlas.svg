@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="l06v-title l06v-desc" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="l06v-title">Venn region atlas: union, intersection, difference, complement</title>
+  <desc id="l06v-desc">Four Venn diagrams inside a universe U shade S union T, S intersect T, S minus T and the complement of S, each with its set-builder definition. A bottom strip shows De Morgan's law for sets: the complement of S union T shades exactly the same region as S-complement intersect T-complement.</desc>
+  <defs>
+    <style>
+      .l06v-m { font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif; font-style: italic; }
+    </style>
+    <filter id="l06v-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <clipPath id="l06v-clipS">
+      <circle cx="80" cy="85" r="58"/>
+    </clipPath>
+    <mask id="l06v-maskDiff" maskUnits="userSpaceOnUse" x="0" y="0" width="218" height="170">
+      <circle cx="80" cy="85" r="58" fill="#FFFFFF"/>
+      <circle cx="138" cy="85" r="58" fill="#000000"/>
+    </mask>
+    <mask id="l06v-maskComp" maskUnits="userSpaceOnUse" x="0" y="0" width="218" height="170">
+      <rect width="218" height="170" rx="14" fill="#FFFFFF"/>
+      <circle cx="80" cy="85" r="58" fill="#000000"/>
+    </mask>
+    <mask id="l06v-maskNone" maskUnits="userSpaceOnUse" x="0" y="0" width="218" height="170">
+      <rect width="218" height="170" rx="14" fill="#FFFFFF"/>
+      <circle cx="80" cy="85" r="58" fill="#000000"/>
+      <circle cx="138" cy="85" r="58" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Venn region atlas</text>
+  <text x="48" y="92" font-size="17" fill="#6B7280">Shaded = the elements that belong to the set described. Every set operation is a logical connective in disguise.</text>
+
+  <!-- Panel 1: union -->
+  <rect x="48" y="116" width="258" height="360" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06v-shadow)"/>
+  <text x="68" y="150" font-size="20" font-weight="700" fill="#1F2937"><tspan class="l06v-m">S ∪ T</tspan><tspan dx="10" font-size="16" font-weight="400" fill="#6B7280">union</tspan></text>
+  <g transform="translate(68,168)">
+    <rect width="218" height="170" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <g fill="#4F46E5" opacity="0.32">
+      <circle cx="80" cy="85" r="58"/>
+      <circle cx="138" cy="85" r="58"/>
+    </g>
+    <circle cx="80" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <circle cx="138" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <text x="12" y="24" font-size="14" font-weight="600" fill="#6B7280">U</text>
+    <text x="26" y="40" font-size="17" class="l06v-m" fill="#1F2937">S</text>
+    <text x="184" y="38" font-size="17" class="l06v-m" fill="#1F2937">T</text>
+  </g>
+  <text x="68" y="372" font-size="16" class="l06v-m" fill="#1F2937">{x | x ∈ S ∨ x ∈ T}</text>
+  <text x="68" y="398" font-size="14" fill="#6B7280">in S, in T, or in both</text>
+  <rect x="68" y="424" width="130" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="133" y="444" font-size="14" font-weight="600" fill="#4F46E5" text-anchor="middle">connective: <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∨</tspan></text>
+
+  <!-- Panel 2: intersection -->
+  <rect x="330" y="116" width="258" height="360" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06v-shadow)"/>
+  <text x="350" y="150" font-size="20" font-weight="700" fill="#1F2937"><tspan class="l06v-m">S ∩ T</tspan><tspan dx="10" font-size="16" font-weight="400" fill="#6B7280">intersection</tspan></text>
+  <g transform="translate(350,168)">
+    <rect width="218" height="170" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <circle cx="138" cy="85" r="58" fill="#4F46E5" fill-opacity="0.32" clip-path="url(#l06v-clipS)"/>
+    <circle cx="80" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <circle cx="138" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <text x="12" y="24" font-size="14" font-weight="600" fill="#6B7280">U</text>
+    <text x="26" y="40" font-size="17" class="l06v-m" fill="#1F2937">S</text>
+    <text x="184" y="38" font-size="17" class="l06v-m" fill="#1F2937">T</text>
+  </g>
+  <text x="350" y="372" font-size="16" class="l06v-m" fill="#1F2937">{x | x ∈ S ∧ x ∈ T}</text>
+  <text x="350" y="398" font-size="14" fill="#6B7280">in S and in T at once</text>
+  <rect x="350" y="424" width="130" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="415" y="444" font-size="14" font-weight="600" fill="#4F46E5" text-anchor="middle">connective: <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∧</tspan></text>
+
+  <!-- Panel 3: difference -->
+  <rect x="612" y="116" width="258" height="360" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06v-shadow)"/>
+  <text x="632" y="150" font-size="20" font-weight="700" fill="#1F2937"><tspan class="l06v-m">S − T</tspan><tspan dx="10" font-size="16" font-weight="400" fill="#6B7280">difference</tspan></text>
+  <g transform="translate(632,168)">
+    <rect width="218" height="170" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <rect width="218" height="170" fill="#4F46E5" fill-opacity="0.32" mask="url(#l06v-maskDiff)"/>
+    <circle cx="80" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <circle cx="138" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <text x="12" y="24" font-size="14" font-weight="600" fill="#6B7280">U</text>
+    <text x="26" y="40" font-size="17" class="l06v-m" fill="#1F2937">S</text>
+    <text x="184" y="38" font-size="17" class="l06v-m" fill="#1F2937">T</text>
+  </g>
+  <text x="632" y="372" font-size="16" class="l06v-m" fill="#1F2937">{x | x ∈ S ∧ x ∉ T}</text>
+  <text x="632" y="398" font-size="14" fill="#6B7280">in S but not in T; also S \ T</text>
+  <rect x="632" y="424" width="130" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="697" y="444" font-size="14" font-weight="600" fill="#4F46E5" text-anchor="middle"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∧</tspan> with <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">¬</tspan></text>
+
+  <!-- Panel 4: complement -->
+  <rect x="894" y="116" width="258" height="360" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06v-shadow)"/>
+  <text x="914" y="150" font-size="20" font-weight="700" fill="#1F2937"><tspan class="l06v-m">S</tspan><tspan class="l06v-m" font-size="14" dy="-8">c</tspan><tspan dy="8" dx="10" font-size="16" font-weight="400" fill="#6B7280">complement</tspan></text>
+  <g transform="translate(914,168)">
+    <rect width="218" height="170" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <rect width="218" height="170" rx="14" fill="#4F46E5" fill-opacity="0.32" mask="url(#l06v-maskComp)"/>
+    <circle cx="80" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2"/>
+    <circle cx="138" cy="85" r="58" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-dasharray="5 5"/>
+    <text x="12" y="24" font-size="14" font-weight="600" fill="#1F2937">U</text>
+    <text x="26" y="40" font-size="17" class="l06v-m" fill="#1F2937">S</text>
+    <text x="184" y="38" font-size="17" class="l06v-m" fill="#6B7280">T</text>
+  </g>
+  <text x="914" y="372" font-size="16" class="l06v-m" fill="#1F2937">{x ∈ U | x ∉ S}</text>
+  <text x="914" y="398" font-size="14" fill="#6B7280">everything in U outside S</text>
+  <rect x="914" y="424" width="130" height="30" rx="15" fill="#EEF2FF"/>
+  <text x="979" y="444" font-size="14" font-weight="600" fill="#4F46E5" text-anchor="middle">connective: <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">¬</tspan></text>
+
+  <!-- De Morgan strip -->
+  <rect x="48" y="496" width="1104" height="216" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06v-shadow)"/>
+  <text x="72" y="530" font-size="18" font-weight="700" fill="#1F2937">De Morgan for sets: two descriptions, one region</text>
+
+  <text x="72" y="628" font-size="22" class="l06v-m" fill="#1F2937">(S ∪ T)<tspan font-size="15" dy="-10">c</tspan></text>
+  <g transform="translate(180,552) scale(0.8)">
+    <rect width="218" height="170" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <rect width="218" height="170" rx="14" fill="#4F46E5" fill-opacity="0.32" mask="url(#l06v-maskNone)"/>
+    <circle cx="80" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+    <circle cx="138" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+    <text x="26" y="40" font-size="19" class="l06v-m" fill="#1F2937">S</text>
+    <text x="184" y="38" font-size="19" class="l06v-m" fill="#1F2937">T</text>
+  </g>
+
+  <text x="392" y="636" font-size="40" font-weight="700" fill="#4F46E5" text-anchor="middle">=</text>
+
+  <text x="430" y="628" font-size="22" class="l06v-m" fill="#1F2937">S<tspan font-size="15" dy="-10">c</tspan><tspan dy="10" dx="6">∩ T</tspan><tspan font-size="15" dy="-10">c</tspan></text>
+  <g transform="translate(548,552) scale(0.8)">
+    <rect width="218" height="170" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <rect width="218" height="170" rx="14" fill="#4F46E5" fill-opacity="0.32" mask="url(#l06v-maskNone)"/>
+    <circle cx="80" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+    <circle cx="138" cy="85" r="58" fill="none" stroke="#1F2937" stroke-width="2.5"/>
+    <text x="26" y="40" font-size="19" class="l06v-m" fill="#1F2937">S</text>
+    <text x="184" y="38" font-size="19" class="l06v-m" fill="#1F2937">T</text>
+  </g>
+
+  <line x1="756" y1="556" x2="756" y2="688" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="780" y="578" font-size="18" class="l06v-m" fill="#1F2937">x ∉ S ∪ T</text>
+  <text x="780" y="608" font-size="18" class="l06v-m" fill="#1F2937">⇔ x ∉ S ∧ x ∉ T</text>
+  <text x="780" y="638" font-size="18" class="l06v-m" fill="#1F2937">⇔ x ∈ S<tspan font-size="13" dy="-8">c</tspan><tspan dy="8" dx="5">∩ T</tspan><tspan font-size="13" dy="-8">c</tspan></text>
+  <text x="780" y="670" font-size="14" fill="#6B7280">Same region. A proof still chases an arbitrary</text>
+  <text x="780" y="690" font-size="14" fill="#6B7280">element through <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan> in both directions.</text>
+
+  <text x="48" y="740" font-size="13" fill="#6B7280">CS 810-B · L06 Sets · Rosen §2.2</text>
+</svg>

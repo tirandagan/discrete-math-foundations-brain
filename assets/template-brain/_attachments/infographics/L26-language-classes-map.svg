@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l26c-title l26c-desc">
+  <title id="l26c-title">Map of language classes from Module 8</title>
+  <desc id="l26c-desc">Nested regions. Innermost: regular languages (accepted by a DFA), such as strings ending in 1 and binary multiples of 3. Next: decidable languages, adding 0^n 1^n, palindromes and 0^n with n prime. Next: recognizable languages, adding the universal language Lu and the halting problem Lh. Outside all of them, inside the set of all languages: the diagonal language Ld. Side panel: there are countably many Turing machines but uncountably many languages, so most languages are unrecognizable.</desc>
+  <defs>
+    <filter id="l26c-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="780" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Where every Module 8 language lives</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">Each ring is strictly bigger than the one inside it. The examples are the ones proved in L23 to L26.</text>
+
+  <rect x="48" y="118" width="712" height="590" rx="22" fill="#F3F4F6" stroke="#9CA3AF" stroke-width="2"/>
+  <text x="72" y="150" font-size="17" font-weight="700" fill="#1F2937">All languages over Σ: 𝒫(Σ*), uncountable</text>
+  <text x="560" y="150" font-size="15" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">d</tspan> = {⟨M⟩ | ⟨M⟩ <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', serif">∉</tspan> L(M)}</text>
+  <text x="560" y="172" font-size="13" fill="#6B7280">not even recognizable</text>
+
+  <rect x="80" y="190" width="648" height="490" rx="20" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+  <text x="104" y="222" font-size="17" font-weight="700" fill="#1F2937">Recognizable: L = L(M) for some TM M</text>
+  <text x="530" y="222" font-size="15" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">u</tspan>, L<tspan font-size="70%" baseline-shift="sub">h</tspan></text>
+  <text x="530" y="242" font-size="13" fill="#6B7280">recognizable, undecidable</text>
+
+  <rect x="112" y="262" width="584" height="390" rx="18" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+  <text x="136" y="294" font-size="17" font-weight="700" fill="#1F2937">Decidable: some TM always halts with the right answer</text>
+
+  <rect x="144" y="320" width="300" height="300" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+  <text x="166" y="352" font-size="17" font-weight="700" fill="#1F2937">Regular: some DFA accepts L</text>
+  <g font-size="15" fill="#1F2937">
+    <text x="166" y="392">• strings ending in 1</text>
+    <text x="166" y="420">• binary multiples of 3</text>
+    <text x="166" y="448">• any finite language</text>
+    <text x="166" y="476">• ∅, {ε}, Σ*</text>
+    <text x="166" y="504">• (01)*, 01*0</text>
+  </g>
+  <text x="166" y="590" font-size="13" fill="#6B7280">finite memory, one left-to-right pass</text>
+
+  <g font-size="15" fill="#1F2937">
+    <text x="464" y="380">• {0ⁿ1ⁿ | n ≥ 0}</text>
+    <text x="464" y="408">• palindromes</text>
+    <text x="464" y="436">• more 0s than 1s</text>
+    <text x="464" y="464">• {0ⁿ | n prime}</text>
+  </g>
+  <text x="464" y="500" font-size="13" fill="#6B7280">nonregular by the</text>
+  <text x="464" y="518" font-size="13" fill="#6B7280">pumping lemma, yet a TM</text>
+  <text x="464" y="536" font-size="13" fill="#6B7280">decides each one</text>
+
+  <!-- right panel -->
+  <rect x="784" y="118" width="368" height="590" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26c-shadow)"/>
+  <text x="808" y="152" font-size="17" font-weight="700" fill="#1F2937">Why most languages are</text>
+  <text x="808" y="174" font-size="17" font-weight="700" fill="#1F2937">unrecognizable</text>
+  <g font-size="15" fill="#1F2937">
+    <text x="808" y="212">1. Every TM has a binary code ⟨M⟩,</text>
+    <text x="826" y="234">so there are countably many TMs.</text>
+    <text x="808" y="268">2. Σ* is countable: ε, 0, 1, 00, 01, …</text>
+    <text x="808" y="302">3. A language is any subset of Σ*,</text>
+    <text x="826" y="324">and 𝒫(Σ*) is uncountable.</text>
+    <text x="808" y="358">4. Countably many machines cannot</text>
+    <text x="826" y="380">cover uncountably many languages.</text>
+  </g>
+  <line x1="808" y1="404" x2="1128" y2="404" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="808" y="436" font-size="17" font-weight="700" fill="#1F2937">Recognize vs. decide</text>
+  <g font-size="15" fill="#1F2937">
+    <text x="808" y="470">Recognizer: accepts every w in L;</text>
+    <text x="808" y="492">on w not in L it may reject or loop.</text>
+    <text x="808" y="526">Decider: halts on every input,</text>
+    <text x="808" y="548">accepting exactly the strings in L.</text>
+  </g>
+  <rect x="808" y="572" width="320" height="112" rx="14" fill="#F3F4F6"/>
+  <text x="824" y="602" font-size="14" font-weight="700" fill="#1F2937">Church-Turing thesis</text>
+  <text x="824" y="626" font-size="14" fill="#1F2937">Any computable function can be</text>
+  <text x="824" y="648" font-size="14" fill="#1F2937">computed by a Turing machine.</text>
+  <text x="824" y="670" font-size="13" fill="#6B7280">A thesis, not a theorem.</text>
+
+  <text x="48" y="744" font-size="13" fill="#6B7280">CS 810-B · L26 Computability and Reductions · Rosen §2.5, §13.4, §13.5</text>
+</svg>

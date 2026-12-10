@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" role="img" aria-labelledby="l06e-title l06e-desc" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">
+  <title id="l06e-title">Element chasing: proving T = V by two inclusions</title>
+  <desc id="l06e-desc">Animated proof of set equality. T is the multiples of 4; V is the set of numbers that are twice an even number. An element token x travels from T to V along the top arrow (x = 4k = 2(2k) with 2k even), then a token y travels from V back to T along the bottom arrow (y = 2k, k = 2j, so y = 4j). A badge then states T is a subset of V and V is a subset of T, so T = V. Four numbered step cards light up in turn: let x be arbitrary, unpack the definition, repack into the other set, conclude.</desc>
+  <defs>
+    <style>
+      .l06e-m { font-family: 'STIX Two Math', 'Cambria Math', Georgia, serif; font-style: italic; }
+    </style>
+    <filter id="l06e-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l06e-arrI" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="l06e-arrT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#0D9488"/>
+    </marker>
+  </defs>
+
+  <rect width="1200" height="700" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Element chasing: proving T = V</text>
+  <text x="48" y="92" font-size="17" fill="#6B7280">Pick an arbitrary element, unpack why it belongs, repack it into the other set. Then do it the other way.</text>
+
+  <!-- Set T -->
+  <rect x="48" y="124" width="290" height="330" rx="18" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l06e-shadow)"/>
+  <text x="72" y="178" font-size="40" class="l06e-m" fill="#4F46E5">T</text>
+  <text x="72" y="214" font-size="16" class="l06e-m" fill="#1F2937">{x ∈ ℤ | ∃k ∈ ℤ, x = 4k}</text>
+  <text x="72" y="240" font-size="14" fill="#6B7280">the multiples of 4</text>
+  <text x="72" y="434" font-size="16" class="l06e-m" fill="#4F46E5">… −8, −4, 0, 4, 8, 12 …</text>
+
+  <!-- Set V -->
+  <rect x="862" y="124" width="290" height="330" rx="18" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l06e-shadow)"/>
+  <text x="886" y="178" font-size="40" class="l06e-m" fill="#0D9488">V</text>
+  <text x="886" y="214" font-size="16" class="l06e-m" fill="#1F2937">{x ∈ S | ∃k ∈ S, x = 2k}</text>
+  <text x="886" y="240" font-size="14" fill="#6B7280">where S = the even integers:</text>
+  <text x="886" y="260" font-size="14" fill="#6B7280">twice an even number</text>
+  <text x="886" y="434" font-size="16" class="l06e-m" fill="#0D9488">… −8, −4, 0, 4, 8, 12 …</text>
+
+  <!-- Top arrow: T subset V -->
+  <text x="600" y="272" font-size="16" text-anchor="middle" fill="#1F2937"><tspan font-weight="700" fill="#4F46E5"><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">⊆</tspan></tspan><tspan class="l06e-m" dx="7">x = 4k = 2(2k), and 2k ∈ S, so x ∈ V</tspan></text>
+  <line x1="350" y1="290" x2="848" y2="290" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#l06e-arrI)"/>
+
+  <!-- Bottom arrow: V subset T -->
+  <line x1="850" y1="390" x2="352" y2="390" stroke="#0D9488" stroke-width="2.5" marker-end="url(#l06e-arrT)"/>
+  <text x="600" y="422" font-size="16" text-anchor="middle" fill="#1F2937"><tspan font-weight="700" fill="#0D9488">⊇</tspan><tspan class="l06e-m" dx="7">y = 2k with k ∈ S; k = 2j, so y = 4j ∈ T</tspan></text>
+
+  <!-- Conclusion badge -->
+  <g>
+    <rect x="430" y="316" width="340" height="48" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="600" y="347" font-size="20" text-anchor="middle" class="l06e-m" fill="#1F2937">T ⊆ V and V ⊆ T  ⇒  T = V</text>
+    <animate attributeName="opacity" values="1;0;0;1;1" keyTimes="0;0.05;0.78;0.84;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Token x (forward) -->
+  <g>
+    <circle cx="300" cy="290" r="18" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+    <text x="300" y="297" font-size="20" text-anchor="middle" class="l06e-m" fill="#4F46E5">x</text>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;600 0;600 0;0 0;0 0" keyTimes="0;0.08;0.38;0.9;0.91;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;0.4;0.44;0.95;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Token y (backward) -->
+  <g opacity="0">
+    <circle cx="900" cy="390" r="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2.5"/>
+    <text x="900" y="396" font-size="20" text-anchor="middle" class="l06e-m" fill="#0D9488">y</text>
+    <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-600 0;-600 0;0 0;0 0" keyTimes="0;0.45;0.75;0.85;0.86;1" dur="10s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.45;0.78;0.82;1" dur="10s" repeatCount="indefinite"/>
+  </g>
+
+  <!-- Step cards -->
+  <g>
+    <rect x="48" y="480" width="258" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06e-shadow)"/>
+    <rect x="48" y="480" width="258" height="150" rx="16" fill="none" stroke="#D97706" stroke-width="3">
+      <animate attributeName="opacity" values="1;0;1;0" keyTimes="0;0.12;0.42;0.5" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="78" cy="516" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="78" y="522" font-size="16" font-weight="700" text-anchor="middle" fill="#D97706">1</text>
+    <text x="104" y="522" font-size="16" font-weight="700" fill="#1F2937">Let x be arbitrary</text>
+    <text x="72" y="560" font-size="16" class="l06e-m" fill="#1F2937">Let x ∈ T.</text>
+    <text x="72" y="604" font-size="13" fill="#6B7280">no special choice of x</text>
+  </g>
+  <g>
+    <rect x="330" y="480" width="258" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06e-shadow)"/>
+    <rect x="330" y="480" width="258" height="150" rx="16" fill="none" stroke="#D97706" stroke-width="3" opacity="0">
+      <animate attributeName="opacity" values="0;1;0;1;0" keyTimes="0;0.12;0.25;0.5;0.6" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="360" cy="516" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="360" y="522" font-size="16" font-weight="700" text-anchor="middle" fill="#D97706">2</text>
+    <text x="386" y="522" font-size="16" font-weight="700" fill="#1F2937">Unpack definition</text>
+    <text x="354" y="560" font-size="16" class="l06e-m" fill="#1F2937">∃k ∈ ℤ, x = 4k</text>
+    <text x="354" y="604" font-size="13" fill="#6B7280">membership gives a witness k</text>
+  </g>
+  <g>
+    <rect x="612" y="480" width="258" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06e-shadow)"/>
+    <rect x="612" y="480" width="258" height="150" rx="16" fill="none" stroke="#D97706" stroke-width="3" opacity="0">
+      <animate attributeName="opacity" values="0;1;0;1;0" keyTimes="0;0.25;0.4;0.6;0.75" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="642" cy="516" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="642" y="522" font-size="16" font-weight="700" text-anchor="middle" fill="#D97706">3</text>
+    <text x="668" y="522" font-size="16" font-weight="700" fill="#1F2937">Repack in other set</text>
+    <text x="636" y="560" font-size="16" class="l06e-m" fill="#1F2937">x = 2(2k), 2k ∈ S</text>
+    <text x="636" y="584" font-size="16" class="l06e-m" fill="#1F2937">so x ∈ V</text>
+    <text x="636" y="610" font-size="13" fill="#6B7280">same moves for y, reversed</text>
+  </g>
+  <g>
+    <rect x="894" y="480" width="258" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l06e-shadow)"/>
+    <rect x="894" y="480" width="258" height="150" rx="16" fill="none" stroke="#D97706" stroke-width="3" opacity="0">
+      <animate attributeName="opacity" values="0;1" keyTimes="0;0.75" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="924" cy="516" r="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+    <text x="924" y="522" font-size="16" font-weight="700" text-anchor="middle" fill="#D97706">4</text>
+    <text x="950" y="522" font-size="16" font-weight="700" fill="#1F2937">Conclude</text>
+    <text x="918" y="560" font-size="16" class="l06e-m" fill="#1F2937">T ⊆ V and V ⊆ T</text>
+    <text x="918" y="584" font-size="16" class="l06e-m" fill="#1F2937">⇒ T = V</text>
+    <text x="918" y="610" font-size="13" fill="#6B7280">name both inclusions</text>
+  </g>
+
+  <text x="48" y="676" font-size="13" fill="#6B7280">CS 810-B · L06 Sets · Rosen §2.1</text>
+</svg>

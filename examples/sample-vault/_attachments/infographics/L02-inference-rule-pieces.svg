@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="100%" role="img" aria-labelledby="l02p-title l02p-desc">
+<title id="l02p-title">Rules of inference as puzzle pieces</title>
+<desc id="l02p-desc">Each valid rule of inference drawn as premise pieces that lock into a conclusion piece: eight propositional rules, four quantifier rules with their side conditions, and four common fallacies whose pieces do not fit.</desc>
+<defs>
+<filter id="l02p-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l02p-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l02p-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l02p-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l02p-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l02p-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l02p-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l02p-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l02p-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l02p-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="1000" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l02p-t" font-size="30" fill="#1F2937" font-weight="700" >Rules of inference as puzzle pieces</text>
+<text x="48" y="94" class="l02p-t" font-size="17" fill="#6B7280" >Premise pieces (indigo) lock into a conclusion (teal) only when the rule is valid.</text>
+<text x="48" y="132" class="l02p-t" font-size="13" fill="#6B7280" font-weight="700" letter-spacing="1.5">PROPOSITIONAL RULES</text>
+<rect x="48" y="144" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="68" y="174" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Modus ponens</text>
+<path d="M74,192 H186 Q192,192 192,198 V202.0 A7,7 0 0 1 192,216.0 V220 Q192,226 186,226 H74 Q68,226 68,220 V198 Q68,192 74,192 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="215" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P</text>
+<path d="M74,234 H186 Q192,234 192,240 V244.0 A7,7 0 0 1 192,258.0 V262 Q192,268 186,268 H74 Q68,268 68,262 V240 Q68,234 74,234 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="257" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<path d="M198,192 H286 Q292,192 292,198 V262 Q292,268 286,268 H198 Q192,268 192,262 V258 A7,7 0 0 0 192,244 V216 A7,7 0 0 0 192,202 V198 Q192,192 198,192 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="245.0" y="236.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >Q</text>
+<rect x="328" y="144" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="348" y="174" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Modus tollens</text>
+<path d="M354,192 H466 Q472,192 472,198 V202.0 A7,7 0 0 1 472,216.0 V220 Q472,226 466,226 H354 Q348,226 348,220 V198 Q348,192 354,192 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="410.0" y="215" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >¬Q</text>
+<path d="M354,234 H466 Q472,234 472,240 V244.0 A7,7 0 0 1 472,258.0 V262 Q472,268 466,268 H354 Q348,268 348,262 V240 Q348,234 354,234 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="410.0" y="257" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<path d="M478,192 H566 Q572,192 572,198 V262 Q572,268 566,268 H478 Q472,268 472,262 V258 A7,7 0 0 0 472,244 V216 A7,7 0 0 0 472,202 V198 Q472,192 478,192 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="525.0" y="236.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >¬P</text>
+<rect x="608" y="144" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="628" y="174" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Disjunctive syllogism</text>
+<path d="M634,192 H746 Q752,192 752,198 V202.0 A7,7 0 0 1 752,216.0 V220 Q752,226 746,226 H634 Q628,226 628,220 V198 Q628,192 634,192 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="690.0" y="215" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P ∨ Q</text>
+<path d="M634,234 H746 Q752,234 752,240 V244.0 A7,7 0 0 1 752,258.0 V262 Q752,268 746,268 H634 Q628,268 628,262 V240 Q628,234 634,234 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="690.0" y="257" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >¬P</text>
+<path d="M758,192 H846 Q852,192 852,198 V262 Q852,268 846,268 H758 Q752,268 752,262 V258 A7,7 0 0 0 752,244 V216 A7,7 0 0 0 752,202 V198 Q752,192 758,192 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="805.0" y="236.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >Q</text>
+<rect x="888" y="144" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="908" y="174" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Hypothetical syllogism</text>
+<path d="M914,192 H1026 Q1032,192 1032,198 V202.0 A7,7 0 0 1 1032,216.0 V220 Q1032,226 1026,226 H914 Q908,226 908,220 V198 Q908,192 914,192 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="970.0" y="215" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<path d="M914,234 H1026 Q1032,234 1032,240 V244.0 A7,7 0 0 1 1032,258.0 V262 Q1032,268 1026,268 H914 Q908,268 908,262 V240 Q908,234 914,234 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="970.0" y="257" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >Q → R</text>
+<path d="M1038,192 H1126 Q1132,192 1132,198 V262 Q1132,268 1126,268 H1038 Q1032,268 1032,262 V258 A7,7 0 0 0 1032,244 V216 A7,7 0 0 0 1032,202 V198 Q1032,192 1038,192 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1085.0" y="236.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → R</text>
+<rect x="48" y="310" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="68" y="340" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Resolution (course form)</text>
+<path d="M74,358 H186 Q192,358 192,364 V368.0 A7,7 0 0 1 192,382.0 V386 Q192,392 186,392 H74 Q68,392 68,386 V364 Q68,358 74,358 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="381" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P ∨ Q</text>
+<path d="M74,400 H186 Q192,400 192,406 V410.0 A7,7 0 0 1 192,424.0 V428 Q192,434 186,434 H74 Q68,434 68,428 V406 Q68,400 74,400 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="423" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >Q → R</text>
+<path d="M198,358 H286 Q292,358 292,364 V428 Q292,434 286,434 H198 Q192,434 192,428 V424 A7,7 0 0 0 192,410 V382 A7,7 0 0 0 192,368 V364 Q192,358 198,358 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="245.0" y="402.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P ∨ R</text>
+<rect x="328" y="310" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="348" y="340" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Simplification</text>
+<path d="M354,379 H466 Q472,379 472,385 V389.0 A7,7 0 0 1 472,403.0 V407 Q472,413 466,413 H354 Q348,413 348,407 V385 Q348,379 354,379 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="410.0" y="402" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P ∧ Q</text>
+<path d="M478,379 H566 Q572,379 572,385 V407 Q572,413 566,413 H478 Q472,413 472,407 V403 A7,7 0 0 0 472,389 V385 Q472,379 478,379 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="525.0" y="402.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P</text>
+<rect x="608" y="310" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="628" y="340" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Conjunction</text>
+<path d="M634,358 H746 Q752,358 752,364 V368.0 A7,7 0 0 1 752,382.0 V386 Q752,392 746,392 H634 Q628,392 628,386 V364 Q628,358 634,358 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="690.0" y="381" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P</text>
+<path d="M634,400 H746 Q752,400 752,406 V410.0 A7,7 0 0 1 752,424.0 V428 Q752,434 746,434 H634 Q628,434 628,428 V406 Q628,400 634,400 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="690.0" y="423" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >Q</text>
+<path d="M758,358 H846 Q852,358 852,364 V428 Q852,434 846,434 H758 Q752,434 752,428 V424 A7,7 0 0 0 752,410 V382 A7,7 0 0 0 752,368 V364 Q752,358 758,358 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="805.0" y="402.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P ∧ Q</text>
+<rect x="888" y="310" width="264" height="150" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="908" y="340" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Transposition</text>
+<path d="M914,379 H1026 Q1032,379 1032,385 V389.0 A7,7 0 0 1 1032,403.0 V407 Q1032,413 1026,413 H914 Q908,413 908,407 V385 Q908,379 914,379 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="970.0" y="402" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<path d="M1038,379 H1126 Q1132,379 1132,385 V407 Q1132,413 1126,413 H1038 Q1032,413 1032,407 V403 A7,7 0 0 0 1032,389 V385 Q1032,379 1038,379 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1085.0" y="402.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >¬Q → ¬P</text>
+<text x="48" y="500" class="l02p-t" font-size="13" fill="#6B7280" font-weight="700" letter-spacing="1.5">QUANTIFIER RULES · WATCH THE SIDE CONDITIONS</text>
+<rect x="48" y="514" width="264" height="160" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="68" y="544" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Universal instantiation</text>
+<path d="M74,565 H186 Q192,565 192,571 V575.0 A7,7 0 0 1 192,589.0 V593 Q192,599 186,599 H74 Q68,599 68,593 V571 Q68,565 74,565 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="588" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >∀x P(x)</text>
+<path d="M198,565 H286 Q292,565 292,571 V593 Q292,599 286,599 H198 Q192,599 192,593 V589 A7,7 0 0 0 192,575 V571 Q192,565 198,565 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="245.0" y="588.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P(c)</text>
+<text x="68" y="634" class="l02p-t" font-size="13" fill="#6B7280" >c: any element of the domain</text>
+<text x="68" y="656" class="l02p-t" font-size="13" fill="#6B7280" >e.g. from ∀n get O(1) → ¬E(1)</text>
+<rect x="328" y="514" width="264" height="160" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="348" y="544" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Universal generalization</text>
+<path d="M354,565 H466 Q472,565 472,571 V575.0 A7,7 0 0 1 472,589.0 V593 Q472,599 466,599 H354 Q348,599 348,593 V571 Q348,565 354,565 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="410.0" y="588" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P(c)</text>
+<path d="M478,565 H566 Q572,565 572,571 V593 Q572,599 566,599 H478 Q472,599 472,593 V589 A7,7 0 0 0 472,575 V571 Q472,565 478,565 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="525.0" y="588.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >∀x P(x)</text>
+<text x="348" y="634" class="l02p-t" font-size="13" fill="#1F2937" font-weight="700" >allowed only if c was arbitrary</text>
+<text x="348" y="656" class="l02p-t" font-size="13" fill="#1F2937" font-weight="600" >(no special facts about c)</text>
+<rect x="608" y="514" width="264" height="160" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="628" y="544" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Existential instantiation</text>
+<path d="M634,565 H746 Q752,565 752,571 V575.0 A7,7 0 0 1 752,589.0 V593 Q752,599 746,599 H634 Q628,599 628,593 V571 Q628,565 634,565 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="690.0" y="588" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >∃x P(x)</text>
+<path d="M758,565 H846 Q852,565 852,571 V593 Q852,599 846,599 H758 Q752,599 752,593 V589 A7,7 0 0 0 752,575 V571 Q752,565 758,565 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="805.0" y="588.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P(c)</text>
+<text x="628" y="634" class="l02p-t" font-size="13" fill="#1F2937" font-weight="700" >c must be a fresh name,</text>
+<text x="628" y="656" class="l02p-t" font-size="13" fill="#1F2937" font-weight="600" >never one already in use</text>
+<rect x="888" y="514" width="264" height="160" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02p-shadow)" />
+<text x="908" y="544" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Existential generalization</text>
+<path d="M914,565 H1026 Q1032,565 1032,571 V575.0 A7,7 0 0 1 1032,589.0 V593 Q1032,599 1026,599 H914 Q908,599 908,593 V571 Q908,565 914,565 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="970.0" y="588" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P(c)</text>
+<path d="M1038,565 H1126 Q1132,565 1132,571 V593 Q1132,599 1126,599 H1038 Q1032,599 1032,593 V589 A7,7 0 0 0 1032,575 V571 Q1032,565 1038,565 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1085.0" y="588.0" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >∃x P(x)</text>
+<text x="908" y="634" class="l02p-t" font-size="13" fill="#6B7280" >c: any specific witness</text>
+<text x="908" y="656" class="l02p-t" font-size="13" fill="#6B7280" >e.g. E(2) <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-weight="400">∧</tspan> P(2) gives ∃x</text>
+<text x="48" y="714" class="l02p-t" font-size="13" fill="#E11D48" font-weight="700" letter-spacing="1.5">PIECES THAT DO NOT FIT · FALLACIES</text>
+<rect x="48" y="728" width="264" height="140" rx="16" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+<text x="68" y="756" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Affirming the consequent</text>
+<path d="M74,772 H186 Q192,772 192,778 V782.0 A7,7 0 0 1 192,796.0 V800 Q192,806 186,806 H74 Q68,806 68,800 V778 Q68,772 74,772 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="795" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<path d="M74,814 H186 Q192,814 192,820 V824.0 A7,7 0 0 1 192,838.0 V842 Q192,848 186,848 H74 Q68,848 68,842 V820 Q68,814 74,814 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="130.0" y="837" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >Q</text>
+<g transform="rotate(12 260.0 810.0) translate(18 0)">
+<path d="M198,772 H286 Q292,772 292,778 V842 Q292,848 286,848 H198 Q192,848 192,842 V838 A7,7 0 0 0 192,824 V796 A7,7 0 0 0 192,782 V778 Q192,772 198,772 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="245.0" y="816.0" class="l02p-m" font-size="16" fill="#E11D48" text-anchor="middle" >P</text>
+</g>
+<rect x="328" y="728" width="264" height="140" rx="16" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+<text x="348" y="756" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Denying the antecedent</text>
+<path d="M354,772 H466 Q472,772 472,778 V782.0 A7,7 0 0 1 472,796.0 V800 Q472,806 466,806 H354 Q348,806 348,800 V778 Q348,772 354,772 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="410.0" y="795" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<path d="M354,814 H466 Q472,814 472,820 V824.0 A7,7 0 0 1 472,838.0 V842 Q472,848 466,848 H354 Q348,848 348,842 V820 Q348,814 354,814 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="410.0" y="837" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >¬P</text>
+<g transform="rotate(12 540.0 810.0) translate(18 0)">
+<path d="M478,772 H566 Q572,772 572,778 V842 Q572,848 566,848 H478 Q472,848 472,842 V838 A7,7 0 0 0 472,824 V796 A7,7 0 0 0 472,782 V778 Q472,772 478,772 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="525.0" y="816.0" class="l02p-m" font-size="16" fill="#E11D48" text-anchor="middle" >¬Q</text>
+</g>
+<rect x="608" y="728" width="264" height="140" rx="16" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+<text x="628" y="756" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Converse error</text>
+<path d="M634,793 H746 Q752,793 752,799 V803.0 A7,7 0 0 1 752,817.0 V821 Q752,827 746,827 H634 Q628,827 628,821 V799 Q628,793 634,793 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="690.0" y="816" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<g transform="rotate(12 820.0 810.0) translate(18 0)">
+<path d="M758,793 H846 Q852,793 852,799 V821 Q852,827 846,827 H758 Q752,827 752,821 V817 A7,7 0 0 0 752,803 V799 Q752,793 758,793 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="805.0" y="816.0" class="l02p-m" font-size="16" fill="#E11D48" text-anchor="middle" >Q → P</text>
+</g>
+<rect x="888" y="728" width="264" height="140" rx="16" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" />
+<text x="908" y="756" class="l02p-t" font-size="15" fill="#1F2937" font-weight="700" >Reading “or” as exclusive</text>
+<path d="M914,772 H1026 Q1032,772 1032,778 V782.0 A7,7 0 0 1 1032,796.0 V800 Q1032,806 1026,806 H914 Q908,806 908,800 V778 Q908,772 914,772 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="970.0" y="795" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P ∨ Q</text>
+<path d="M914,814 H1026 Q1032,814 1032,820 V824.0 A7,7 0 0 1 1032,838.0 V842 Q1032,848 1026,848 H914 Q908,848 908,842 V820 Q908,814 914,814 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="970.0" y="837" class="l02p-m" font-size="16" fill="#1F2937" text-anchor="middle" >P</text>
+<g transform="rotate(12 1100.0 810.0) translate(18 0)">
+<path d="M1038,772 H1126 Q1132,772 1132,778 V842 Q1132,848 1126,848 H1038 Q1032,848 1032,842 V838 A7,7 0 0 0 1032,824 V796 A7,7 0 0 0 1032,782 V778 Q1032,772 1038,772 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="1085.0" y="816.0" class="l02p-m" font-size="16" fill="#E11D48" text-anchor="middle" >¬Q</text>
+</g>
+<path d="M66,900 H98 Q104,900 104,906 V907.0 A5,5 0 0 1 104,917.0 V918 Q104,924 98,924 H66 Q60,924 60,918 V906 Q60,900 66,900 Z" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="124" y="918" class="l02p-t" font-size="14" fill="#1F2937" >premise</text>
+<path d="M226,900 H258 Q264,900 264,906 V918 Q264,924 258,924 H226 Q220,924 220,918 V917 A5,5 0 0 0 220,907 V906 Q220,900 226,900 Z" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="280" y="918" class="l02p-t" font-size="14" fill="#1F2937" >valid conclusion</text>
+<path d="M436,900 H468 Q474,900 474,906 V918 Q474,924 468,924 H436 Q430,924 430,918 V917 A5,5 0 0 0 430,907 V906 Q430,900 436,900 Z" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="490" y="918" class="l02p-t" font-size="14" fill="#1F2937" >does not follow</text>
+<text x="1152" y="918" class="l02p-t" font-size="14" fill="#6B7280" text-anchor="end" >Valid rules are tautologies: (premises) → conclusion is always true.</text>
+<text x="48" y="972" class="l02p-t" font-size="13" fill="#6B7280" >CS 810-B · L02 Predicate Logic and Inference · Rosen §1.6</text>
+</svg>

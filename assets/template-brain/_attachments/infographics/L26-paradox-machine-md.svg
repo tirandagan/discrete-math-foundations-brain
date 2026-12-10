@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l26a-title l26a-desc">
+  <title id="l26a-title">The contrary machine Md built from a supposed decider for Lu</title>
+  <desc id="l26a-desc">Machine Md takes the code of a machine M, forms the pair (M, code of M), runs a supposed decider Mu for the universal language on it, and outputs the opposite answer. Then Md accepts the code of M exactly when M does not accept its own code, so Md would decide the diagonal language Ld, which no machine can even recognize. Feeding Md its own code shows the same contradiction directly.</desc>
+  <defs>
+    <filter id="l26a-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l26a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="780" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">The contrary machine: why no decider for Lᵤ exists</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">Assume a decider Mᵤ for Lᵤ = {⟨M, w⟩ | w <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">∈</tspan> L(M)}. Wrap it in a machine that always answers the opposite.</text>
+
+  <rect x="48" y="120" width="652" height="580" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26a-shadow)"/>
+
+  <!-- input pill -->
+  <rect x="274" y="140" width="200" height="44" rx="22" fill="#F3F4F6" stroke="#1F2937" stroke-width="2"/>
+  <text x="374" y="168" font-size="17" font-weight="700" text-anchor="middle" fill="#1F2937">input ⟨M⟩</text>
+  <line x1="374" y1="184" x2="374" y2="226" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l26a-arrow)"/>
+
+  <!-- Md outer box -->
+  <rect x="84" y="210" width="580" height="420" rx="22" fill="none" stroke="#4F46E5" stroke-width="3"/>
+  <rect x="100" y="198" width="76" height="28" rx="10" fill="#4F46E5"/>
+  <text x="138" y="218" font-size="17" font-weight="700" text-anchor="middle" fill="#FFFFFF">M<tspan font-size="70%" baseline-shift="sub">d</tspan></text>
+
+  <rect x="214" y="232" width="320" height="56" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="374" y="266" font-size="17" text-anchor="middle" fill="#1F2937">build the pair ⟨M, ⟨M⟩⟩</text>
+  <line x1="374" y1="288" x2="374" y2="326" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l26a-arrow)"/>
+
+  <rect x="164" y="330" width="420" height="86" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <text x="374" y="364" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">Mᵤ (assumed to exist)</text>
+  <text x="374" y="392" font-size="15" text-anchor="middle" fill="#1F2937">always halts: does M accept its own code?</text>
+
+  <line x1="290" y1="416" x2="226" y2="470" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l26a-arrow)"/>
+  <line x1="458" y1="416" x2="522" y2="470" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l26a-arrow)"/>
+  <rect x="130" y="474" width="170" height="44" rx="12" fill="#F3F4F6"/>
+  <text x="215" y="502" font-size="16" text-anchor="middle" fill="#1F2937">Mᵤ accepts</text>
+  <rect x="448" y="474" width="170" height="44" rx="12" fill="#F3F4F6"/>
+  <text x="533" y="502" font-size="16" text-anchor="middle" fill="#1F2937">Mᵤ rejects</text>
+
+  <!-- crossing flip arrows -->
+  <path d="M215,518 C215,560 533,540 533,576" fill="none" stroke="#E11D48" stroke-width="2.5" marker-end="url(#l26a-arrow)"/>
+  <path d="M533,518 C533,560 215,540 215,576" fill="none" stroke="#0D9488" stroke-width="2.5" marker-end="url(#l26a-arrow)"/>
+  <text x="374" y="536" font-size="14" font-weight="700" text-anchor="middle" fill="#6B7280">flip</text>
+  <rect x="130" y="580" width="170" height="40" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="215" y="606" font-size="16" font-weight="700" text-anchor="middle" fill="#0D9488">M<tspan font-size="70%" baseline-shift="sub">d</tspan> ACCEPTS</text>
+  <rect x="448" y="580" width="170" height="40" rx="12" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="533" y="606" font-size="16" font-weight="700" text-anchor="middle" fill="#E11D48">M<tspan font-size="70%" baseline-shift="sub">d</tspan> REJECTS</text>
+
+  <text x="72" y="664" font-size="15" fill="#1F2937">Net effect: M<tspan font-size="70%" baseline-shift="sub">d</tspan> accepts ⟨M⟩ exactly when ⟨M⟩ is not in L(M).</text>
+  <text x="72" y="686" font-size="14" fill="#6B7280">Dashed amber = the hypothetical piece the proof will refute.</text>
+
+  <!-- right column -->
+  <rect x="724" y="120" width="428" height="276" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26a-shadow)"/>
+  <text x="748" y="154" font-size="17" font-weight="700" fill="#1F2937">Route 1 (lecture): M<tspan font-size="70%" baseline-shift="sub">d</tspan> decides L<tspan font-size="70%" baseline-shift="sub">d</tspan></text>
+  <text x="748" y="186" font-size="15" fill="#1F2937">L<tspan font-size="70%" baseline-shift="sub">d</tspan> = {⟨M⟩ | ⟨M⟩ <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">∉</tspan> L(M)}, the diagonal language.</text>
+  <text x="748" y="212" font-size="15" fill="#1F2937">By the net effect, L(M<tspan font-size="70%" baseline-shift="sub">d</tspan>) = L<tspan font-size="70%" baseline-shift="sub">d</tspan>, and M<tspan font-size="70%" baseline-shift="sub">d</tspan> always</text>
+  <text x="748" y="236" font-size="15" fill="#1F2937">halts because Mᵤ does.</text>
+  <text x="748" y="268" font-size="15" fill="#1F2937">But the diagonal argument shows no TM even</text>
+  <text x="748" y="292" font-size="15" fill="#1F2937">recognizes L<tspan font-size="70%" baseline-shift="sub">d</tspan>.</text>
+  <rect x="748" y="312" width="380" height="60" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="938" y="348" font-size="16" font-weight="700" text-anchor="middle" fill="#E11D48">Contradiction: Mᵤ cannot exist</text>
+
+  <rect x="724" y="420" width="428" height="280" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l26a-shadow)"/>
+  <text x="748" y="454" font-size="17" font-weight="700" fill="#1F2937">Route 2: feed M<tspan font-size="70%" baseline-shift="sub">d</tspan> its own code</text>
+  <g font-size="15" fill="#1F2937">
+    <text x="748" y="490">M<tspan font-size="70%" baseline-shift="sub">d</tspan> accepts ⟨M<tspan font-size="70%" baseline-shift="sub">d</tspan>⟩</text>
+    <text x="748" y="520"><tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">⇔</tspan> Mᵤ rejects ⟨M<tspan font-size="70%" baseline-shift="sub">d</tspan>, ⟨M<tspan font-size="70%" baseline-shift="sub">d</tspan>⟩⟩</text>
+    <text x="748" y="550"><tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">⇔</tspan> ⟨M<tspan font-size="70%" baseline-shift="sub">d</tspan>⟩ <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">∉</tspan> L(M<tspan font-size="70%" baseline-shift="sub">d</tspan>)</text>
+    <text x="748" y="580"><tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">⇔</tspan> M<tspan font-size="70%" baseline-shift="sub">d</tspan> does not accept ⟨M<tspan font-size="70%" baseline-shift="sub">d</tspan>⟩</text>
+  </g>
+  <rect x="748" y="606" width="380" height="70" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="938" y="636" font-size="16" font-weight="700" text-anchor="middle" fill="#E11D48">A statement equivalent to its own</text>
+  <text x="938" y="660" font-size="16" font-weight="700" text-anchor="middle" fill="#E11D48">negation: impossible</text>
+
+  <text x="48" y="744" font-size="13" fill="#6B7280">CS 810-B · L26 Computability and Reductions · Rosen §13.5</text>
+</svg>

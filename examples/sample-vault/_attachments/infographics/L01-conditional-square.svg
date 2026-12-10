@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" role="img" aria-labelledby="l01c-title l01c-desc">
+<title id="l01c-title">The conditional and its three relatives</title>
+<desc id="l01c-desc">Square of the conditional P implies Q, its converse, inverse and contrapositive, with truth rows; diagonal partners are equivalent, side neighbors are not; side panel on negating a conditional and an everyday example.</desc>
+<defs>
+<filter id="l01c-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l01c-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l01c-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l01c-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l01c-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l01c-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l01c-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l01c-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l01c-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l01c-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l01c-t" font-size="30" fill="#1F2937" font-weight="700" >The conditional and its three relatives</text>
+<text x="48" y="94" class="l01c-t" font-size="17" fill="#6B7280" >Diagonal partners always agree; side neighbors can disagree. Truth rows run (P, Q) = TT, TF, FT, FF.</text>
+<line x1="360" y1="230" x2="530" y2="230" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" />
+<text x="445" y="218" class="l01c-t" font-size="13" fill="#E11D48" font-weight="600" text-anchor="middle" >swap: not ≡</text>
+<line x1="360" y1="620" x2="530" y2="620" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" />
+<text x="445" y="608" class="l01c-t" font-size="13" fill="#E11D48" font-weight="600" text-anchor="middle" >swap: not ≡</text>
+<line x1="210" y1="310" x2="210" y2="540" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" />
+<text x="224" y="420" class="l01c-t" font-size="13" fill="#E11D48" font-weight="600" >negate both:</text>
+<text x="224" y="440" class="l01c-t" font-size="13" fill="#E11D48" font-weight="600" >not ≡</text>
+<line x1="680" y1="310" x2="680" y2="540" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" />
+<text x="694" y="420" class="l01c-t" font-size="13" fill="#E11D48" font-weight="600" >negate both:</text>
+<text x="694" y="440" class="l01c-t" font-size="13" fill="#E11D48" font-weight="600" >not ≡</text>
+<line x1="360" y1="310" x2="530" y2="540" stroke="#0D9488" stroke-width="4" stroke-linecap="round" />
+<line x1="530" y1="310" x2="360" y2="540" stroke="#0D9488" stroke-width="4" stroke-linecap="round" />
+<circle cx="445" cy="425" r="26" fill="#0D9488" />
+<text x="445" y="435" class="l01c-t" font-size="28" fill="#FFFFFF" font-weight="700" text-anchor="middle" >≡</text>
+<rect x="60" y="150" width="300" height="160" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l01c-shadow)" />
+<text x="84" y="184" class="l01c-t" font-size="13" fill="#6B7280" font-weight="700" letter-spacing="1.5">CONDITIONAL</text>
+<text x="84" y="228" class="l01c-m" font-size="30" fill="#1F2937" >P → Q</text>
+<text x="110" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TT</text>
+<rect x="84" y="260" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="110" y="281" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="172" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TF</text>
+<rect x="146" y="260" width="52" height="30" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="172" y="281" class="l01c-t" font-size="15" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="234" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FT</text>
+<rect x="208" y="260" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="234" y="281" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="296" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FF</text>
+<rect x="270" y="260" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="296" y="281" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="530" y="150" width="300" height="160" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l01c-shadow)" />
+<text x="554" y="184" class="l01c-t" font-size="13" fill="#6B7280" font-weight="700" letter-spacing="1.5">CONVERSE</text>
+<text x="554" y="228" class="l01c-m" font-size="30" fill="#1F2937" >Q → P</text>
+<text x="580" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TT</text>
+<rect x="554" y="260" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="580" y="281" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="642" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TF</text>
+<rect x="616" y="260" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="642" y="281" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="704" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FT</text>
+<rect x="678" y="260" width="52" height="30" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="704" y="281" class="l01c-t" font-size="15" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="766" y="252" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FF</text>
+<rect x="740" y="260" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="766" y="281" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="60" y="540" width="300" height="160" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l01c-shadow)" />
+<text x="84" y="574" class="l01c-t" font-size="13" fill="#6B7280" font-weight="700" letter-spacing="1.5">INVERSE</text>
+<text x="84" y="618" class="l01c-m" font-size="30" fill="#1F2937" >¬P → ¬Q</text>
+<text x="110" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TT</text>
+<rect x="84" y="650" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="110" y="671" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="172" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TF</text>
+<rect x="146" y="650" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="172" y="671" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="234" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FT</text>
+<rect x="208" y="650" width="52" height="30" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="234" y="671" class="l01c-t" font-size="15" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="296" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FF</text>
+<rect x="270" y="650" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="296" y="671" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="530" y="540" width="300" height="160" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l01c-shadow)" />
+<text x="554" y="574" class="l01c-t" font-size="13" fill="#6B7280" font-weight="700" letter-spacing="1.5">CONTRAPOSITIVE</text>
+<text x="554" y="618" class="l01c-m" font-size="30" fill="#1F2937" >¬Q → ¬P</text>
+<text x="580" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TT</text>
+<rect x="554" y="650" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="580" y="671" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="642" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >TF</text>
+<rect x="616" y="650" width="52" height="30" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="642" y="671" class="l01c-t" font-size="15" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="704" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FT</text>
+<rect x="678" y="650" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="704" y="671" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="766" y="642" class="l01c-t" font-size="11" fill="#6B7280" font-weight="600" text-anchor="middle" >FF</text>
+<rect x="740" y="650" width="52" height="30" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="766" y="671" class="l01c-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<line x1="60" y1="737" x2="100" y2="737" stroke="#0D9488" stroke-width="4" stroke-linecap="round" />
+<text x="112" y="742" class="l01c-t" font-size="14" fill="#1F2937" >diagonal partners are logically equivalent</text>
+<line x1="470" y1="737" x2="510" y2="737" stroke="#E11D48" stroke-width="3" stroke-linecap="round" stroke-dasharray="8 7" />
+<text x="522" y="742" class="l01c-t" font-size="14" fill="#1F2937" >side neighbors can disagree: compare their truth rows</text>
+<rect x="870" y="150" width="282" height="250" rx="18" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="894" y="184" class="l01c-t" font-size="17" fill="#4F46E5" font-weight="700" >Negating P → Q</text>
+<text x="894" y="228" class="l01c-m" font-size="22" fill="#1F2937" >¬(P → Q) ≡ P ∧ ¬Q</text>
+<text x="894" y="256" class="l01c-t" font-size="14" fill="#6B7280" >it fails only on row TF:</text>
+<text x="894" y="276" class="l01c-t" font-size="14" fill="#6B7280" >P true and Q false</text>
+<text x="894" y="322" class="l01c-m" font-size="22" fill="#1F2937" >P → Q ≡ ¬P ∨ Q</text>
+<text x="894" y="350" class="l01c-t" font-size="14" fill="#6B7280" >a conditional is an</text>
+<text x="894" y="370" class="l01c-t" font-size="14" fill="#6B7280" >“or” in disguise</text>
+<rect x="870" y="420" width="282" height="280" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l01c-shadow)" />
+<text x="894" y="454" class="l01c-t" font-size="17" fill="#1F2937" font-weight="700" >Everyday check</text>
+<text x="894" y="484" class="l01c-t" font-size="14" fill="#1F2937" >P: it is raining</text>
+<text x="894" y="506" class="l01c-t" font-size="14" fill="#1F2937" >Q: the ground is wet</text>
+<text x="894" y="540" class="l01c-t" font-size="14" fill="#0D9488" font-weight="700" >Contrapositive holds</text>
+<text x="894" y="562" class="l01c-t" font-size="14" fill="#1F2937" >dry ground ⇒ not raining</text>
+<text x="894" y="596" class="l01c-t" font-size="14" fill="#E11D48" font-weight="700" >Converse can fail</text>
+<text x="894" y="618" class="l01c-t" font-size="14" fill="#1F2937" >wet ground ⇒ raining?</text>
+<text x="894" y="640" class="l01c-t" font-size="14" fill="#6B7280" >a sprinkler breaks it</text>
+<text x="48" y="772" class="l01c-t" font-size="13" fill="#6B7280" >CS 810-B · L01 Propositional Logic · Rosen §1.1, 1.3</text>
+</svg>

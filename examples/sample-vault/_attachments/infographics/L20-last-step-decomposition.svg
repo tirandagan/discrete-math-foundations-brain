@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="l20ls-title l20ls-desc">
+<title id="l20ls-title">Building a counting recurrence by splitting on the last step</title>
+<desc id="l20ls-desc">A parallel arcade example. Tokens come in 3 kinds worth 2 points and 2 kinds worth 3 points, and payments are ordered. A payment of n points ends with either a 2-point token (3 kinds, leaving n minus 2 to pay first) or a 3-point token (2 kinds, leaving n minus 3). The sum rule over the last token and the product rule for kind times prefix give T(n) = 3T(n-2) + 2T(n-3), with T(0) = 1, T(1) = 0, T(2) = 3. A table lists T(0) to T(8): 1, 0, 3, 2, 9, 12, 31, 54, 117.</desc>
+<defs><filter id="l20ls-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l20ls-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Find the recurrence: split on the LAST step</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Parallel example (not Sillyland): an arcade with 3 kinds of 2-point tokens and 2 kinds of 3-point tokens; order of payment matters.</text>
+<text x="80" y="138" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">a payment of n points, read left to right in the order paid</text>
+<rect x="80" y="160" width="640" height="56" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+<text x="400.0" y="195" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="600" fill="#1F2937">first pay n − 2 points: T(n − 2) ways</text>
+<rect x="726" y="160" width="114" height="56" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="783" y="195" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">2-pt</text>
+<text x="870" y="182" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">last token worth 2</text>
+<text x="870" y="206" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">3 kinds × T(n − 2) prefixes</text>
+<rect x="80" y="250" width="580" height="56" rx="12" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+<text x="370.0" y="285" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="600" fill="#1F2937">first pay n − 3 points: T(n − 3) ways</text>
+<rect x="666" y="250" width="174" height="56" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="753" y="285" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#D97706">3-pt</text>
+<text x="870" y="272" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#D97706">last token worth 3</text>
+<text x="870" y="296" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">2 kinds × T(n − 3) prefixes</text>
+<rect x="48" y="334" width="1104" height="96" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l20ls-shadow)"/>
+<text x="72" y="368" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#1F2937">Sum rule over the last token, product rule for (kind of last token) × (prefix):</text>
+<text x="72" y="408" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="700" fill="#0D9488">T<tspan baseline-shift="sub" font-size="17">n</tspan> = 3·T<tspan baseline-shift="sub" font-size="17">n−2</tspan> + 2·T<tspan baseline-shift="sub" font-size="17">n−3</tspan></text>
+<text x="520" y="406" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">for n ≥ 3 (every term on the right must make sense)</text>
+<rect x="48" y="454" width="540" height="206" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l20ls-shadow)"/>
+<text x="72" y="488" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Base cases come from the story, not the formula</text>
+<text x="72" y="524" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" font-weight="400" fill="#1F2937">T<tspan baseline-shift="sub" font-size="13">0</tspan> = 1</text>
+<text x="180" y="522" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">the empty payment is one way to pay 0</text>
+<text x="72" y="562" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" font-weight="400" fill="#1F2937">T<tspan baseline-shift="sub" font-size="13">1</tspan> = 0</text>
+<text x="180" y="560" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">no token is worth 1 point</text>
+<text x="72" y="600" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" font-weight="400" fill="#1F2937">T<tspan baseline-shift="sub" font-size="13">2</tspan> = 3</text>
+<text x="180" y="598" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">one 2-point token, 3 kinds</text>
+<text x="72" y="638" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">Check: T(3) = 3·T(1) + 2·T(0) = 2 (one 3-pt token, 2 kinds) ✓</text>
+<rect x="612" y="454" width="540" height="206" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l20ls-shadow)"/>
+<text x="636" y="488" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">First values</text>
+<text x="660" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=0</text>
+<rect x="636" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="660" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">1</text>
+<text x="716" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=1</text>
+<rect x="692" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="716" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">0</text>
+<text x="772" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=2</text>
+<rect x="748" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="772" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">3</text>
+<text x="828" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=3</text>
+<rect x="804" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="828" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">2</text>
+<text x="884" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=4</text>
+<rect x="860" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="884" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">9</text>
+<text x="940" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=5</text>
+<rect x="916" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="940" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">12</text>
+<text x="996" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=6</text>
+<rect x="972" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="996" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">31</text>
+<text x="1052" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=7</text>
+<rect x="1028" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="1052" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">54</text>
+<text x="1108" y="530" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280">n=8</text>
+<rect x="1084" y="544" width="48" height="40" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="1108" y="570" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937">117</text>
+<text x="636" y="620" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937">Characteristic equation x³ − 3x − 2 = (x + 1)²(x − 2):</text>
+<text x="636" y="644" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">a repeated root, so the L22 recipe is needed to solve it.</text>
+<text x="48" y="730" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L20 Recurrences · Rosen §8.1 · parallel to HW7 Q13, different token set</text>
+</svg>

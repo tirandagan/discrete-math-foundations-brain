@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" role="img" aria-labelledby="sfh-title sfh-desc">
+<title id="sfh-title">Final exam topic heatmap (inferred)</title>
+<desc id="sfh-desc">Rows are the eight modules, columns are question types. Darker cells mark module and question-type pairs that course patterns suggest are more likely on the final. All weights are inferences, not official.</desc>
+<defs><filter id="sfh-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#111827" flood-opacity="0.12"/></filter><marker id="sfh-arr-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker><marker id="sfh-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker><marker id="sfh-arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker><marker id="sfh-arr-rose" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker><marker id="sfh-arr-violet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker><marker id="sfh-arr-sky" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0284C7"/></marker><marker id="sfh-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker><marker id="sfh-arr-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="860" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">Final exam topic heatmap: where each module is likely to show up</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">Inferred from course patterns (midterm format, homework, L26 scope). Darker = more likely. Not an official blueprint.</text>
+<rect x="48" y="118" width="1104" height="40" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="66" y="144" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Inferred from course patterns. Use it to rank revision time, never to skip a module.</text>
+<text x="342.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Formal logic</text>
+<text x="446.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Non-ind. proof</text>
+<text x="550.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Induction</text>
+<text x="654.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Set, fn, rel.</text>
+<text x="758.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Graph proof</text>
+<text x="862.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Counting</text>
+<text x="966.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Recurrence</text>
+<text x="1070.0" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">Automata</text>
+<text x="48" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">M1 Formal logic</text>
+<rect x="293" y="203" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="397" y="203" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="501" y="203" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="605" y="203" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="709" y="203" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="813" y="203" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="917" y="203" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="1021" y="203" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="236.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<text x="48" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">M2 Proof</text>
+<rect x="293" y="265" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="397" y="265" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="501" y="265" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="605" y="265" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="709" y="265" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="813" y="265" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="917" y="265" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="1021" y="265" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="298.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<text x="48" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">M3 Sets, functions</text>
+<rect x="293" y="327" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="397" y="327" width="98" height="56" rx="10" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">med</text>
+<rect x="501" y="327" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="605" y="327" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="709" y="327" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="813" y="327" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="917" y="327" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="1021" y="327" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="360.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<text x="48" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">M4 Induction</text>
+<rect x="293" y="389" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="397" y="389" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="501" y="389" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="605" y="389" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="709" y="389" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="813" y="389" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="917" y="389" width="98" height="56" rx="10" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">med</text>
+<rect x="1021" y="389" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="422.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<text x="48" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#4F46E5" text-anchor="start">M5 Relations</text>
+<rect x="293" y="451" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="397" y="451" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="501" y="451" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="605" y="451" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="709" y="451" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="813" y="451" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="917" y="451" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="1021" y="451" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<text x="48" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0D9488" text-anchor="start">M6 Graphs</text>
+<rect x="293" y="513" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="397" y="513" width="98" height="56" rx="10" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">med</text>
+<rect x="501" y="513" width="98" height="56" rx="10" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">med</text>
+<rect x="605" y="513" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="709" y="513" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="813" y="513" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="917" y="513" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="1021" y="513" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<text x="48" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0D9488" text-anchor="start">M7 Counting, recurrences</text>
+<rect x="293" y="575" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="397" y="575" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="501" y="575" width="98" height="56" rx="10" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">med</text>
+<rect x="605" y="575" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="709" y="575" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="813" y="575" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="917" y="575" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<rect x="1021" y="575" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="608.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<text x="48" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0D9488" text-anchor="start">M8 Automata, computability</text>
+<rect x="293" y="637" width="98" height="56" rx="10" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="342.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">med</text>
+<rect x="397" y="637" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="446.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="501" y="637" width="98" height="56" rx="10" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="550.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1F2937" text-anchor="middle">low</text>
+<rect x="605" y="637" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="654.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="709" y="637" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="758.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="813" y="637" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="862.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="917" y="637" width="98" height="56" rx="10" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="966.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#6B7280" text-anchor="middle">·</text>
+<rect x="1021" y="637" width="98" height="56" rx="10" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="1070.0" y="670.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#FFFFFF" text-anchor="middle">high</text>
+<text x="48" y="726" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#1F2937" text-anchor="start">Legend:</text>
+<rect x="124" y="708" width="164" height="26" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="206" y="726" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#6B7280" text-anchor="middle">· = unlikely</text>
+<rect x="304" y="708" width="164" height="26" rx="8" fill="#CCFBF1" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="386" y="726" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="middle">low = possible</text>
+<rect x="484" y="708" width="164" height="26" rx="8" fill="#5EC4B6" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="566" y="726" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#1F2937" text-anchor="middle">med = likely</text>
+<rect x="664" y="708" width="164" height="26" rx="8" fill="#0D9488" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="746" y="726" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#FFFFFF" text-anchor="middle">high = very likely</text>
+<text x="48" y="768" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">Inferred split of final-exam points: about 40% Modules 1-5, about 60% Modules 6-8.</text>
+<rect x="640" y="755" width="204.8" height="16" rx="6" fill="#4F46E5"/>
+<rect x="844.8" y="755" width="307.2" height="16" rx="6" fill="#0D9488"/>
+<text x="48" y="832" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · Final exam heatmap · inferred, confidence: practitioner · midterm format from L12 and the practice midterm</text>
+</svg>

@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="100%" role="img" aria-labelledby="l12bp-title l12bp-desc">
+<title id="l12bp-title">Midterm blueprint: four questions, four types</title>
+<desc id="l12bp-desc">Four cards, one per midterm question type: formal logic, a non-induction proof, an induction proof, and a set, function or relation question, each with its topic list and the point split used on the practice midterm (structure, idea and fully correct points). Banners: no modular arithmetic, one page of notes stapled to the exam, answers without supporting work may get no credit.</desc>
+<defs><filter id="l12bp-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l12bp-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker></defs>
+<rect width="1200" height="840" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" fill="#1F2937" font-weight="700">Midterm blueprint: four questions, four types</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">One question per type (L12 review, slide 3). Point splits are from the practice midterm, 100 points in all.</text>
+<rect x="48" y="112" width="213" height="34" rx="17" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="154.5" y="134" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">No modular arithmetic</text>
+<rect x="277" y="112" width="354" height="34" rx="17" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="454.0" y="134" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">One page of notes, stapled to the exam</text>
+<rect x="647" y="112" width="477" height="34" rx="17" fill="#FFFFFF" stroke="#1F2937" stroke-width="2"/>
+<text x="885.5" y="134" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700" text-anchor="middle">Show your work: unsupported answers may get no credit</text>
+<rect x="48" y="164" width="540" height="270" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l12bp-shadow)"/>
+<circle cx="88" cy="204" r="18" fill="#1F2937"/>
+<text x="88" y="210" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="118" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#1F2937" font-weight="700">Formal logic</text>
+<text x="564" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" fill="#1F2937" font-weight="700" text-anchor="end">30 pts</text>
+<circle cx="80" cy="243" r="3" fill="#6B7280"/>
+<text x="92" y="248" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">English ↔ propositional or predicate logic</text>
+<circle cx="80" cy="269" r="3" fill="#6B7280"/>
+<text x="92" y="274" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Equivalence, De Morgan's Laws, truth tables</text>
+<circle cx="80" cy="295" r="3" fill="#6B7280"/>
+<text x="92" y="300" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Logical inference with numbered, justified steps</text>
+<text x="72" y="342" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-style="italic">Practice Q3: formalize, then negate, “L is regular”</text>
+<rect x="72" y="360" width="236" height="36" rx="12" fill="#F3F4F6" stroke="#6B7280" stroke-width="2"/>
+<text x="190.0" y="383" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700" text-anchor="middle">(a) formalize · 15</text>
+<rect x="312" y="360" width="236" height="36" rx="12" fill="#F3F4F6" stroke="#6B7280" stroke-width="2"/>
+<text x="430.0" y="383" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700" text-anchor="middle">(b) negate · 15</text>
+<text x="72" y="418" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">split from the practice midterm</text>
+<rect x="612" y="164" width="540" height="270" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l12bp-shadow)"/>
+<circle cx="652" cy="204" r="18" fill="#1F2937"/>
+<text x="652" y="210" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="682" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#1F2937" font-weight="700">Non-induction proof</text>
+<text x="1128" y="212" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" fill="#1F2937" font-weight="700" text-anchor="end">20 pts</text>
+<circle cx="644" cy="243" r="3" fill="#6B7280"/>
+<text x="656" y="248" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Direct proof, proof by example</text>
+<circle cx="644" cy="269" r="3" fill="#6B7280"/>
+<text x="656" y="274" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Contrapositive, contradiction, cases, iff</text>
+<circle cx="644" cy="295" r="3" fill="#6B7280"/>
+<text x="656" y="300" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Divisibility, Division Algorithm, primes</text>
+<text x="636" y="342" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-style="italic">Practice Q1: if a | b + 1, then a | b² − 1</text>
+<rect x="636" y="360" width="156" height="36" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="714.0" y="383" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">idea · 10</text>
+<rect x="796" y="360" width="156" height="36" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="874.0" y="383" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle">correct · 10</text>
+<text x="636" y="418" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">split from the practice midterm</text>
+<rect x="48" y="456" width="540" height="270" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l12bp-shadow)"/>
+<circle cx="88" cy="496" r="18" fill="#1F2937"/>
+<text x="88" y="502" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="118" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#1F2937" font-weight="700">Induction proof</text>
+<text x="564" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" fill="#1F2937" font-weight="700" text-anchor="end">25 pts</text>
+<circle cx="80" cy="535" r="3" fill="#6B7280"/>
+<text x="92" y="540" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Weak induction, strong induction</text>
+<circle cx="80" cy="561" r="3" fill="#6B7280"/>
+<text x="92" y="566" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Multiple base cases to reach P(k − 1), P(k − 2)</text>
+<circle cx="80" cy="587" r="3" fill="#6B7280"/>
+<text x="92" y="592" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Base case · IH stated · step · conclusion</text>
+<text x="72" y="634" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-style="italic">Practice Q4: f(i + j) = f(i) + f(j) ⇒ f(n) = n·f(1)</text>
+<rect x="72" y="652" width="76" height="36" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="110.0" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#4F46E5" font-weight="700" text-anchor="middle">5</text>
+<rect x="152" y="652" width="156" height="36" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="230.0" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">idea · 10</text>
+<rect x="312" y="652" width="156" height="36" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="390.0" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle">correct · 10</text>
+<text x="72" y="710" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">split from the practice midterm</text>
+<rect x="612" y="456" width="540" height="270" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l12bp-shadow)"/>
+<circle cx="652" cy="496" r="18" fill="#1F2937"/>
+<text x="652" y="502" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#FFFFFF" font-weight="700" text-anchor="middle">4</text>
+<text x="682" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#1F2937" font-weight="700">Set, function or relation</text>
+<text x="1128" y="504" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" fill="#1F2937" font-weight="700" text-anchor="end">25 pts</text>
+<circle cx="644" cy="535" r="3" fill="#6B7280"/>
+<text x="656" y="540" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Subsets, set equality and inequality, closure</text>
+<circle cx="644" cy="561" r="3" fill="#6B7280"/>
+<text x="656" y="566" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Onto, one-to-one, bijection, cardinality</text>
+<circle cx="644" cy="587" r="3" fill="#6B7280"/>
+<text x="656" y="592" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Reflexive, symmetric, antisymmetric, transitive</text>
+<text x="636" y="634" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-style="italic">Practice Q2: powers of 2 are closed under ×</text>
+<rect x="636" y="652" width="236" height="36" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="754.0" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">idea · 15</text>
+<rect x="876" y="652" width="156" height="36" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="954.0" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle">correct · 10</text>
+<text x="636" y="710" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">split from the practice midterm</text>
+<rect x="48" y="758" width="20" height="18" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="78" y="772" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">proof structure (induction only)</text>
+<rect x="379.6" y="758" width="20" height="18" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="409.6" y="772" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">proof idea</text>
+<rect x="528.6" y="758" width="20" height="18" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="558.6" y="772" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">fully correct</text>
+<rect x="702.5" y="758" width="20" height="18" rx="6" fill="#F3F4F6" stroke="#6B7280" stroke-width="2"/>
+<text x="732.5" y="772" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">sub-parts of the logic question</text>
+<text x="48" y="814" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L12 Midterm Review · Rosen Ch. 1, 2, 4, 5, 9</text>
+</svg>

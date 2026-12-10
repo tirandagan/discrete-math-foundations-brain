@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="hw2ch-title hw2ch-desc">
+<title id="hw2ch-title">HW2 Q3: an inference chain you can number</title>
+<desc id="hw2ch-desc">Flow of numbered boxes deriving S(b,a) from five premises: instantiate, modus ponens, resolve with P→T and R→R, commute, instantiate and modus ponens. A highlight travels along the chain.</desc>
+<defs>
+<filter id="hw2ch-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="hw2ch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">HW2 Q3: an inference chain you can number</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Every line is a premise or follows from earlier line numbers by one named rule.</text>
+<text x="48" y="130" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488" text-anchor="start" >Premises</text>
+<rect x="48" y="146" width="392" height="58" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="66" y="182" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >(23)</text>
+<text x="116" y="183" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >∀x∀y Q(x,y)→P(x,y)∨R(x,y)</text>
+<rect x="48" y="220" width="392" height="58" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="66" y="256" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >(24)</text>
+<text x="116" y="257" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >∀x∀y R(x,y)∨T(x,y)→S(x,y)</text>
+<rect x="48" y="294" width="392" height="58" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="66" y="330" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >(25)</text>
+<text x="116" y="331" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >∀x∀y P(x,y)→T(y,x)</text>
+<rect x="48" y="368" width="392" height="58" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="66" y="404" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >(26)</text>
+<text x="116" y="405" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >∀x∀y R(x,y)→R(y,x)</text>
+<rect x="48" y="442" width="392" height="58" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="66" y="478" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >(27)</text>
+<text x="116" y="479" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >Q(a,b)</text>
+<text x="520" y="130" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#4F46E5" text-anchor="start" >Derived lines (official numbering)</text>
+<rect x="520" y="146" width="300" height="62" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="538" y="184" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start" >(30)</text>
+<text x="594" y="185" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >P(a,b) ∨ R(a,b)</text>
+<rect x="850" y="154" width="300" height="46" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+<text x="864" y="183" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#1F2937" text-anchor="start" >UI on (23), MP with (27)</text>
+<line x1="670" y1="210" x2="670" y2="248" stroke="#6B7280" stroke-width="2" marker-end="url(#hw2ch-arrow)" />
+<rect x="520" y="250" width="300" height="62" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="538" y="288" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start" >(33)</text>
+<text x="594" y="289" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >T(b,a) ∨ R(a,b)</text>
+<rect x="850" y="258" width="300" height="46" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+<text x="864" y="287" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#1F2937" text-anchor="start" >UI on (25), then resolve with (30)</text>
+<line x1="670" y1="314" x2="670" y2="352" stroke="#6B7280" stroke-width="2" marker-end="url(#hw2ch-arrow)" />
+<rect x="520" y="354" width="300" height="62" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="538" y="392" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start" >(36)</text>
+<text x="594" y="393" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >T(b,a) ∨ R(b,a)</text>
+<rect x="850" y="362" width="300" height="46" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+<text x="864" y="391" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#1F2937" text-anchor="start" >UI on (26), then resolve with (33)</text>
+<line x1="670" y1="418" x2="670" y2="456" stroke="#6B7280" stroke-width="2" marker-end="url(#hw2ch-arrow)" />
+<rect x="520" y="458" width="300" height="62" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="538" y="496" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="start" >(37)</text>
+<text x="594" y="497" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >R(b,a) ∨ T(b,a)</text>
+<rect x="850" y="466" width="300" height="46" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+<text x="864" y="495" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#1F2937" text-anchor="start" >commutativity of <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∨</tspan></text>
+<line x1="670" y1="522" x2="670" y2="560" stroke="#6B7280" stroke-width="2" marker-end="url(#hw2ch-arrow)" />
+<rect x="520" y="562" width="300" height="62" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#hw2ch-shadow)" />
+<text x="538" y="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="start" >(40)</text>
+<text x="594" y="601" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >S(b,a)</text>
+<rect x="850" y="570" width="300" height="46" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="1.5" />
+<text x="864" y="599" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#1F2937" text-anchor="start" >UI on (24), MP with (37)</text>
+<path d="M440,471 C488,471 472,177 516,177" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#hw2ch-arrow)"/>
+<path d="M440,175 C488,175 472,177 516,177" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#hw2ch-arrow)"/>
+<path d="M440,323 C488,323 472,281 516,281" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#hw2ch-arrow)"/>
+<path d="M440,397 C488,397 472,385 516,385" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#hw2ch-arrow)"/>
+<path d="M440,249 C488,249 472,593 516,593" fill="none" stroke="#0D9488" stroke-width="1.6" stroke-dasharray="5 5" marker-end="url(#hw2ch-arrow)"/>
+<rect x="514" y="140" width="312" height="74" rx="18" fill="none" stroke="#D97706" stroke-width="3.5"><animate attributeName="y" values="140;244;348;452;556;556" keyTimes="0;0.2;0.4;0.6;0.8;1" dur="9s" repeatCount="indefinite" calcMode="discrete"/></rect>
+<text x="48" y="560" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >Reading the chain</text>
+<text x="48" y="586" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >Teal = given. Indigo = derived.</text>
+<text x="48" y="610" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >Amber = the rule that licenses the line.</text>
+<text x="48" y="646" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >Resolution step: from A<tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∨</tspan>B and A→C,</text>
+<text x="48" y="670" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >conclude C<tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∨</tspan>B (constructive dilemma</text>
+<text x="48" y="694" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >with B→B). Cite both line numbers.</text>
+<text x="48" y="732" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · HW2 Q3 · L02 Predicate Logic and Inference · Rosen §1.6</text>
+</svg>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="l09lad-title l09lad-desc">
+<title id="l09lad-title">Weak versus strong induction as ladders</title>
+<desc id="l09lad-desc">Two ladders. In weak induction the climber may use only rung k to reach rung k+1. In strong induction every rung from b to k is available, so the step may reach back to any earlier rung, as in the Fundamental Theorem of Arithmetic (rung x with 2 ≤ x ≤ k) and sums of distinct powers of 2 (rung (k+1)/2).</desc>
+<defs><filter id="l09lad-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l09lad-arr-teal" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker><marker id="l09lad-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker></defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" fill="#1F2937" font-weight="700">Weak vs. strong induction: which rungs can you stand on?</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Same base case, same goal P(k + 1). Strong induction only enlarges what the hypothesis lets you assume.</text>
+<rect x="48" y="120" width="532" height="600" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l09lad-shadow)"/>
+<text x="76" y="162" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#1F2937" font-weight="700">Weak induction</text>
+<line x1="150" y1="670" x2="150" y2="190" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
+<line x1="260" y1="670" x2="260" y2="190" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
+<rect x="154" y="635" width="102" height="10" rx="5" fill="#E5E7EB"/>
+<text x="136" y="646" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#6B7280" text-anchor="end" font-style="italic">b</text>
+<rect x="154" y="575" width="102" height="10" rx="5" fill="#E5E7EB"/>
+<text x="136" y="586" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#6B7280" text-anchor="end" font-style="italic">b + 1</text>
+<rect x="154" y="515" width="102" height="10" rx="5" fill="#E5E7EB"/>
+<text x="136" y="526" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#6B7280" text-anchor="end" font-style="italic">b + 2</text>
+<rect x="154" y="455" width="102" height="10" rx="5" fill="#E5E7EB"/>
+<text x="136" y="466" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#6B7280" text-anchor="end" font-style="italic">…</text>
+<rect x="154" y="395" width="102" height="10" rx="5" fill="#E5E7EB"/>
+<text x="136" y="406" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#6B7280" text-anchor="end" font-style="italic">k − 2</text>
+<rect x="154" y="335" width="102" height="10" rx="5" fill="#E5E7EB"/>
+<text x="136" y="346" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#6B7280" text-anchor="end" font-style="italic">k − 1</text>
+<rect x="154" y="274" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="136" y="286" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">k</text>
+<rect x="154" y="214" width="102" height="12" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="136" y="226" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#D97706" text-anchor="end" font-style="italic">k + 1</text>
+<circle cx="205" cy="258" r="13" fill="#4F46E5"/>
+<path d="M 266 280 C 320 274, 320 226, 270 220" stroke="#0D9488" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l09lad-arr-teal)"/>
+<text x="340" y="236" font-size="17" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700">IH: </tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">suppose </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">P(k)</tspan></text>
+<text x="340" y="260" font-size="17" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">for some </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">k ≥ b</tspan></text>
+<text x="340" y="300" font-size="17" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700">Goal: </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">P(k + 1)</tspan></text>
+<text x="340" y="350" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">Only rung k is in the</text>
+<text x="340" y="372" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">hypothesis. The lower rungs</text>
+<text x="340" y="394" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">are true, but you never</text>
+<text x="340" y="416" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">said so, so you may not</text>
+<text x="340" y="438" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">use them in the step.</text>
+<text x="340" y="486" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">Fits when k + 1 is built</text>
+<text x="340" y="508" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">straight from k: sums,</text>
+<text x="340" y="530" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">n! &gt; 2ⁿ, 15 | 16ⁿ − 1.</text>
+<rect x="620" y="120" width="532" height="600" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l09lad-shadow)"/>
+<text x="648" y="162" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#1F2937" font-weight="700">Strong induction</text>
+<line x1="724" y1="670" x2="724" y2="190" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
+<line x1="834" y1="670" x2="834" y2="190" stroke="#1F2937" stroke-width="3" stroke-linecap="round"/>
+<rect x="728" y="634" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="646" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">b</text>
+<rect x="728" y="574" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="586" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">…</text>
+<rect x="728" y="514" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="526" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">x</text>
+<rect x="728" y="454" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="466" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">…</text>
+<rect x="728" y="394" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="406" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">(k+1)/2</text>
+<rect x="728" y="334" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="346" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">…</text>
+<rect x="728" y="274" width="102" height="12" rx="6" fill="#4F46E5"/>
+<text x="710" y="286" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#4F46E5" text-anchor="end" font-style="italic">k</text>
+<rect x="728" y="214" width="102" height="12" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="710" y="226" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" fill="#D97706" text-anchor="end" font-style="italic">k + 1</text>
+<circle cx="779" cy="623" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="563" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="503" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="443" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="383" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="323" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="263" r="7" fill="#4F46E5" opacity="0.35"/>
+<circle cx="779" cy="258" r="13" fill="#4F46E5"/>
+<path d="M 840 520 C 924 480, 924 250, 844 220" stroke="#0D9488" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l09lad-arr-teal)"/>
+<path d="M 840 400 C 884 380, 884 240, 844 222" stroke="#0D9488" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l09lad-arr-teal)"/>
+<circle cx="902" cy="460" r="13" fill="#0D9488"/>
+<text x="902" y="465" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">A</text>
+<circle cx="874" cy="360" r="13" fill="#0D9488"/>
+<text x="874" y="365" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">B</text>
+<text x="930" y="236" font-size="17" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700">IH: </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">P(n)</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"> for all n</tspan></text>
+<text x="930" y="260" font-size="17" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">with </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">b ≤ n ≤ k</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">, some </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">k ≥ b</tspan></text>
+<text x="930" y="300" font-size="17" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-weight="700">Goal: </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">P(k + 1)</tspan></text>
+<rect x="918" y="328" width="214" height="170" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<circle cx="944" cy="354" r="13" fill="#0D9488"/>
+<text x="944" y="359" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">A</text>
+<text x="966" y="359" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700">Prime factorization</text>
+<text x="934" y="386" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">k + 1 composite:</text>
+<text x="934" y="407" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">k + 1 = f·x, with f the</text>
+<text x="934" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">smallest factor &gt; 1.</text>
+<text x="934" y="449" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">Then 2 ≤ x ≤ k, so x</text>
+<text x="934" y="470" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">is a product of primes.</text>
+<rect x="918" y="512" width="214" height="150" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<circle cx="944" cy="538" r="13" fill="#0D9488"/>
+<text x="944" y="543" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">B</text>
+<text x="966" y="543" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="700">Distinct powers of 2</text>
+<text x="934" y="570" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">k + 1 even: (k + 1)/2 ≤ k</text>
+<text x="934" y="591" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">is a sum of distinct</text>
+<text x="934" y="612" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">powers of 2 by the IH;</text>
+<text x="934" y="633" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#1F2937">double each power.</text>
+<rect x="48" y="747" width="34" height="10" rx="5" fill="#4F46E5"/>
+<text x="92" y="758" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">assumed by the IH</text>
+<rect x="262" y="747" width="34" height="10" rx="5" fill="#FEF3C7" stroke="#D97706" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="306" y="758" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">goal P(k + 1)</text>
+<line x1="440" y1="752" x2="476" y2="752" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l09lad-arr-teal)"/>
+<text x="488" y="758" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">the step leans on this rung</text>
+<rect x="716" y="748" width="34" height="8" rx="4" fill="#E5E7EB"/>
+<text x="760" y="758" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">true, but not in the hypothesis</text>
+<text x="48" y="794" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L09 Strong Induction · Rosen §5.2</text>
+</svg>

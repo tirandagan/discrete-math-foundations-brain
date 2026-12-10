@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 830" width="100%" role="img" aria-labelledby="l02q-title l02q-desc">
+<title id="l02q-title">Quantifier order is move order</title>
+<desc id="l02q-desc">Two-player reading of nested quantifiers with T(x, y) meaning x is twice as large as y over the reals: for all x there exists y is true because the answer y = x/2 may depend on x; there exists x for all y is false because one committed x loses to any y other than x/2.</desc>
+<defs>
+<filter id="l02q-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l02q-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l02q-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l02q-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l02q-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l02q-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l02q-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l02q-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l02q-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l02q-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="830" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l02q-t" font-size="30" fill="#1F2937" font-weight="700" >Quantifier order is move order</text>
+<text x="48" y="94" class="l02q-t" font-size="17" fill="#6B7280" >T(x, y): x is twice as large as y, over the reals. ∀ is the adversary’s move, ∃ is yours; play left to right.</text>
+<rect x="48" y="120" width="540" height="500" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02q-shadow)" />
+<text x="318" y="172" class="l02q-m" font-size="34" fill="#1F2937" text-anchor="middle" >∀x ∃y  T(x, y)</text>
+<text x="318" y="204" class="l02q-t" font-size="16" fill="#6B7280" text-anchor="middle" font-style="italic">“Everything is twice as large as something.”</text>
+<rect x="76" y="232" width="484" height="84" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<circle cx="122" cy="274" r="24" fill="#E11D48" />
+<text x="122" y="283" class="l02q-t" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" >∀</text>
+<text x="162" y="264" class="l02q-t" font-size="15" fill="#1F2937" font-weight="600" >Move 1 · Adversary picks any x</text>
+<text x="162" y="296" class="l02q-m" font-size="22" fill="#1F2937" >x = 10</text>
+<text x="546" y="296" class="l02q-t" font-size="13" fill="#6B7280" text-anchor="end" >could be anything</text>
+<rect x="76" y="336" width="484" height="84" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<circle cx="122" cy="378" r="24" fill="#0D9488" />
+<text x="122" y="387" class="l02q-t" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" >∃</text>
+<text x="162" y="368" class="l02q-t" font-size="15" fill="#1F2937" font-weight="600" >Move 2 · You answer with y</text>
+<text x="162" y="400" class="l02q-m" font-size="22" fill="#1F2937" >y = x/2 = 5</text>
+<text x="546" y="400" class="l02q-t" font-size="13" fill="#6B7280" text-anchor="end" >y may depend on x</text>
+<line x1="122" y1="316" x2="122" y2="336" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l02q-arr-mut)" />
+<rect x="76" y="440" width="484" height="56" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="318" y="474" class="l02q-t" font-size="16" fill="#1F2937" text-anchor="middle" >Check: T(10, 5) holds, since 10 = 2 · 5</text>
+<rect x="76" y="520" width="484" height="68" rx="16" fill="#0D9488" stroke="#0D9488" stroke-width="2" />
+<text x="318" y="561" class="l02q-t" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle" >TRUE · y = x/2 wins for every x</text>
+<rect x="612" y="120" width="540" height="500" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l02q-shadow)" />
+<text x="882" y="172" class="l02q-m" font-size="34" fill="#1F2937" text-anchor="middle" >∃x ∀y  T(x, y)</text>
+<text x="882" y="204" class="l02q-t" font-size="16" fill="#6B7280" text-anchor="middle" font-style="italic">“Something is twice as large as everything.”</text>
+<rect x="640" y="232" width="484" height="84" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<circle cx="686" cy="274" r="24" fill="#0D9488" />
+<text x="686" y="283" class="l02q-t" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" >∃</text>
+<text x="726" y="264" class="l02q-t" font-size="15" fill="#1F2937" font-weight="600" >Move 1 · You must commit to x first</text>
+<text x="726" y="296" class="l02q-m" font-size="22" fill="#1F2937" >x = 10</text>
+<text x="1110" y="296" class="l02q-t" font-size="13" fill="#6B7280" text-anchor="end" >before seeing y</text>
+<rect x="640" y="336" width="484" height="84" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<circle cx="686" cy="378" r="24" fill="#E11D48" />
+<text x="686" y="387" class="l02q-t" font-size="26" fill="#FFFFFF" font-weight="700" text-anchor="middle" >∀</text>
+<text x="726" y="368" class="l02q-t" font-size="15" fill="#1F2937" font-weight="600" >Move 2 · Adversary picks any y</text>
+<text x="726" y="400" class="l02q-m" font-size="22" fill="#1F2937" >y = 3</text>
+<text x="1110" y="400" class="l02q-t" font-size="13" fill="#6B7280" text-anchor="end" >chosen after x</text>
+<line x1="686" y1="316" x2="686" y2="336" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l02q-arr-mut)" />
+<rect x="640" y="440" width="484" height="56" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="882" y="474" class="l02q-t" font-size="16" fill="#1F2937" text-anchor="middle" >Check: T(10, 3)? No: 2 · 3 = 6, not 10</text>
+<rect x="640" y="520" width="484" height="68" rx="16" fill="#E11D48" stroke="#E11D48" stroke-width="2" />
+<text x="882" y="561" class="l02q-t" font-size="19" fill="#FFFFFF" font-weight="700" text-anchor="middle" >FALSE · any x loses to y ≠ x/2</text>
+<rect x="48" y="644" width="1104" height="136" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+<text x="76" y="678" class="l02q-t" font-size="17" fill="#1F2937" font-weight="700" >Why #4 and #5 differ (HW1 #8)</text>
+<text x="76" y="708" class="l02q-t" font-size="15" fill="#1F2937" >In ∀x∃y the witness y may depend on x. In ∃x∀y one x</text>
+<text x="76" y="730" class="l02q-t" font-size="15" fill="#1F2937" >must beat every y at once, but each real x is twice</text>
+<text x="76" y="752" class="l02q-t" font-size="15" fill="#1F2937" >exactly one number, namely x/2.</text>
+<line x1="630" y1="734" x2="1106" y2="734" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<line x1="640" y1="729" x2="640" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="678" y1="729" x2="678" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="716" y1="729" x2="716" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="754" y1="729" x2="754" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="792" y1="729" x2="792" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="830" y1="729" x2="830" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="868" y1="729" x2="868" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="906" y1="729" x2="906" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="944" y1="729" x2="944" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="982" y1="729" x2="982" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1020" y1="729" x2="1020" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1058" y1="729" x2="1058" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<line x1="1096" y1="729" x2="1096" y2="739" stroke="#1F2937" stroke-width="1.5" stroke-linecap="round" />
+<text x="640" y="758" class="l02q-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >0</text>
+<text x="830" y="758" class="l02q-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >5</text>
+<text x="1020" y="758" class="l02q-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >10</text>
+<path d="M1020,726 Q925.0,668 830,724" fill="none" stroke="#D97706" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l02q-arr-amb)" />
+<circle cx="1020" cy="734" r="6" fill="#D97706" />
+<circle cx="830" cy="734" r="6" fill="#FFFFFF" stroke="#D97706" stroke-width="2.5" />
+<text x="925.0" y="690" class="l02q-t" font-size="13" fill="#1F2937" font-weight="600" text-anchor="middle" >T(10, y) holds only at y = 5</text>
+<text x="48" y="802" class="l02q-t" font-size="13" fill="#6B7280" >CS 810-B · L02 Predicate Logic and Inference · Rosen §1.4, 1.5 · HW1 #4, #5, #8</text>
+</svg>

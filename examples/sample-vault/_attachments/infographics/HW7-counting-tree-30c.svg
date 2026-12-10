@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="100%" role="img" aria-labelledby="hw7ct-title hw7ct-desc">
+<title id="hw7ct-title">HW7 Q8: counting tree for 30 cents (order matters)</title>
+<desc id="hw7ct-desc">A counting tree rooted at 30 cents with branches N=5, D=10, Q=25 cents. It has 15 leaves, one per ordered payment sequence, from Q,N and N,Q through N,N,N,N,N,N.</desc>
+<defs>
+<filter id="hw7ct-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="hw7ct-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="900" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">HW7 Q8: counting tree for 30 cents (order matters)</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Each branch is the next coin; each node shows cents still owed. Leaves at 0 = payments.</text>
+<line x1="850.2777777777777" y1="170" x2="489.5833333333333" y2="234" stroke="#0284C7" stroke-width="2.5" />
+<rect x="658.9305555555555" y="190.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="669.9305555555555" y="207.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="489.5833333333333" y1="274" x2="249.82142857142856" y2="338" stroke="#0284C7" stroke-width="2.5" />
+<rect x="358.70238095238096" y="294.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="369.70238095238096" y="311.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="249.82142857142856" y1="378" x2="164.64285714285714" y2="442" stroke="#0284C7" stroke-width="2.5" />
+<rect x="196.23214285714283" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="207.23214285714283" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="164.64285714285714" y1="482" x2="107.85714285714286" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="125.25" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="136.25" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="107.85714285714286" y1="586" x2="70.0" y2="650" stroke="#0284C7" stroke-width="2.5" />
+<rect x="77.92857142857143" y="606.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="88.92857142857143" y="623.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="70.0" y1="690" x2="70.0" y2="754" stroke="#0284C7" stroke-width="2.5" />
+<rect x="59.0" y="710.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="70.0" y="727.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="107.85714285714286" y1="586" x2="145.71428571428572" y2="650" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="115.78571428571429" y="606.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="126.78571428571429" y="623.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="164.64285714285714" y1="482" x2="221.42857142857142" y2="546" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="182.03571428571428" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="193.03571428571428" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="221.42857142857142" y1="586" x2="221.42857142857142" y2="650" stroke="#0284C7" stroke-width="2.5" />
+<rect x="210.42857142857142" y="606.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="221.42857142857142" y="623.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="249.82142857142856" y1="378" x2="335.0" y2="442" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="281.4107142857143" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="292.4107142857143" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="335.0" y1="482" x2="297.1428571428571" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="305.07142857142856" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="316.07142857142856" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="297.1428571428571" y1="586" x2="297.1428571428571" y2="650" stroke="#0284C7" stroke-width="2.5" />
+<rect x="286.1428571428571" y="606.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="297.1428571428571" y="623.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="335.0" y1="482" x2="372.85714285714283" y2="546" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="342.92857142857144" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="353.92857142857144" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="489.5833333333333" y1="274" x2="543.2142857142857" y2="338" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="505.3988095238095" y="294.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="516.3988095238095" y="311.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="543.2142857142857" y1="378" x2="486.4285714285714" y2="442" stroke="#0284C7" stroke-width="2.5" />
+<rect x="503.82142857142856" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="514.8214285714286" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="486.4285714285714" y1="482" x2="448.57142857142856" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="456.5" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="467.5" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="448.57142857142856" y1="586" x2="448.57142857142856" y2="650" stroke="#0284C7" stroke-width="2.5" />
+<rect x="437.57142857142856" y="606.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="448.57142857142856" y="623.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="486.4285714285714" y1="482" x2="524.2857142857142" y2="546" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="494.3571428571428" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="505.3571428571428" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="543.2142857142857" y1="378" x2="600.0" y2="442" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="560.6071428571429" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="571.6071428571429" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="600.0" y1="482" x2="600.0" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="589.0" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="600.0" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="489.5833333333333" y1="274" x2="675.7142857142857" y2="338" stroke="#D97706" stroke-width="2.5" />
+<rect x="571.6488095238095" y="294.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="582.6488095238095" y="311.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#D97706" text-anchor="middle" >Q</text>
+<line x1="850.2777777777777" y1="170" x2="931.2499999999999" y2="234" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="879.7638888888888" y="190.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="890.7638888888888" y="207.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="931.2499999999999" y1="274" x2="846.0714285714284" y2="338" stroke="#0284C7" stroke-width="2.5" />
+<rect x="877.6607142857142" y="294.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="888.6607142857142" y="311.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="846.0714285714284" y1="378" x2="789.2857142857142" y2="442" stroke="#0284C7" stroke-width="2.5" />
+<rect x="806.6785714285713" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="817.6785714285713" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="789.2857142857142" y1="482" x2="751.4285714285713" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="759.3571428571428" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="770.3571428571428" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="751.4285714285713" y1="586" x2="751.4285714285713" y2="650" stroke="#0284C7" stroke-width="2.5" />
+<rect x="740.4285714285713" y="606.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="751.4285714285713" y="623.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="789.2857142857142" y1="482" x2="827.1428571428571" y2="546" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="797.2142857142857" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="808.2142857142857" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="846.0714285714284" y1="378" x2="902.8571428571428" y2="442" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="863.4642857142856" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="874.4642857142856" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="902.8571428571428" y1="482" x2="902.8571428571428" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="891.8571428571428" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="902.8571428571428" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="931.2499999999999" y1="274" x2="1016.4285714285713" y2="338" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="962.8392857142856" y="294.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="973.8392857142856" y="311.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="1016.4285714285713" y1="378" x2="978.5714285714284" y2="442" stroke="#0284C7" stroke-width="2.5" />
+<rect x="986.4999999999999" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="997.4999999999999" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="978.5714285714284" y1="482" x2="978.5714285714284" y2="546" stroke="#0284C7" stroke-width="2.5" />
+<rect x="967.5714285714284" y="502.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="978.5714285714284" y="519.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<line x1="1016.4285714285713" y1="378" x2="1054.2857142857142" y2="442" stroke="#7C3AED" stroke-width="2.5" />
+<rect x="1024.3571428571427" y="398.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="1035.3571428571427" y="415.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#7C3AED" text-anchor="middle" >D</text>
+<line x1="850.2777777777777" y1="170" x2="1130.0" y2="234" stroke="#D97706" stroke-width="2.5" />
+<rect x="979.1388888888889" y="190.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="990.1388888888889" y="207.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#D97706" text-anchor="middle" >Q</text>
+<line x1="1130.0" y1="274" x2="1130.0" y2="338" stroke="#0284C7" stroke-width="2.5" />
+<rect x="1119.0" y="294.0" width="22" height="22" rx="6" fill="#FBFAF7"/>
+<text x="1130.0" y="311.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#0284C7" text-anchor="middle" >N</text>
+<circle cx="850.2777777777777" cy="150" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="850.2777777777777" y="155" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >30</text>
+<circle cx="489.5833333333333" cy="254" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="489.5833333333333" y="259" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >25</text>
+<circle cx="249.82142857142856" cy="358" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="249.82142857142856" y="363" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >20</text>
+<circle cx="164.64285714285714" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="164.64285714285714" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >15</text>
+<circle cx="107.85714285714286" cy="566" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="107.85714285714286" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >10</text>
+<circle cx="70.0" cy="670" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="70.0" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="70.0" cy="774" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="70.0" y="779" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="145.71428571428572" cy="670" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="145.71428571428572" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="221.42857142857142" cy="566" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="221.42857142857142" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="221.42857142857142" cy="670" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="221.42857142857142" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="335.0" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="335.0" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >10</text>
+<circle cx="297.1428571428571" cy="566" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="297.1428571428571" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="297.1428571428571" cy="670" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="297.1428571428571" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="372.85714285714283" cy="566" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="372.85714285714283" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="543.2142857142857" cy="358" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="543.2142857142857" y="363" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >15</text>
+<circle cx="486.4285714285714" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="486.4285714285714" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >10</text>
+<circle cx="448.57142857142856" cy="566" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="448.57142857142856" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="448.57142857142856" cy="670" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="448.57142857142856" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="524.2857142857142" cy="566" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="524.2857142857142" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="600.0" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="600.0" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="600.0" cy="566" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="600.0" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="675.7142857142857" cy="358" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="675.7142857142857" y="363" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="931.2499999999999" cy="254" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="931.2499999999999" y="259" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >20</text>
+<circle cx="846.0714285714284" cy="358" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="846.0714285714284" y="363" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >15</text>
+<circle cx="789.2857142857142" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="789.2857142857142" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >10</text>
+<circle cx="751.4285714285713" cy="566" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="751.4285714285713" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="751.4285714285713" cy="670" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="751.4285714285713" y="675" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="827.1428571428571" cy="566" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="827.1428571428571" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="902.8571428571428" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="902.8571428571428" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="902.8571428571428" cy="566" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="902.8571428571428" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="1016.4285714285713" cy="358" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="1016.4285714285713" y="363" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >10</text>
+<circle cx="978.5714285714284" cy="462" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="978.5714285714284" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="978.5714285714284" cy="566" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="978.5714285714284" y="571" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="1054.2857142857142" cy="462" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="1054.2857142857142" y="467" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<circle cx="1130.0" cy="254" r="20" fill="#FFFFFF" stroke="#1F2937" stroke-width="2" />
+<text x="1130.0" y="259" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >5</text>
+<circle cx="1130.0" cy="358" r="20" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="1130.0" y="363" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle" >0</text>
+<text x="1150" y="130" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" font-weight="700" fill="#0D9488" text-anchor="end" >15 leaves</text>
+<text x="1150" y="156" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="end" >f(30) = f(25) + f(20) + f(5)</text>
+<text x="1150" y="180" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="end" >= 9 + 5 + 1 = 15</text>
+<text x="48" y="840" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >Legend: N nickel (5), D dime (10), Q quarter (25). By length: 2 sequences of 2 coins, 1 of 3, 6 of 4, 5 of 5, 1 of 6.</text>
+<text x="48" y="872" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · HW7 Q8 · L19 Combinatorics · Rosen §6.1</text>
+</svg>

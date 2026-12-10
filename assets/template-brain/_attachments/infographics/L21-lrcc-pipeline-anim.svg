@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" role="img" aria-labelledby="l21pp-title l21pp-desc">
+<title id="l21pp-title">The four-step pipeline for solving a linear recurrence, worked on one example</title>
+<desc id="l21pp-desc">Animated. Solve a_n = a_(n-1) + 6 a_(n-2) with a_0 = 1 and a_1 = 8. Step 1: characteristic polynomial x^2 - x - 6. Step 2: roots 3 and -2. Step 3: general form d1 3^n + d2 (-2)^n. Step 4: initial conditions give d1 + d2 = 1 and 3 d1 - 2 d2 = 8, so d1 = 2 and d2 = -1. Result a_n = 2 times 3^n minus (-2)^n. An amber frame walks through the four steps. A table checks n = 0 to 5: 1, 8, 14, 62, 146, 518 from both the recurrence and the formula.</desc>
+<defs><filter id="l21pp-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l21pp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">The LRCC pipeline, start to finish</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Four steps turn a recurrence into a closed form. Watch the frame walk through them on one example.</text>
+<rect x="48" y="116" width="1104" height="56" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="600" y="152" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="22" font-weight="700" fill="#1F2937">Solve  a<tspan baseline-shift="sub" font-size="14">n</tspan> = a<tspan baseline-shift="sub" font-size="14">n−1</tspan> + 6a<tspan baseline-shift="sub" font-size="14">n−2</tspan>,   a<tspan baseline-shift="sub" font-size="14">0</tspan> = 1,   a<tspan baseline-shift="sub" font-size="14">1</tspan> = 8</text>
+<rect x="48" y="196" width="258" height="290" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l21pp-shadow)"/>
+<circle cx="78" cy="228" r="15" fill="#4F46E5"/>
+<text x="78" y="233" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+<text x="102" y="234" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">Char. polynomial</text>
+<text x="70" y="292" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">degree 2, coefficients 1, −1, −6</text>
+<text x="70" y="372" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">c(x) = x<tspan baseline-shift="super" font-size="14">2</tspan> − x − 6</text>
+<line x1="309" y1="341.0" x2="327" y2="341.0" stroke="#6B7280" stroke-width="2" marker-end="url(#l21pp-arrow)"/>
+<rect x="330" y="196" width="258" height="290" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l21pp-shadow)"/>
+<circle cx="360" cy="228" r="15" fill="#4F46E5"/>
+<text x="360" y="233" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+<text x="384" y="234" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">Roots</text>
+<text x="352" y="292" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">factor c(x) = 0:</text>
+<text x="352" y="372" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">(x − 3)(x + 2) = 0</text>
+<text x="352" y="412" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">x = 3   or   x = −2</text>
+<line x1="591" y1="341.0" x2="609" y2="341.0" stroke="#6B7280" stroke-width="2" marker-end="url(#l21pp-arrow)"/>
+<rect x="612" y="196" width="258" height="290" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l21pp-shadow)"/>
+<circle cx="642" cy="228" r="15" fill="#4F46E5"/>
+<text x="642" y="233" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+<text x="666" y="234" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">General form</text>
+<text x="634" y="292" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">one term per simple root:</text>
+<text x="634" y="372" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">a<tspan baseline-shift="sub" font-size="14">n</tspan> = d<tspan baseline-shift="sub" font-size="14">1</tspan>·3<tspan baseline-shift="super" font-size="14">n</tspan></text>
+<text x="634" y="412" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">      + d<tspan baseline-shift="sub" font-size="14">2</tspan>·(−2)<tspan baseline-shift="super" font-size="14">n</tspan></text>
+<line x1="873" y1="341.0" x2="891" y2="341.0" stroke="#6B7280" stroke-width="2" marker-end="url(#l21pp-arrow)"/>
+<rect x="894" y="196" width="258" height="290" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l21pp-shadow)"/>
+<circle cx="924" cy="228" r="15" fill="#4F46E5"/>
+<text x="924" y="233" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">4</text>
+<text x="948" y="234" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#4F46E5">Constants</text>
+<text x="916" y="292" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">plug in the initial values:</text>
+<text x="916" y="332" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">n = 0:  d<tspan baseline-shift="sub" font-size="14">1</tspan> + d<tspan baseline-shift="sub" font-size="14">2</tspan> = 1</text>
+<text x="916" y="372" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">n = 1:  3d<tspan baseline-shift="sub" font-size="14">1</tspan> − 2d<tspan baseline-shift="sub" font-size="14">2</tspan> = 8</text>
+<text x="916" y="412" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937">d<tspan baseline-shift="sub" font-size="14">1</tspan> = 2,   d<tspan baseline-shift="sub" font-size="14">2</tspan> = −1</text>
+<rect x="42" y="190" width="270" height="302" rx="20" fill="none" stroke="#D97706" stroke-width="4"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;282 0;282 0;564 0;564 0;846 0;846 0" keyTimes="0.000;0.200;0.250;0.450;0.500;0.700;0.750;1" dur="10s" repeatCount="indefinite"/></rect>
+<rect x="48" y="510" width="1104" height="70" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l21pp-shadow)"/>
+<text x="72" y="554" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">Result</text>
+<text x="600" y="556" text-anchor="middle" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="28" font-weight="700" fill="#1F2937">a<tspan baseline-shift="sub" font-size="19">n</tspan> = 2·3<tspan baseline-shift="super" font-size="19">n</tspan> − (−2)<tspan baseline-shift="super" font-size="19">n</tspan></text>
+<rect x="48" y="600" width="1104" height="120" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l21pp-shadow)"/>
+<text x="72" y="636" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">Check</text>
+<text x="72" y="670" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">recurrence</text>
+<text x="72" y="702" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">formula</text>
+<text x="260" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">n = 0</text>
+<text x="260" y="670" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">1</text>
+<text x="260" y="702" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">1 ✓</text>
+<text x="400" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">n = 1</text>
+<text x="400" y="670" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">8</text>
+<text x="400" y="702" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">8 ✓</text>
+<text x="540" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">n = 2</text>
+<text x="540" y="670" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">14</text>
+<text x="540" y="702" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">14 ✓</text>
+<text x="680" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">n = 3</text>
+<text x="680" y="670" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">62</text>
+<text x="680" y="702" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">62 ✓</text>
+<text x="820" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">n = 4</text>
+<text x="820" y="670" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">146</text>
+<text x="820" y="702" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">146 ✓</text>
+<text x="960" y="636" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#6B7280">n = 5</text>
+<text x="960" y="670" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937">518</text>
+<text x="960" y="702" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488">518 ✓</text>
+<text x="48" y="770" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L21 Linear Recurrences with Constant Coefficients · Rosen §8.2, Theorem 1</text>
+</svg>

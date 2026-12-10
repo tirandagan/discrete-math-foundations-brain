@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 770" width="100%" role="img" aria-labelledby="l11mod3-title l11mod3-desc">
+<title id="l11mod3-title">Congruence mod 3 partitions the integers</title>
+<desc id="l11mod3-desc">Integers from -6 to 11 as tiles coloured by remainder mod 3, sorted into the three equivalence classes [0], [1] and [2]; a three-spoke wheel shows the number line wrapped so that congruent numbers share a spoke; callouts state the two partition conditions.</desc>
+<defs><filter id="l11mod3-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l11mod3-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker></defs>
+<rect width="1200" height="770" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" fill="#1F2937" font-weight="700">Equivalence classes as a partition: congruence mod 3</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">a ≡ b (mod 3) iff 3 | b − a. Its three equivalence classes [0], [1], [2] split ℤ into non-overlapping bins.</text>
+<rect x="64" y="128" width="52" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="90" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">−6</text>
+<rect x="124" y="128" width="52" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="150" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">−5</text>
+<rect x="184" y="128" width="52" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="210" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">−4</text>
+<rect x="244" y="128" width="52" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="270" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">−3</text>
+<rect x="304" y="128" width="52" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="330" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">−2</text>
+<rect x="364" y="128" width="52" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="390" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">−1</text>
+<rect x="424" y="128" width="52" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="450" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">0</text>
+<rect x="484" y="128" width="52" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="510" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">1</text>
+<rect x="544" y="128" width="52" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="570" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">2</text>
+<rect x="604" y="128" width="52" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="630" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">3</text>
+<rect x="664" y="128" width="52" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="690" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">4</text>
+<rect x="724" y="128" width="52" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="750" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">5</text>
+<rect x="784" y="128" width="52" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="810" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">6</text>
+<rect x="844" y="128" width="52" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="870" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">7</text>
+<rect x="904" y="128" width="52" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="930" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">8</text>
+<rect x="964" y="128" width="52" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="990" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">9</text>
+<rect x="1024" y="128" width="52" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="1050" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">10</text>
+<rect x="1084" y="128" width="52" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="1110" y="160" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">11</text>
+<path d="M 90 182 C 90 214, 78 214, 78 244" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 150 182 C 150 214, 324 214, 324 244" stroke="#0D9488" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 210 182 C 210 214, 570 214, 570 244" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 270 182 C 270 214, 110 214, 110 244" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 330 182 C 330 214, 356 214, 356 244" stroke="#0D9488" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 390 182 C 390 214, 602 214, 602 244" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 450 182 C 450 214, 142 214, 142 244" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 510 182 C 510 214, 388 214, 388 244" stroke="#0D9488" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 570 182 C 570 214, 634 214, 634 244" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 630 182 C 630 214, 174 214, 174 244" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 690 182 C 690 214, 420 214, 420 244" stroke="#0D9488" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 750 182 C 750 214, 666 214, 666 244" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 810 182 C 810 214, 206 214, 206 244" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 870 182 C 870 214, 452 214, 452 244" stroke="#0D9488" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 930 182 C 930 214, 698 214, 698 244" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 990 182 C 990 214, 238 214, 238 244" stroke="#4F46E5" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 1050 182 C 1050 214, 484 214, 484 244" stroke="#0D9488" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<path d="M 1110 182 C 1110 214, 730 214, 730 244" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.45"/>
+<rect x="48" y="246" width="220" height="224" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<text x="68" y="286" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="26" fill="#4F46E5" font-weight="700">[0]</text>
+<text x="248" y="284" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" text-anchor="end">remainder 0</text>
+<rect x="64" y="308" width="56" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="92" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">−6</text>
+<rect x="130" y="308" width="56" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="158" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">−3</text>
+<rect x="196" y="308" width="56" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="224" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">0</text>
+<rect x="64" y="362" width="56" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="92" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">3</text>
+<rect x="130" y="362" width="56" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="158" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">6</text>
+<rect x="196" y="362" width="56" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="224" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#4F46E5" font-weight="700" text-anchor="middle">9</text>
+<text x="158" y="446" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" fill="#1F2937" text-anchor="middle" font-style="italic">{…, −3, 0, 3, 6, …}</text>
+<rect x="294" y="246" width="220" height="224" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<text x="314" y="286" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="26" fill="#0D9488" font-weight="700">[1]</text>
+<text x="494" y="284" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" text-anchor="end">remainder 1</text>
+<rect x="310" y="308" width="56" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="338" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">−5</text>
+<rect x="376" y="308" width="56" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="404" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">−2</text>
+<rect x="442" y="308" width="56" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="470" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">1</text>
+<rect x="310" y="362" width="56" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="338" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">4</text>
+<rect x="376" y="362" width="56" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="404" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">7</text>
+<rect x="442" y="362" width="56" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="470" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#0D9488" font-weight="700" text-anchor="middle">10</text>
+<text x="404" y="446" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" fill="#1F2937" text-anchor="middle" font-style="italic">{…, −2, 1, 4, 7, …}</text>
+<rect x="540" y="246" width="220" height="224" rx="16" fill="#FFFFFF" stroke="#D97706" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<text x="560" y="286" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="26" fill="#D97706" font-weight="700">[2]</text>
+<text x="740" y="284" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280" text-anchor="end">remainder 2</text>
+<rect x="556" y="308" width="56" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="584" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">−4</text>
+<rect x="622" y="308" width="56" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="650" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">−1</text>
+<rect x="688" y="308" width="56" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="716" y="336" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">2</text>
+<rect x="556" y="362" width="56" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="584" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">5</text>
+<rect x="622" y="362" width="56" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="650" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">8</text>
+<rect x="688" y="362" width="56" height="44" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="716" y="390" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#D97706" font-weight="700" text-anchor="middle">11</text>
+<text x="650" y="446" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" fill="#1F2937" text-anchor="middle" font-style="italic">{…, −1, 2, 5, 8, …}</text>
+<rect x="792" y="246" width="360" height="274" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<text x="972" y="274" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#1F2937" font-weight="700" text-anchor="middle">Wrap the line around 3 spokes</text>
+<circle cx="972" cy="400" r="78" fill="none" stroke="#E5E7EB" stroke-width="2"/>
+<line x1="972" y1="400" x2="972.0" y2="322.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="972.0" cy="322.0" r="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="972.0" y="327.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#4F46E5" font-weight="700" text-anchor="middle">0</text>
+<text x="972.0" y="300.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#4F46E5" font-weight="700" text-anchor="middle">…, −3, 0, 3, 6, …</text>
+<line x1="972" y1="400" x2="1039.5499814951863" y2="439.0" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1039.5" cy="439.0" r="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="1039.5499814951863" y="444.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle">1</text>
+<text x="1039.5499814951863" y="477.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle">…, −2, 1, 4, 7, …</text>
+<line x1="972" y1="400" x2="904.4500185048138" y2="439.0" stroke="#D97706" stroke-width="3" stroke-linecap="round"/>
+<circle cx="904.5" cy="439.0" r="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="904.4500185048138" y="444.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">2</text>
+<text x="904.4500185048138" y="477.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">…, −1, 2, 5, 8, …</text>
+<circle cx="972" cy="400" r="6" fill="#1F2937"/>
+<text x="972" y="506" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" text-anchor="middle">Numbers on one spoke are congruent mod 3</text>
+<rect x="48" y="546" width="352" height="152" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<circle cx="78" cy="580" r="13" fill="#1F2937"/>
+<text x="78" y="585" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">1</text>
+<text x="102" y="586" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">Every integer lands in some bin</text>
+<text x="72" y="624" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">The Division Algorithm gives each n</text>
+<g fill="#6B7280"><text x="72" y="648" font-size="15" fill="#6B7280" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">a remainder r in {0, 1, 2}, so </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">n ∈ [r]</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">.</tspan></text>
+</g><rect x="424" y="546" width="352" height="152" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<circle cx="454" cy="580" r="13" fill="#1F2937"/>
+<text x="454" y="585" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">2</text>
+<text x="478" y="586" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">No two bins overlap</text>
+<text x="448" y="624" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">A number has only one remainder,</text>
+<g fill="#6B7280"><text x="448" y="648" font-size="15" fill="#6B7280" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">so </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">[0] ∩ [1] = [0] ∩ [2] = [1] ∩ [2] = ∅</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">.</tspan></text>
+</g><rect x="800" y="546" width="352" height="152" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l11mod3-shadow)"/>
+<circle cx="830" cy="580" r="13" fill="#1F2937"/>
+<text x="830" y="585" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">3</text>
+<text x="854" y="586" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">Equivalence relation ⇒ partition</text>
+<text x="824" y="624" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">≡ (mod 3) is reflexive, symmetric and</text>
+<text x="824" y="648" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">transitive, so its classes [x] partition ℤ.</text>
+<text x="48" y="744" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L11 Equivalence Relations · Rosen §9.5 · partition theorem from L11</text>
+</svg>

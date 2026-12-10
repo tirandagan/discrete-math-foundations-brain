@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="pmpl-title pmpl-desc">
+<title id="pmpl-title">Practice midterm Q3: the quoted statement vs the real pumping lemma</title>
+<desc id="pmpl-desc">Two quantifier ladders. Left, the quoted statement: for all s in L, exists x,y,z, for all i, s=xyz and xy^iz in L; the split x=s, y=empty, z=empty satisfies it for every L. Right, the course pumping lemma: exists p, for all w in L with |w| at least p, exists a split with |y| at least 1 and |xy| at most p, for all i. Bottom: the negation flips each quantifier.</desc>
+<defs>
+<filter id="pmpl-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="pmpl-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Practice midterm Q3: the quoted statement vs the real pumping lemma</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Same skeleton, missing guards. Without p, |y| ≥ 1 and |xy| ≤ p the condition is satisfied by every language.</text>
+<rect x="48" y="126" width="540" height="470" rx="18" fill="#FFFFFF" stroke="#E11D48" stroke-width="2" filter="url(#pmpl-shadow)" />
+<text x="72" y="164" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#E11D48" text-anchor="start" >Quoted (as the exam states it)</text>
+<rect x="72" y="186" width="470" height="58" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+<text x="98" y="224" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#0D9488" text-anchor="middle" font-style="italic" >∀</text>
+<text x="122" y="223" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >s ∈ L</text>
+<rect x="86" y="260" width="456" height="58" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+<text x="112" y="298" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#4F46E5" text-anchor="middle" font-style="italic" >∃</text>
+<text x="136" y="297" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >x, y, z with s = xyz</text>
+<rect x="100" y="334" width="442" height="58" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+<text x="126" y="372" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#0D9488" text-anchor="middle" font-style="italic" >∀</text>
+<text x="150" y="371" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >i ≥ 0:  xyⁱz ∈ L</text>
+<text x="72" y="428" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#E11D48" text-anchor="start" >Trivially true: x = s, y = ε, z = ε.</text>
+<text x="72" y="452" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >Then xyⁱz = s <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> L for every i, in every L,</text>
+<text x="72" y="476" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >so the iff would make every language</text>
+<text x="72" y="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >regular. It is a formalization drill only.</text>
+<rect x="612" y="126" width="540" height="470" rx="18" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#pmpl-shadow)" />
+<text x="636" y="164" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488" text-anchor="start" >Course pumping lemma (L24)</text>
+<rect x="636" y="186" width="470" height="58" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+<text x="662" y="224" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#4F46E5" text-anchor="middle" font-style="italic" >∃</text>
+<text x="686" y="223" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >integer p ≥ 1</text>
+<rect x="650" y="260" width="456" height="58" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+<text x="676" y="298" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#0D9488" text-anchor="middle" font-style="italic" >∀</text>
+<text x="700" y="297" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >w ∈ L with |w| ≥ p</text>
+<rect x="664" y="334" width="442" height="58" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5" />
+<text x="690" y="372" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#4F46E5" text-anchor="middle" font-style="italic" >∃</text>
+<text x="714" y="371" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >w = xyz, |y| ≥ 1, |xy| ≤ p</text>
+<rect x="678" y="408" width="428" height="58" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" />
+<text x="704" y="446" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="26" font-weight="400" fill="#0D9488" text-anchor="middle" font-style="italic" >∀</text>
+<text x="728" y="445" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="17" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >i ∈ N:  xyⁱz ∈ L</text>
+<text x="636" y="502" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#E11D48" text-anchor="start" >Necessary, not sufficient:</text>
+<text x="636" y="526" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >R(L) → PL(L). Some non-regular</text>
+<text x="636" y="550" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >languages also pass it.</text>
+<text x="48" y="640" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start" >Negating the quoted right side (practice midterm Q3b)</text>
+<rect x="48" y="656" width="1104" height="70" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<text x="72" y="700" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="21" font-weight="400" fill="#1F2937" text-anchor="start" font-style="italic" >∃s ( s ∈ L  ∧  ∀x∀y∀z ( s = xyz  →  ∃i ( i ≥ 0  ∧  xyⁱz ∉ L ) ) )</text>
+<text x="48" y="760" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >Each ∀ becomes ∃ and back; the guard s <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∈</tspan> L stays a conjunct, the guard s = xyz stays an implication.</text>
+<text x="48" y="792" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · Practice Midterm Q3 · L24 Regular Languages and the Pumping Lemma · Rosen §1.5, §13.4</text>
+</svg>

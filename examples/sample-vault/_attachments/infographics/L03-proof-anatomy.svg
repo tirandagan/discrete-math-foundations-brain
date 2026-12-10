@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="100%" role="img" aria-labelledby="l03a-title l03a-desc">
+<title id="l03a-title">Anatomy of a direct proof</title>
+<desc id="l03a-desc">A direct proof built from both ends: forward from the premise through definitions and algebra, backward from the goal written at the bottom of the page, meeting at a closure step; worked on the claim that the sum of two odd numbers is even, beside the seven-step proof recipe.</desc>
+<defs>
+<filter id="l03a-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l03a-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l03a-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l03a-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l03a-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l03a-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l03a-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l03a-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l03a-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l03a-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="900" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l03a-t" font-size="30" fill="#1F2937" font-weight="700" >Anatomy of a direct proof</text>
+<text x="48" y="94" class="l03a-t" font-size="17" fill="#6B7280" >Build from both ends until they meet. Example: the sum of two odd numbers is even.</text>
+<rect x="48" y="120" width="712" height="624" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l03a-shadow)" />
+<rect x="74" y="150" width="660" height="56" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="94" y="171" class="l03a-t" font-size="11" fill="#0D9488" font-weight="700" letter-spacing="1.2">PREMISE</text>
+<text x="94" y="194" class="l03a-t" font-size="16" fill="#1F2937" >Let x and y be arbitrary odd numbers.</text>
+<rect x="74" y="230" width="660" height="56" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="94" y="251" class="l03a-t" font-size="11" fill="#0D9488" font-weight="700" letter-spacing="1.2">UNPACK THE DEFINITION</text>
+<text x="94" y="274" class="l03a-t" font-size="16" fill="#1F2937" >x = 2j + 1 and y = 2k + 1 for some integers j, k</text>
+<rect x="74" y="310" width="660" height="56" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="94" y="331" class="l03a-t" font-size="11" fill="#0D9488" font-weight="700" letter-spacing="1.2">ALGEBRA</text>
+<text x="94" y="354" class="l03a-t" font-size="16" fill="#1F2937" >x + y = (2j + 1) + (2k + 1) = 2(j + k + 1)</text>
+<rect x="74" y="396" width="660" height="70" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="3" />
+<text x="94" y="417" class="l03a-t" font-size="11" fill="#D97706" font-weight="700" letter-spacing="1.2">THE TWO SIDES MEET · CLOSURE</text>
+<text x="94" y="446" class="l03a-t" font-size="16" fill="#1F2937" font-weight="600" >j + k + 1 <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-weight="400">∈</tspan> ℤ: there exists an integer z, namely z = j + k + 1</text>
+<rect x="74" y="496" width="660" height="56" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="94" y="517" class="l03a-t" font-size="11" fill="#4F46E5" font-weight="700" letter-spacing="1.2">WORK BACKWARD</text>
+<text x="94" y="540" class="l03a-t" font-size="16" fill="#1F2937" >It is enough to find an integer z with x + y = 2z</text>
+<rect x="74" y="576" width="660" height="56" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="94" y="597" class="l03a-t" font-size="11" fill="#4F46E5" font-weight="700" letter-spacing="1.2">UNPACK THE DEFINITION</text>
+<text x="94" y="620" class="l03a-t" font-size="16" fill="#1F2937" >x + y is even means x + y = 2z for some integer z</text>
+<rect x="74" y="656" width="660" height="56" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="94" y="677" class="l03a-t" font-size="11" fill="#4F46E5" font-weight="700" letter-spacing="1.2">GOAL · WRITE IT FIRST, AT THE BOTTOM</text>
+<text x="94" y="700" class="l03a-t" font-size="16" fill="#1F2937" >Therefore x + y is even.</text>
+<line x1="404" y1="208" x2="404" y2="227" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l03a-arr-teal)" />
+<line x1="404" y1="288" x2="404" y2="307" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l03a-arr-teal)" />
+<line x1="404" y1="368" x2="404" y2="393" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l03a-arr-teal)" />
+<line x1="404" y1="654" x2="404" y2="635" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l03a-arr-ind)" />
+<line x1="404" y1="574" x2="404" y2="555" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l03a-arr-ind)" />
+<line x1="404" y1="494" x2="404" y2="469" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#l03a-arr-ind)" />
+<text x="420" y="384" class="l03a-t" font-size="12" fill="#0D9488" font-weight="700" >forward</text>
+<text x="420" y="486" class="l03a-t" font-size="12" fill="#4F46E5" font-weight="700" >backward</text>
+<rect x="784" y="120" width="368" height="624" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l03a-shadow)" />
+<text x="808" y="156" class="l03a-t" font-size="18" fill="#1F2937" font-weight="700" >Seven-step recipe</text>
+<circle cx="824" cy="196" r="16" fill="#0D9488" />
+<text x="824" y="201" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >1</text>
+<text x="854" y="201" class="l03a-t" font-size="15" fill="#1F2937" >Write the premises.</text>
+<circle cx="824" cy="250" r="16" fill="#4F46E5" />
+<text x="824" y="255" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >2</text>
+<text x="854" y="255" class="l03a-t" font-size="15" fill="#1F2937" >Write the goal at the bottom.</text>
+<circle cx="824" cy="304" r="16" fill="#0D9488" />
+<text x="824" y="309" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >3</text>
+<text x="854" y="309" class="l03a-t" font-size="15" fill="#1F2937" >Unpack every definition.</text>
+<circle cx="824" cy="358" r="16" fill="#0D9488" />
+<text x="824" y="363" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >4</text>
+<text x="854" y="363" class="l03a-t" font-size="15" fill="#1F2937" >Reason forward from what</text>
+<text x="854" y="383" class="l03a-t" font-size="15" fill="#1F2937" >you know.</text>
+<circle cx="824" cy="432" r="16" fill="#4F46E5" />
+<text x="824" y="437" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >5</text>
+<text x="854" y="437" class="l03a-t" font-size="15" fill="#1F2937" >Reason backward from what</text>
+<text x="854" y="457" class="l03a-t" font-size="15" fill="#1F2937" >you need.</text>
+<circle cx="824" cy="506" r="16" fill="#D97706" />
+<text x="824" y="511" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >6</text>
+<text x="854" y="511" class="l03a-t" font-size="15" fill="#1F2937" >Repeat 4 and 5 until the</text>
+<text x="854" y="531" class="l03a-t" font-size="15" fill="#1F2937" >two sides meet.</text>
+<circle cx="824" cy="580" r="16" fill="#1F2937" />
+<text x="824" y="585" class="l03a-t" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle" >7</text>
+<text x="854" y="585" class="l03a-t" font-size="15" fill="#1F2937" >Rewrite top to bottom,</text>
+<text x="854" y="605" class="l03a-t" font-size="15" fill="#1F2937" >dropping dead ends.</text>
+<rect x="800" y="652" width="336" height="72" rx="14" fill="#FBFAF7" stroke="#E5E7EB" stroke-width="2" />
+<text x="818" y="682" class="l03a-t" font-size="13" fill="#6B7280" >teal: forward · indigo: backward</text>
+<text x="818" y="704" class="l03a-t" font-size="13" fill="#6B7280" >amber: where they meet</text>
+<rect x="48" y="768" width="1104" height="76" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="76" y="798" class="l03a-t" font-size="15" fill="#1F2937" >The finished proof reads straight down: premise, definitions, algebra, closure, conclusion.</text>
+<text x="76" y="822" class="l03a-t" font-size="15" fill="#6B7280" >Backward reasoning is scaffolding: it shapes the proof but is not written up as such.</text>
+<text x="48" y="872" class="l03a-t" font-size="13" fill="#6B7280" >CS 810-B · L03 Introduction to Proofs · Rosen §1.7</text>
+</svg>

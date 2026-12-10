@@ -1,0 +1,1247 @@
+{
+ "version": 1,
+ "status": "researched",
+ "domain": "Logic, proofs and foundational discrete mathematics at the graduate bridge-course level, following Stevens CS 810-B Logic, Proofs, and Foundational Math (Fall 2026, instructor William Hendrix) with Kenneth Rosen's Discrete Mathematics and Its Applications (8th edition) as the reference text: propositional logic, truth tables, equivalences and De Morgan's laws; predicate calculus, nested quantifiers and logical inference; direct proofs, proof by example, divisibility and the Division Algorithm; indirect proofs (contrapositive, contradiction, cases, if-and-only-if); sets, set-builder notation, subsets, closure, power sets; functions, one-to-one, onto, bijections and cardinality; mathematical induction and strong induction; relations and equivalence relations; graph theory, subgraphs, complement graphs, isomorphism, trees, spanning trees, minimum spanning trees (Kruskal, Prim) and traversals (BFS, DFS); combinatorics (counting trees, product and sum rules, permutations, combinations, inclusion-exclusion); recurrences and linear recurrences with constant coefficients (homogeneous and nonhomogeneous); deterministic finite automata, regular languages, the pumping lemma; countability, diagonalization, computability and problem reductions; taught through story-driven notes, SVG infographics, worked homework solutions, exam-pattern analysis and study guides",
+ "refresh_cadence": "evergreen for textbook definitions and theorems; each term for the syllabus, lecture slides, homework and exams",
+ "rules": {
+  "researched_requires": [
+   "at least two captured sources for fast-moving or high-stakes domains",
+   "at least one official/primary source for lower-risk domains",
+   "retrieved dates, refresh_due dates, source_type, confidence, and claim coverage",
+   "no placeholder/example URLs"
+  ],
+  "accepted_primary_types": [
+   "official",
+   "primary",
+   "vendor",
+   "regulator",
+   "government",
+   "standards",
+   "standards-body",
+   "authority",
+   "api-docs"
+  ]
+ },
+ "sources": [
+  {
+   "id": "rosen-2019-dmia8",
+   "title": "Kenneth H. Rosen (2019). Discrete Mathematics and Its Applications, 8th edition. McGraw-Hill Education. ISBN 978-1-259-67651-2.",
+   "url": "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Reference textbook for CS 810-B; chapter 1 covers propositional logic, predicates and quantifiers, rules of inference and proof methods (§1.1-1.8).",
+    "Chapter 2 covers sets, set operations, functions and cardinality (§2.1-2.5); chapter 4 covers divisibility, the division algorithm and primes (§4.1, 4.3).",
+    "Chapter 5 covers mathematical and strong induction (§5.1-5.2); chapter 6 counting, permutations and combinations (§6.1-6.5); chapter 8 recurrence relations and inclusion-exclusion (§8.1-8.2, 8.5).",
+    "Chapter 9 covers relations and equivalence relations (§9.1, 9.5, 9.6); chapters 10-11 cover graphs, isomorphism, connectivity, trees, spanning trees and minimum spanning trees; chapter 13 covers finite-state machines, language recognition and Turing machines."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "boole-1854-laws-of-thought",
+   "title": "George Boole (1854). An Investigation of the Laws of Thought. Project Gutenberg eBook #15114.",
+   "url": "https://www.gutenberg.org/ebooks/15114",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Boole treated logical reasoning as an algebra of classes and propositions, the foundation of what is now called Boolean algebra and propositional logic."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "sep-logic-propositional",
+   "title": "Stanford Encyclopedia of Philosophy: Propositional Logic.",
+   "url": "https://plato.stanford.edu/entries/logic-propositional/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-06-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Survey of classical propositional logic: connectives, truth-functional semantics, validity and proof systems."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "sep-frege",
+   "title": "Stanford Encyclopedia of Philosophy: Gottlob Frege.",
+   "url": "https://plato.stanford.edu/entries/frege/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-06-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Frege's Begriffsschrift (1879) introduced a formal language with quantifiers, the ancestor of modern predicate logic."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-de-morgan",
+   "title": "MacTutor History of Mathematics: Augustus De Morgan.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/De_Morgan/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Augustus De Morgan published Formal Logic in 1847 and is the namesake of De Morgan's laws relating negation, conjunction and disjunction."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-boole",
+   "title": "MacTutor History of Mathematics: George Boole.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Boole/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Biographical verification of Boole's 1847 Mathematical Analysis of Logic and 1854 Laws of Thought."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "euclid-elements-joyce",
+   "title": "Euclid, Elements, online edition by D. E. Joyce, Clark University.",
+   "url": "https://mathcs.clarku.edu/~djoyce/java/elements/elements.html",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Book VII develops divisibility and the Euclidean algorithm; Book IX Proposition 20 proves there are more primes than any given multitude, the classic proof by contradiction."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-peano",
+   "title": "MacTutor History of Mathematics: Giuseppe Peano.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Peano/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Peano's 1889 axioms for the natural numbers include the induction axiom that underlies proof by mathematical induction."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "sep-set-theory",
+   "title": "Stanford Encyclopedia of Philosophy: Set Theory.",
+   "url": "https://plato.stanford.edu/entries/set-theory/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-06-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Survey of set theory from Cantor to ZFC, including cardinality and the uncountability of the reals."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "cantor-1891-diagonal",
+   "title": "Georg Cantor (1891). Ueber eine elementare Frage der Mannigfaltigkeitslehre. Jahresbericht der Deutschen Mathematiker-Vereinigung, 1, 75-78.",
+   "url": "http://eudml.org/doc/144383",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Introduced the diagonal argument and proved that a set is strictly smaller than its power set, implying the uncountability of infinite binary sequences."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-cantor",
+   "title": "MacTutor History of Mathematics: Georg Cantor.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cantor/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Biographical verification of Cantor's 1874 uncountability proof and the 1891 diagonal argument."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "euler-1736-konigsberg",
+   "title": "Leonhard Euler (1736/1741). Solutio problematis ad geometriam situs pertinentis (E53). Euler Archive.",
+   "url": "https://scholarlycommons.pacific.edu/euler-works/53/",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Euler showed that no walk crosses each of the seven bridges of Konigsberg exactly once, an argument regarded as the beginning of graph theory."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-euler",
+   "title": "MacTutor History of Mathematics: Leonhard Euler.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euler/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Biographical verification of Euler's Konigsberg bridges paper."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "kruskal-1956",
+   "title": "Joseph B. Kruskal (1956). On the shortest spanning subtree of a graph and the traveling salesman problem. Proceedings of the American Mathematical Society, 7(1), 48-50.",
+   "url": "https://doi.org/10.1090/S0002-9939-1956-0078686-7",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Kruskal's algorithm builds a minimum spanning tree by repeatedly adding the cheapest edge that does not create a cycle."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "prim-1957",
+   "title": "Robert C. Prim (1957). Shortest connection networks and some generalizations. Bell System Technical Journal, 36(6), 1389-1401.",
+   "url": "https://doi.org/10.1002/j.1538-7305.1957.tb01515.x",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Prim's algorithm grows a minimum spanning tree from one vertex by repeatedly adding the cheapest edge leaving the current tree."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-fibonacci",
+   "title": "MacTutor History of Mathematics: Leonardo Pisano Fibonacci.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fibonacci/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Fibonacci's Liber Abaci (1202) contains the rabbit problem whose solution is the Fibonacci sequence, the canonical linear recurrence."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000045",
+   "title": "OEIS A000045: Fibonacci numbers.",
+   "url": "https://oeis.org/A000045",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Fibonacci numbers satisfy F(n) = F(n-1) + F(n-2) with F(0) = 0, F(1) = 1, and have the closed form given by Binet's formula."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-pascal",
+   "title": "MacTutor History of Mathematics: Blaise Pascal.",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Pascal/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Pascal's Traite du triangle arithmetique (1654) systematized binomial coefficients, the combinations counted in C(n, k)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "kleene-1956",
+   "title": "S. C. Kleene (1956). Representation of events in nerve nets and finite automata. In Automata Studies (Annals of Mathematics Studies 34), 3-41. Princeton University Press.",
+   "url": "https://doi.org/10.1515/9781400882618-002",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Kleene introduced regular events (regular expressions with union, concatenation and star) and proved they are exactly the events finite automata recognize."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "rabin-scott-1959",
+   "title": "Michael O. Rabin and Dana Scott (1959). Finite automata and their decision problems. IBM Journal of Research and Development, 3(2), 114-125.",
+   "url": "https://doi.org/10.1147/rd.32.0114",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Formalized finite automata, introduced nondeterministic automata and the subset construction, and used the repeated-state argument behind the pumping lemma."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "turing-1936",
+   "title": "A. M. Turing (1936-37). On computable numbers, with an application to the Entscheidungsproblem. Proceedings of the London Mathematical Society, s2-42(1), 230-265.",
+   "url": "https://doi.org/10.1112/plms/s2-42.1.230",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Defined Turing machines, the universal machine, and proved by diagonalization that some problems (the halting-style problem) cannot be decided by any machine."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "sep-turing-machine",
+   "title": "Stanford Encyclopedia of Philosophy: Turing Machines.",
+   "url": "https://plato.stanford.edu/entries/turing-machine/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-06-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Survey of the Turing machine model, universality and the unsolvability of the halting problem."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "sep-computability",
+   "title": "Stanford Encyclopedia of Philosophy: Computability and Complexity.",
+   "url": "https://plato.stanford.edu/entries/computability/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-06-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Survey of computability, reductions and undecidability."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stevens-graduate-academic-integrity",
+   "title": "Stevens Institute of Technology. Graduate Study: Academic Integrity (Graduate Student Code of Academic Integrity).",
+   "url": "https://www.stevens.edu/academics/graduate-study/academic-integrity",
+   "source_type": "official",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-06-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Graduate students and courses at level 600 or higher (including CS 810-B) are governed by the Graduate Student Code of Academic Integrity; the brain gives hint ladders before any unofficial homework solution and never helps on open graded work."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-euclid",
+   "title": "MacTutor biography: Euclid",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Euclid/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Number theory)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "dijkstra-1959-a-note-on-two-problems-in-connexion-with-graph",
+   "title": "Dijkstra (1959), A note on two problems in connexion with graphs, Numerische Mathematik 1",
+   "url": "https://doi.org/10.1007/BF01386390",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: MST and shortest paths context (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-kleene",
+   "title": "MacTutor biography: Kleene",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kleene/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Automata)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-logic-classical",
+   "title": "Stanford Encyclopedia of Philosophy: logic classical",
+   "url": "https://plato.stanford.edu/entries/logic-classical/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-peano-arithmetic",
+   "title": "Stanford Encyclopedia of Philosophy: peano arithmetic",
+   "url": "https://plato.stanford.edu/entries/peano-arithmetic/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-boole",
+   "title": "Stanford Encyclopedia of Philosophy: boole",
+   "url": "https://plato.stanford.edu/entries/boole/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-cayley",
+   "title": "MacTutor biography: Cayley",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Cayley/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stevens-institute-of-technology",
+   "title": "Stevens Institute of Technology",
+   "url": "https://www.stevens.edu/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: institution (Course)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-church-turing",
+   "title": "Stanford Encyclopedia of Philosophy: church turing",
+   "url": "https://plato.stanford.edu/entries/church-turing/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-kirchhoff",
+   "title": "MacTutor biography: Kirchhoff",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Kirchhoff/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-reasoning-automated",
+   "title": "Stanford Encyclopedia of Philosophy: reasoning automated",
+   "url": "https://plato.stanford.edu/entries/reasoning-automated/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-turing",
+   "title": "MacTutor biography: Turing",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Turing/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-hilbert",
+   "title": "MacTutor biography: Hilbert",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Hilbert/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-gauss",
+   "title": "MacTutor biography: Gauss",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Relations)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-frege",
+   "title": "MacTutor biography: Frege",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Frege/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-dedekind",
+   "title": "MacTutor biography: Dedekind",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Dedekind/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Sets)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-dijkstra",
+   "title": "MacTutor biography: Dijkstra",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Dijkstra/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-russell",
+   "title": "MacTutor biography: Russell",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Russell/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Sets)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-hamilton",
+   "title": "MacTutor biography: Hamilton",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Hamilton/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-godel",
+   "title": "MacTutor biography: Godel",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Godel/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-church",
+   "title": "MacTutor biography: Church",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Church/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-post",
+   "title": "MacTutor biography: Post",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Post/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-lucas",
+   "title": "MacTutor biography: Lucas",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Lucas/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Recurrences)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-binet",
+   "title": "MacTutor biography: Binet",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Binet/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Recurrences)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-de-moivre",
+   "title": "MacTutor biography: De Moivre",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/De_Moivre/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Recurrences)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-leibniz",
+   "title": "MacTutor biography: Leibniz",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Leibniz/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-aristotle",
+   "title": "MacTutor biography: Aristotle",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Aristotle/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-bernoulli-jacob",
+   "title": "MacTutor biography: Bernoulli Jacob",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Bernoulli_Jacob/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Induction)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-fermat",
+   "title": "MacTutor biography: Fermat",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Fermat/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Number theory)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-konig-denes",
+   "title": "MacTutor biography: Konig Denes",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Konig_Denes/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mactutor-biography-erdos",
+   "title": "MacTutor biography: Erdos",
+   "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Erdos/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: historical context for lecture stories (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-russell-paradox",
+   "title": "Stanford Encyclopedia of Philosophy: russell paradox",
+   "url": "https://plato.stanford.edu/entries/russell-paradox/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Sets)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-aristotle-logic",
+   "title": "Stanford Encyclopedia of Philosophy: aristotle logic",
+   "url": "https://plato.stanford.edu/entries/aristotle-logic/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-goedel-incompleteness",
+   "title": "Stanford Encyclopedia of Philosophy: goedel incompleteness",
+   "url": "https://plato.stanford.edu/entries/goedel-incompleteness/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-recursive-functions",
+   "title": "Stanford Encyclopedia of Philosophy: recursive functions",
+   "url": "https://plato.stanford.edu/entries/recursive-functions/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Computability)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-infinity",
+   "title": "Stanford Encyclopedia of Philosophy: infinity",
+   "url": "https://plato.stanford.edu/entries/infinity/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Sets)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-logic-ancient",
+   "title": "Stanford Encyclopedia of Philosophy: logic ancient",
+   "url": "https://plato.stanford.edu/entries/logic-ancient/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "stanford-encyclopedia-of-philosophy-proof-theory",
+   "title": "Stanford Encyclopedia of Philosophy: proof theory",
+   "url": "https://plato.stanford.edu/entries/proof-theory/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: background survey (Logic)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000108-catalan-numbers",
+   "title": "OEIS A000108: Catalan numbers",
+   "url": "https://oeis.org/A000108",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000079-powers-of-2",
+   "title": "OEIS A000079: Powers of 2",
+   "url": "https://oeis.org/A000079",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000142-factorial-numbers",
+   "title": "OEIS A000142: Factorial numbers",
+   "url": "https://oeis.org/A000142",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a007318-pascal-s-triangle",
+   "title": "OEIS A007318: Pascal's triangle",
+   "url": "https://oeis.org/A007318",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000110-bell-numbers",
+   "title": "OEIS A000110: Bell numbers",
+   "url": "https://oeis.org/A000110",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a011782-compositions-of-n-2-n-1",
+   "title": "OEIS A011782: Compositions of n: 2^(n-1)",
+   "url": "https://oeis.org/A011782",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000041-integer-partitions",
+   "title": "OEIS A000041: Integer partitions",
+   "url": "https://oeis.org/A000041",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "oeis-a000217-triangular-numbers",
+   "title": "OEIS A000217: Triangular numbers",
+   "url": "https://oeis.org/A000217",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: sequence check for counting and recurrence answers (Counting)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "mit-ocw-6-042j-mathematics-for-computer-science-fall-2010",
+   "title": "MIT OCW 6.042J Mathematics for Computer Science (Fall 2010)",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: parallel open course (Open textbooks)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "lehman-leighton-and-meyer-mathematics-for-computer-science-2",
+   "title": "Lehman, Leighton and Meyer, Mathematics for Computer Science (2018)",
+   "url": "https://courses.csail.mit.edu/6.042/spring18/mcs.pdf",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: open text on proofs, induction, graphs, counting (Open textbooks)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "the-open-logic-project",
+   "title": "The Open Logic Project",
+   "url": "https://openlogicproject.org/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: open logic text (Open textbooks)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "levin-discrete-mathematics-an-open-introduction",
+   "title": "Levin, Discrete Mathematics: An Open Introduction",
+   "url": "https://discrete.openmathbooks.org/",
+   "source_type": "authority",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": false,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: open discrete math text (Open textbooks)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "hopcroft-and-tarjan-1973-algorithm-447-efficient-algorithms-",
+   "title": "Hopcroft and Tarjan (1973), Algorithm 447: efficient algorithms for graph manipulation, CACM",
+   "url": "https://doi.org/10.1145/362248.362272",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: DFS-based graph algorithms (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  },
+  {
+   "id": "tarjan-1972-depth-first-search-and-linear-graph-algorithms-s",
+   "title": "Tarjan (1972), Depth-first search and linear graph algorithms, SIAM J. Computing",
+   "url": "https://doi.org/10.1137/0201010",
+   "source_type": "primary",
+   "retrieved": "2026-12-10",
+   "refresh_due": "2027-12-10",
+   "evergreen": true,
+   "confidence": "high",
+   "claims": [
+    "Cited in the vault for: DFS (Graphs)."
+   ],
+   "used_by": [
+    "vault"
+   ]
+  }
+ ],
+ "notes": "Assembled 2026-12-10 from the CS 810-B Fall 2026 course materials (kept outside the repository), Rosen 8th ed., and primary historical works. Course slides, homework and exams are cited by deck name in the vault and never re-hosted."
+}

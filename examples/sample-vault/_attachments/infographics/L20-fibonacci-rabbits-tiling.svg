@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="l20fr-title l20fr-desc">
+<title id="l20fr-title">Fibonacci numbers from rabbits and from tilings</title>
+<desc id="l20fr-desc">Left panel: rabbit pairs by month. A newborn pair (outline) matures in one month; each mature pair (filled) produces one newborn pair per month. Totals for months 1 to 6 are 1, 1, 2, 3, 5, 8. Right panel: the five ways to tile a 1 by 4 strip with squares and dominoes; splitting on the last tile gives t(n) = t(n-1) + t(n-2), the same recurrence. A note links this to paying in nickels and dimes when order matters.</desc>
+<defs><filter id="l20fr-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l20fr-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker></defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Two stories, one recurrence: F(n) = F(n−1) + F(n−2)</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Count this month by asking where each object came from: last month (survivors) or two months ago (their offspring).</text>
+<rect x="48" y="120" width="540" height="560" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l20fr-shadow)"/>
+<text x="72" y="156" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#4F46E5">Rabbit pairs, month by month</text>
+<circle cx="80" cy="186" r="9" fill="#4F46E5"/>
+<text x="96" y="191" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280">mature pair</text>
+<circle cx="210" cy="186" r="9" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<text x="226" y="191" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280">newborn pair (matures next month)</text>
+<text x="72" y="238" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">month 1</text>
+<circle cx="170" cy="232" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="500" y="214" width="64" height="36" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="532" y="238" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">1</text>
+<text x="72" y="306" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">month 2</text>
+<circle cx="170" cy="300" r="12" fill="#4F46E5"/>
+<rect x="500" y="282" width="64" height="36" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="532" y="306" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">1</text>
+<text x="72" y="374" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">month 3</text>
+<circle cx="170" cy="368" r="12" fill="#4F46E5"/>
+<circle cx="202" cy="368" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="500" y="350" width="64" height="36" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="532" y="374" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">2</text>
+<text x="72" y="442" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">month 4</text>
+<circle cx="170" cy="436" r="12" fill="#4F46E5"/>
+<circle cx="202" cy="436" r="12" fill="#4F46E5"/>
+<circle cx="234" cy="436" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="500" y="418" width="64" height="36" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="532" y="442" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">3</text>
+<text x="72" y="510" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">month 5</text>
+<circle cx="170" cy="504" r="12" fill="#4F46E5"/>
+<circle cx="202" cy="504" r="12" fill="#4F46E5"/>
+<circle cx="234" cy="504" r="12" fill="#4F46E5"/>
+<circle cx="266" cy="504" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="298" cy="504" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="500" y="486" width="64" height="36" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="532" y="510" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">5</text>
+<text x="72" y="578" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937">month 6</text>
+<circle cx="170" cy="572" r="12" fill="#4F46E5"/>
+<circle cx="202" cy="572" r="12" fill="#4F46E5"/>
+<circle cx="234" cy="572" r="12" fill="#4F46E5"/>
+<circle cx="266" cy="572" r="12" fill="#4F46E5"/>
+<circle cx="298" cy="572" r="12" fill="#4F46E5"/>
+<circle cx="330" cy="572" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="362" cy="572" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="394" cy="572" r="12" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="500" y="554" width="64" height="36" rx="10" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="532" y="578" text-anchor="middle" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937">8</text>
+<text x="72" y="660" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280">mature next month = all pairs now; newborns = mature pairs now</text>
+<rect x="612" y="120" width="540" height="560" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l20fr-shadow)"/>
+<text x="636" y="156" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0D9488">Tile a 1 × 4 strip with squares and dominoes</text>
+<rect x="663" y="189" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="715" y="189" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="767" y="189" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="819" y="189" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="900" y="216" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#D97706">ends in square</text>
+<rect x="663" y="251" width="98" height="42" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<rect x="767" y="251" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="819" y="251" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="900" y="278" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#D97706">ends in square</text>
+<rect x="663" y="313" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="715" y="313" width="98" height="42" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<rect x="819" y="313" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="900" y="340" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#D97706">ends in square</text>
+<rect x="663" y="375" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="715" y="375" width="46" height="42" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<rect x="767" y="375" width="98" height="42" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="900" y="402" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">ends in domino</text>
+<rect x="663" y="437" width="98" height="42" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<rect x="767" y="437" width="98" height="42" rx="8" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="900" y="464" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#0D9488">ends in domino</text>
+<rect x="636" y="506" width="492" height="82" rx="14" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+<text x="656" y="538" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937">3 end in a square (tile the first 3 cells: t(3) = 3)</text>
+<text x="656" y="566" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937">2 end in a domino (tile the first 2 cells: t(2) = 2)</text>
+<text x="636" y="622" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="700" fill="#1F2937">t(4) = t(3) + t(2) = 3 + 2 = 5</text>
+<text x="636" y="656" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280">Same split as paying 20¢ in nickels and dimes, in order.</text>
+<rect x="48" y="700" width="1104" height="60" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l20fr-shadow)"/>
+<text x="72" y="737" text-anchor="start" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="18" font-weight="700" fill="#1F2937">1, 1, 2, 3, 5, 8, 13, 21, 34, 55, …</text>
+<text x="420" y="736" text-anchor="start" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937">Rabbits in month n = F(n);  tilings of a 1 × n strip = F(n + 1).</text>
+<text x="48" y="790" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L20 Recurrences · Rosen §8.1 · Fibonacci, Liber Abaci (1202); OEIS A000045</text>
+</svg>

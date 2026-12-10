@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="l08sk-title l08sk-desc">
+<title id="l08sk-title">Anatomy of a graded induction proof</title>
+<desc id="l08sk-desc">The practice midterm induction question, f(n) = n f(1), split into its four labelled parts (base case, inductive hypothesis, inductive step, conclusion) next to its 25-point rubric: 5 for proof structure, 10 for proof idea, 10 for fully correct.</desc>
+<defs><filter id="l08sk-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter><marker id="l08sk-arr-ind" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker><marker id="l08sk-arr-amb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker><marker id="l08sk-arr-ink" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker></defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" fill="#1F2937" font-weight="700">Anatomy of a graded induction proof</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Practice midterm Q4: if f(i + j) = f(i) + f(j) for all i, j, then f(n) = n·f(1) for all n ≥ 1</text>
+<rect x="48" y="124" width="730" height="116" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l08sk-shadow)"/>
+<rect x="68" y="142" width="170" height="30" rx="15.0" fill="#4F46E5" stroke="#4F46E5" stroke-width="2"/>
+<text x="153.0" y="162.04" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">1 · BASE CASE</text>
+<text x="68" y="206" font-size="19" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">When </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">n</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"> = 1:   </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">f(n) = f(1)</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">   and   </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">n·f(1) = 1·f(1) = f(1)</tspan></text>
+<text x="68" y="229" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">Check the first value of n directly and show both sides agree.</text>
+<rect x="48" y="258" width="730" height="106" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l08sk-shadow)"/>
+<rect x="68" y="276" width="250" height="30" rx="15.0" fill="#4F46E5" stroke="#4F46E5" stroke-width="2"/>
+<text x="193.0" y="296.04" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">2 · INDUCTIVE HYPOTHESIS</text>
+<text x="68" y="334" font-size="19" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Suppose </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">f(k) = k·f(1)</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"> for some integer </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">k ≥ 1</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">.</tspan></text>
+<text x="68" y="355" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">Write it out in full, with the letter k and the starting value.</text>
+<rect x="48" y="382" width="730" height="196" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l08sk-shadow)"/>
+<rect x="68" y="400" width="200" height="30" rx="15.0" fill="#4F46E5" stroke="#4F46E5" stroke-width="2"/>
+<text x="168.0" y="420.04" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">3 · INDUCTIVE STEP</text>
+<text x="68" y="462" font-size="19" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Consider </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">f(k + 1)</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">:</tspan></text>
+<text x="92" y="498" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" fill="#1F2937" font-style="italic">f(k + 1) = f(k) + f(1)</text>
+<text x="380" y="498" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">(property with i = k, j = 1)</text>
+<text x="169" y="534" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" fill="#1F2937" font-style="italic">= k·f(1) + f(1)</text>
+<rect x="380" y="514" width="170" height="28" rx="14.0" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="465.0" y="533.04" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#D97706" font-weight="700" text-anchor="middle">uses the IH here</text>
+<text x="169" y="566" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="20" fill="#1F2937" font-style="italic">= (k + 1)·f(1)</text>
+<path d="M 550 528 H 742 V 372" stroke="#D97706" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#l08sk-arr-amb)"/>
+<rect x="48" y="596" width="730" height="104" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l08sk-shadow)"/>
+<rect x="68" y="614" width="170" height="30" rx="15.0" fill="#4F46E5" stroke="#4F46E5" stroke-width="2"/>
+<text x="153.0" y="634.04" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#FFFFFF" font-weight="700" text-anchor="middle">4 · CONCLUSION</text>
+<text x="68" y="674" font-size="19" fill="#1F2937" xml:space="preserve"><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">Hence </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">f(n) = n·f(1)</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif"> for all </tspan><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">n ≥ 1</tspan><tspan font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif">, by induction.</tspan></text>
+<text x="48" y="740" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#6B7280">Strong induction keeps the same four labels; only the hypothesis grows to “for all n with b ≤ n ≤ k”.</text>
+<path d="M 788 157 H 802 V 629 H 788" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="788" y1="291" x2="802" y2="291" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+<line x1="788" y1="415" x2="802" y2="415" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+<path d="M 802 210 H 864" stroke="#4F46E5" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l08sk-arr-ind)"/>
+<text x="870" y="140" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">Q4 rubric: 25 points</text>
+<rect x="870" y="160" width="64" height="100" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="902.0" y="218.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#4F46E5" font-weight="700" text-anchor="middle">5</text>
+<text x="954" y="196.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#4F46E5" font-weight="700">Proof structure · 5</text>
+<text x="954" y="218.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">all four parts present</text>
+<text x="954" y="238.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">and labelled</text>
+<rect x="870" y="260" width="64" height="200" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="902.0" y="368.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#D97706" font-weight="700" text-anchor="middle">10</text>
+<text x="954" y="346.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#D97706" font-weight="700">Proof idea · 10</text>
+<text x="954" y="368.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">the IH is what</text>
+<text x="954" y="388.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">carries you to k + 1</text>
+<rect x="870" y="460" width="64" height="200" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="902.0" y="568.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="22" fill="#0D9488" font-weight="700" text-anchor="middle">10</text>
+<text x="954" y="546.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#0D9488" font-weight="700">Fully correct · 10</text>
+<text x="954" y="568.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">every step justified,</text>
+<text x="954" y="588.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">algebra with no gaps</text>
+<text x="870" y="690" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">Structure is scored separately</text>
+<text x="870" y="710" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280">from the algebra and the idea.</text>
+<text x="48" y="794" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L08 Mathematical Induction · Rosen §5.1 · practice midterm Q4</text>
+</svg>

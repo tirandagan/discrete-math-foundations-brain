@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l23a-title l23a-desc">
+  <title id="l23a-title">Anatomy of a DFA and a run on the input 0110</title>
+  <desc id="l23a-desc">A two-state DFA with start state q0 (accepting, double circle) and state q1. On 0 the machine goes to q0, on 1 it goes to q1. A token traces the input 0110: q0, q0, q1, q1, q0, and the machine accepts because it ends in an accepting state.</desc>
+  <defs>
+    <filter id="l23a-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l23a-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/>
+    </marker>
+    <marker id="l23a-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="#FBFAF7"/>
+
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Anatomy of a DFA, then one run</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">M = ⟨Σ = {0,1}, Q = {q₀, q₁}, δ, q₀, Qacc = {q₀}⟩ accepts exactly the strings that do not end in 1</text>
+
+  <!-- Left panel: state diagram -->
+  <rect x="48" y="122" width="672" height="350" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l23a-shadow)"/>
+
+  <!-- start arrow -->
+  <line x1="96" y1="330" x2="196" y2="330" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23a-arrow)"/>
+  <text x="104" y="316" font-size="15" fill="#6B7280">start</text>
+
+  <!-- self loops -->
+  <path d="M228,292 C196,214 304,214 272,292" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23a-arrow)"/>
+  <text x="250" y="216" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+  <path d="M508,292 C476,214 584,214 552,292" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23a-arrow)"/>
+  <text x="530" y="216" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+
+  <!-- q0 -> q1 on 1 (upper), q1 -> q0 on 0 (lower) -->
+  <path d="M292,308 Q390,244 488,308" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23a-arrow)"/>
+  <text x="390" y="262" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <path d="M488,352 Q390,416 292,352" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23a-arrow)"/>
+  <text x="390" y="414" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+
+  <!-- states -->
+  <circle cx="250" cy="330" r="48" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+  <circle cx="250" cy="330" r="39" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+  <text x="250" y="334" font-size="24" font-style="italic" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">q₀</text>
+  <circle cx="530" cy="330" r="44" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+  <text x="530" y="334" font-size="24" font-style="italic" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">q₁</text>
+
+  <!-- moving token -->
+  <circle cx="250" cy="360" r="11" fill="#4F46E5" stroke="#FFFFFF" stroke-width="3">
+    <animate attributeName="cx" dur="10s" repeatCount="indefinite" values="250;250;250;250;250;390;530;530;530;530;530;390;250;250" keyTimes="0;0.1;0.175;0.25;0.3;0.375;0.45;0.5;0.575;0.65;0.7;0.775;0.85;1"/>
+    <animate attributeName="cy" dur="10s" repeatCount="indefinite" values="360;360;240;360;360;276;360;360;240;360;360;384;360;360" keyTimes="0;0.1;0.175;0.25;0.3;0.375;0.45;0.5;0.575;0.65;0.7;0.775;0.85;1"/>
+  </circle>
+
+  <!-- annotation chips -->
+  <line x1="153" y1="500" x2="146" y2="338" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="375" y1="500" x2="268" y2="380" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="597" y1="500" x2="420" y2="398" stroke="#6B7280" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="48" y="500" width="210" height="62" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="62" y="526" font-size="15" font-weight="700" fill="#1F2937">Arrow from nowhere</text>
+  <text x="62" y="548" font-size="14" fill="#1F2937">marks the start state q₀</text>
+  <rect x="270" y="500" width="210" height="62" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+  <text x="284" y="526" font-size="15" font-weight="700" fill="#1F2937">Double circle</text>
+  <text x="284" y="548" font-size="14" fill="#1F2937">= accepting state</text>
+  <rect x="492" y="500" width="228" height="62" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="506" y="526" font-size="15" font-weight="700" fill="#1F2937">Edge label = symbol</text>
+  <text x="506" y="548" font-size="14" fill="#1F2937">this edge says δ(q₁, 0) = q₀</text>
+
+  <text x="48" y="600" font-size="15" fill="#6B7280">Every state has exactly one outgoing edge per symbol of Σ:</text>
+  <text x="48" y="622" font-size="15" fill="#6B7280">that is what makes the machine deterministic.</text>
+
+  <!-- Right panel: table, tape, trace -->
+  <rect x="750" y="122" width="402" height="530" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l23a-shadow)"/>
+  <text x="774" y="156" font-size="17" font-weight="700" fill="#1F2937">Transition table δ : Q × Σ → Q</text>
+  <g font-size="17" text-anchor="middle" fill="#1F2937">
+    <rect x="790" y="172" width="322" height="40" rx="10" fill="#F3F4F6"/>
+    <text x="850" y="198" font-weight="700">δ</text>
+    <text x="960" y="198" font-weight="700">0</text>
+    <text x="1060" y="198" font-weight="700">1</text>
+    <rect x="790" y="214" width="322" height="38" rx="10" fill="#CCFBF1"/>
+    <text x="850" y="239">q₀ (accept)</text>
+    <text x="960" y="239">q₀</text>
+    <text x="1060" y="239">q₁</text>
+    <text x="850" y="278">q₁</text>
+    <text x="960" y="278">q₀</text>
+    <text x="1060" y="278">q₁</text>
+    <line x1="790" y1="292" x2="1112" y2="292" stroke="#E5E7EB" stroke-width="2"/>
+  </g>
+
+  <text x="774" y="330" font-size="17" font-weight="700" fill="#1F2937">Input w = 0110</text>
+  <g font-size="22" font-weight="700" text-anchor="middle" fill="#1F2937">
+    <rect x="780" y="344" width="72" height="50" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <text x="816" y="377">0</text>
+    <rect x="862" y="344" width="72" height="50" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <text x="898" y="377">1</text>
+    <rect x="944" y="344" width="72" height="50" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <text x="980" y="377">1</text>
+    <rect x="1026" y="344" width="72" height="50" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/>
+    <text x="1062" y="377">0</text>
+  </g>
+  <rect x="780" y="344" width="72" height="50" rx="12" fill="#D97706" fill-opacity="0.16" stroke="#D97706" stroke-width="3">
+    <animate attributeName="x" dur="10s" repeatCount="indefinite" calcMode="discrete" values="780;862;944;1026" keyTimes="0;0.3;0.5;0.7"/>
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.85"/>
+  </rect>
+  <text x="774" y="418" font-size="14" fill="#6B7280">amber box = symbol being read next</text>
+
+  <text x="774" y="456" font-size="17" font-weight="700" fill="#1F2937">State after each symbol</text>
+  <g font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">
+    <rect x="780" y="470" width="60" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="810" y="499">q₀</text>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.25"/>
+      <rect x="848" y="470" width="60" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+      <text x="878" y="499">q₀</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.45"/>
+      <rect x="916" y="470" width="60" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+      <text x="946" y="499">q₁</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.65"/>
+      <rect x="984" y="470" width="60" height="44" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+      <text x="1014" y="499">q₁</text>
+    </g>
+    <g opacity="0">
+      <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.85"/>
+      <rect x="1052" y="470" width="60" height="44" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+      <text x="1082" y="499">q₀</text>
+    </g>
+  </g>
+  <g font-size="13" text-anchor="middle" fill="#6B7280">
+    <text x="810" y="532">start</text>
+    <text x="878" y="532">read 0</text>
+    <text x="946" y="532">read 1</text>
+    <text x="1014" y="532">read 1</text>
+    <text x="1082" y="532">read 0</text>
+  </g>
+
+  <g opacity="0">
+    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.85"/>
+    <rect x="780" y="560" width="332" height="66" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+    <text x="946" y="588" font-size="17" font-weight="700" text-anchor="middle" fill="#1F2937">Final state q₀ <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', serif">∈</tspan> Qacc</text>
+    <text x="946" y="612" font-size="17" font-weight="700" text-anchor="middle" fill="#0D9488">M accepts 0110</text>
+  </g>
+
+  <text x="48" y="688" font-size="13" fill="#6B7280">CS 810-B · L23 Deterministic Finite Automata · Rosen §13.3</text>
+</svg>

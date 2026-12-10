@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" role="img" aria-labelledby="l01h-title l01h-desc">
+<title id="l01h-title">Five connectives, one heatmap</title>
+<desc id="l01h-desc">Truth-table heatmap of negation, conjunction, disjunction, implication and biconditional over the four assignments of P and Q, with the implication column highlighted and a precedence ladder.</desc>
+<defs>
+<filter id="l01h-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l01h-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l01h-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l01h-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l01h-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l01h-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l01h-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l01h-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l01h-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l01h-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="720" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l01h-t" font-size="30" fill="#1F2937" font-weight="700" >Five connectives, one heatmap</text>
+<text x="48" y="94" class="l01h-t" font-size="17" fill="#6B7280" >Each cell is the value of the column formula on that row: teal = true, rose = false.</text>
+<rect x="578" y="122" width="116" height="412" rx="18" fill="none" stroke="#D97706" stroke-width="3" stroke-dasharray="8 6"/>
+<rect x="72" y="130" width="64" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="104" y="160" class="l01h-m" font-size="22" fill="#1F2937" text-anchor="middle" >P</text>
+<rect x="146" y="130" width="64" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="178" y="160" class="l01h-m" font-size="22" fill="#1F2937" text-anchor="middle" >Q</text>
+<rect x="236" y="130" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="288" y="160" class="l01h-m" font-size="20" fill="#1F2937" text-anchor="middle" >¬P</text>
+<rect x="352" y="130" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="404" y="160" class="l01h-m" font-size="20" fill="#1F2937" text-anchor="middle" >P ∧ Q</text>
+<rect x="468" y="130" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="520" y="160" class="l01h-m" font-size="20" fill="#1F2937" text-anchor="middle" >P ∨ Q</text>
+<rect x="584" y="130" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="636" y="160" class="l01h-m" font-size="20" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<rect x="700" y="130" width="104" height="44" rx="12" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="752" y="160" class="l01h-m" font-size="20" fill="#1F2937" text-anchor="middle" >P ↔ Q</text>
+<text x="54" y="230" class="l01h-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >1</text>
+<rect x="72" y="186" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="104" y="232" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >T</text>
+<rect x="146" y="186" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="178" y="232" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >T</text>
+<rect x="236" y="186" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="288" y="233" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<rect x="352" y="186" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="404" y="233" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="468" y="186" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="520" y="233" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="584" y="186" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="636" y="233" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="700" y="186" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="752" y="233" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="54" y="318" class="l01h-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >2</text>
+<rect x="72" y="274" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="104" y="320" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >T</text>
+<rect x="146" y="274" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="178" y="320" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >F</text>
+<rect x="236" y="274" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="288" y="321" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<rect x="352" y="274" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="404" y="321" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<rect x="468" y="274" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="520" y="321" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="584" y="274" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="636" y="312" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="636" y="336" class="l01h-t" font-size="12" fill="#E11D48" font-weight="600" text-anchor="middle" >the only F</text>
+<rect x="700" y="274" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="752" y="321" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="54" y="406" class="l01h-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >3</text>
+<rect x="72" y="362" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="104" y="408" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >F</text>
+<rect x="146" y="362" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="178" y="408" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >T</text>
+<rect x="236" y="362" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="288" y="409" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="352" y="362" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="404" y="409" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<rect x="468" y="362" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="520" y="409" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="584" y="362" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="636" y="400" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="636" y="424" class="l01h-t" font-size="12" fill="#0D9488" font-weight="600" text-anchor="middle" >vacuously true</text>
+<rect x="700" y="362" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="752" y="409" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<text x="54" y="494" class="l01h-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >4</text>
+<rect x="72" y="450" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="104" y="496" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >F</text>
+<rect x="146" y="450" width="64" height="76" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="178" y="496" class="l01h-t" font-size="20" fill="#1F2937" font-weight="700" text-anchor="middle" >F</text>
+<rect x="236" y="450" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="288" y="497" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<rect x="352" y="450" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="404" y="497" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<rect x="468" y="450" width="104" height="76" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="520" y="497" class="l01h-t" font-size="26" fill="#E11D48" font-weight="700" text-anchor="middle" >F</text>
+<rect x="584" y="450" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="636" y="488" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<text x="636" y="512" class="l01h-t" font-size="12" fill="#0D9488" font-weight="600" text-anchor="middle" >vacuously true</text>
+<rect x="700" y="450" width="104" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="752" y="497" class="l01h-t" font-size="26" fill="#0D9488" font-weight="700" text-anchor="middle" >T</text>
+<line x1="636" y1="554" x2="636" y2="540" stroke="#D97706" stroke-width="2" stroke-linecap="round" marker-end="url(#l01h-arr-amb)" />
+<rect x="72" y="556" width="732" height="100" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+<text x="96" y="592" class="l01h-t" font-size="16" fill="#1F2937" font-weight="600" >P → Q fails only when P is true and Q is false (row 2).</text>
+<text x="96" y="624" class="l01h-t" font-size="15" fill="#1F2937" >With P false (rows 3, 4) the promise is never tested: P → Q is vacuously true.</text>
+<rect x="848" y="122" width="304" height="534" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l01h-shadow)" />
+<text x="872" y="158" class="l01h-t" font-size="18" fill="#1F2937" font-weight="700" >Precedence ladder</text>
+<text x="872" y="180" class="l01h-t" font-size="13" fill="#6B7280" >top binds tightest, bottom loosest</text>
+<line x1="878" y1="206" x2="878" y2="468" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l01h-arr-mut)" />
+<rect x="900" y="198" width="228" height="46" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="920" y="227" class="l01h-t" font-size="14" fill="#6B7280" font-weight="600" >1</text>
+<text x="966" y="229" class="l01h-m" font-size="24" fill="#1F2937" text-anchor="middle" >¬</text>
+<text x="1000" y="227" class="l01h-t" font-size="15" fill="#1F2937" >not</text>
+<rect x="900" y="256" width="228" height="46" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="920" y="285" class="l01h-t" font-size="14" fill="#6B7280" font-weight="600" >2</text>
+<text x="966" y="287" class="l01h-m" font-size="24" fill="#1F2937" text-anchor="middle" >∧</text>
+<text x="1000" y="285" class="l01h-t" font-size="15" fill="#1F2937" >and</text>
+<rect x="900" y="314" width="228" height="46" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="920" y="343" class="l01h-t" font-size="14" fill="#6B7280" font-weight="600" >3</text>
+<text x="966" y="345" class="l01h-m" font-size="24" fill="#1F2937" text-anchor="middle" >∨</text>
+<text x="1000" y="343" class="l01h-t" font-size="15" fill="#1F2937" >or</text>
+<rect x="900" y="372" width="228" height="46" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="920" y="401" class="l01h-t" font-size="14" fill="#6B7280" font-weight="600" >4</text>
+<text x="966" y="403" class="l01h-m" font-size="24" fill="#1F2937" text-anchor="middle" >→</text>
+<text x="1000" y="401" class="l01h-t" font-size="15" fill="#1F2937" >implies</text>
+<rect x="900" y="430" width="228" height="46" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="920" y="459" class="l01h-t" font-size="14" fill="#6B7280" font-weight="600" >5</text>
+<text x="966" y="461" class="l01h-m" font-size="24" fill="#1F2937" text-anchor="middle" >↔</text>
+<text x="1000" y="459" class="l01h-t" font-size="15" fill="#1F2937" >iff</text>
+<rect x="868" y="494" width="264" height="142" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+<text x="888" y="520" class="l01h-t" font-size="13" fill="#6B7280" >HW1 #2 groups it as</text>
+<text x="888" y="554" class="l01h-m" font-size="22" fill="#1F2937" >P ∧ R → Q ∧ R</text>
+<text x="888" y="580" class="l01h-t" font-size="13" fill="#6B7280" >means</text>
+<text x="888" y="612" class="l01h-m" font-size="21" fill="#1F2937" >(P ∧ R) → (Q ∧ R)</text>
+<text x="48" y="692" class="l01h-t" font-size="13" fill="#6B7280" >CS 810-B · L01 Propositional Logic · Rosen §1.1, 1.3</text>
+</svg>

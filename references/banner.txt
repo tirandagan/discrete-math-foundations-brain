@@ -1,0 +1,12 @@
+     .--------------------------------------------------.
+     |   ∀x ∃y  P(x,y)     ¬(p ∧ q) ≡ ¬p ∨ ¬q            |
+     |   P(1) ∧ (P(k) → P(k+1))  ⊢  ∀n P(n)              |
+     |                                                  |
+     |   Read.  Picture.  Prove.  Practice.  Pass.       |
+     '--------------------------------------------------'
+          o---o        a_n = 2a_{n-1} + 3a_{n-2}
+          |\ /|        q0 --1--> ((q1))
+          o-o-o
+
+     Discrete Math Foundations Brain  .  Stevens CS 810-B
+```

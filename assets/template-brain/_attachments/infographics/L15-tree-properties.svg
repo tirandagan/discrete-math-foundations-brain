@@ -1,0 +1,183 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="100%" role="img" aria-labelledby="l15c-title l15c-desc">
+<title id="l15c-title">Five faces of a tree</title>
+<desc id="l15c-desc">The same 8-vertex tree in five panels: it has 7 = n - 1 edges; there is exactly one path between C and H; adding the edge E-H creates exactly one cycle; removing edge D-F disconnects it into two components; and the two ends of a longest path are leaves, so there are at least two leaves.</desc>
+<defs>
+<filter id="l15c-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l15c-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="880" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Five faces of a tree</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">One tree on 8 vertices, five properties that every tree has</text>
+<rect x="48" y="124" width="352" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15c-shadow)"/>
+<circle cx="82" cy="162" r="14" fill="#1F2937"/>
+<text x="82" y="167" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="104.0" y="168.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">n − 1 edges</text>
+<line x1="89.7" y1="286.0" x2="156.8" y2="286.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="123.3" cy="272.0" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="123.3" y="276.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">1</text>
+<line x1="156.8" y1="286.0" x2="156.8" y2="210.4" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="142.8" cy="248.2" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="142.8" y="252.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">2</text>
+<line x1="156.8" y1="286.0" x2="224.0" y2="286.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="190.4" cy="272.0" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="190.4" y="276.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">3</text>
+<line x1="224.0" y1="286.0" x2="224.0" y2="361.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="210.0" cy="323.8" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="210.0" y="327.8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">4</text>
+<line x1="224.0" y1="286.0" x2="291.2" y2="286.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="257.6" cy="272.0" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="257.6" y="276.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">5</text>
+<line x1="291.2" y1="286.0" x2="358.3" y2="227.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="315.5" cy="246.1" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="315.5" y="250.1" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">6</text>
+<line x1="291.2" y1="286.0" x2="358.3" y2="344.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="334.0" cy="304.9" r="9" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="334.0" y="308.9" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="11" fill="#6B7280" font-weight="700" text-anchor="middle">7</text>
+<circle cx="89.7" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="89.7" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">A</text>
+<circle cx="156.8" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="156.8" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">B</text>
+<circle cx="156.8" cy="210.4" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="156.8" y="215.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">C</text>
+<circle cx="224.0" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="224.0" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">D</text>
+<circle cx="224.0" cy="361.6" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="224.0" y="366.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">E</text>
+<circle cx="291.2" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="291.2" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">F</text>
+<circle cx="358.3" cy="227.2" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="358.3" y="231.8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">G</text>
+<circle cx="358.3" cy="344.8" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="358.3" y="349.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">H</text>
+<text x="224.0" y="406.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="600" text-anchor="middle">8 vertices, 7 edges: m = n − 1</text>
+<rect x="424" y="124" width="352" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15c-shadow)"/>
+<circle cx="458" cy="162" r="14" fill="#1F2937"/>
+<text x="458" y="167" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="480.0" y="168.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">Exactly one path</text>
+<line x1="532.8" y1="210.4" x2="532.8" y2="286.0" stroke="#CCFBF1" stroke-width="16" stroke-linecap="round"/>
+<line x1="532.8" y1="286.0" x2="600.0" y2="286.0" stroke="#CCFBF1" stroke-width="16" stroke-linecap="round"/>
+<line x1="600.0" y1="286.0" x2="667.2" y2="286.0" stroke="#CCFBF1" stroke-width="16" stroke-linecap="round"/>
+<line x1="667.2" y1="286.0" x2="734.3" y2="344.8" stroke="#CCFBF1" stroke-width="16" stroke-linecap="round"/>
+<line x1="465.7" y1="286.0" x2="532.8" y2="286.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="532.8" y1="286.0" x2="532.8" y2="210.4" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+<line x1="532.8" y1="286.0" x2="600.0" y2="286.0" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+<line x1="600.0" y1="286.0" x2="600.0" y2="361.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="600.0" y1="286.0" x2="667.2" y2="286.0" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+<line x1="667.2" y1="286.0" x2="734.3" y2="227.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="667.2" y1="286.0" x2="734.3" y2="344.8" stroke="#0D9488" stroke-width="4" stroke-linecap="round"/>
+<circle cx="465.7" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="465.7" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">A</text>
+<circle cx="532.8" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="532.8" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">B</text>
+<circle cx="532.8" cy="210.4" r="15" fill="#0D9488" stroke="#0D9488" stroke-width="2.5"/>
+<text x="532.8" y="215.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">C</text>
+<circle cx="600.0" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="600.0" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">D</text>
+<circle cx="600.0" cy="361.6" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="600.0" y="366.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">E</text>
+<circle cx="667.2" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="667.2" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">F</text>
+<circle cx="734.3" cy="227.2" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="734.3" y="231.8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">G</text>
+<circle cx="734.3" cy="344.8" r="15" fill="#0D9488" stroke="#0D9488" stroke-width="2.5"/>
+<text x="734.3" y="349.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">H</text>
+<text x="600.0" y="406.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="600" text-anchor="middle">the only path from C to H</text>
+<rect x="800" y="124" width="352" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15c-shadow)"/>
+<circle cx="834" cy="162" r="14" fill="#1F2937"/>
+<text x="834" y="167" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="856.0" y="168.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">Add an edge: one cycle</text>
+<polygon points="976.0,361.6 976.0,286.0 1043.2,286.0 1110.3,344.8" fill="#FFE4E6" stroke="none"/>
+<line x1="841.7" y1="286.0" x2="908.8" y2="286.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="908.8" y1="286.0" x2="908.8" y2="210.4" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="908.8" y1="286.0" x2="976.0" y2="286.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="976.0" y1="286.0" x2="976.0" y2="361.6" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+<line x1="976.0" y1="286.0" x2="1043.2" y2="286.0" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+<line x1="1043.2" y1="286.0" x2="1110.3" y2="227.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="1043.2" y1="286.0" x2="1110.3" y2="344.8" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+<line x1="976.0" y1="361.6" x2="1110.3" y2="344.8" stroke="#E11D48" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 5"/>
+<circle cx="841.7" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="841.7" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">A</text>
+<circle cx="908.8" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="908.8" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">B</text>
+<circle cx="908.8" cy="210.4" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="908.8" y="215.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">C</text>
+<circle cx="976.0" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="976.0" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">D</text>
+<circle cx="976.0" cy="361.6" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="976.0" y="366.2" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">E</text>
+<circle cx="1043.2" cy="286.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="1043.2" y="290.6" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">F</text>
+<circle cx="1110.3" cy="227.2" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="1110.3" y="231.8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">G</text>
+<circle cx="1110.3" cy="344.8" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="1110.3" y="349.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">H</text>
+<text x="976.0" y="406.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="600" text-anchor="middle">new edge E-H closes the cycle E, D, F, H</text>
+<rect x="48" y="448" width="540" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15c-shadow)"/>
+<circle cx="82" cy="486" r="14" fill="#1F2937"/>
+<text x="82" y="491" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="104.0" y="492.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">Remove an edge: disconnected</text>
+<rect x="116.0" y="504.0" width="226.0" height="204.0" rx="18" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 5"/>
+<rect x="376.8" y="504.0" width="143.2" height="204.0" rx="18" fill="#CCFBF1" stroke="#0D9488" stroke-width="1.5" stroke-dasharray="5 5"/>
+<line x1="152.4" y1="610.0" x2="235.2" y2="610.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="235.2" y1="610.0" x2="235.2" y2="534.4" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="235.2" y1="610.0" x2="318.0" y2="610.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="318.0" y1="610.0" x2="318.0" y2="685.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="318.0" y1="610.0" x2="400.8" y2="610.0" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"/>
+<path d="M352.8 603.4 L366.0 616.6 M366.0 603.4 L352.8 616.6" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="400.8" y1="610.0" x2="483.6" y2="551.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="400.8" y1="610.0" x2="483.6" y2="668.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="152.4" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="152.4" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">A</text>
+<circle cx="235.2" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="235.2" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">B</text>
+<circle cx="235.2" cy="534.4" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="235.2" y="538.9" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">C</text>
+<circle cx="318.0" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="318.0" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">D</text>
+<circle cx="318.0" cy="685.6" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="318.0" y="690.1" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">E</text>
+<circle cx="400.8" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="400.8" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">F</text>
+<circle cx="483.6" cy="551.2" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="483.6" y="555.8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">G</text>
+<circle cx="483.6" cy="668.8" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="483.6" y="673.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">H</text>
+<text x="318.0" y="730.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="600" text-anchor="middle">deleting D-F leaves two components</text>
+<rect x="612" y="448" width="540" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15c-shadow)"/>
+<circle cx="646" cy="486" r="14" fill="#1F2937"/>
+<text x="646" y="491" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="668.0" y="492.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700">At least two leaves</text>
+<line x1="716.4" y1="610.0" x2="799.2" y2="610.0" stroke="#FEF3C7" stroke-width="16" stroke-linecap="round"/>
+<line x1="799.2" y1="610.0" x2="882.0" y2="610.0" stroke="#FEF3C7" stroke-width="16" stroke-linecap="round"/>
+<line x1="882.0" y1="610.0" x2="964.8" y2="610.0" stroke="#FEF3C7" stroke-width="16" stroke-linecap="round"/>
+<line x1="964.8" y1="610.0" x2="1047.6" y2="551.2" stroke="#FEF3C7" stroke-width="16" stroke-linecap="round"/>
+<line x1="716.4" y1="610.0" x2="799.2" y2="610.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="799.2" y1="610.0" x2="799.2" y2="534.4" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="799.2" y1="610.0" x2="882.0" y2="610.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="882.0" y1="610.0" x2="882.0" y2="685.6" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="882.0" y1="610.0" x2="964.8" y2="610.0" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="964.8" y1="610.0" x2="1047.6" y2="551.2" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="964.8" y1="610.0" x2="1047.6" y2="668.8" stroke="#1F2937" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="716.4" cy="610.0" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+<text x="716.4" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">A</text>
+<circle cx="799.2" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="799.2" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">B</text>
+<circle cx="799.2" cy="534.4" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+<text x="799.2" y="538.9" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">C</text>
+<circle cx="882.0" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="882.0" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">D</text>
+<circle cx="882.0" cy="685.6" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+<text x="882.0" y="690.1" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">E</text>
+<circle cx="964.8" cy="610.0" r="15" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5"/>
+<text x="964.8" y="614.5" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">F</text>
+<circle cx="1047.6" cy="551.2" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+<text x="1047.6" y="555.8" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">G</text>
+<circle cx="1047.6" cy="668.8" r="15" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+<text x="1047.6" y="673.3" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1F2937" text-anchor="middle">H</text>
+<text x="882.0" y="730.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="600" text-anchor="middle">leaves (amber) include A and G, the ends of a longest path</text>
+<rect x="48.0" y="772.0" width="660.0" height="50.0" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="378.0" y="803.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">Any two of {connected, acyclic, m = n − 1} imply the third</text>
+<rect x="732.0" y="772.0" width="420.0" height="50.0" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="942.0" y="803.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">Forest with c components: m = n − c</text>
+<text x="48" y="852" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L15 Isomorphisms and Trees · Rosen §11.1</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l24d-title l24d-desc">
+  <title id="l24d-title">Negating the pumping condition flips every quantifier</title>
+  <desc id="l24d-desc">Top row: the pumping lemma's condition as five tiles: there exists p, for every w in L with length at least p, there exist x y z with w = xyz, |y| at least 1, |xy| at most p, for every i, x y^i z is in L. Bottom row: its negation, where each quantifier flips (exists becomes for every and vice versa) and the final claim becomes x y^i z not in L. The side conditions ride along unchanged. A lower panel shows the same move on the practice midterm question 3.</desc>
+  <defs>
+    <filter id="l24d-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l24d-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Negation flips every quantifier</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">Push ¬ from left to right: each ∃ becomes ∀, each ∀ becomes ∃, and the final claim is negated.</text>
+
+  <rect x="36" y="114" width="1128" height="352" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l24d-shadow)"/>
+  <text x="56" y="146" font-size="16" font-weight="700" fill="#4F46E5">Pumping lemma: if L is regular, then</text>
+
+  <g font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" text-anchor="middle" fill="#1F2937">
+    <rect x="56" y="160" width="142" height="80" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="127" y="198" font-size="24">∃ p</text>
+    <text x="127" y="224" font-size="14" font-family="Inter, 'Segoe UI', sans-serif" fill="#6B7280">an integer</text>
+
+    <rect x="214" y="160" width="208" height="80" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="318" y="198" font-size="24">∀ w ∈ L</text>
+    <text x="318" y="224" font-size="15" fill="#B45309">with |w| ≥ p</text>
+
+    <rect x="438" y="160" width="330" height="80" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="603" y="198" font-size="24">∃ x, y, z</text>
+    <text x="603" y="224" font-size="15" fill="#B45309">w = xyz, |y| ≥ 1, |xy| ≤ p</text>
+
+    <rect x="784" y="160" width="150" height="80" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="859" y="198" font-size="24">∀ i ∈ ℕ</text>
+
+    <rect x="950" y="160" width="194" height="80" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+    <text x="1047" y="208" font-size="24">x yⁱ z ∈ L</text>
+  </g>
+
+  <!-- flip arrows -->
+  <g stroke="#1F2937" stroke-width="2.5" marker-end="url(#l24d-arrow)">
+    <line x1="127" y1="248" x2="127" y2="318"/>
+    <line x1="318" y1="248" x2="318" y2="318"/>
+    <line x1="603" y1="248" x2="603" y2="318"/>
+    <line x1="859" y1="248" x2="859" y2="318"/>
+    <line x1="1047" y1="248" x2="1047" y2="318"/>
+  </g>
+  <g font-size="15" fill="#6B7280" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">
+    <text x="137" y="288">∃ → ∀</text>
+    <text x="328" y="288">∀ → ∃</text>
+    <text x="613" y="288">∃ → ∀</text>
+    <text x="869" y="288">∀ → ∃</text>
+    <text x="1057" y="288">∈ → ∉</text>
+  </g>
+
+  <g font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" text-anchor="middle" fill="#1F2937">
+    <rect x="56" y="326" width="142" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="127" y="364" font-size="24">∀ p</text>
+    <text x="127" y="390" font-size="14" font-family="Inter, 'Segoe UI', sans-serif" fill="#6B7280">every integer</text>
+
+    <rect x="214" y="326" width="208" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="318" y="364" font-size="24">∃ w ∈ L</text>
+    <text x="318" y="390" font-size="15" fill="#B45309">with |w| ≥ p</text>
+
+    <rect x="438" y="326" width="330" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="603" y="364" font-size="24">∀ x, y, z</text>
+    <text x="603" y="390" font-size="15" fill="#B45309">w = xyz, |y| ≥ 1, |xy| ≤ p</text>
+
+    <rect x="784" y="326" width="150" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="859" y="364" font-size="24">∃ i ∈ ℕ</text>
+
+    <rect x="950" y="326" width="194" height="80" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="1047" y="374" font-size="24">x yⁱ z ∉ L</text>
+  </g>
+  <text x="56" y="438" font-size="16" font-weight="700" fill="#E11D48">Negation (prove this): then L is not regular.</text>
+  <text x="456" y="438" font-size="15" fill="#B45309">Amber side conditions ride along with their quantifier; they are not negated.</text>
+
+  <!-- lower panels -->
+  <rect x="36" y="488" width="452" height="214" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l24d-shadow)"/>
+  <text x="60" y="520" font-size="17" font-weight="700" fill="#1F2937">The rules doing all the work</text>
+  <g font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-size="20" fill="#1F2937">
+    <text x="60" y="562">¬ ∀x P(x)  ≡  ∃x ¬P(x)</text>
+    <text x="60" y="600">¬ ∃x P(x)  ≡  ∀x ¬P(x)</text>
+    <text x="60" y="638">¬ (A ∧ B)  ≡  ¬A ∨ ¬B</text>
+  </g>
+  <text x="60" y="678" font-size="14" fill="#6B7280">Apply the first two once per quantifier, left to right.</text>
+
+  <rect x="512" y="488" width="652" height="214" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l24d-shadow)"/>
+  <text x="536" y="520" font-size="17" font-weight="700" fill="#1F2937">Same move on practice midterm Q3 (simplified, no p)</text>
+  <text x="536" y="552" font-size="15" fill="#4F46E5" font-weight="700">(a) regular</text>
+  <text x="536" y="580" font-size="19" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">R(L) ↔ ∀s ∈ L ∃x ∃y ∃z (s = xyz ∧ ∀i ≥ 0, x yⁱ z ∈ L)</text>
+  <text x="536" y="618" font-size="15" fill="#E11D48" font-weight="700">(b) not regular</text>
+  <text x="536" y="646" font-size="19" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">¬R(L) ↔ ∃s ∈ L ∀x ∀y ∀z (s ≠ xyz ∨ ∃i ≥ 0, x yⁱ z ∉ L)</text>
+  <text x="536" y="682" font-size="14" fill="#6B7280">Four quantifiers, four flips; the <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">∧</tspan> becomes <tspan font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif">∨</tspan> by De Morgan.</text>
+
+  <text x="48" y="738" font-size="13" fill="#6B7280">CS 810-B · L24 Regular Languages and the Pumping Lemma · Rosen §1.4, §1.5, §13.4</text>
+</svg>

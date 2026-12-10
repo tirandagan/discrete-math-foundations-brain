@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l23b-title l23b-desc">
+  <title id="l23b-title">A DFA that decides whether a binary number is divisible by 3</title>
+  <desc id="l23b-desc">Three states r0, r1, r2 track the remainder mod 3 of the bits read so far. Reading bit b sends remainder r to (2r + b) mod 3. r0 is the start and only accepting state. A trace of 1001 (nine) ends in r0 and is accepted; a trace of 101 (five) ends in r2 and is rejected.</desc>
+  <defs>
+    <filter id="l23b-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l23b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="720" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">Is this binary number divisible by 3?</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">The state remembers only the remainder so far. Appending bit b doubles the value and adds b.</text>
+
+  <!-- diagram card -->
+  <rect x="48" y="122" width="680" height="440" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l23b-shadow)"/>
+
+  <line x1="72" y1="340" x2="122" y2="340" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="70" y="324" font-size="14" fill="#6B7280">start</text>
+
+  <!-- loops -->
+  <path d="M150,302 C118,224 226,224 194,302" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="172" y="226" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+  <path d="M592,302 C560,224 668,224 636,302" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="614" y="226" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+
+  <!-- r0 <-> r1 -->
+  <path d="M212,318 Q290,262 368,318" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="290" y="278" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <path d="M368,362 Q290,418 212,362" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="290" y="416" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <!-- r1 <-> r2 -->
+  <path d="M432,318 Q510,262 588,318" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="510" y="278" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+  <path d="M588,362 Q510,418 432,362" fill="none" stroke="#1F2937" stroke-width="2.5" marker-end="url(#l23b-arrow)"/>
+  <text x="510" y="416" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+
+  <!-- states -->
+  <g font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic" font-size="24" text-anchor="middle" fill="#1F2937">
+    <circle cx="172" cy="340" r="46" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+    <circle cx="172" cy="340" r="37" fill="none" stroke="#0D9488" stroke-width="2.5"/>
+    <text x="172" y="348">r₀</text>
+    <circle cx="400" cy="340" r="42" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+    <text x="400" y="348">r₁</text>
+    <circle cx="614" cy="340" r="42" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+    <text x="614" y="348">r₂</text>
+  </g>
+  <g font-size="15" text-anchor="middle" fill="#6B7280">
+    <text x="172" y="460">remainder 0</text>
+    <text x="172" y="480">(accept)</text>
+    <text x="400" y="460">remainder 1</text>
+    <text x="614" y="460">remainder 2</text>
+  </g>
+  <text x="72" y="530" font-size="15" fill="#6B7280">Six edges, one per (state, bit) pair: δ(r, b) = r′ where r′ = (2r + b) mod 3.</text>
+
+  <!-- right card: rule + traces -->
+  <rect x="756" y="122" width="396" height="440" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l23b-shadow)"/>
+  <text x="780" y="156" font-size="17" font-weight="700" fill="#1F2937">Why the update rule works</text>
+  <rect x="780" y="170" width="348" height="50" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="954" y="202" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic">value(wb) = 2 · value(w) + b</text>
+
+  <text x="780" y="256" font-size="17" font-weight="700" fill="#1F2937">Trace w = 1001 (nine)</text>
+  <g font-size="16" fill="#1F2937" text-anchor="middle">
+    <rect x="780" y="268" width="348" height="34" rx="10" fill="#F3F4F6"/>
+    <text x="840" y="291" font-weight="700">read</text>
+    <text x="954" y="291" font-weight="700">value so far</text>
+    <text x="1068" y="291" font-weight="700">state</text>
+    <text x="840" y="326">start</text><text x="954" y="326">0</text><text x="1068" y="326">r₀</text>
+    <text x="840" y="354">1</text><text x="954" y="354">1</text><text x="1068" y="354">r₁</text>
+    <text x="840" y="382">0</text><text x="954" y="382">2</text><text x="1068" y="382">r₂</text>
+    <text x="840" y="410">0</text><text x="954" y="410">4</text><text x="1068" y="410">r₁</text>
+    <rect x="780" y="420" width="348" height="34" rx="10" fill="#CCFBF1"/>
+    <text x="840" y="443">1</text><text x="954" y="443">9</text><text x="1068" y="443" font-weight="700">r₀ accept</text>
+  </g>
+  <text x="780" y="494" font-size="17" font-weight="700" fill="#1F2937">Trace w = 101 (five)</text>
+  <rect x="780" y="508" width="348" height="38" rx="10" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+  <text x="954" y="533" font-size="16" text-anchor="middle" fill="#1F2937">r₀ → r₁ → r₂ → r₂ : reject</text>
+
+  <!-- bottom insight -->
+  <rect x="48" y="590" width="1104" height="62" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+  <text x="72" y="628" font-size="17" fill="#1F2937">Design move: decide what the machine must remember (here, value mod 3), make one state per possibility, then fill in δ.</text>
+
+  <text x="48" y="690" font-size="13" fill="#6B7280">CS 810-B · L23 Deterministic Finite Automata · Rosen §13.3</text>
+</svg>

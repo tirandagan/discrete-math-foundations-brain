@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" role="img" aria-labelledby="exbp-title exbp-desc">
+<title id="exbp-title">Midterm blueprint: four questions, 100 points</title>
+<desc id="exbp-desc">Four horizontal stacked bars, one per practice-midterm question, scaled to points: Q1 divisibility proof 20 (idea 10, correct 10); Q2 set closure 25 (idea 15, correct 10); Q3 formal logic 30 (part a 15, part b 15); Q4 induction 25 (structure 5, idea 10, correct 10).</desc>
+<defs>
+<filter id="exbp-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="exbp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Midterm blueprint: four questions, 100 points</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Practice midterm weights and rubric splits. One page of notes; answers need supporting work.</text>
+<rect x="48" y="140" width="1104" height="96" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#exbp-shadow)" />
+<text x="72" y="180" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="start" >Q1</text>
+<text x="122" y="178" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start" >Non-induction proof</text>
+<text x="122" y="204" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >divisibility</text>
+<rect x="360" y="162" width="196" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="458.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="middle" >idea 10</text>
+<rect x="560" y="162" width="196" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="658.0" y="194" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="middle" >correct 10</text>
+<text x="1128" y="196" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="end" >20</text>
+<rect x="48" y="260" width="1104" height="96" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#exbp-shadow)" />
+<text x="72" y="300" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="start" >Q2</text>
+<text x="122" y="298" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start" >Set / function / relation</text>
+<text x="122" y="324" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >closure of {2^k}</text>
+<rect x="360" y="282" width="296" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="508.0" y="314" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="middle" >idea 15</text>
+<rect x="660" y="282" width="196" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="758.0" y="314" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="middle" >correct 10</text>
+<text x="1128" y="316" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="end" >25</text>
+<rect x="48" y="380" width="1104" height="96" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#exbp-shadow)" />
+<text x="72" y="420" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="start" >Q3</text>
+<text x="122" y="418" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start" >Formal logic</text>
+<text x="122" y="444" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >formalize + negate</text>
+<rect x="360" y="402" width="296" height="52" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<text x="508.0" y="434" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#7C3AED" text-anchor="middle" >(a) formalize 15</text>
+<rect x="660" y="402" width="296" height="52" rx="12" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<text x="808.0" y="434" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#7C3AED" text-anchor="middle" >(b) negate 15</text>
+<text x="1128" y="436" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="end" >30</text>
+<rect x="48" y="500" width="1104" height="96" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#exbp-shadow)" />
+<text x="72" y="540" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="start" >Q4</text>
+<text x="122" y="538" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="start" >Induction proof</text>
+<text x="122" y="564" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >f(i+j)=f(i)+f(j)</text>
+<rect x="360" y="522" width="96" height="52" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+<text x="408.0" y="554" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" fill="#D97706" text-anchor="middle" >structure 5</text>
+<rect x="460" y="522" width="196" height="52" rx="12" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="558.0" y="554" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#4F46E5" text-anchor="middle" >idea 10</text>
+<rect x="660" y="522" width="196" height="52" rx="12" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="758.0" y="554" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0D9488" text-anchor="middle" >correct 10</text>
+<text x="1128" y="556" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="700" fill="#1F2937" text-anchor="end" >25</text>
+<text x="48" y="640" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >Legend</text>
+<rect x="48" y="654" width="22" height="22" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="82" y="670" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >proof idea: the key move is present</text>
+<rect x="608" y="654" width="22" height="22" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="642" y="670" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >fully correct: every step justified</text>
+<rect x="48" y="684" width="22" height="22" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+<text x="82" y="700" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >structure: base case, IH, step labelled</text>
+<rect x="608" y="684" width="22" height="22" rx="6" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2" />
+<text x="642" y="700" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#1F2937" text-anchor="start" >logic parts: scored per part</text>
+<text x="48" y="740" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start" >L12 order: logic, non-induction proof, induction, set/function/relation. No modular arithmetic.</text>
+<text x="48" y="772" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · Practice Midterm and L12 Midterm Review · Rosen ch. 1, 2, 4, 5</text>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" width="100%" role="img" aria-labelledby="l04d-title l04d-desc">
+<title id="l04d-title">The Division Algorithm on a number line</title>
+<desc id="l04d-desc">Number line of multiples of 6 showing 45 = 7 times 6 plus 3 and negative 23 = negative 4 times 6 plus 1, with the remainder window from 0 up to but excluding 6, why q = -3 with r = -5 is illegal, and a second line for d = 15 where 45 has remainder 0 so 15 divides 45.</desc>
+<defs>
+<filter id="l04d-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l04d-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l04d-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l04d-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l04d-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l04d-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l04d-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l04d-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l04d-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l04d-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="760" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l04d-t" font-size="30" fill="#1F2937" font-weight="700" >The Division Algorithm on a number line</text>
+<text x="48" y="94" class="l04d-t" font-size="17" fill="#6B7280" >Step down to the largest multiple of d that is ≤ a; the leftover step is the remainder, always in [0, d).</text>
+<rect x="48" y="116" width="1104" height="52" rx="14" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="600" y="148" class="l04d-t" font-size="16" fill="#1F2937" font-weight="600" text-anchor="middle" >Division Algorithm: for integers a and d &gt; 0 there are unique integers q, r with a = qd + r and 0 ≤ r &lt; d.</text>
+<rect x="72" y="196" width="300" height="60" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="222" y="234" class="l04d-m" font-size="22" fill="#1F2937" text-anchor="middle" >−23 = (−4) · 6 + 1</text>
+<rect x="828" y="196" width="300" height="60" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="978" y="234" class="l04d-m" font-size="22" fill="#1F2937" text-anchor="middle" >45 = 7 · 6 + 3</text>
+<line x1="166.8" y1="258" x2="166.8" y2="320" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+<line x1="1087.4" y1="258" x2="1087.4" y2="320" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 4" />
+<path d="M478.2,328 Q518.8,304 559.4,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M559.4,328 Q600.0,304 640.6,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M640.6,328 Q681.2,304 721.8,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M721.8,328 Q762.5,304 803.1,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M803.1,328 Q843.7,304 884.3,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M884.3,328 Q924.9,304 965.5,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M965.5,328 Q1006.2,304 1046.8,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M478.2,328 Q437.5,304 396.9,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M396.9,328 Q356.3,304 315.7,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M315.7,328 Q275.1,304 234.5,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<path d="M234.5,328 Q193.8,304 153.2,328" fill="none" stroke="#4F46E5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="762.5" y="298" class="l04d-t" font-size="13" fill="#4F46E5" font-weight="600" text-anchor="middle" >7 hops of 6</text>
+<text x="315.7" y="298" class="l04d-t" font-size="13" fill="#4F46E5" font-weight="600" text-anchor="middle" >4 hops of 6, leftward</text>
+<line x1="52" y1="330" x2="1148" y2="330" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<line x1="72.0" y1="323" x2="72.0" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="72.0" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >−30</text>
+<line x1="153.2" y1="323" x2="153.2" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="153.2" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >−24</text>
+<line x1="234.5" y1="323" x2="234.5" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="234.5" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >−18</text>
+<line x1="315.7" y1="323" x2="315.7" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="315.7" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >−12</text>
+<line x1="396.9" y1="323" x2="396.9" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="396.9" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >−6</text>
+<line x1="478.2" y1="323" x2="478.2" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="478.2" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >0</text>
+<line x1="559.4" y1="323" x2="559.4" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="559.4" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >6</text>
+<line x1="640.6" y1="323" x2="640.6" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="640.6" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >12</text>
+<line x1="721.8" y1="323" x2="721.8" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="721.8" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >18</text>
+<line x1="803.1" y1="323" x2="803.1" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="803.1" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >24</text>
+<line x1="884.3" y1="323" x2="884.3" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="884.3" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >30</text>
+<line x1="965.5" y1="323" x2="965.5" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="965.5" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >36</text>
+<line x1="1046.8" y1="323" x2="1046.8" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="1046.8" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >42</text>
+<line x1="1128.0" y1="323" x2="1128.0" y2="337" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="1128.0" y="358" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >48</text>
+<line x1="1046.8" y1="330" x2="1087.4" y2="330" stroke="#0D9488" stroke-width="8" stroke-linecap="round" />
+<line x1="153.2" y1="330" x2="166.8" y2="330" stroke="#0D9488" stroke-width="8" stroke-linecap="round" />
+<circle cx="1046.8" cy="330" r="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5" />
+<circle cx="153.2" cy="330" r="7" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5" />
+<circle cx="1087.4" cy="330" r="6" fill="#4F46E5" />
+<circle cx="166.8" cy="330" r="6" fill="#4F46E5" />
+<text x="1067.1" y="382" class="l04d-t" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle" >r = 3</text>
+<text x="143.2" y="382" class="l04d-t" font-size="14" fill="#0D9488" font-weight="700" text-anchor="end" >r = 1</text>
+<path d="M478.2,368 V376 H555.4 V368" fill="none" stroke="#0D9488" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="555.4" cy="368" r="0.1" fill="#0D9488" />
+<text x="518.8" y="396" class="l04d-t" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle" >0 ≤ r &lt; 6</text>
+<path d="M234.5,368 Q200.65,422 170.8,370" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#l04d-arr-rose)" />
+<rect x="240" y="420" width="470" height="62" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" />
+<text x="260" y="446" class="l04d-t" font-size="14" fill="#1F2937" font-weight="600" >q = −3 would give −23 = (−3) · 6 + (−5).</text>
+<text x="260" y="468" class="l04d-t" font-size="14" fill="#1F2937" >r = −5 is outside the window, so it is not the remainder.</text>
+<rect x="48" y="516" width="1104" height="190" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l04d-shadow)" />
+<text x="76" y="548" class="l04d-t" font-size="17" fill="#1F2937" font-weight="700" >Same a, different d: d = 15</text>
+<line x1="80" y1="616" x2="1128" y2="616" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<line x1="96.0" y1="609" x2="96.0" y2="623" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="96.0" y="644" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >0</text>
+<line x1="354.0" y1="609" x2="354.0" y2="623" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="354.0" y="644" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >15</text>
+<line x1="612.0" y1="609" x2="612.0" y2="623" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="612.0" y="644" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >30</text>
+<line x1="870.0" y1="609" x2="870.0" y2="623" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="870.0" y="644" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >45</text>
+<line x1="1128.0" y1="609" x2="1128.0" y2="623" stroke="#1F2937" stroke-width="2" stroke-linecap="round" />
+<text x="1128.0" y="644" class="l04d-t" font-size="13" fill="#6B7280" font-weight="600" text-anchor="middle" >60</text>
+<line x1="96.0" y1="616" x2="319.6" y2="616" stroke="#0D9488" stroke-width="8" stroke-linecap="round" />
+<circle cx="319.6" cy="616" r="6" fill="#4F46E5" />
+<text x="319.6" y="594" class="l04d-m" font-size="18" fill="#1F2937" text-anchor="middle" >13 = 0 · 15 + 13</text>
+<text x="207.8" y="668" class="l04d-t" font-size="14" fill="#0D9488" font-weight="700" text-anchor="middle" >r = 13</text>
+<circle cx="870.0" cy="616" r="8" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3" />
+<circle cx="870.0" cy="616" r="4" fill="#4F46E5" />
+<text x="870.0" y="594" class="l04d-m" font-size="18" fill="#1F2937" text-anchor="middle" >45 = 3 · 15 + 0</text>
+<rect x="720.0" y="656" width="300" height="36" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="870.0" y="680" class="l04d-t" font-size="15" fill="#0D9488" font-weight="700" text-anchor="middle" >remainder 0  ⇔  15 | 45</text>
+<text x="48" y="732" class="l04d-t" font-size="13" fill="#6B7280" >CS 810-B · L04 Proof Techniques and Divisibility · Rosen §4.1</text>
+</svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" width="100%" role="img" aria-labelledby="l05t-title l05t-desc">
+<title id="l05t-title">Which proof technique?</title>
+<desc id="l05t-desc">Decision tree that routes a claim by its logical shape to proof by example, an arbitrary-element argument or a counterexample, a direct proof with fallbacks to contrapositive, contradiction or cases, or a two-direction proof for if and only if, each with a course example.</desc>
+<defs>
+<filter id="l05t-shadow" x="-10%" y="-10%" width="120%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l05t-arr-mut" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/></marker>
+<marker id="l05t-arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1F2937"/></marker>
+<marker id="l05t-arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#0D9488"/></marker>
+<marker id="l05t-arr-ind" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#4F46E5"/></marker>
+<marker id="l05t-arr-rose" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#E11D48"/></marker>
+<marker id="l05t-arr-amb" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#D97706"/></marker>
+<marker id="l05t-arr-vio" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#7C3AED"/></marker>
+<style>.l05t-t{font-family:Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;} .l05t-m{font-family:'STIX Two Math', 'Cambria Math', Georgia, serif;font-style:italic;}</style>
+
+</defs>
+<rect width="1200" height="1000" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" class="l05t-t" font-size="30" fill="#1F2937" font-weight="700" >Which proof technique?</text>
+<text x="48" y="94" class="l05t-t" font-size="17" fill="#6B7280" >Read the logical shape of the claim first; the shape picks the opening move.</text>
+<rect x="420" y="112" width="360" height="56" rx="16" fill="#1F2937" stroke="#1F2937" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="600" y="147" class="l05t-t" font-size="18" fill="#FFFFFF" font-weight="700" text-anchor="middle" >What shape is the claim?</text>
+<path d="M600,168 V194 H168.0 V216" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="78.0" y="220" width="180" height="48" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="168.0" y="252" class="l05t-m" font-size="22" fill="#1F2937" text-anchor="middle" >∃x P(x)</text>
+<line x1="168.0" y1="268" x2="168.0" y2="314" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<path d="M600,168 V194 H424.0 V216" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="334.0" y="220" width="180" height="48" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="424.0" y="252" class="l05t-m" font-size="22" fill="#1F2937" text-anchor="middle" >∀x P(x)</text>
+<line x1="424.0" y1="268" x2="424.0" y2="314" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<path d="M600,168 V194 H728.0 V216" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="638.0" y="220" width="180" height="48" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="728.0" y="252" class="l05t-m" font-size="22" fill="#1F2937" text-anchor="middle" >P → Q</text>
+<line x1="728.0" y1="268" x2="728.0" y2="314" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<path d="M600,168 V194 H1032.0 V216" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="942.0" y="220" width="180" height="48" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="1032.0" y="252" class="l05t-m" font-size="22" fill="#1F2937" text-anchor="middle" >P ↔ Q</text>
+<line x1="1032.0" y1="268" x2="1032.0" y2="314" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="48" y="320" width="240" height="110" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="64" y="350" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Proof by example</text>
+<text x="64" y="376" class="l05t-t" font-size="13" fill="#6B7280" >exhibit one witness</text>
+<text x="64" y="402" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. x² − x = 12: take x = 4</text>
+<rect x="304" y="320" width="240" height="110" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="320" y="350" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Let x be arbitrary</text>
+<text x="320" y="376" class="l05t-t" font-size="13" fill="#6B7280" >never a specific value</text>
+<text x="320" y="402" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. let n be any odd number</text>
+<line x1="424" y1="430" x2="424" y2="466" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<text x="434" y="454" class="l05t-t" font-size="12" fill="#6B7280" font-weight="600" >claim false?</text>
+<rect x="304" y="470" width="240" height="110" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="320" y="500" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >One counterexample</text>
+<text x="320" y="526" class="l05t-t" font-size="13" fill="#6B7280" >disproves ∀x P(x)</text>
+<text x="320" y="552" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. x² &gt; 0 fails at x = 0</text>
+<rect x="576" y="320" width="320" height="110" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="592" y="350" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Direct proof</text>
+<text x="592" y="376" class="l05t-t" font-size="13" fill="#6B7280" >assume P, derive Q</text>
+<text x="592" y="402" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. n odd ⇒ 3n + 1 even</text>
+<path d="M736,430 V452 H572 V832" fill="none" stroke="#6B7280" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+<text x="744" y="448" class="l05t-t" font-size="12" fill="#6B7280" font-weight="600" >stuck? choose by the claim</text>
+<line x1="572" y1="553" x2="588" y2="553" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="592" y="498" width="304" height="110" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="608" y="528" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Contrapositive: prove ¬Q → ¬P</text>
+<text x="608" y="554" class="l05t-t" font-size="13" fill="#6B7280" >when P is weak, or Q is an “or” or a <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-weight="400">∤</tspan></text>
+<text x="608" y="580" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. x + y ≥ 2 ⇒ x ≥ 1 or y ≥ 1</text>
+<line x1="572" y1="685" x2="588" y2="685" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="592" y="630" width="304" height="110" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="608" y="660" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Contradiction: assume ¬claim</text>
+<text x="608" y="686" class="l05t-t" font-size="13" fill="#6B7280" >when: “no x”, uniqueness, infinitude</text>
+<text x="608" y="712" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. Division Algorithm q, r unique</text>
+<line x1="572" y1="817" x2="588" y2="817" stroke="#6B7280" stroke-width="2" stroke-linecap="round" marker-end="url(#l05t-arr-mut)" />
+<rect x="592" y="762" width="304" height="110" rx="16" fill="#FEF3C7" stroke="#D97706" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="608" y="792" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Proof by cases</text>
+<text x="608" y="818" class="l05t-t" font-size="13" fill="#6B7280" >when the domain splits naturally</text>
+<text x="608" y="844" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. 3 <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-weight="400">∤</tspan> n: remainder 1 or 2</text>
+<rect x="912" y="320" width="240" height="110" rx="16" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" filter="url(#l05t-shadow)" />
+<text x="928" y="350" class="l05t-t" font-size="16" fill="#1F2937" font-weight="700" >Prove (→) and (←)</text>
+<text x="928" y="376" class="l05t-t" font-size="13" fill="#6B7280" >two separate sub-proofs</text>
+<text x="928" y="402" class="l05t-t" font-size="13" fill="#1F2937" font-weight="600" >e.g. composite ⇔ not prime</text>
+<rect x="912" y="450" width="240" height="92" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="928" y="478" class="l05t-t" font-size="13" fill="#6B7280" >Each half may use any</text>
+<text x="928" y="498" class="l05t-t" font-size="13" fill="#6B7280" >technique: direct,</text>
+<text x="928" y="518" class="l05t-t" font-size="13" fill="#6B7280" >contrapositive, cases.</text>
+<rect x="48" y="470" width="240" height="92" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" />
+<text x="64" y="498" class="l05t-t" font-size="13" fill="#6B7280" >End with “there exists</text>
+<text x="64" y="518" class="l05t-t" font-size="13" fill="#6B7280" >an x, namely …”</text>
+<text x="64" y="538" class="l05t-t" font-size="13" fill="#6B7280" >and check every property.</text>
+<rect x="60" y="912" width="22" height="18" rx="6" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" />
+<text x="92" y="926" class="l05t-t" font-size="14" fill="#1F2937" >claim shape</text>
+<rect x="240" y="912" width="22" height="18" rx="6" fill="#CCFBF1" stroke="#0D9488" stroke-width="2" />
+<text x="272" y="926" class="l05t-t" font-size="14" fill="#1F2937" >try first</text>
+<rect x="400" y="912" width="22" height="18" rx="6" fill="#FEF3C7" stroke="#D97706" stroke-width="2" />
+<text x="432" y="926" class="l05t-t" font-size="14" fill="#1F2937" >fallbacks and disproof</text>
+<text x="1152" y="926" class="l05t-t" font-size="14" fill="#6B7280" text-anchor="end" >Uniqueness and “no such x” claims almost always go by contradiction.</text>
+<text x="48" y="972" class="l05t-t" font-size="13" fill="#6B7280" >CS 810-B · L05 Indirect Proofs · Rosen §1.7, 1.8</text>
+</svg>

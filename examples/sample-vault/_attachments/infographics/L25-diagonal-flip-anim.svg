@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l25b-title l25b-desc">
+  <title id="l25b-title">Cantor's diagonal argument: building a number missing from any list</title>
+  <desc id="l25b-desc">A supposed list f(0), f(1), ..., f(5), ... of reals in [0,1), one decimal expansion per row. The diagonal digits d00, d11, d22, ... are highlighted one at a time. Each produces a digit of a new number x: e_i is 2 if d_ii is 1, and 1 otherwise. Here x = 0.221121... It differs from row i at digit i, so x is not on the list, contradicting that f is onto.</desc>
+  <defs>
+    <filter id="l25b-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l25b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#D97706"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">The diagonal flip: a number no list can contain</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">Suppose f : ℕ → [0, 1) were a bijection. Walk down the diagonal and change every digit you meet.</text>
+  <rect x="48" y="116" width="680" height="610" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l25b-shadow)"/>
+
+  <g font-size="14" fill="#6B7280" text-anchor="middle">
+    <text x="280" y="138">digit 0</text>
+    <text x="352" y="138">digit 1</text>
+    <text x="424" y="138">digit 2</text>
+    <text x="496" y="138">digit 3</text>
+    <text x="568" y="138">digit 4</text>
+    <text x="640" y="138">digit 5</text>
+  </g>
+  <text x="96" y="182" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(0)</text>
+  <text x="196" y="182" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="150" width="60" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="280" y="181" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <rect x="322" y="150" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="352" y="181" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">4</text>
+  <rect x="394" y="150" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="424" y="181" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">1</text>
+  <rect x="466" y="150" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="496" y="181" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">5</text>
+  <rect x="538" y="150" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="568" y="181" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">9</text>
+  <rect x="610" y="150" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="640" y="181" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">2</text>
+  <text x="706" y="181" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="96" y="244" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(1)</text>
+  <text x="196" y="244" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="212" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="280" y="243" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">3</text>
+  <rect x="322" y="212" width="60" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="352" y="243" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <rect x="394" y="212" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="424" y="243" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">3</text>
+  <rect x="466" y="212" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="496" y="243" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">3</text>
+  <rect x="538" y="212" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="568" y="243" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">3</text>
+  <rect x="610" y="212" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="640" y="243" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">3</text>
+  <text x="706" y="243" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="96" y="306" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(2)</text>
+  <text x="196" y="306" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="274" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="280" y="305" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">5</text>
+  <rect x="322" y="274" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="352" y="305" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="394" y="274" width="60" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="424" y="305" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="466" y="274" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="496" y="305" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="538" y="274" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="568" y="305" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="610" y="274" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="640" y="305" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <text x="706" y="305" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="96" y="368" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(3)</text>
+  <text x="196" y="368" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="336" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="280" y="367" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">7</text>
+  <rect x="322" y="336" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="352" y="367" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">1</text>
+  <rect x="394" y="336" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="424" y="367" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">8</text>
+  <rect x="466" y="336" width="60" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="496" y="367" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">2</text>
+  <rect x="538" y="336" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="568" y="367" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">8</text>
+  <rect x="610" y="336" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="640" y="367" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">1</text>
+  <text x="706" y="367" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="96" y="430" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(4)</text>
+  <text x="196" y="430" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="398" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="280" y="429" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">2</text>
+  <rect x="322" y="398" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="352" y="429" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">5</text>
+  <rect x="394" y="398" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="424" y="429" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="466" y="398" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="496" y="429" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <rect x="538" y="398" width="60" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="568" y="429" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">1</text>
+  <rect x="610" y="398" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="640" y="429" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">0</text>
+  <text x="706" y="429" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="96" y="492" font-size="18" font-weight="700" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">f(5)</text>
+  <text x="196" y="492" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="460" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="280" y="491" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">9</text>
+  <rect x="322" y="460" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="352" y="491" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">9</text>
+  <rect x="394" y="460" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="424" y="491" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">9</text>
+  <rect x="466" y="460" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="496" y="491" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">9</text>
+  <rect x="538" y="460" width="60" height="46" rx="10" fill="#F9FAFB" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="568" y="491" font-size="20" font-weight="400" text-anchor="middle" fill="#1F2937">9</text>
+  <rect x="610" y="460" width="60" height="46" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="640" y="491" font-size="20" font-weight="700" text-anchor="middle" fill="#1F2937">9</text>
+  <text x="706" y="491" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <text x="96" y="552" font-size="22" text-anchor="middle" fill="#6B7280">⋮</text>
+  <text x="496" y="552" font-size="22" text-anchor="middle" fill="#6B7280">⋮</text>
+  <rect x="245" y="145" width="70" height="56" rx="13" fill="none" stroke="#D97706" stroke-width="4">
+    <animate attributeName="x" dur="12s" repeatCount="indefinite" calcMode="discrete" values="245;317;389;461;533;605" keyTimes="0;0.20;0.32;0.44;0.56;0.68"/>
+    <animate attributeName="y" dur="12s" repeatCount="indefinite" calcMode="discrete" values="145;207;269;331;393;455" keyTimes="0;0.20;0.32;0.44;0.56;0.68"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.8"/>
+  </rect>
+  <line x1="72" y1="576" x2="704" y2="576" stroke="#E5E7EB" stroke-width="2"/>
+  <text x="96" y="626" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">x</text>
+  <text x="196" y="626" font-size="20" text-anchor="middle" fill="#1F2937">= 0.</text>
+  <rect x="250" y="594" width="60" height="46" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.12"/>
+    <rect x="250" y="594" width="60" height="46" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="280" y="625" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488">2</text>
+  </g>
+  <rect x="322" y="594" width="60" height="46" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.24"/>
+    <rect x="322" y="594" width="60" height="46" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="352" y="625" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488">2</text>
+  </g>
+  <rect x="394" y="594" width="60" height="46" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.36"/>
+    <rect x="394" y="594" width="60" height="46" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="424" y="625" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488">1</text>
+  </g>
+  <rect x="466" y="594" width="60" height="46" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.48"/>
+    <rect x="466" y="594" width="60" height="46" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="496" y="625" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488">1</text>
+  </g>
+  <rect x="538" y="594" width="60" height="46" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.60"/>
+    <rect x="538" y="594" width="60" height="46" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="568" y="625" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488">2</text>
+  </g>
+  <rect x="610" y="594" width="60" height="46" rx="10" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" stroke-dasharray="5 4"/>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.72"/>
+    <rect x="610" y="594" width="60" height="46" rx="10" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+    <text x="640" y="625" font-size="20" font-weight="700" text-anchor="middle" fill="#0D9488">1</text>
+  </g>
+  <text x="706" y="625" font-size="20" text-anchor="middle" fill="#6B7280">…</text>
+  <line x1="280" y1="200" x2="280" y2="588" stroke="#D97706" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#l25b-arrow)" opacity="0">
+    <animate attributeName="x1" dur="12s" repeatCount="indefinite" calcMode="discrete" values="280;352;424;496;568;640" keyTimes="0;0.20;0.32;0.44;0.56;0.68"/>
+    <animate attributeName="x2" dur="12s" repeatCount="indefinite" calcMode="discrete" values="280;352;424;496;568;640" keyTimes="0;0.20;0.32;0.44;0.56;0.68"/>
+    <animate attributeName="y1" dur="12s" repeatCount="indefinite" calcMode="discrete" values="200;262;324;386;448;510" keyTimes="0;0.20;0.32;0.44;0.56;0.68"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="1;0" keyTimes="0;0.8"/>
+  </line>
+  <text x="72" y="674" font-size="14" fill="#6B7280">Static view: amber = diagonal digits dᵢᵢ, teal = the digits eᵢ of the new number x.</text>
+  <rect x="752" y="116" width="400" height="610" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l25b-shadow)"/>
+  <text x="776" y="150" font-size="17" font-weight="700" fill="#1F2937">The flip rule (from lecture)</text>
+  <rect x="776" y="164" width="352" height="58" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+  <text x="952" y="200" font-size="19" text-anchor="middle" fill="#1F2937" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', Georgia, serif" font-style="italic">eᵢ = 2 if dᵢᵢ = 1, else eᵢ = 1</text>
+  <text x="776" y="258" font-size="17" font-weight="700" fill="#1F2937">x disagrees with every row</text>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.12"/>
+    <text x="776" y="290" font-size="16" fill="#1F2937">row 0: d<tspan font-size="12" dy="4">00</tspan><tspan dy="-4"> = 1, so e</tspan><tspan font-size="12" dy="4">0</tspan><tspan dy="-4"> = 2, x ≠ f(0)</tspan></text>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.24"/>
+    <text x="776" y="328" font-size="16" fill="#1F2937">row 1: d<tspan font-size="12" dy="4">11</tspan><tspan dy="-4"> = 1, so e</tspan><tspan font-size="12" dy="4">1</tspan><tspan dy="-4"> = 2, x ≠ f(1)</tspan></text>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.36"/>
+    <text x="776" y="366" font-size="16" fill="#1F2937">row 2: d<tspan font-size="12" dy="4">22</tspan><tspan dy="-4"> = 0, so e</tspan><tspan font-size="12" dy="4">2</tspan><tspan dy="-4"> = 1, x ≠ f(2)</tspan></text>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.48"/>
+    <text x="776" y="404" font-size="16" fill="#1F2937">row 3: d<tspan font-size="12" dy="4">33</tspan><tspan dy="-4"> = 2, so e</tspan><tspan font-size="12" dy="4">3</tspan><tspan dy="-4"> = 1, x ≠ f(3)</tspan></text>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.60"/>
+    <text x="776" y="442" font-size="16" fill="#1F2937">row 4: d<tspan font-size="12" dy="4">44</tspan><tspan dy="-4"> = 1, so e</tspan><tspan font-size="12" dy="4">4</tspan><tspan dy="-4"> = 2, x ≠ f(4)</tspan></text>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.72"/>
+    <text x="776" y="480" font-size="16" fill="#1F2937">row 5: d<tspan font-size="12" dy="4">55</tspan><tspan dy="-4"> = 9, so e</tspan><tspan font-size="12" dy="4">5</tspan><tspan dy="-4"> = 1, x ≠ f(5)</tspan></text>
+  </g>
+  <g>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1" keyTimes="0;0.80"/>
+    <rect x="776" y="526" width="352" height="100" rx="14" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/>
+    <text x="792" y="556" font-size="16" fill="#1F2937">x = 0.221121… is in [0, 1),</text>
+    <text x="792" y="580" font-size="16" fill="#1F2937">yet x ≠ f(i) for every i.</text>
+    <text x="792" y="606" font-size="16" font-weight="700" fill="#E11D48">So f is not onto. Contradiction.</text>
+  </g>
+  <text x="776" y="660" font-size="14" fill="#6B7280">Using only the digits 1 and 2 avoids numbers</text>
+  <text x="776" y="680" font-size="14" fill="#6B7280">with two expansions, like 0.0999… = 0.1000…</text>
+  <text x="48" y="764" font-size="13" fill="#6B7280">CS 810-B · L25 Countability and Diagonalization · Rosen §2.5</text>
+</svg>

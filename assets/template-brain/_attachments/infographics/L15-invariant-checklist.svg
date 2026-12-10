@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" width="100%" role="img" aria-labelledby="l15b-title l15b-desc">
+<title id="l15b-title">Proving two graphs are NOT isomorphic</title>
+<desc id="l15b-desc">Two pairs of look-alike graphs with an invariant checklist. Pair A: C6 versus two disjoint triangles, same order, size and degree sequence, but 1 versus 2 components. Pair B: K3,3 versus the triangular prism, both 3-regular with 6 vertices and 9 edges, but the prism contains triangles and K3,3 has no odd cycle.</desc>
+<defs>
+<filter id="l15b-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="l15b-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="880" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">Proving two graphs are NOT isomorphic</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Compare invariants: one mismatch is enough, but matching invariants never prove isomorphism</text>
+<rect x="48" y="124" width="1104" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15b-shadow)"/>
+<text x="72.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700">Pair A</text>
+<text x="150.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#E11D48" font-weight="600">not isomorphic: 1 component vs 2</text>
+<line x1="200.0" y1="207.0" x2="271.0" y2="248.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="271.0" y1="248.0" x2="271.0" y2="330.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="271.0" y1="330.0" x2="200.0" y2="371.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="200.0" y1="371.0" x2="129.0" y2="330.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="129.0" y1="330.0" x2="129.0" y2="248.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="129.0" y1="248.0" x2="200.0" y2="207.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="200.0" cy="207.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="271.0" cy="248.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="271.0" cy="330.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="200.0" cy="371.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="129.0" cy="330.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="129.0" cy="248.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="330.0" y="296.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#6B7280" font-weight="600" text-anchor="middle">vs</text>
+<polygon points="430.0,250.0 475.0,328.0 385.0,328.0" fill="#FFE4E6" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="430.0" cy="250.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="475.0" cy="328.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="385.0" cy="328.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<polygon points="548.0,250.0 593.0,328.0 503.0,328.0" fill="#FFE4E6" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="548.0" cy="250.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="593.0" cy="328.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="503.0" cy="328.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="200" y="408" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic" font-size="20" fill="#1F2937" text-anchor="middle">C<tspan font-size="14" dy="5">6</tspan></text>
+<text x="489" y="408" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic" font-size="20" fill="#1F2937" text-anchor="middle">C<tspan font-size="14" dy="5">3</tspan><tspan dy="-5"> ∪ C</tspan><tspan font-size="14" dy="5">3</tspan></text>
+<text x="640.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700">invariant</text>
+<text x="850.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700" text-anchor="middle">C₆</text>
+<text x="985.0" y="164.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700" text-anchor="middle">two C₃</text>
+<line x1="624.0" y1="174.0" x2="1132.0" y2="174.0" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round"/>
+<text x="640.0" y="200.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">|V|</text>
+<text x="850.0" y="200.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">6</text>
+<text x="985.0" y="200.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">6</text>
+<path d="M1093.0 195.0 L1098.0 200.0 L1108.0 189.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="229.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">|E|</text>
+<text x="850.0" y="229.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">6</text>
+<text x="985.0" y="229.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">6</text>
+<path d="M1093.0 224.0 L1098.0 229.0 L1108.0 218.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="258.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">degree sequence</text>
+<text x="850.0" y="258.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2,2,2,2,2,2</text>
+<text x="985.0" y="258.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2,2,2,2,2,2</text>
+<path d="M1093.0 253.0 L1098.0 258.0 L1108.0 247.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="624.0" y="268.0" width="508.0" height="26.0" rx="8" fill="#FFE4E6" stroke="none" stroke-width="2"/>
+<text x="640.0" y="287.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="600">components</text>
+<text x="850.0" y="287.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">1</text>
+<text x="985.0" y="287.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2</text>
+<path d="M1094.0 276.0 L1106.0 288.0 M1106.0 276.0 L1094.0 288.0" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="624.0" y="297.0" width="508.0" height="26.0" rx="8" fill="#FFE4E6" stroke="none" stroke-width="2"/>
+<text x="640.0" y="316.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="600">triangles</text>
+<text x="850.0" y="316.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">0</text>
+<text x="985.0" y="316.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2</text>
+<path d="M1094.0 305.0 L1106.0 317.0 M1106.0 305.0 L1094.0 317.0" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"/>
+<rect x="624.0" y="326.0" width="508.0" height="26.0" rx="8" fill="#FFE4E6" stroke="none" stroke-width="2"/>
+<text x="640.0" y="345.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="600">diameter</text>
+<text x="850.0" y="345.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">3</text>
+<text x="985.0" y="345.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">undefined</text>
+<path d="M1094.0 334.0 L1106.0 346.0 M1106.0 334.0 L1094.0 346.0" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"/>
+<text x="640.0" y="374.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">neighbor degrees</text>
+<text x="850.0" y="374.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2, 2</text>
+<text x="985.0" y="374.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2, 2</text>
+<path d="M1093.0 369.0 L1098.0 374.0 L1108.0 363.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48" y="444" width="1104" height="300" rx="16" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#l15b-shadow)"/>
+<text x="72.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#1F2937" font-weight="700">Pair B</text>
+<text x="150.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#E11D48" font-weight="600">not isomorphic: prism has triangles, K₃,₃ has none</text>
+<line x1="150.0" y1="544.0" x2="260.0" y2="544.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="544.0" x2="260.0" y2="614.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="544.0" x2="260.0" y2="684.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="614.0" x2="260.0" y2="544.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="614.0" x2="260.0" y2="614.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="614.0" x2="260.0" y2="684.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="684.0" x2="260.0" y2="544.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="684.0" x2="260.0" y2="614.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="150.0" y1="684.0" x2="260.0" y2="684.0" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="150.0" cy="544.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="150.0" cy="614.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="150.0" cy="684.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="260.0" cy="544.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="260.0" cy="614.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="260.0" cy="684.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="345.0" y="616.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" fill="#6B7280" font-weight="600" text-anchor="middle">vs</text>
+<polygon points="480.0,526.0 557.9,661.0 402.1,661.0" fill="#FFE4E6" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="480.0,580.0 511.2,634.0 448.8,634.0" fill="#FBFAF7" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round"/>
+<polygon points="480.0,580.0 511.2,634.0 448.8,634.0" fill="#FFE4E6" stroke="#4F46E5" stroke-width="3" stroke-linejoin="round"/>
+<line x1="480.0" y1="526.0" x2="480.0" y2="580.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="557.9" y1="661.0" x2="511.2" y2="634.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<line x1="402.1" y1="661.0" x2="448.8" y2="634.0" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="480.0" cy="526.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="557.9" cy="661.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="402.1" cy="661.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="480.0" cy="580.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="511.2" cy="634.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="448.8" cy="634.0" r="11" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<text x="205" y="728" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-style="italic" font-size="20" fill="#1F2937" text-anchor="middle">K<tspan font-size="14" dy="5">3,3</tspan></text>
+<text x="480.0" y="728.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" fill="#1F2937" font-weight="600" text-anchor="middle">triangular prism</text>
+<text x="640.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700">invariant</text>
+<text x="850.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700" text-anchor="middle">K₃,₃</text>
+<text x="985.0" y="484.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" fill="#6B7280" font-weight="700" text-anchor="middle">prism</text>
+<line x1="624.0" y1="494.0" x2="1132.0" y2="494.0" stroke="#E5E7EB" stroke-width="1.5" stroke-linecap="round"/>
+<text x="640.0" y="520.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">|V|</text>
+<text x="850.0" y="520.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">6</text>
+<text x="985.0" y="520.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">6</text>
+<path d="M1093.0 515.0 L1098.0 520.0 L1108.0 509.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="549.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">|E|</text>
+<text x="850.0" y="549.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">9</text>
+<text x="985.0" y="549.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">9</text>
+<path d="M1093.0 544.0 L1098.0 549.0 L1108.0 538.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="578.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">degree sequence</text>
+<text x="850.0" y="578.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">all 3</text>
+<text x="985.0" y="578.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">all 3</text>
+<path d="M1093.0 573.0 L1098.0 578.0 L1108.0 567.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="607.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">components</text>
+<text x="850.0" y="607.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">1</text>
+<text x="985.0" y="607.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">1</text>
+<path d="M1093.0 602.0 L1098.0 607.0 L1108.0 596.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="624.0" y="617.0" width="508.0" height="26.0" rx="8" fill="#FFE4E6" stroke="none" stroke-width="2"/>
+<text x="640.0" y="636.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" font-weight="600">triangles</text>
+<text x="850.0" y="636.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">0</text>
+<text x="985.0" y="636.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2</text>
+<path d="M1094.0 625.0 L1106.0 637.0 M1106.0 625.0 L1094.0 637.0" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"/>
+<text x="640.0" y="665.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">diameter</text>
+<text x="850.0" y="665.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2</text>
+<text x="985.0" y="665.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">2</text>
+<path d="M1093.0 660.0 L1098.0 665.0 L1108.0 654.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="640.0" y="694.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937">neighbor degrees</text>
+<text x="850.0" y="694.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">3, 3, 3</text>
+<text x="985.0" y="694.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" fill="#1F2937" text-anchor="middle">3, 3, 3</text>
+<path d="M1093.0 689.0 L1098.0 694.0 L1108.0 683.0" fill="none" stroke="#6B7280" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="48.0" y="764.0" width="1104.0" height="54.0" rx="14" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/>
+<text x="600.0" y="797.0" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#1F2937" font-weight="700" text-anchor="middle">One differing invariant proves the graphs are not isomorphic. All invariants equal proves nothing: exhibit f.</text>
+<text x="48" y="852" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · L15 Isomorphisms and Trees · Rosen §10.3</text>
+</svg>

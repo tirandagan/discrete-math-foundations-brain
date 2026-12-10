@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="100%" role="img" aria-labelledby="hw6cp-title hw6cp-desc">
+<title id="hw6cp-title">HW6: P4 and its complement</title>
+<desc id="hw6cp-desc">Three panels: P4 with edges ab, bc, cd; its complement with edges ac, ad, bd, redrawn as the path c-a-d-b; and K4 as the union of both edge sets, 3 + 3 = 6 edges. Complement edges fade in and out.</desc>
+<defs>
+<filter id="hw6cp-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="3" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter>
+<marker id="hw6cp-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6B7280"/></marker>
+</defs>
+<rect width="1200" height="700" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937">HW6: P4 and its complement</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#6B7280">Complement = same vertices, exactly the missing edges. P4 is self-complementary.</text>
+<rect x="48" y="130" width="340" height="420" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#hw6cp-shadow)" />
+<text x="218" y="168" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#0D9488" text-anchor="middle" >G = P4</text>
+<line x1="138" y1="230" x2="298" y2="230" stroke="#0D9488" stroke-width="5" />
+<line x1="298" y1="230" x2="298" y2="430" stroke="#0D9488" stroke-width="5" />
+<line x1="298" y1="430" x2="138" y2="430" stroke="#0D9488" stroke-width="5" />
+<circle cx="138" cy="230" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="138" y="236" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >a</text>
+<circle cx="298" cy="230" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="298" y="236" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >b</text>
+<circle cx="298" cy="430" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="298" y="436" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >c</text>
+<circle cx="138" cy="430" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="138" y="436" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >d</text>
+<text x="218" y="528" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle" >3 edges: a-b-c-d</text>
+<rect x="430" y="130" width="340" height="420" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#hw6cp-shadow)" />
+<text x="600" y="168" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#D97706" text-anchor="middle" >complement of P4</text>
+<line x1="520" y1="230" x2="680" y2="430" stroke="#D97706" stroke-width="5" stroke-dasharray="10 6"><animate attributeName="opacity" values="1;0.15;1;1" keyTimes="0;0.25;0.5;1" dur="8s" repeatCount="indefinite"/></line>
+<line x1="520" y1="230" x2="520" y2="430" stroke="#D97706" stroke-width="5" stroke-dasharray="10 6"><animate attributeName="opacity" values="1;0.15;1;1" keyTimes="0;0.25;0.5;1" dur="8s" repeatCount="indefinite"/></line>
+<line x1="680" y1="230" x2="520" y2="430" stroke="#D97706" stroke-width="5" stroke-dasharray="10 6"><animate attributeName="opacity" values="1;0.15;1;1" keyTimes="0;0.25;0.5;1" dur="8s" repeatCount="indefinite"/></line>
+<circle cx="520" cy="230" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="520" y="236" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >a</text>
+<circle cx="680" cy="230" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="680" y="236" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >b</text>
+<circle cx="680" cy="430" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="680" y="436" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >c</text>
+<circle cx="520" cy="430" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="520" y="436" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >d</text>
+<text x="600" y="528" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle" >3 edges: c-a-d-b, again a P4</text>
+<rect x="812" y="130" width="340" height="420" rx="18" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2" filter="url(#hw6cp-shadow)" />
+<text x="982" y="168" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="middle" >G <tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∪</tspan> complement = K4</text>
+<line x1="902" y1="230" x2="1062" y2="230" stroke="#0D9488" stroke-width="5" />
+<line x1="1062" y1="230" x2="1062" y2="430" stroke="#0D9488" stroke-width="5" />
+<line x1="1062" y1="430" x2="902" y2="430" stroke="#0D9488" stroke-width="5" />
+<line x1="902" y1="230" x2="1062" y2="430" stroke="#D97706" stroke-width="5" stroke-dasharray="10 6"><animate attributeName="opacity" values="1;0.15;1;1" keyTimes="0;0.25;0.5;1" dur="8s" repeatCount="indefinite"/></line>
+<line x1="902" y1="230" x2="902" y2="430" stroke="#D97706" stroke-width="5" stroke-dasharray="10 6"><animate attributeName="opacity" values="1;0.15;1;1" keyTimes="0;0.25;0.5;1" dur="8s" repeatCount="indefinite"/></line>
+<line x1="1062" y1="230" x2="902" y2="430" stroke="#D97706" stroke-width="5" stroke-dasharray="10 6"><animate attributeName="opacity" values="1;0.15;1;1" keyTimes="0;0.25;0.5;1" dur="8s" repeatCount="indefinite"/></line>
+<circle cx="902" cy="230" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="902" y="236" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >a</text>
+<circle cx="1062" cy="230" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="1062" y="236" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >b</text>
+<circle cx="1062" cy="430" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="1062" y="436" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >c</text>
+<circle cx="902" cy="430" r="22" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />
+<text x="902" y="436" font-family="'STIX Two Math', 'Cambria Math', Georgia, serif" font-size="19" font-weight="400" fill="#1F2937" text-anchor="middle" font-style="italic" >d</text>
+<text x="982" y="528" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="middle" >3 + 3 = 6 = C(4,2) edges</text>
+<text x="400" y="345" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="34" font-weight="700" fill="#6B7280" text-anchor="middle" >→</text>
+<text x="790" y="345" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#6B7280" text-anchor="middle" ><tspan font-family="'STIX Two Math', 'Cambria Math', Georgia, serif">∪</tspan></text>
+<text x="48" y="600" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="400" fill="#1F2937" text-anchor="start" >Edge count (Q5): |E(Pn)| = n − 1 and |E(complement)| = n(n−1)/2 − (n−1) = (n−1)(n−2)/2.</text>
+<text x="48" y="628" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1F2937" text-anchor="start" >They are equal exactly when (n−1)(n−4) = 0, so n = 1 or n = 4.</text>
+<text x="48" y="672" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" fill="#6B7280">CS 810-B · HW6 · L14 Subgraphs and Isomorphism · Rosen §10.2, §10.3</text>
+</svg>

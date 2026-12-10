@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="100%" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" role="img" aria-labelledby="l24c-title l24c-desc">
+  <title id="l24c-title">The pumping lemma as a four-move game</title>
+  <desc id="l24c-desc">Game board with alternating turns. The adversary makes the for-every moves: picks p, then splits w into xyz with |y| at least 1 and |xy| at most p. You make the there-exists moves: choose w in L with length at least p, then choose i so that x y^i z is not in L. Worked for L = {0^n 1^n}: w = 0^p 1^p, y is forced into the zeros, and i = 2 gives more zeros than ones.</desc>
+  <defs>
+    <filter id="l24c-shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#1F2937" flood-opacity="0.12"/>
+    </filter>
+    <marker id="l24c-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#6B7280"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="800" rx="28" fill="#FBFAF7"/>
+  <text x="48" y="64" font-size="30" font-weight="700" fill="#1F2937">The pumping lemma game: you vs. the adversary</text>
+  <text x="48" y="94" font-size="17" fill="#6B7280">The adversary plays every "for every"; you play every "there exists". Win every game and L is not regular.</text>
+
+  <text x="298" y="124" font-size="16" font-weight="700" text-anchor="middle" fill="#E11D48">ADVERSARY (claims L is regular)</text>
+  <text x="902" y="124" font-size="16" font-weight="700" text-anchor="middle" fill="#4F46E5">YOU (want to show L is not regular)</text>
+
+  <!-- arrows between turns -->
+  <g stroke="#6B7280" stroke-width="2" fill="none" marker-end="url(#l24c-arrow)">
+    <path d="M548,186 Q600,196 650,236"/>
+    <path d="M652,306 Q600,316 550,356"/>
+    <path d="M548,426 Q600,436 650,476"/>
+  </g>
+
+  <!-- Turn 1 -->
+  <rect x="48" y="136" width="500" height="100" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" filter="url(#l24c-shadow)"/>
+  <circle cx="92" cy="186" r="26" fill="#E11D48"/>
+  <text x="92" y="195" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', serif">∀</text>
+  <text x="134" y="176" font-size="18" font-weight="700" fill="#1F2937">Move 1 · picks any integer p</text>
+  <text x="134" y="204" font-size="15" fill="#1F2937">You do not know p. Your strategy must</text>
+  <text x="134" y="224" font-size="15" fill="#1F2937">work for every value, so write it in terms of p.</text>
+
+  <!-- Turn 2 -->
+  <rect x="652" y="256" width="500" height="100" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l24c-shadow)"/>
+  <circle cx="696" cy="306" r="26" fill="#4F46E5"/>
+  <text x="696" y="315" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', serif">∃</text>
+  <text x="738" y="296" font-size="18" font-weight="700" fill="#1F2937">Move 2 · choose w in L with |w| ≥ p</text>
+  <text x="738" y="324" font-size="15" fill="#1F2937">Pick w = 0ᵖ1ᵖ. It is in L and has length 2p.</text>
+  <text x="738" y="344" font-size="15" fill="#1F2937">Good choices trap y where it does damage.</text>
+
+  <!-- Turn 3 -->
+  <rect x="48" y="376" width="500" height="100" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" filter="url(#l24c-shadow)"/>
+  <circle cx="92" cy="426" r="26" fill="#E11D48"/>
+  <text x="92" y="435" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', serif">∀</text>
+  <text x="134" y="416" font-size="18" font-weight="700" fill="#1F2937">Move 3 · splits w = xyz</text>
+  <text x="134" y="444" font-size="15" fill="#1F2937">Rules: |y| ≥ 1 and |xy| ≤ p. Since the first p</text>
+  <text x="134" y="464" font-size="15" fill="#1F2937">symbols are 0s, every legal y is 0ᵏ with 1 ≤ k ≤ p.</text>
+
+  <!-- Turn 4 -->
+  <rect x="652" y="496" width="500" height="100" rx="16" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" filter="url(#l24c-shadow)"/>
+  <circle cx="696" cy="546" r="26" fill="#4F46E5"/>
+  <text x="696" y="555" font-size="24" font-weight="700" text-anchor="middle" fill="#FFFFFF" font-family="'STIX Two Math', 'Cambria Math', 'STIX Two Text', serif">∃</text>
+  <text x="738" y="536" font-size="18" font-weight="700" fill="#1F2937">Move 4 · choose i so xyⁱz falls out of L</text>
+  <text x="738" y="564" font-size="15" fill="#1F2937">Pick i = 2: xy²z = 0ᵖ⁺ᵏ1ᵖ has more 0s than 1s.</text>
+  <text x="738" y="584" font-size="15" fill="#1F2937">Most common winning picks: i = 2 or i = 0.</text>
+
+  <!-- string strip for p = 6 (left side, under turn 3) -->
+  <text x="48" y="510" font-size="15" font-weight="700" fill="#1F2937">Picture with p = 6:  w = 0⁶1⁶</text>
+  <g font-size="16" font-weight="700" text-anchor="middle" fill="#1F2937">
+    <rect x="48" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="67" y="574">0</text>
+    <rect x="90" y="548" width="38" height="40" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="109" y="574">0</text>
+    <rect x="132" y="548" width="38" height="40" rx="8" fill="#FFE4E6" stroke="#E11D48" stroke-width="2"/><text x="151" y="574">0</text>
+    <rect x="174" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="193" y="574">0</text>
+    <rect x="216" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="235" y="574">0</text>
+    <rect x="258" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="277" y="574">0</text>
+    <rect x="300" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="319" y="574">1</text>
+    <rect x="342" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="361" y="574">1</text>
+    <rect x="384" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="403" y="574">1</text>
+    <rect x="426" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="445" y="574">1</text>
+    <rect x="468" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="487" y="574">1</text>
+    <rect x="510" y="548" width="38" height="40" rx="8" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="2"/><text x="529" y="574">1</text>
+  </g>
+  <path d="M48,600 L48,610 L296,610 L296,600" fill="none" stroke="#6B7280" stroke-width="2"/>
+  <text x="172" y="632" font-size="14" text-anchor="middle" fill="#6B7280">|xy| ≤ p keeps x and y in here</text>
+  <text x="130" y="540" font-size="13" text-anchor="middle" fill="#E11D48">y (one possible split)</text>
+
+  <!-- win banner -->
+  <rect x="48" y="660" width="1104" height="76" rx="18" fill="#CCFBF1" stroke="#0D9488" stroke-width="2.5"/>
+  <text x="72" y="692" font-size="18" font-weight="700" fill="#1F2937">You win against every possible adversary move, so the pumping condition fails.</text>
+  <text x="72" y="718" font-size="16" fill="#1F2937">By the contrapositive of the pumping lemma, L = {0ⁿ1ⁿ | n ≥ 0} is not regular.</text>
+
+  <text x="48" y="772" font-size="13" fill="#6B7280">CS 810-B · L24 Regular Languages and the Pumping Lemma · Rosen §13.4</text>
+</svg>
