@@ -9,7 +9,7 @@ Public exclusions: .raw, .obsidian, _templates, hot.md, log.md, references/sourc
 Quartz is a git repository, not an npm package, and needs Node 22 or later. The scripts use a POSIX shell. From the repository root:
 
 ```bash
-npm --prefix site run setup                                          # clones Quartz v4.5.2 into site/.quartz
+npm --prefix site run setup                                          # fetches Quartz v4.5.2 (pinned commit) into site/.quartz
 QUARTZ_CONTENT="$PWD/examples/sample-vault" npm --prefix site run build    # any vault root works
 ```
 
