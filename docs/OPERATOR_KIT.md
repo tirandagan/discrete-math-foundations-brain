@@ -3,7 +3,8 @@
 ## Five-Minute Path
 
 ```bash
-python3 -m pip install -e .
+python3 -m pip install --require-hashes --only-binary :all: -r requirements/build.txt
+python3 -m pip install --no-deps --no-build-isolation --no-index -e .
 discrete-math-foundations-brain demo
 discrete-math-foundations-brain lint --vault examples/sample-vault
 discrete-math-foundations-brain report --vault examples/sample-vault --html-only
