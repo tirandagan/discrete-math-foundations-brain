@@ -4,7 +4,7 @@ description: >
   Study partner for Stevens CS 810-B Logic, Proofs, and Foundational Math (discrete math, Rosen 8th ed.): explains any lecture or concept from story-driven notes with SVG infographics, walks through every homework problem the way the instructor grades it, predicts exam and quiz questions, quizzes you, checks your proofs, and builds midterm and final-exam review. Use when the user asks to learn, review, be quizzed on, or prepare an exam in propositional and predicate logic, inference, proofs (direct, contrapositive, contradiction, cases, induction), divisibility, sets, functions and cardinality, relations, graph theory (isomorphism, trees, MSTs, BFS/DFS), counting, recurrences, DFAs, the pumping lemma, countability or computability, or mentions CS 810-B, CS 810, "Math Foundations" or "discrete-math-foundations-brain".
   Also operates Discrete Math Foundations Brain as a source-cited Obsidian vault: "lint", "audit", "next", "import sources", "render report".
 argument-hint: "new | ingest | synthesize | report | visuals | lint | next"
-allowed-tools: Read Grep Glob Bash(python3 scripts/lint_vault.py *) Bash(python3 scripts/audit_brain.py *) Bash(python3 scripts/guide_next_action.py *)
+allowed-tools: Read Grep Glob Bash(python3 scripts/lint_vault.py --vault assets/template-brain --template) Bash(python3 scripts/lint_vault.py --vault examples/sample-vault) Bash(python3 scripts/audit_brain.py --json) Bash(python3 scripts/guide_next_action.py --vault assets/template-brain)
 license: Apache-2.0
 ---
 
@@ -114,6 +114,10 @@ discrete-math-foundations-brain report --vault <path> --html-only
 - `visuals` -> `python3 scripts/generate_vault_visuals.py`
 - `lint` -> `python3 scripts/lint_vault.py`
 - `next` -> `python3 scripts/guide_next_action.py`
+
+`allowed-tools` pre-approves only the exact read-only commands listed in the
+frontmatter. Any other invocation, including a different `--vault` path or a
+write command such as `new`, `ingest` or `synthesize`, asks the user first.
 
 ## Quality Gates
 
