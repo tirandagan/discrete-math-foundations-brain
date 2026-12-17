@@ -4,7 +4,7 @@ title: "Study Plan"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.3, 2.5, 4.1, 5.1-5.2, 6.1, 6.3, 6.5, 8.1-8.2, 8.5, 9.1, 9.5, 10.1-10.4, 11.1, 11.4-11.5, 13.3-13.5"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -28,6 +28,14 @@ source_urls:
 **Two countdowns to the final exam on Tuesday, December 15, 2026 at 4:30 pm: a 5-day plan starting Thursday, December 10, and a 3-day sprint starting Saturday, December 12, each with checklists and a readiness self-assessment.**
 
 The final is announced for 4:30 pm on Tuesday, December 15, 2026, in class, with one page of prepared notes, double-sided (CS 810-B L26 slide 14). This brain's notes were written on December 10, five days out, so the long plan is five days, not seven. If you are starting later, use the 3-day sprint; both plans end with the same rehearsal. Each day has three parts: learn (read a review section), drill (bank questions and a quiz), and build (add to your notes page). Tick the boxes as you go; Obsidian saves the checkmarks.
+
+> [!info] Updated 2026-12-17: scope known, dates past
+> The dated plans below were written for the December 15 sitting. Since then the official practice final and L27 have settled the scope: **5 questions × 20 points, 150 minutes; the seven skills on L27 slide 2; no computability.** If you are studying for a later sitting (for example a rescheduled exam), use this order instead and skip every computability and countability item below:
+> 1. Stations L13-L18, then L19-L22, then L23-L24, one module per day, each closed with its [[Module Quizzes]] set.
+> 2. [[L27 Final Exam Review]]: one worked exercise per skill.
+> 3. [[Practice Final Walkthrough]]: sit the official paper in 150 minutes, then grade it.
+> 4. [[Practice Final Exam]]: the brain's mock in the same format, a few days later.
+> 5. Finish your page with the [[Notes Sheet Guide]].
 
 > [!warning] Inferred from course patterns
 > The date, time and notes rule are announced (L26 slide 14). The final's scope and format are not, so the plan assumes a cumulative exam weighted toward Modules 6-8, as argued in the [[Final Exam Review Pack]] (confidence: practitioner). If the official practice final from Canvas is available, swap it in for the rehearsal and re-weight the days by what it emphasizes.

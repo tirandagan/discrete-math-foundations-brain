@@ -25,15 +25,15 @@ source_urls: []
 
 ## Current State
 
-Discrete Math Foundations Brain covers all 26 CS 810-B Fall 2026 lectures (8 modules), all 7 homework sets, the practice midterm and the midterm review, with Rosen 8th ed. as the reference text. As of 2026-12-10 the midterm is past and the **final exam is 4:30 pm Tuesday, December 15, 2026**, with one double-sided page of notes allowed (L26 slide 14). Its question format and scope are not in the materials, so that guidance is labeled as inferred.
+Discrete Math Foundations Brain covers all 27 CS 810-B Fall 2026 lectures (8 modules, with L27 as the final-exam review), all 7 homework sets, the practice midterm, the official practice final and both review lectures, with Rosen 8th ed. as the reference text. As of 2026-12-17 the final's format and scope are known: **5 questions × 20 points, 150 minutes, one double-sided notes page; the seven skills on L27 slide 2, and no computability.** L27 slide 27 puts the class sitting at 4:15-6:15 pm on Tuesday, December 15, 2026, in Burchard 430. The actual questions are not known, so predictions about them stay labeled as inferred.
 
 ## Next Action
 
-For final-exam study: [[Study Plan]] → [[Final Exam Review Pack]] → [[Practice Final Exam]] → [[Exam Question Bank]]. For one topic: [[Course Map]] → the lecture note → its self-check.
+For final-exam study: [[Practice Final Walkthrough]] → [[L27 Final Exam Review]] → [[Practice Final Exam]] (timed, 150 minutes) → [[Final Exam Review Pack]]. For one topic: [[Course Map]] → the lecture note → its self-check.
 
 ## Open Gaps
 
-- [[Final exam format and scope are not in the supplied materials]]
+- [[Final exam format and scope are not in the supplied materials]] (mostly resolved 2026-12-17: only the actual questions remain unknown)
 - [[Official solutions for HW6 and HW7 are not in the supplied materials]]
 
 ## Related

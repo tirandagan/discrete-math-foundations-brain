@@ -4,7 +4,7 @@ title: "L25 Countability and Diagonalization"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 module: 8
 lecture: 25
 rosen: "2.5, 13.4"
@@ -108,6 +108,9 @@ Then $x\in[0,1)$. For every $i$, $e_i\ne d_{ii}$, so $x$ and $f(i)$ differ in di
 Why only the digits 1 and 2: some reals have two decimal expansions ($0.0999\ldots=0.1000\ldots$). Because $x$ uses no 0s or 9s, it has only one expansion, so "differs in a digit" really does mean "is a different number." The general pattern is in [[Diagonalization]].
 
 ## How it is tested
+
+> [!warning] Not on the final exam
+> CS 810-B L27 slide 2 lists the skills the final tests and adds "NO COMPUTABILITY"; countability and diagonalization are not on the list either. Study this lecture for understanding, not for the final. See [[L27 Final Exam Review]].
 
 Module 8 has no released homework. The countability material connects to the cardinality questions of [[L07 Functions and Cardinality]], so a "show this set is countable" question on the final would be a bijection proof: define $f$, prove onto, prove one-to-one, exactly like the $\mathbb{Z}$ proof. The pumping proofs follow L24's skeleton. Slides recommend Rosen §13.5 exercises 6 to 8, 15, 16, 31, 32. See [[Exam Question Bank]], [[Practice Final Exam]] and [[Final Exam Review Pack]].
 

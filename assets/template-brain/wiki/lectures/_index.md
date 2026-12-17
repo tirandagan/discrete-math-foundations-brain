@@ -78,6 +78,7 @@ One story-driven note per CS 810-B lecture, in course order. Every note has the 
 - [[L24 Regular Languages and the Pumping Lemma]]
 - [[L25 Countability and Diagonalization]]
 - [[L26 Computability and Reductions]]
+- [[L27 Final Exam Review]] (review: the seven skills the final tests)
 
 ## Related
 

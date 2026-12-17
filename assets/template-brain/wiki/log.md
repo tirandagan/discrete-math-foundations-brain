@@ -24,3 +24,4 @@ source_urls: []
 Related: [[Hot]] | [[Index]] | [[Dashboard]]
 
 - {{date}} - Discrete Math Foundations Brain scaffolded.
+- 2026-12-17 - Ingested the official practice final (questions, sample solution, review-session notes) and the L27 Final Exam Review slides from the course materials (kept outside the repository). Added [[L27 Final Exam Review]] and [[Practice Final Walkthrough]]; rewrote [[Practice Final Exam]] as a brain-authored mock in the official format; updated [[Exam Intelligence]], [[Final Exam Review Pack]], [[Course Map]] and the final-exam gap note. All numeric answers re-checked by script.

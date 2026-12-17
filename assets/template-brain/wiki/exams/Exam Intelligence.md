@@ -4,7 +4,7 @@ title: "Exam Intelligence"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.5, 4.1, 5.1-5.2, 6.1-6.5, 8.1-8.2, 10.1-10.4, 11.1-11.5, 13.3-13.4"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -28,13 +28,13 @@ source_urls:
 
 # Exam Intelligence
 
-**The midterm is four questions (formal logic, a non-induction proof, an induction proof, and a set/function/relation question), each scored as "proof idea" plus "fully correct", and every one of them has a homework twin.** This note pins down the midterm format from the course materials, maps every homework to the question type it trains, counts the question archetypes that recur across homework and the practice midterm, and, in a clearly labelled section, infers what the final exam is likely to look like.
+**The midterm is four questions (formal logic, a non-induction proof, an induction proof, and a set/function/relation question), each scored as "proof idea" plus "fully correct", and every one of them has a homework twin.** This note pins down the midterm format from the course materials, maps every homework to the question type it trains, counts the question archetypes that recur across homework and the practice midterm, and pins down the final exam from the official practice final and the L27 skills list, with the remaining unknowns labelled as inferences.
 
 > [!abstract] At a glance
 > - **Midterm (evidence):** 4 questions; one page of notes stapled to the exam; show supporting work; proofs scored idea + fully correct, induction adds structure; no modular arithmetic (L12).
 > - **Practice midterm weights:** Q1 divisibility 20, Q2 set closure 25, Q3 formalize/negate 30, Q4 induction 25.
 > - **Most frequent archetypes:** translating quantified logic (6), weak induction on a closed form (5), graph-structure proofs (12 across HW6 to HW7), counting (5), existence by example (4).
-> - **Final exam: 4:30 pm Tuesday, December 15, 2026, one double-sided page of notes** (CS 810-B L26 slide 14). Its question format and scope are not stated. The inferred section predicts post-midterm emphasis on graph proofs, counting, recurrences verified by induction, and automata/countability. Confidence: practitioner.
+> - **Final exam (evidence, updated 2026-12-17):** 5 questions × 20 points, 150 minutes, closed book, one double-sided page of notes (official practice final). Scope: the seven skills on L27 slide 2 (graph properties, isomorphism, BFS/DFS, MSTs, counting, linear recurrences, regular or not) and **"NO COMPUTABILITY"**. Logistics: 4:15-6:15 pm, Tuesday, December 15, 2026, Burchard 430 (L27 slide 27; L26 had said 4:30 pm). See [[Practice Final Walkthrough]] and [[L27 Final Exam Review]].
 
 ## Picture it
 
@@ -69,10 +69,10 @@ Full worked answers are in [[Practice Midterm Walkthrough]]; the grading philoso
 | 2. Non-induction proof | [[HW3 Walkthrough]] | [[HW4 Walkthrough]] Q2, Q3 | Q1 | [[L03 Introduction to Proofs]], [[L04 Proof Techniques and Divisibility]], [[L05 Indirect Proofs]] |
 | 3. Induction proof | [[HW5 Walkthrough]] | [[HW7 Walkthrough]] Q4, Q13d | Q4 | [[L08 Mathematical Induction]], [[L09 Strong Induction]] |
 | 4. Set / function / relation | [[HW4 Walkthrough]] | [[HW6 Walkthrough]] Q1 | Q2 | [[L06 Sets]], [[L07 Functions and Cardinality]], [[L10 Strong Induction and Relations]], [[L11 Equivalence Relations]] |
-| Final (inferred): graph proof | [[HW6 Walkthrough]] | [[HW7 Walkthrough]] Q1 to Q7 | | [[L13 Graph Theory]] to [[L18 Graph Traversals]] |
-| Final (inferred): counting | [[HW7 Walkthrough]] Q8 to Q12 | [[HW5 Walkthrough]] Q5 | | [[L19 Combinatorics]] |
-| Final (inferred): recurrence + induction | [[HW7 Walkthrough]] Q13 | [[HW5 Walkthrough]] Q1, Q6 | | [[L20 Recurrences]], [[L21 Linear Recurrences with Constant Coefficients]], [[L22 Nonhomogeneous Recurrences]] |
-| Final (inferred): automata / computability | none assigned in the supplied materials | | (Q3 previews pumping-lemma logic) | [[L23 Deterministic Finite Automata]] to [[L26 Computability and Reductions]] |
+| Final (L27 skills 1-4): graph proof, isomorphism, BFS/DFS, MST | [[HW6 Walkthrough]] | [[HW7 Walkthrough]] Q1 to Q7 | practice final Q2, Q4, Q5 | [[L13 Graph Theory]] to [[L18 Graph Traversals]] |
+| Final (L27 skill 5): counting | [[HW7 Walkthrough]] Q8 to Q12 | [[HW5 Walkthrough]] Q5 | (not on the practice final) | [[L19 Combinatorics]] |
+| Final (L27 skill 6): linear recurrences | [[HW7 Walkthrough]] Q13 | [[HW5 Walkthrough]] Q1, Q6 | practice final Q3 | [[L20 Recurrences]], [[L21 Linear Recurrences with Constant Coefficients]], [[L22 Nonhomogeneous Recurrences]] |
+| Final (L27 skill 7): regular or not; no computability | none assigned in the supplied materials | | practice final Q1 | [[L23 Deterministic Finite Automata]], [[L24 Regular Languages and the Pumping Lemma]] |
 
 Note that relations (reflexive, symmetric, transitive, antisymmetric) are in the midterm scope but appear in no supplied homework; L12's 16-relations exercise and [[Properties of Relations]] are the practice source.
 
@@ -115,17 +115,26 @@ Counted over all 54 homework problems and the 4 practice-midterm questions (HW7 
 - Each practice question is a **near-twin of a homework problem**: Q1 of HW3 Q4 (divisibility with a witness), Q2 of HW4 Q4 (closure), Q3 of HW1 Q3 to Q8 (quantifier translation and negation), Q4 of HW5 Q1 (closed form by induction).
 - The logic question can wear a **disguise from a later topic** (Q3 borrowed pumping-lemma vocabulary before automata were taught). Treat unfamiliar vocabulary as symbols to translate, not knowledge to recall.
 
-> [!example] Inferred from course patterns: the final exam
-> **Known (L26 slide 14):** 4:30 pm Tuesday, December 15, 2026; one page of prepared notes, double-sided; a practice final was to be posted on Canvas. **Confidence: practitioner** for the rest: the final's question format and scope are not in the supplied materials. Everything in this callout is an inference from the midterm format, the post-midterm homework (HW6, HW7) and lectures 13 to 26.
+## The final exam (evidence)
+
+The official practice final and the L27 review slides, added 2026-12-17, settle most of what this section used to infer.
+
+- **Format** (practice final cover): 5 questions on 5 pages, 20 points each, 150 minutes; closed book, no calculators or phones; one page of prepared notes, double-sided; "you must justify all answers".
+- **Scope** (L27 slide 2): graph theory (prove graph properties including trees; isomorphic or not; BFS/DFS; Prim or Kruskal), combinatorics (basic counting; linear recurrences with constant coefficients), automata (prove whether a language is regular), and **"NO COMPUTABILITY"**. Countability and diagonalization (L25) are not on the list. Nothing from Modules 1-5 is listed as a topic, but every proof uses their tools: contradiction, induction, quantifier logic.
+- **Practice paper:** Q1 pumping lemma 20 · Q2 MST sketch 20 · Q3 recurrence general form 20 (characteristic equation 5, homogeneous 10, nonhomogeneous form 5) · Q4 isomorphism proof by contradiction 20 (structure 5, idea 10, fully correct 5) · Q5 clique bound by contradiction 20 (idea 10, fully correct 10). Walkthrough: [[Practice Final Walkthrough]].
+- **Logistics conflict:** L26 slide 14 announced 4:30 pm; L27 slide 27 says 4:15-6:15 pm in Burchard 430 (two hours), while the practice cover says 150 minutes. Trust the latest instruction from the instructor.
+
+> [!example] Inferred from course patterns: what the real paper will ask
+> The actual questions are not public, so this is an inference (confidence: practitioner) from the practice paper, the L27 exercises and HW6-HW7.
 >
-> - **Likely structure:** the same rubric language (proof idea, fully correct, proof structure for induction) and a similar number of questions, since the instructor reused that format for both the practice midterm and homework solutions. Whether the final is cumulative is unknown; if it is, expect at least one midterm-style logic or proof item.
-> - **Graph proofs** (HW6, HW7 Q1 to Q7): complement-graph facts, regularity and degree sums, "every tree with $n \ge 2$ vertices has a leaf / $n - 1$ edges", isomorphism properties, and an MST exchange argument (swap an edge on the unique cycle). See [[Complement Graphs]], [[Trees]], [[Minimum Spanning Trees]], [[Proving Algorithms Correct]].
-> - **Counting** (HW7 Q8 to Q12): a counting tree, a multinomial ("arrange 6 Q, 4 D, 2 N"), and a stars-and-bars count, probably with an onto or bounded variant. See [[Counting Trees]], [[Permutations with Repetition]], [[Stars and Bars]].
-> - **Recurrences with induction verification** (HW7 Q13, HW5 Q1): set up a recurrence by conditioning on the last step, solve it with the [[Characteristic Equation]] (watch for repeated roots), and then prove the closed form by strong induction with enough base cases. [[Nonhomogeneous Recurrences]] (L22) may appear as the "solve" part.
-> - **Automata and computability** (L23 to L26, no homework in our materials): build a small [[Deterministic Finite Automata|DFA]]; prove a language non-regular with the [[Pumping Lemma]] (the game: you pick $w$ and $i$, the adversary picks $p$ and the split); show a set is [[Countability|countable]] by listing it or uncountable by [[Diagonalization]]; possibly a [[Problem Reductions|reduction]] from the [[Halting Problem]]. The practice midterm's Q3 already rehearsed the quantifier logic these proofs need.
-> - **Least likely:** modular arithmetic (excluded from the midterm; no later lecture reintroduces it in our materials).
+> - **Expect three proofs out of five**, at least one of them about graphs and at least one by contradiction, because the practice paper had three and both graph proofs named the method.
+> - **Expect BFS/DFS or counting even though the practice paper skipped them**, since L27 lists both and works an exercise for each (the shortest-path count by BFS level; softball teams and inclusion-exclusion). The brain's mock covers both: [[Practice Final Exam]].
+> - **Graph proofs** draw on HW6-HW7 and L27: degree-sequence existence, tree facts (leaves, $n - 1$ edges, unique paths), isomorphism invariants, MST exchange arguments. See [[Trees]], [[Graph Isomorphism]], [[Minimum Spanning Trees]], [[Proving Algorithms Correct]].
+> - **Recurrences** are asked as a general form with the 5/10/5 rubric; the trap is the multiplicity factor when $s$ is a characteristic root. See [[Characteristic Equation]] and [[Nonhomogeneous Recurrences]].
+> - **Regularity** can go either way: build a [[Deterministic Finite Automata|DFA]] when the language is regular (L27 slide 25), or win the [[Pumping Lemma]] game when it is not.
+> - **Least likely:** computability and reductions (excluded on L27 slide 2), countability (not listed), modular arithmetic.
 >
-> Practice set: [[Practice Final Exam]]; review plan: [[Final Exam Review Pack]].
+> Practice: [[Practice Final Walkthrough]] (official) and [[Practice Final Exam]] (brain-authored mock); review plan: [[Final Exam Review Pack]].
 
 ## How to prepare, in order
 

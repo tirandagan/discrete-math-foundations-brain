@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 820" width="100%" role="img" aria-labelledby="l27sk-title l27sk-desc">
+<title id="l27sk-title">What the final exam tests, from L27</title>
+<desc id="l27sk-desc">The seven skills listed on L27 slide 2 grouped into graph theory (skills 1 to 4), combinatorics (skills 5 and 6) and automata theory (skill 7), with a crossed-out card for computability, which the slide excludes. A bottom row maps the five official practice final questions to these skills and shows that BFS/DFS and counting did not appear on the practice paper.</desc>
+<defs><filter id="l27sk-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter></defs>
+<rect width="1200" height="820" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">The final in one picture: seven skills, no computability</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">From CS 810-B L27 slide 2. Practice-final questions are pinned under the skill they test.</text>
+<text x="48" y="148" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#4F46E5" text-anchor="start">Graph theory</text>
+<rect x="48" y="166" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="86" cy="211" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/><text x="86" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#4F46E5" text-anchor="middle">1</text>
+<text x="124" y="206" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Prove graph properties</text>
+<text x="124" y="232" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">degrees, trees, handshake</text>
+<rect x="48" y="272" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="86" cy="317" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/><text x="86" y="324" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#4F46E5" text-anchor="middle">2</text>
+<text x="124" y="312" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Isomorphic or not?</text>
+<text x="124" y="338" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">bijection or an invariant</text>
+<rect x="48" y="378" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="86" cy="423" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/><text x="86" y="430" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#4F46E5" text-anchor="middle">3</text>
+<text x="124" y="418" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">BFS / DFS properties</text>
+<text x="124" y="444" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">levels, tree edges</text>
+<rect x="48" y="484" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="86" cy="529" r="22" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/><text x="86" y="536" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#4F46E5" text-anchor="middle">4</text>
+<text x="124" y="524" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">MST by Prim or Kruskal</text>
+<text x="124" y="550" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">sort, skip cycles</text>
+<text x="448" y="148" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0D9488" text-anchor="start">Combinatorics</text>
+<rect x="448" y="166" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="486" cy="211" r="22" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="486" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0D9488" text-anchor="middle">5</text>
+<text x="524" y="206" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Count objects</text>
+<text x="524" y="232" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">sum, product, I-E, division</text>
+<rect x="448" y="272" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#0D9488" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="486" cy="317" r="22" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/><text x="486" y="324" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#0D9488" text-anchor="middle">6</text>
+<text x="524" y="312" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Solve linear recurrences</text>
+<text x="524" y="338" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">char. eq., general form</text>
+<text x="808" y="148" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#7C3AED" text-anchor="start">Automata theory</text>
+<rect x="808" y="166" width="344" height="90" rx="16" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2" filter="url(#l27sk-shadow)"/>
+<circle cx="846" cy="211" r="22" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/><text x="846" y="218" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#7C3AED" text-anchor="middle">7</text>
+<text x="884" y="206" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Regular or not?</text>
+<text x="884" y="232" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#6B7280" text-anchor="start">DFA, or the pumping lemma</text>
+<rect x="808" y="272" width="344" height="90" rx="16" fill="#FFE4E6" stroke="#E11D48" stroke-width="2" stroke-dasharray="8 6"/>
+<circle cx="846" cy="317" r="22" fill="#FFFFFF" stroke="#E11D48" stroke-width="2"/><text x="846" y="324" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="20" font-weight="700" fill="#E11D48" text-anchor="middle">8</text>
+<text x="884" y="312" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#E11D48" text-anchor="start">Computability</text>
+<text x="884" y="338" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="400" fill="#E11D48" text-anchor="start">“NO COMPUTABILITY” (L25-L26)</text>
+<line x1="884" y1="307" x2="1018" y2="307" stroke="#E11D48" stroke-width="2.5"/>
+<text x="48" y="606" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Official practice final (5 questions × 20 points, 150 minutes)</text>
+<rect x="48" y="620" width="208" height="76" rx="14" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+<text x="66" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#7C3AED" text-anchor="start">Q1</text>
+<text x="110" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937" text-anchor="start">pumping lemma</text>
+<text x="66" y="678" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">skill 7</text>
+<rect x="272" y="620" width="208" height="76" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="290" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#4F46E5" text-anchor="start">Q2</text>
+<text x="334" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937" text-anchor="start">MST sketch</text>
+<text x="290" y="678" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">skill 4</text>
+<rect x="496" y="620" width="208" height="76" rx="14" fill="#CCFBF1" stroke="#0D9488" stroke-width="2"/>
+<text x="514" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#0D9488" text-anchor="start">Q3</text>
+<text x="558" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937" text-anchor="start">recurrence form</text>
+<text x="514" y="678" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">skill 6</text>
+<rect x="720" y="620" width="208" height="76" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="738" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#4F46E5" text-anchor="start">Q4</text>
+<text x="782" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937" text-anchor="start">isomorphism proof</text>
+<text x="738" y="678" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">skill 1-2</text>
+<rect x="944" y="620" width="208" height="76" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+<text x="962" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#4F46E5" text-anchor="start">Q5</text>
+<text x="1006" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="600" fill="#1F2937" text-anchor="start">clique bound proof</text>
+<text x="962" y="678" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="14" font-weight="400" fill="#6B7280" text-anchor="start">skill 1</text>
+<text x="48" y="732" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#D97706" text-anchor="start">Not on the practice paper: skill 3 (BFS/DFS) and skill 5 (counting). The real exam can still ask them.</text>
+<text x="48" y="796" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · L27 Final Exam Review, slide 2 · official practice final · Rosen ch. 6, 8, 10-11, 13</text>
+</svg>

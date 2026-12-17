@@ -4,7 +4,7 @@ title: "Course Map"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.3, 2.5, 4.1, 4.3, 5.1-5.2, 6.1, 6.3, 6.5, 8.1-8.2, 8.5, 9.1, 9.5, 10.1-10.4, 11.1-11.5, 13.3-13.5"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -26,15 +26,15 @@ source_urls:
 
 # Course Map
 
-**CS 810-B is one story told in 26 lectures: learn the rules of reasoning, learn to write proofs, then use that toolkit on sets, numbers, relations, networks, counting problems and machines.**
+**CS 810-B is one story told in 27 lectures: learn the rules of reasoning, learn to write proofs, then use that toolkit on sets, numbers, relations, networks, counting problems and machines.**
 
 This note is the bird's-eye view. It shows how the eight modules hand tools to each other, which concepts depend on which, and where every lecture note lives. Use it to place a topic before you study it ("what does this need, and what will need it?") and to plan revision so that prerequisites come first. The [[Study Plan]] turns this map into a day-by-day schedule; the [[Proof Techniques Toolkit]] holds the templates the map keeps pointing to.
 
 > [!abstract] At a glance
-> - 8 modules, 26 lectures, one reference text (Rosen, 8th ed.).
-> - Modules 1-5 (L01-L12) are the midterm's scope; Modules 6-8 (L13-L26) follow it.
+> - 8 modules, 27 lectures (L27 is the final-exam review), one reference text (Rosen, 8th ed.).
+> - Modules 1-5 (L01-L12) are the midterm's scope; Modules 6-8 (L13-L26) follow it, and L27 reviews them for the final.
 > - The midterm had 4 questions: formal logic, a non-induction proof, an induction proof, a set/function/relation question (L12, practice midterm).
-> - The final is on Tuesday, December 15, 2026 at 4:30 pm with one double-sided page of notes (CS 810-B L26 slide 14). Its scope and format are not stated; the [[Final Exam Review Pack]] treats it as cumulative (inferred).
+> - The final (L27 slide 27): Tuesday, December 15, 2026, 4:15-6:15 pm, Burchard 430, one double-sided page of notes; L26 had said 4:30 pm. Format from the official practice final: 5 questions × 20 points, 150 minutes. Scope: the seven skills on L27 slide 2, with "NO COMPUTABILITY" ([[L27 Final Exam Review]], [[Practice Final Walkthrough]]).
 > - Builds on: nothing beyond algebra. Unlocks: algorithms, theory of computation, any course that asks you to prove something.
 
 ## Picture it
@@ -125,6 +125,7 @@ Read an arrow as "is used by". Two arrows deserve attention: predicates feed the
 | 24 | [[L24 Regular Languages and the Pumping Lemma]] | 8 Machines | 13.3-13.4 | The pumping lemma as a game against an adversary |
 | 25 | [[L25 Countability and Diagonalization]] | 8 Machines | 2.5, 13.5 | $\mathbb{Z}$ is countable, $[0,1)$ is not |
 | 26 | [[L26 Computability and Reductions]] | 8 Machines | 13.5 | Halting is undecidable; reductions; Rice's theorem |
+| 27 | [[L27 Final Exam Review]] | 8 Review | 6, 8, 10-11, 13 | Seven skills for the final; no computability |
 
 ## Homework along the route
 
@@ -148,7 +149,7 @@ The canvas `wiki/canvases/CS 810-B Course Map.canvas` lays the 26 lecture notes 
 
 ## Sources
 
-- CS 810-B Fall 2026 lecture decks L01-L26 (outlines, "Coming up" slides and recommended readings, which give the Rosen sections above); L12 (midterm format); L26 slide 14 (final exam date and notes rule).
+- CS 810-B Fall 2026 lecture decks L01-L27 (outlines, "Coming up" slides and recommended readings, which give the Rosen sections above); L12 (midterm format); L26 slide 14 (final exam date and notes rule).
 - CS 810-B Homework 1-7 statements (homework-to-lecture mapping).
 - Rosen, *Discrete Mathematics and Its Applications*, 8th ed. (McGraw-Hill, 2019), chapters 1, 2, 4, 5, 6, 8, 9, 10, 11 and 13.
 

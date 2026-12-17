@@ -26,8 +26,8 @@ Confidence tag: practitioner.
 
 This gap records a known missing evidence path.
 
-> [!info] Partially resolved 2026-12-10
-> CS 810-B L26 slide 14 announces the **final exam: 4:30 pm Tuesday, December 15, 2026**, in the usual classroom, with **one page of prepared notes (double-sided)** allowed, and says a practice final would be posted on Canvas (that practice final is not in the supplied materials). Still unknown: the number and type of questions and whether the final is cumulative. Everything the vault says about those is labeled "Inferred from course patterns". See [[Exam Intelligence]], [[Final Exam Review Pack]] and [[L26 Computability and Reductions]].
+> [!info] Mostly resolved 2026-12-17
+> The official CS 810-B practice final (with sample solution and review-session notes) and the L27 Final Exam Review slides settle the format and scope. **Format:** 5 questions × 20 points, 150 minutes, closed book, one page of prepared notes (double-sided). **Scope:** the seven skills on L27 slide 2 (graph properties, isomorphism, BFS/DFS, MSTs, counting, linear recurrences, regular or not), and "NO COMPUTABILITY". **Logistics:** L27 slide 27 gives 4:15-6:15 pm, Tuesday, December 15, 2026, Burchard 430, superseding the 4:30 pm on L26 slide 14. **Still unknown:** the actual questions, and how the 150-minute paper fits the two-hour slot. See [[Practice Final Walkthrough]], [[L27 Final Exam Review]] and [[Exam Intelligence]].
 
 ## Evidence Callouts
 

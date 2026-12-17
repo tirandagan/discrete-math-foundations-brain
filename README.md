@@ -12,7 +12,7 @@ It follows the Fall 2026 course (instructor William Hendrix) lecture by lecture,
 
 **Outputs.** Lecture explanations, one-question-at-a-time quizzes graded with the instructor's rubric, proof checks, homework walkthroughs (hint ladders first for unreleased sets), exam practice in the course's question style, and a plan for your one-page notes sheet.
 
-> **Status:** maturity `market-ready`; the Brainstein audit scores it 97 (SSS+) with all 38 domain evals passing. 26 lecture notes, 70 concept cards, 7 homework walkthroughs, 86 SVG infographics (25 animated), 76 dated sources. It is an unofficial study aid, not affiliated with Stevens or the instructor.
+> **Status:** maturity `market-ready`; the Brainstein audit scores it 100 (SSS+) with all 38 domain evals passing. 27 lecture notes, 70 concept cards, 7 homework walkthroughs, the official practice final worked in full, 89 SVG infographics (25 animated), 76 dated sources. It is an unofficial study aid, not affiliated with Stevens or the instructor.
 
 ## Why this is different from asking a chatbot
 
@@ -22,18 +22,18 @@ A general chatbot answers from whatever it absorbed about "discrete math". This 
 - **Grading literacy.** Every homework problem shows what earns the "proof idea" points and what earns the "fully correct" points. [Grader Insights](assets/template-brain/wiki/homework/Grader%20Insights.md) collects the structure the sample solutions use.
 - **Exam anticipation.** [Exam Intelligence](assets/template-brain/wiki/exams/Exam%20Intelligence.md) documents the four-question midterm format (formal logic, a non-induction proof, an induction proof, a set/function/relation question). It counts which question archetypes recur across the homework and the practice midterm. That analysis drives an [83-question bank](assets/template-brain/wiki/exams/Exam%20Question%20Bank.md) and a [practice final](assets/template-brain/wiki/exams/Practice%20Final%20Exam.md).
 - **Errata.** Slide and solution typos found while building it are flagged and corrected in the notes, never copied.
-- **Honest limits.** The final exam's date and notes rule come from the L26 slides. Its question format is not stated anywhere, so every prediction about it is labeled "Inferred from course patterns".
+- **Honest limits.** The final's format and scope come from the official practice final and the L27 review slides (5 questions × 20 points, 150 minutes, seven listed skills, no computability). The actual questions are not public, so every prediction about them is labeled "Inferred from course patterns".
 
 ## What's inside
 
 | Folder | What it holds |
 |---|---|
-| `wiki/lectures/` | L01 to L26: hook, at-a-glance box with Rosen sections, the story behind the idea, infographics, definitions and theorems with worked examples, how it is tested, common mistakes, a foldable self-check (175 questions in total) |
+| `wiki/lectures/` | L01 to L27 (L27 is the final-exam review): hook, at-a-glance box with Rosen sections, the story behind the idea, infographics, definitions and theorems with worked examples, how it is tested, common mistakes, a foldable self-check (175 questions in total) |
 | `wiki/concepts/` | 70 concept cards: definition, intuition, picture, worked example, non-example, proof template, traps |
 | `wiki/homework/` | HW1 to HW7 walkthroughs, Homework Hub, Grader Insights. HW1 to HW5 follow the released sample solutions in our own words. HW6 and HW7 (no released solutions) give a hint ladder first, then a folded solution marked unofficial. Answers to counting problems were checked by brute force. |
-| `wiki/exams/` | Exam Intelligence, Practice Midterm Walkthrough, Exam Question Bank, Practice Final Exam, Module Quizzes |
+| `wiki/exams/` | Exam Intelligence, Practice Midterm Walkthrough, Practice Final Walkthrough (the official paper, solved), Exam Question Bank, Practice Final Exam (a brain-authored mock in the official format), Module Quizzes |
 | `wiki/study/` | Course Map, Proof Techniques Toolkit, Misconception Catalog (56 traps), Midterm and Final Exam Review Packs, Notes Sheet Guide (your one double-sided page), Notation and Formula Sheet, Study Plan |
-| `_attachments/infographics/` | 86 SVGs: quantifier game boards, Venn atlases, induction dominoes, Kruskal and Prim step-throughs, BFS vs DFS, stars and bars, recurrence ladders, DFA traces, Cantor's diagonal, and more |
+| `_attachments/infographics/` | 89 SVGs: quantifier game boards, Venn atlases, induction dominoes, Kruskal and Prim step-throughs, BFS vs DFS, stars and bars, recurrence ladders, DFA traces, Cantor's diagonal, and more |
 
 Student work referenced in the HW1 and HW2 walkthroughs is anonymized.
 
@@ -47,9 +47,10 @@ Student work referenced in the HW1 and HW2 walkthroughs is anonymized.
 The vault opens in the **Chalkboard** dark theme, a CSS snippet with nothing to install. It also ships an optional plugin, **Q.E.D. Home**. Obsidian asks before it runs community plugins; choose **Trust author and enable plugins** to turn it on, or skip it and the vault works the same without it. When it is on, Obsidian opens on a home screen with:
 
 - a countdown to the final exam (change the date in **Settings → Q.E.D. Home** if yours differs)
-- the proof chain: all 26 lectures as stations grouped by module, with a progress ring per module
+- the proof chain: all 27 lectures as stations grouped by module, with a progress ring per module; lectures that are not on the final are dimmed
+- the final-exam skills from L27, each with its lectures, a progress bar and its own quiz button
 - **Quiz me**: a random self-check, weighted toward the ones you have not got yet, with the answer hidden until you reveal it
-- a practice-final timer, today's trap from the Misconception Catalog, a picture of the day and a four-week study streak
+- 150-minute timers for the official practice final and the mock, today's trap from the Misconception Catalog, a picture of the day and a four-week study streak
 
 Each lecture's self-check questions get a small **mark** button: click it to cycle through *got it*, *again* and unmarked. Progress is stored in the plugin's own `data.json`, which git ignores; your notes are never changed.
 

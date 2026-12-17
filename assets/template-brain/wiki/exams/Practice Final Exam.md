@@ -4,8 +4,8 @@ title: "Practice Final Exam"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
-rosen: "1.4-1.8, 6.3, 6.5, 8.2, 8.5, 10.2, 11.1, 11.4-11.5, 13.3-13.5"
+updated: "2026-12-17"
+rosen: "6.3, 6.5, 8.2, 8.5, 10.2, 10.3, 11.4, 11.5, 13.3, 13.4"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
   - "type/exam"
@@ -13,138 +13,108 @@ tags:
   - "topic/final-exam"
 confidence: "practitioner"
 related:
+  - "[[Practice Final Walkthrough]]"
+  - "[[L27 Final Exam Review]]"
   - "[[Exam Question Bank]]"
   - "[[Final Exam Review Pack]]"
   - "[[Exam Intelligence]]"
-  - "[[Module Quizzes]]"
   - "[[Notes Sheet Guide]]"
-  - "[[Study Plan]]"
 source_urls:
   - "https://www.mheducation.com/highered/product/discrete-mathematics-applications-rosen/M9781259676512.html"
 ---
 
 # Practice Final Exam
 
-**An original, full-length practice final: seven questions, 100 points, cumulative with the weight on graphs, counting, recurrences and machines.**
+**A second, original practice final in the official format: five questions, twenty points each, 150 minutes, built only from the seven skills L27 lists.** Sit the official paper first ([[Practice Final Walkthrough]]), then this one as a fresh rehearsal. It mirrors the official question types and fills the two skills the official paper left out: BFS/DFS (skill 3) and counting (skill 5).
 
-The real final's question list is not public. What the course does announce (CS 810-B L26 slide 14) is that the final is in class at 4:30 pm on Tuesday, December 15, 2026, that one page of prepared notes is allowed, double-sided, and that an official practice final was to be posted on Canvas (it is not in this brain's materials). If that official practice final is available to you, it outranks this one. Use this paper as a timed rehearsal: print it, sit it with your notes page, then grade yourself with the rubric in the folded section.
-
-> [!warning] Inferred format
-> **Inferred from course patterns.** The date and the notes rule are announced (CS 810-B L26 slide 14); the question format and scope are not. The midterm had four questions (formal logic, non-induction proof, induction proof, set/function/relation). This paper keeps those four types and adds one graph question, one counting question and one automata/computability question, because those are the three post-midterm modules (confidence: practitioner). The length (7 questions, about 110 minutes) is a guess. All numeric answers were checked with `python3`.
+> [!info] What is known and what is not
+> **Known** from the official practice final and L27: 5 questions × 20 points, 150 minutes, closed book, one page of prepared notes (double-sided), "you must justify all answers", and the skills list on L27 slide 2, which ends "NO COMPUTABILITY". **Not known:** the actual questions. Which skills appear, and how they are combined, is **inferred from course patterns** (confidence: practitioner). This paper is brain-authored and unofficial. All numeric answers were checked by script, including a brute-force check that the Q2 MST is unique.
 
 > [!abstract] At a glance
-> - 7 questions, 100 points. Suggested time 110 minutes (inferred).
-> - Allowed: one page of notes, double-sided ([[Notes Sheet Guide]]).
-> - "Answers without supporting work may not be awarded credit" (midterm instructions; assume the same).
-> - Mix: formal logic 12 · non-induction proof 13 · recurrence + induction 20 · graphs 15 · counting 15 · automata 15 · computability 10.
-> - After grading, route each lost point to its note: [[Proof Techniques Toolkit]], [[Misconception Catalog]], [[Exam Question Bank]].
+> - 5 questions, 100 points, 150 minutes. One page of notes, double-sided ([[Notes Sheet Guide]]).
+> - Q1 regular or not (skill 7) · Q2 Kruskal + BFS (skills 4 and 3) · Q3 recurrence general form (skill 6) · Q4 isomorphism proof by contradiction (skill 2) · Q5 counting + a degree-sequence proof (skills 5 and 1).
+> - Rubric language copies the official paper: characteristic equation / homogeneous / nonhomogeneous form; proof structure / proof idea / fully correct.
+> - After grading, route each lost point: [[Proof Techniques Toolkit]], [[Misconception Catalog]], [[Exam Question Bank]].
 
 ---
 
 ## The exam
 
-*Instructions. There are seven (7) questions. Show all work on the exam paper. You may use one page of notes (both sides). Staple your notes to your work when submitting.*
+*Instructions. Five questions. You have 150 minutes. Closed book; no calculators or phones. One page of prepared notes (double-sided). You must justify all answers.*
 
-**1. Formal logic (12 points).** Let $T(G)$ mean "$G$ is a tree", $C(G)$ mean "$G$ is connected", and $K(G, e)$ mean "edge $e$ is a cut edge of $G$". Consider the statement: *a graph $G$ is a tree if and only if $G$ is connected and every edge of $G$ is a cut edge.*
-- (a) Convert the statement into formal logic. (6 points)
-- (b) Negate the right-hand side of the biconditional and simplify so that $\neg$ applies only to predicates. State the result in English. (6 points)
+**1. Regular or not (20 points).**
+- (a) Let $L_A = \{w \in \{a, b\}^* \mid ab \text{ and } ba \text{ appear the same number of times in } w\}$ (occurrences may overlap, so $aba$ has one of each). Prove that $L_A$ is regular. (8 points)
+- (b) Prove that $L_B = \{w \in \{0, 1\}^* \mid w \text{ has more 0s than 1s}\}$ is not regular. (12 points)
 
-**2. Proof (13 points: proof idea 7, fully correct 6).** Prove that every simple graph with $n \ge 2$ vertices has two distinct vertices with the same degree.
+**2. Graph algorithms (20 points).** Use the graph below (edge list: AB 4, AC 7, BC 3, BD 6, CE 5, DE 4, DF 9, EF 8, EG 6, FH 2, GH 7, GI 5, HI 3, CG 10, BF 11).
 
-**3. Recurrences and induction (20 points).** Let $a_0 = 2$, $a_1 = 5$ and $a_n = 5a_{n-1} - 6a_{n-2}$ for $n \ge 2$.
-- (a) Solve the recurrence: characteristic polynomial, roots, general form, coefficients. (8 points)
-- (b) Use strong induction to prove that your solution is correct for all $n \ge 0$. (12 points: proof structure 4, proof idea 4, fully correct 4)
+![[PF-mock-final-graph.svg]]
 
-**4. Graphs (15 points).**
-- (a) Prove that every connected graph with $n$ vertices has at least $n - 1$ edges. (8 points: idea 4, fully correct 4)
-- (b) A weighted graph on $\{p, q, r, s, t\}$ has edges $pq{:}6$, $pr{:}1$, $qr{:}4$, $qs{:}2$, $rs{:}5$, $rt{:}7$, $st{:}3$. Run Kruskal's algorithm. List the edges in the order they are accepted and give the weight of the minimum spanning tree. (7 points)
+- (a) Run Kruskal's algorithm. List the edges in the order they are accepted, name every edge you reject before the tree is complete, and give the MST's total weight. (12 points)
+- (b) Run breadth-first search from $A$, visiting neighbours in alphabetical order. Give the visiting order, the distance of each vertex from $A$, and the BFS tree edges. (8 points)
 
-**5. Counting (15 points).** Show your work.
-- (a) How many distinct arrangements of the letters of BALLOON are there? (4 points)
-- (b) How many solutions does $x_1 + x_2 + x_3 + x_4 + x_5 = 20$ have in positive integers with $x_1 \ge 3$? (5 points)
-- (c) How many integers from 1 to 500 are divisible by 4 or by 6? (6 points)
+**3. Recurrences (20 points: characteristic equation 5, homogeneous solution 10, nonhomogeneous general form 5).** Find the general form of the solution to
+$$a_n = 5a_{n-1} - 6a_{n-2} + (2n - 1)3^n, \qquad a_0 = 1,\ a_1 = 4.$$
 
-**6. Automata (15 points).**
-- (a) Give a DFA, as a 5-tuple with a transition table, for $L_1 = \{w \in \{a, b\}^* \mid w \text{ contains an even number of } a\text{'s}\}$, and trace it on $abab$. (5 points)
-- (b) Use the pumping lemma to prove that $L_2 = \{0^n 1^m \mid n < m\}$ is not regular. (10 points)
+**4. Isomorphism (20 points: proof structure 5, proof idea 10, fully correct 5).** Use proof by contradiction to show that if $G$ is connected and $G \cong H$, then $H$ is connected.
 
-**7. Computability (10 points).** Prove that $L_{\text{any}} = \{\langle M\rangle \mid M \text{ accepts at least one string}\}$ is undecidable, using a reduction from $L_u = \{\langle M, w\rangle \mid w \in L(M)\}$. (Citing Rice's theorem alone earns at most 4 points.)
+**5. Counting and degrees (20 points).** Show your work.
+- (a) A committee of 6 is chosen from 8 men and 5 women. How many committees have at least two women? (6 points)
+- (b) How many integers from 1 to 10,000 are divisible by none of 3, 5 and 7? (6 points)
+- (c) Use proof by contradiction to show that no simple graph has degree sequence $5, 5, 4, 3, 2, 1$. (8 points: proof idea 4, fully correct 4)
 
 ---
 
 ## Solutions and rubric
 
-> [!success]- Q1 solution (12 points)
-> (a) $\forall G\; \big[\, T(G) \leftrightarrow \big( C(G) \land \forall e \in E(G),\ K(G, e) \big) \,\big]$
-> *Rubric:* biconditional 2, conjunction 2, universal over edges inside the right side 2.
-> (b) $\neg\big(C(G) \land \forall e \in E(G),\ K(G,e)\big) \equiv \neg C(G) \lor \exists e \in E(G),\ \neg K(G, e)$.
-> English: $G$ is not connected, or some edge of $G$ is not a cut edge.
-> *Rubric:* De Morgan turns $\land$ into $\lor$ (3); the quantifier flips to $\exists$ and only $K$ is negated (3).
-> (The statement itself is true: an edge is a cut edge iff it lies on no cycle, L18.)
+> [!success]- Q1 solution (20 points)
+> **(a)** Claim: for $w \ne \varepsilon$, the counts of $ab$ and $ba$ are equal exactly when $w$ starts and ends with the same letter. Reading left to right, the letters change at each $ab$ or $ba$, and the changes alternate between the two kinds. So the counts differ by at most one, and they are equal exactly when the first and last letters agree. (A script confirmed this for every string of length up to 12.) So $L_A = \{\varepsilon\} \cup a\{a,b\}^*a \cup b\{a,b\}^*b \cup \{a, b\}$, which is regular. A DFA proves it: states $q_0$ (start, accepting), $A_=$ and $B_=$ (accepting: "started with $a$ / $b$, last letter matches"), $A_{\ne}$ and $B_{\ne}$ (rejecting: "last letter differs"). From $q_0$: $a \to A_=$, $b \to B_=$. From $A_=$ or $A_{\ne}$: $a \to A_=$, $b \to A_{\ne}$. From $B_=$ or $B_{\ne}$: $b \to B_=$, $a \to B_{\ne}$.
+> *Rubric:* a correct characterization 3; a complete DFA (every state has both transitions) or a regular expression 4; one sentence of justification 1.
+>
+> **(b)** Let $p$ be arbitrary; take $w = 1^p 0^{p+1}$, which is in $L_B$ with $|w| \ge p$. Any split with $|xy| \le p$, $|y| \ge 1$ has $y = 1^k$, $1 \le k \le p$. **Pump up**: $xy^2z = 1^{p+k}0^{p+1}$ has $p + 1 \le p + k$ zeros, which is not more than the number of ones, so $xy^2z \notin L_B$. By the pumping lemma, $L_B$ is not regular. $\blacksquare$
+> *Rubric:* $w$ depends on $p$ and is in $L_B$ 4; arbitrary split, $y$ located 4; a correct $i$ with the count 4. (Pumping **down** fails here: removing ones keeps the string in $L_B$.)
 
-> [!success]- Q2 solution (13 points)
-> *Proof.* Let $G$ be a simple graph with $n \ge 2$ vertices. Each degree is in $\{0, 1, \dots, n-1\}$.
-> (Case 1: some vertex has degree 0) Then no vertex has degree $n - 1$, since such a vertex would be adjacent to every other vertex, including the isolated one. So all $n$ degrees lie in $\{0, \dots, n-2\}$, a set of $n - 1$ values.
-> (Case 2: no vertex has degree 0) Then all $n$ degrees lie in $\{1, \dots, n-1\}$, again $n - 1$ values.
-> In both cases $n$ vertices take at most $n - 1$ values, so by the Pigeonhole Principle (L23/L24) two vertices share a degree. $\blacksquare$
-> *Rubric.* Idea (7): degrees $0$ and $n-1$ cannot both occur, then pigeonhole. Fully correct (6): both cases argued, pigeonhole named, conclusion stated.
+> [!success]- Q2 solution (20 points)
+> **(a)** Accept FH 2, BC 3, HI 3, AB 4, DE 4, CE 5, GI 5; **reject BD 6** (B and D are already joined through C and E); accept EG 6. That is 8 edges for 9 vertices, total weight $2 + 3 + 3 + 4 + 4 + 5 + 5 + 6 = 32$. The MST is unique (brute-force check over all spanning trees).
+> *Rubric:* order of acceptance 6; the rejection named 2; stopping at $n - 1 = 8$ edges 2; total weight 2.
+>
+> **(b)** Queue order: A, B, C, D, F, E, G, H, I. Distances: $d(B) = d(C) = 1$; $d(D) = d(E) = d(F) = d(G) = 2$; $d(H) = d(I) = 3$. Tree edges: AB, AC, BD, BF, CE, CG, FH, GI. Every non-tree edge (for example BC or DE) joins vertices on the same or adjacent levels: these are the cross-edges L27 describes.
+> *Rubric:* order 3; distances 3; tree edges 2.
 
 > [!success]- Q3 solution (20 points)
-> (a) $c(x) = x^2 - 5x + 6 = (x-2)(x-3)$, roots 2 and 3. General form $a_n = d_1 2^n + d_2 3^n$. $a_0$: $d_1 + d_2 = 2$. $a_1$: $2d_1 + 3d_2 = 5$. So $d_2 = 1$, $d_1 = 1$:
-> $$a_n = 2^n + 3^n.$$
-> *Rubric:* polynomial 2, roots 2, general form 2, coefficients 2.
-> (b) *Proof.* (Base case: $n = 0$) $2^0 + 3^0 = 2 = a_0$. (Base case: $n = 1$) $2 + 3 = 5 = a_1$.
-> (Induction step) Suppose $a_j = 2^j + 3^j$ for all $0 \le j \le k$, for some $k \ge 1$. Then
-> $$a_{k+1} = 5a_k - 6a_{k-1} = 5(2^k + 3^k) - 6(2^{k-1} + 3^{k-1}) = (10 - 6)2^{k-1} + (15 - 6)3^{k-1} = 2^{k+1} + 3^{k+1}.$$
-> So $a_n = 2^n + 3^n$ for all $n \ge 0$ by strong induction. $\blacksquare$
-> *Rubric:* structure (4): two base cases, strong hypothesis with "for some $k \ge 1$", conclusion. Idea (4): substitute the hypothesis for $a_k$ and $a_{k-1}$. Fully correct (4): the algebra.
+> Characteristic equation $x^2 - 5x + 6 = (x - 2)(x - 3) = 0$, roots $2, 3$ (5). Homogeneous form $h_n = d_1 2^n + d_2 3^n$ (10). Nonhomogeneous part: $F(n) = 2n - 1$ has degree 1 and $s = 3$ is a root with multiplicity 1, so the particular part is $n(e_0 + e_1 n)3^n$ (5):
+> $$a_n = d_1 2^n + d_2 3^n + e_0\, n3^n + e_1\, n^2 3^n.$$
+> Optional (no extra points): the initial conditions give $d_1 = -28$, $d_2 = 29$, $e_0 = -12$, $e_1 = 3$, so $a_n = -28 \cdot 2^n + (3n^2 - 12n + 29)3^n$; check: $a_0 = -28 + 29 = 1$ and $a_1 = -56 + 20 \cdot 3 = 4$.
 
-> [!success]- Q4 solution (15 points)
-> (a) *Proof.* Let $G$ be connected with $n$ vertices. Every connected graph has a spanning tree $T$ (L16), and a tree with $n$ vertices has $n - 1$ edges (L15). Since $E(T) \subseteq E(G)$, $|E(G)| \ge |E(T)| = n - 1$. $\blacksquare$
-> *Rubric:* idea (4) is "use a spanning tree"; fully correct (4) cites both facts and the subset step. An induction proof on $n$ is also fine if it shrinks a $(k+1)$-vertex graph rather than growing a $k$-vertex one.
-> (b) Sorted: $pr1, qs2, st3, qr4, rs5, pq6, rt7$. Accept $pr$, $qs$, $st$, then $qr$ (it joins the components $\{p, r\}$ and $\{q, s, t\}$). That is $4 = n - 1$ edges, so stop. **Weight 10.** If you continue, $rs$, $pq$ and $rt$ are all rejected because each would close a cycle.
-> *Rubric:* correct order 4, weight 2, stopping rule or rejections explained 1.
+> [!success]- Q4 solution (20 points)
+> *Proof.* Suppose $G$ is connected and $G \cong H$, but $H$ is not connected. Then there are vertices $x, y$ of $H$ with no path between them. Let $f$ be an isomorphism from $G$ to $H$; since $f$ is a bijection, $u = f^{-1}(x)$ and $v = f^{-1}(y)$ exist. Since $G$ is connected, there is a path $u = u_0, u_1, \dots, u_m = v$. Since $f$ is edge-preserving, each $f(u_{i})f(u_{i+1})$ is an edge of $H$, so $x = f(u_0), \dots, f(u_m) = y$ is a walk from $x$ to $y$ in $H$, and every walk contains a path. This contradicts the choice of $x$ and $y$, so $H$ is connected. $\blacksquare$
+> *Rubric:* structure 5 (the contradiction assumption and the named contradiction); idea 10 (map a $G$-path forward through $f$); fully correct 5 (preimages exist because $f$ is onto; edges survive because $f$ preserves them; a walk contains a path).
 
-> [!success]- Q5 solution (15 points)
-> (a) BALLOON has 7 letters with L twice and O twice: $\dfrac{7!}{2!\,2!} = 1260$.
-> (b) Let $y_1 = x_1 - 3$ and $y_i = x_i - 1$ for $i = 2, \dots, 5$, all $\ge 0$. Then $y_1 + \dots + y_5 = 20 - 3 - 4 = 13$, and stars and bars gives $\binom{13 + 4}{4} = \binom{17}{4} = 2380$.
-> (c) $\lfloor 500/4 \rfloor + \lfloor 500/6 \rfloor - \lfloor 500/12 \rfloor = 125 + 83 - 41 = 167$ (divisible by both 4 and 6 means divisible by 12, not 24).
-> *Rubric:* (a) 4; (b) substitution 3, formula 2; (c) inclusion-exclusion setup 3, using 12 for the overlap 2, answer 1.
-
-> [!success]- Q6 solution (15 points)
-> (a) $M = \langle \Sigma = \{a, b\}, Q = \{E, O\}, \delta, E, Q_{acc} = \{E\}\rangle$, where $E$ = "even number of $a$'s so far":
+> [!success]- Q5 solution (20 points)
+> **(a)** Complement: $\binom{13}{6} - \binom{8}{6} - \binom{5}{1}\binom{8}{5} = 1716 - 28 - 280 = 1408$. (Brute force over all 1716 committees agrees.)
 >
-> | $\delta$ | $a$ | $b$ |
-> |---|---|---|
-> | $E$ | $O$ | $E$ |
-> | $O$ | $E$ | $O$ |
+> **(b)** Inclusion-exclusion: $10000 - (3333 + 2000 + 1428) + (666 + 476 + 285) - 95 = 4571$, where each term is $\lfloor 10000/k \rfloor$ for $k = 3, 5, 7, 15, 21, 35, 105$.
 >
-> Trace $abab$: $E \xrightarrow{a} O \xrightarrow{b} O \xrightarrow{a} E \xrightarrow{b} E$, accept.
-> (b) *Proof.* Let $p$ be an arbitrary positive integer and consider $w = 0^p 1^{p+1}$. Then $w \in L_2$ (since $p < p + 1$) and $|w| = 2p + 1 \ge p$. Let $w = xyz$ be any division with $|y| \ge 1$ and $|xy| \le p$. The first $p$ symbols are 0s, so $y = 0^j$ with $1 \le j \le p$. Consider $xy^2z = 0^{p+j}1^{p+1}$. Since $j \ge 1$, $p + j \ge p + 1$, so the number of 0s is not less than the number of 1s and $xy^2z \notin L_2$. By the pumping lemma, $L_2$ is not regular. $\blacksquare$
-> *Rubric (b):* choice of $w$ with membership and length checked 4; every split handled via $|xy| \le p$ 3; pumping up with $i = 2$ and the contradiction 3. With $w = 0^p1^{2p}$, pumping with $i = 2$ can stay inside $L_2$, so you would need a much larger $i$; the tight choice $0^p1^{p+1}$ makes $i = 2$ enough.
-
-> [!success]- Q7 solution (10 points)
-> *Proof.* Suppose $L_{\text{any}}$ were decidable, with decider $D$. We build a decider for $L_u$. On input $\langle M, w\rangle$: construct the machine $A$ that, on any input $x$, ignores $x$, simulates $M$ on $w$, and accepts if $M$ accepts. Run $D$ on $\langle A\rangle$ and accept or reject as $D$ does.
-> If $M$ accepts $w$, then $L(A) = \Sigma^*$, which contains a string, so $D$ accepts. If $M$ does not accept $w$, then $L(A) = \emptyset$, so $D$ rejects. Building $A$ always finishes and $D$ always halts, so this procedure decides $L_u$. But $L_u$ is undecidable (L26). $\Rightarrow\Leftarrow$ So $L_{\text{any}}$ is undecidable. $\blacksquare$
-> *Rubric:* assume the decider 2; construction of $A$ 4; both directions of correctness 3; the contradiction named 1.
+> **(c)** *Proof.* Suppose a simple graph $G$ has degree sequence $5, 5, 4, 3, 2, 1$. It has 6 vertices, so a vertex of degree 5 is adjacent to all 5 others. There are **two** such vertices, $u$ and $v$, so every vertex other than $u$ and $v$ is adjacent to both and has degree at least 2. But one vertex has degree 1. Contradiction. $\blacksquare$ Note that the degree sum is $20$, which is even, so the handshake lemma alone does **not** rule this sequence out; that is the trap.
+> *Rubric (c):* idea 4 (two vertices of degree $n - 1$ force minimum degree 2); fully correct 4.
 
 ## After you grade it
 
-| Score band | What it suggests | Next step |
+| Score | What it suggests | Next step |
 |---|---|---|
-| 85-100 | Ready; keep it warm | One [[Module Quizzes]] set per day, re-read the [[Misconception Catalog]] |
-| 65-84 | Solid core, leaks in one or two modules | Do every bank question of the weakest type in [[Exam Question Bank]] |
-| below 65 | Templates not yet automatic | Follow the 3-day plan in [[Study Plan]], starting from [[Proof Techniques Toolkit]] |
+| 85-100 | Ready; keep it warm | Re-sit one official question per day from [[Practice Final Walkthrough]], timed at 30 minutes |
+| 65-84 | Solid core, leaks in one or two skills | Work the matching section of [[L27 Final Exam Review]] and the bank questions for that skill in [[Exam Question Bank]] |
+| below 65 | Templates not yet automatic | Rebuild the proof openings from [[Proof Techniques Toolkit]], then redo Q4 and Q5(c) from a blank page |
 
 ## Sources
 
-- CS 810-B L26 slide 14: final exam date and time (4:30 pm, Tuesday, December 15, 2026), one double-sided page of notes, practice final announced for Canvas.
-- CS 810-B practice midterm and L12 (Midterm Review): question types, point splits and instructions.
-- Lecture exercises that each question imitates: L13 and L23-L24 (pigeonhole), L15-L17 (trees, spanning trees, Kruskal), L19-L22 (counting, LRCCs), L24-L26 (pumping lemma, reductions).
-- Rosen 8th ed., §1.4-1.8, §6.3, §6.5, §8.2, §8.5, §10.2, §11.1, §11.4-11.5, §13.3-13.5.
+- CS 810-B Practice Final, Fall 2026 (official): format, timing, cover rules and rubric language that this paper copies.
+- CS 810-B L27 Final Exam Review slides: skills list (slide 2), BFS cross-edges (slide 13), counting rules (slide 17), recurrence recipe (slide 20), DFA and pumping lemma review (slides 23-26).
+- Lecture exercises that each question imitates: L13 (degree sequences), L15 (isomorphism invariants), L16-L18 (MSTs, BFS), L19 (counting), L22 (nonhomogeneous recurrences), L23-L24 (DFAs, pumping lemma).
+- Rosen 8th ed., §6.3, §6.5, §8.2, §8.5, §10.2, §10.3, §11.4, §11.5, §13.3-13.4.
 
 ## Related
 
-- [[Final Exam Review Pack]] · [[Exam Question Bank]] · [[Module Quizzes]] · [[Exam Intelligence]]
-- [[L16 Spanning Trees and MSTs]] · [[L22 Nonhomogeneous Recurrences]] · [[L24 Regular Languages and the Pumping Lemma]] · [[L26 Computability and Reductions]]
-- [[Study Plan]] · [[Notes Sheet Guide]] · [[Course Map]]
+- [[Practice Final Walkthrough]] · [[L27 Final Exam Review]] · [[Final Exam Review Pack]] · [[Exam Intelligence]]
+- [[L16 Spanning Trees and MSTs]] · [[L18 Graph Traversals]] · [[L19 Combinatorics]] · [[L22 Nonhomogeneous Recurrences]] · [[L24 Regular Languages and the Pumping Lemma]]
+- [[Exam Question Bank]] · [[Notes Sheet Guide]] · [[Course Map]]

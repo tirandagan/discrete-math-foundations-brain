@@ -4,7 +4,7 @@ title: "Final Exam Review Pack"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.3, 2.5, 4.1, 5.1-5.2, 6.1, 6.3, 6.5, 8.1-8.2, 8.5, 9.1, 9.5, 10.1-10.4, 11.1, 11.4-11.5, 13.3-13.5"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -25,18 +25,19 @@ source_urls:
 
 # Final Exam Review Pack
 
-**A cumulative review weighted toward Modules 6-8: graphs, counting and recurrences, and automata and computability, on top of the logic, proof and induction toolkit from the first half.**
+**A review of the seven skills the final tests: graph proofs, isomorphism, BFS/DFS, MSTs, counting, linear recurrences and regular languages. Computability is out.**
 
-What is announced: the final exam is in class at **4:30 pm on Tuesday, December 15, 2026**, with **one page of prepared notes, double-sided**, and an official practice final was to be posted on Canvas (CS 810-B L26 slide 14). What is not announced: how many questions, which topics, how they are weighted. This pack covers everything, ranks it by an inferred likelihood, and points to practice for each piece. If the official practice final is available to you, sit it first and let it override the inferences here.
+What is now known (updated 2026-12-17): the official practice final has **5 questions × 20 points, 150 minutes**, closed book, one page of prepared notes (double-sided). The L27 review slides list the skills the final tests and say **"NO COMPUTABILITY"**. Slide 27 gives the time as **4:15-6:15 pm on Tuesday, December 15, 2026, in Burchard 430**; L26 slide 14 had said 4:30 pm. Sit the official paper first ([[Practice Final Walkthrough]]), then the brain's mock in the same format ([[Practice Final Exam]]).
 
 > [!warning] Inferred from course patterns
-> The scope and question format below are **inferences** (confidence: practitioner). The reasoning: the midterm tested four fixed types; the final comes after three new modules with their own homework (HW6 graphs, HW7 isomorphism through recurrences) and lecture exercises; the L23 slides flag one topic as "Not on the exam: the Master Theorem", which implies the remaining L20-L23 material is fair game. Expect the four midterm types to reappear, with graph proofs, counting, recurrences and automata added. The heatmap shows where each module is most likely to appear.
+> The format and skills list are evidence; **which skills the real paper picks, and how it combines them, is still inferred** (confidence: practitioner). The practice paper tested skills 1, 2, 4, 6 and 7 and skipped BFS/DFS and counting, so prepare all seven. The heatmap below was drawn before L27 and still shows computability; ignore that column.
 
 > [!abstract] At a glance
-> - Date and notes: Tuesday, December 15, 2026, 4:30 pm; one double-sided page (L26 slide 14). Design it with the [[Notes Sheet Guide]].
-> - Inferred weight: about 40% Modules 1-5, about 60% Modules 6-8.
-> - Explicitly excluded: the Master Theorem (L23). L12 excluded modular arithmetic from the midterm; whether that carries over is unknown.
-> - Rehearse with the [[Practice Final Exam]]; drill with [[Exam Question Bank]] Q45-Q83; schedule with the [[Study Plan]].
+> - Format: 5 × 20 points, 150 minutes, one double-sided notes page ([[Notes Sheet Guide]]). Three of the practice paper's five questions were proofs, and both graph proofs required contradiction.
+> - Scope (L27 slide 2): Module 6 graphs (skills 1-4), Module 7 counting and recurrences (skills 5-6), and the regular-language half of Module 8 (skill 7). **Not on the final:** computability and reductions (L26), and countability and diagonalization (L25), which are not on the list.
+> - First-half topics are not listed, but their tools are everywhere: contradiction, induction, quantifiers, bijections (Part A).
+> - Explicitly excluded earlier: the Master Theorem (L23).
+> - Drill: [[L27 Final Exam Review]] (one worked exercise per skill), [[Exam Question Bank]] Q45-Q83, [[Module Quizzes]] 6-8.
 
 ## Picture it
 
@@ -82,7 +83,10 @@ Everything in the [[Midterm Review Pack]] still counts. The five things most lik
 
 **Computations to rehearse.** Every cell of the counting grid on the formula card ([[Notation and Formula Sheet]]); "at least one" by complement; seating around a table; letters with repeats; stars and bars with lower and upper bounds; colorings by inclusion-exclusion; modelling a counting problem with a recurrence ("what happened last?"); solving second- and third-order LRCCs, including synthetic division.
 
-## Part D: Module 8, automata and computability (L23-L26)
+## Part D: Module 8, automata (L23-L24); computability is off the final
+
+> [!info] L27: "NO COMPUTABILITY"
+> Only skill 7, "proving whether a language is regular", comes from Module 8. The countability, decidability and reduction items below are kept for completeness; skip them for the final.
 
 **Must-know definitions.** Alphabet $\Sigma$, string, $\epsilon$, $\Sigma^*$, Kleene star and plus; DFA $\langle \Sigma, Q, \delta, q_0, Q_{acc}\rangle$ with $\delta : Q \times \Sigma \to Q$; $L(M)$; regular language; trap state; countable and uncountable; Turing machine; recognizable vs decidable; $\langle M\rangle$ encodings; $L_d$, $L_u$, $L_h$; reduction; Rice's theorem.
 
@@ -140,22 +144,24 @@ Everything in the [[Midterm Review Pack]] still counts. The five things most lik
 
 ## Every note for Modules 6-8
 
-- **Lectures:** [[L13 Graph Theory]] · [[L14 Subgraphs and Isomorphism]] · [[L15 Isomorphisms and Trees]] · [[L16 Spanning Trees and MSTs]] · [[L17 MST Algorithms and Correctness]] · [[L18 Graph Traversals]] · [[L19 Combinatorics]] · [[L20 Recurrences]] · [[L21 Linear Recurrences with Constant Coefficients]] · [[L22 Nonhomogeneous Recurrences]] · [[L23 Deterministic Finite Automata]] · [[L24 Regular Languages and the Pumping Lemma]] · [[L25 Countability and Diagonalization]] · [[L26 Computability and Reductions]]
+- **Lectures:** [[L13 Graph Theory]] · [[L14 Subgraphs and Isomorphism]] · [[L15 Isomorphisms and Trees]] · [[L16 Spanning Trees and MSTs]] · [[L17 MST Algorithms and Correctness]] · [[L18 Graph Traversals]] · [[L19 Combinatorics]] · [[L20 Recurrences]] · [[L21 Linear Recurrences with Constant Coefficients]] · [[L22 Nonhomogeneous Recurrences]] · [[L23 Deterministic Finite Automata]] · [[L24 Regular Languages and the Pumping Lemma]] · [[L25 Countability and Diagonalization]] · [[L26 Computability and Reductions]] · [[L27 Final Exam Review]]
 - **Concepts, graphs:** [[Graphs]] · [[Degree and the Handshake Lemma]] · [[Paths, Cycles and Connectivity]] · [[Special Graph Families]] · [[Subgraphs]] · [[Complement Graphs]] · [[Graph Isomorphism]] · [[Trees]] · [[Spanning Trees]] · [[Minimum Spanning Trees]] · [[Kruskal's Algorithm]] · [[Prim's Algorithm]] · [[Breadth-First Search]] · [[Depth-First Search]] · [[Proving Algorithms Correct]]
 - **Concepts, counting and recurrences:** [[Counting]] · [[Counting Trees]] · [[Sum and Product Rules]] · [[Permutations]] · [[Combinations]] · [[Permutations with Repetition]] · [[Stars and Bars]] · [[Inclusion-Exclusion]] · [[Recurrences]] · [[Solving Recurrences by Unrolling]] · [[Linear Recurrences with Constant Coefficients]] · [[Characteristic Equation]] · [[Nonhomogeneous Recurrences]]
 - **Concepts, machines:** [[Finite Automata]] · [[Deterministic Finite Automata]] · [[Regular Languages]] · [[Pumping Lemma]] · [[Countability]] · [[Diagonalization]] · [[Computability]] · [[Halting Problem]] · [[Problem Reductions]]
 - **Homework:** [[HW6 Walkthrough]] · [[HW7 Walkthrough]] · [[Homework Hub]] · [[Grader Insights]]
-- **Practice:** [[Practice Final Exam]] · [[Exam Question Bank]] (Q45-Q83) · [[Module Quizzes]] (quizzes 6-8) · [[Exam Intelligence]]
+- **Practice:** [[Practice Final Walkthrough]] (official) · [[Practice Final Exam]] (mock) · [[Exam Question Bank]] (Q45-Q83) · [[Module Quizzes]] (quizzes 6-8) · [[Exam Intelligence]]
 
 ## Sources
 
 - CS 810-B L26 slide 14: final exam date, time, double-sided notes page, practice final announced for Canvas.
+- CS 810-B L27 Final Exam Review slides: skills list and "NO COMPUTABILITY" (slide 2), worked exercises per skill, logistics (slide 27).
+- CS 810-B Practice Final, Fall 2026, with sample solution and review-session notes: format, timing and rubric splits.
 - CS 810-B L13-L26 slides (plain, short and marked): definitions, theorems, proof strategies and exercises; L23 "Not on the exam: the Master Theorem".
 - CS 810-B L12 and the practice midterm (question types and rubric shapes); HW6 and HW7 statements (topic coverage only).
 - Rosen 8th ed., §6.1, §6.3, §6.5, §8.1-8.2, §8.5, §10.1-10.4, §11.1, §11.4-11.5, §13.3-13.5, plus the first-half sections.
 
 ## Related
 
-- [[Practice Final Exam]] · [[Exam Question Bank]] · [[Module Quizzes]] · [[Exam Intelligence]]
+- [[Practice Final Walkthrough]] · [[Practice Final Exam]] · [[L27 Final Exam Review]] · [[Exam Question Bank]] · [[Module Quizzes]] · [[Exam Intelligence]]
 - [[Midterm Review Pack]] · [[Proof Techniques Toolkit]] · [[Misconception Catalog]] · [[Notation and Formula Sheet]]
 - [[Notes Sheet Guide]] · [[Study Plan]] · [[Course Map]]

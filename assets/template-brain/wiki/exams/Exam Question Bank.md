@@ -4,7 +4,7 @@ title: "Exam Question Bank"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.3, 2.5, 4.1, 4.3, 5.1-5.2, 6.1, 6.3, 6.5, 8.1-8.2, 8.5, 9.1, 9.5-9.6, 10.1-10.4, 11.1, 11.4-11.5, 13.3-13.5"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -871,6 +871,9 @@ Find the general form of the solution to $b_n = 2b_{n-1} + 5b_{n-2} - 6b_{n-3}$.
 ---
 
 ## Module 8: automata and computability
+
+> [!warning] Final-exam scope
+> For the final, only the DFA and pumping-lemma questions in this section count. L27 slide 2 says "NO COMPUTABILITY", and countability is not on its list ([[L27 Final Exam Review]]). The official practice final is worked in [[Practice Final Walkthrough]].
 
 Links: [[L23 Deterministic Finite Automata]] · [[L24 Regular Languages and the Pumping Lemma]] · [[L25 Countability and Diagonalization]] · [[L26 Computability and Reductions]] · [[Deterministic Finite Automata]] · [[Pumping Lemma]] · [[Diagonalization]] · [[Problem Reductions]] · [[Halting Problem]]
 

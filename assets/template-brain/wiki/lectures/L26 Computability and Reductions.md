@@ -4,7 +4,7 @@ title: "L26 Computability and Reductions"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 module: 8
 lecture: 26
 rosen: "2.5, 13.5"
@@ -120,6 +120,9 @@ Here $L_u$ is the known-hard problem and $L_h$ the new one; the decider for $L_h
 *Proof sketch (reduction from $L_u$).* Assume $\varnothing$ has $P$ and some recognizable $L_-$ (accepted by $M_-$) does not; otherwise swap roles. Suppose $M_P$ decides $L_P$. On $\langle M,w\rangle$, build machine $A$: on input $x$, simulate $M$ on $w$; if it accepts, run $M_-$ on $x$. Then $L(A)=L_-$ if $M$ accepts $w$ and $L(A)=\varnothing$ otherwise. Run $M_P$ on $\langle A\rangle$: it rejects exactly when $M$ accepts $w$, so answering the opposite of $M_P$ decides $L_u$. (The slide says "accept or reject as it does," which decides the complement of $L_u$; that is equally impossible, since swapping answers turns one decider into the other.)
 
 ## How it is tested
+
+> [!warning] Not on the final exam
+> CS 810-B L27 slide 2 lists the skills the final tests and adds "NO COMPUTABILITY"; decidability, reductions and the halting problem are off the final. L27 slide 27 also moves the start time to 4:15 pm (two hours, Burchard 430). See [[L27 Final Exam Review]].
 
 The closing slide (slide 14) announces the final exam: 4:30 pm Tuesday, December 15, with one page of prepared notes allowed (double-sided) and a practice final to be posted on Canvas; the recommended reading is "review!!!" The extended deck adds Rice's theorem exercises: show $L_{ne}=\{\langle M\rangle\mid L(M)\ne\varnothing\}$, $\{\langle M\rangle\mid M \text{ accepts all strings in } 1^*\}$ and $\{\langle M,q_i\rangle\mid M\text{ never enters }q_i\}$ are undecidable. See [[Practice Final Exam]], [[Final Exam Review Pack]], [[Notes Sheet Guide]] and [[Exam Question Bank]].
 

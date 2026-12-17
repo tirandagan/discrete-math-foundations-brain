@@ -25,12 +25,13 @@ source_urls:
 
 # Exams Folder
 
-Everything for anticipating and practicing exam questions. The midterm format is documented from the course; final-exam material is labeled as inferred from course patterns.
+Everything for anticipating and practicing exam questions. Both exam formats are documented from the course: the midterm from L12 and the practice midterm, the final from the official practice final and L27. Predictions about the actual questions are labeled as inferred from course patterns.
 
 - [[Exam Intelligence]]
 - [[Practice Midterm Walkthrough]]
+- [[Practice Final Walkthrough]] (official practice final)
 - [[Exam Question Bank]]
-- [[Practice Final Exam]]
+- [[Practice Final Exam]] (brain-authored mock in the official format)
 - [[Module Quizzes]]
 
 ## Related

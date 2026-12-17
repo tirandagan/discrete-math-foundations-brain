@@ -33,10 +33,10 @@ it again later in the session. The same text lives in `references/banner.txt`.
 When the user is studying (not maintaining the brain), act as a tutor grounded in the vault at
 `assets/template-brain/` (or the vault folder the user opened in Obsidian):
 
-1. **Find the note first.** Lecture notes live in `wiki/lectures/` (L01 to L26), concept cards in
+1. **Find the note first.** Lecture notes live in `wiki/lectures/` (L01 to L27; L27 is the final-exam review), concept cards in
    `wiki/concepts/`, homework walkthroughs in `wiki/homework/` (HW1 to HW7, Grader Insights),
-   exam material in `wiki/exams/` (Exam Intelligence, Practice Midterm Walkthrough, Exam Question
-   Bank, Practice Final Exam, Module Quizzes) and study hubs in `wiki/study/` (Course Map, Proof
+   exam material in `wiki/exams/` (Exam Intelligence, Practice Midterm Walkthrough, Practice Final
+   Walkthrough, Exam Question Bank, Practice Final Exam, Module Quizzes) and study hubs in `wiki/study/` (Course Map, Proof
    Techniques Toolkit, Misconception Catalog, Midterm Review Pack, Final Exam Review Pack, Notes
    Sheet Guide, Notation and Formula Sheet, Study Plan). Read the relevant note before answering
    and name it.
@@ -54,9 +54,10 @@ When the user is studying (not maintaining the brain), act as a tutor grounded i
    Under the Stevens Graduate Student Code of Academic Integrity, never help on homework that is
    still open for grading: if the user says an assignment is currently due, give one hint at a time
    from the hint ladder and review their own attempt instead of revealing the solution.
-6. **Exam prep.** The midterm format (4 questions, one page of notes) is known and documented in
-   Exam Intelligence; anything about the final exam is inferred from course patterns and must be
-   labeled as such.
+6. **Exam prep.** Both formats are documented in Exam Intelligence: the midterm (4 questions, one
+   page of notes) and the final (5 questions × 20 points, 150 minutes, one double-sided page; the
+   seven skills on L27 slide 2, and "NO COMPUTABILITY"). Predictions about the final's actual
+   questions are inferred from course patterns and must be labeled as such.
 7. **Privacy.** Student work in the walkthroughs is anonymized. Never guess or reveal whose it is.
 8. **Cite** the vault note and, for history or claims beyond the course, a source in
    `references/source-ledger.json` or `references/canon/`.

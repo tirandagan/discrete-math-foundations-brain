@@ -4,7 +4,7 @@ title: "Module Quizzes"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.3, 2.5, 4.1, 5.1-5.2, 6.1, 6.3, 6.5, 8.1-8.2, 8.5, 9.1, 9.5, 10.1-10.4, 11.1-11.5, 13.3-13.5"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -227,6 +227,9 @@ Review: [[L19 Combinatorics]] · [[L21 Linear Recurrences with Constant Coeffici
 > **Answer.** $n\,e\,2^n$: $s = 2$ is a root of multiplicity 1, so multiply by $n^1$.
 
 ## Quiz 8: automata and computability (Module 8)
+
+> [!warning] Final-exam scope
+> Only the DFA and pumping-lemma questions in this quiz are in scope for the final. L27 slide 2 says "NO COMPUTABILITY", and countability is not on its list ([[L27 Final Exam Review]]).
 
 Review: [[L23 Deterministic Finite Automata]] · [[L24 Regular Languages and the Pumping Lemma]] · [[L25 Countability and Diagonalization]] · [[L26 Computability and Reductions]]
 

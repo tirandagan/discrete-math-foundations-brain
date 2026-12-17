@@ -44,12 +44,27 @@ const CONTENT_AREAS = [
   { folder: "infographics", label: "Infographics", icon: "image", images: true },
 ];
 
+/* The final's scope, from CS 810-B L27 slide 2. Lecture numbers point at the notes that teach each skill. */
+const FINAL_SKILLS = [
+  { n: 1, name: "Prove graph properties", lectures: [13, 14, 15], section: "Skill 1: proving graph properties", tested: "practice final Q5" },
+  { n: 2, name: "Isomorphic or not", lectures: [14, 15], section: "Skill 2: isomorphic or not", tested: "practice final Q4" },
+  { n: 3, name: "BFS / DFS properties", lectures: [18], section: "Skill 3: BFS and DFS", tested: "not on the practice paper" },
+  { n: 4, name: "MST by Prim or Kruskal", lectures: [16, 17], section: "Skill 4: minimum spanning trees", tested: "practice final Q2" },
+  { n: 5, name: "Count objects", lectures: [19], section: "Skill 5: counting", tested: "not on the practice paper" },
+  { n: 6, name: "Solve linear recurrences", lectures: [20, 21, 22], section: "Skill 6: linear recurrences", tested: "practice final Q3" },
+  { n: 7, name: "Regular or not", lectures: [23, 24], section: "Skill 7: regular or not", tested: "practice final Q1" },
+];
+/* L27 slide 2: "NO COMPUTABILITY"; countability is not on the list either. */
+const OFF_FINAL = new Set([25, 26]);
+const STUDY_TYPES = new Set(["lecture", "concept", "homework", "exam", "study"]);
+const SETTINGS_VERSION = 2;
+
 const DEFAULT_DATA = {
   settings: {
-    examAt: "2026-12-15T16:30",
+    examAt: "2026-12-15T16:15",
     examLabel: "Final exam",
-    examNote: "one double-sided notes page",
-    practiceMinutes: 120,
+    examNote: "Burchard 430 · one double-sided notes page",
+    practiceMinutes: 150,
     openOnStartup: true,
   },
   lectures: {},
@@ -278,6 +293,10 @@ module.exports = class QedHomePlugin extends Plugin {
     this.data.settings = Object.assign({}, DEFAULT_DATA.settings, saved.settings || {});
     this.data.lectures = saved.lectures || {};
     this.data.activity = saved.activity || {};
+    if ((saved.settingsVersion || 1) < 2 && Number(this.data.settings.practiceMinutes) === 120) {
+      this.data.settings.practiceMinutes = 150; // the official practice final runs 150 minutes
+    }
+    this.data.settingsVersion = SETTINGS_VERSION;
   }
 
   saveProgress() {
@@ -376,7 +395,8 @@ module.exports = class QedHomePlugin extends Plugin {
       const state = this.lectureState(file.path);
       if (!state.visited) state.visited = Date.now();
     }
-    if (file.path.startsWith("wiki/") || (fm && fm.type)) {
+    // Course concept cards carry a module; scaffold notes typed "concept" (e.g. Best Practices Kernel) do not.
+    if (fm && STUDY_TYPES.has(fm.type) && (fm.type !== "concept" || fm.module != null)) {
       this.data.last = { path: file.path, at: Date.now() };
       this.bumpActivity();
       this.saveProgress();
@@ -477,10 +497,10 @@ module.exports = class QedHomePlugin extends Plugin {
 
   /* ----- practice-final timer ----- */
 
-  async startPracticeFinal() {
-    const note = this.course.findNote("Practice Final Exam");
+  async startPracticeFinal(paper) {
+    const note = this.course.findNote(paper || "Practice Final Exam");
     if (note) await this.openFromHome(note.path);
-    const minutes = Number(this.data.settings.practiceMinutes) || 120;
+    const minutes = Number(this.data.settings.practiceMinutes) || 150;
     this.data.timer = { endsAt: Date.now() + minutes * 60 * 1000, minutes };
     this.bumpActivity();
     this.saveProgress();
@@ -550,7 +570,8 @@ module.exports = class QedHomePlugin extends Plugin {
         return true;
       },
     });
-    this.addCommand({ id: "practice-final", name: "Start practice-final timer", callback: () => this.startPracticeFinal() });
+    this.addCommand({ id: "practice-final", name: "Start timer: brain-authored mock final", callback: () => this.startPracticeFinal("Practice Final Exam") });
+    this.addCommand({ id: "official-practice-final", name: "Start timer: official practice final", callback: () => this.startPracticeFinal("Practice Final Walkthrough") });
     this.addCommand({ id: "stop-timer", name: "Stop practice-final timer", callback: () => this.stopTimer(true) });
   }
 };
@@ -609,7 +630,9 @@ class QedHomeView extends ItemView {
 
       this.renderHero(root, lectures, progress);
       const grid = root.createDiv({ cls: "qed-grid" });
-      this.renderChain(grid.createDiv({ cls: "qed-panel qed-chain" }), modules, progress);
+      const main = grid.createDiv({ cls: "qed-side" });
+      this.renderChain(main.createDiv({ cls: "qed-panel qed-chain" }), modules, progress);
+      this.renderSkills(main.createDiv({ cls: "qed-panel qed-skills" }), lectures, progress);
       const side = grid.createDiv({ cls: "qed-side" });
       this.renderActions(side.createDiv({ cls: "qed-panel" }), lectures);
       await this.renderTrap(side.createDiv({ cls: "qed-panel qed-trap" }));
@@ -713,7 +736,7 @@ class QedHomeView extends ItemView {
   renderChain(panel, modules, progress) {
     const head = panel.createDiv({ cls: "qed-panel-head" });
     head.createSpan({ cls: "qed-panel-title", text: "The proof chain" });
-    head.createSpan({ cls: "qed-panel-hint", text: "26 lectures · click a station" });
+    head.createSpan({ cls: "qed-panel-hint", text: `${modules.reduce((n, m) => n + m.lectures.length, 0)} lectures · click a station` });
     const lastPath = this.plugin.data.last && this.plugin.data.last.path;
 
     for (const mod of modules) {
@@ -735,7 +758,9 @@ class QedHomeView extends ItemView {
         const station = track.createDiv({ cls: `qed-station is-${p.status}`, text: String(lecture.number) });
         if (lecture.file.path === lastPath) station.addClass("is-here");
         if (p.total && !p.mastered) station.style.setProperty("--qed-fill", `${Math.round((p.got / p.total) * 100)}%`);
-        station.setAttr("aria-label", `${lecture.title}\n${p.got}/${p.total} self-checks${p.mastered ? " · mastered" : ""}`);
+        const off = OFF_FINAL.has(lecture.number);
+        if (off) station.addClass("is-off");
+        station.setAttr("aria-label", `${lecture.title}\n${p.got}/${p.total} self-checks${p.mastered ? " · mastered" : ""}${off ? "\nNot on the final (L27: no computability)" : ""}`);
         station.addEventListener("click", (evt) => this.jumpTo(lecture.file.path, evt.metaKey || evt.ctrlKey));
       });
 
@@ -751,7 +776,7 @@ class QedHomeView extends ItemView {
     }
 
     const legend = panel.createDiv({ cls: "qed-legend" });
-    for (const [cls, text] of [["none", "not started"], ["progress", "in progress"], ["mastered", "mastered"], ["here", "you were here"]]) {
+    for (const [cls, text] of [["none", "not started"], ["progress", "in progress"], ["mastered", "mastered"], ["here", "you were here"], ["off", "not on the final"]]) {
       const item = legend.createSpan({ cls: "qed-legend-item" });
       item.createSpan({ cls: `qed-dot is-${cls}` });
       item.createSpan({ text });
@@ -774,7 +799,8 @@ class QedHomeView extends ItemView {
       circle.setAttribute("r", String(r));
     }
     arc.setAttribute("stroke-dasharray", `${(c * pct).toFixed(2)} ${c.toFixed(2)}`);
-    svg.append(track, arc);
+    svg.append(track);
+    if (pct > 0.004) svg.append(arc); // a zero-length round-capped arc would draw a dot
     el.appendChild(svg);
     el.createSpan({ cls: "qed-ring-label", text: label });
     el.setAttr("aria-label", `${Math.round(pct * 100)}% of module`);
@@ -801,10 +827,50 @@ class QedHomeView extends ItemView {
       action("play", "Start", lectures[0].title, () => this.jumpTo(lectures[0].file.path), true);
     }
     action("dices", "Quiz me", "a random self-check, weighted to your gaps", () => this.plugin.startQuiz(null));
-    action("timer", "Practice final", `${this.plugin.data.settings.practiceMinutes} min timer + paper`, () => this.plugin.startPracticeFinal());
+    const minutes = this.plugin.data.settings.practiceMinutes;
+    action("timer", "Official practice final", `${minutes} min timer + walkthrough`, () => this.plugin.startPracticeFinal("Practice Final Walkthrough"));
+    action("file-pen-line", "Mock final", `${minutes} min, brain-authored`, () => this.plugin.startPracticeFinal("Practice Final Exam"));
+    action("list-checks", "L27 review", "one worked exercise per skill", () => this.jumpTo("L27 Final Exam Review"));
     action("notebook-pen", "Notes sheet", "build your one double-sided page", () => this.jumpTo("Notes Sheet Guide"));
     action("route", "Review pack", "Final Exam Review Pack", () => this.jumpTo("Final Exam Review Pack"));
-    action("sigma", "Formula sheet", "notation and formulas", () => this.jumpTo("Notation and Formula Sheet"));
+  }
+
+  /* ----- final exam skills (L27) ----- */
+
+  renderSkills(panel, lectures, progress) {
+    const head = panel.createDiv({ cls: "qed-panel-head" });
+    head.createSpan({ cls: "qed-panel-title", text: "Final exam skills" });
+    head.createSpan({ cls: "qed-panel-hint", text: "L27 slide 2 · 5 × 20 points · 150 min" });
+    const byNumber = new Map(lectures.map((l) => [l.number, l]));
+    for (const skill of FINAL_SKILLS) {
+      const mapped = skill.lectures.map((n) => byNumber.get(n)).filter(Boolean);
+      const scores = mapped.map((l) => progress.get(l.file.path));
+      const pct = scores.length ? scores.reduce((n, p) => n + p.score, 0) / scores.length : 0;
+      const row = panel.createDiv({ cls: "qed-skill" });
+      row.createSpan({ cls: "qed-skill-num", text: String(skill.n) });
+      const body = row.createDiv({ cls: "qed-skill-body" });
+      const title = body.createDiv({ cls: "qed-skill-title" });
+      const link = title.createEl("a", { cls: "qed-link", text: skill.name });
+      link.addEventListener("click", () => this.jumpTo(`L27 Final Exam Review#${skill.section}`));
+      title.createSpan({ cls: `qed-skill-tested${skill.tested.startsWith("not") ? " is-gap" : ""}`, text: skill.tested });
+      const bar = body.createDiv({ cls: "qed-skill-bar" });
+      bar.createDiv({ cls: "qed-skill-fill" }).style.width = `${Math.round(pct * 100)}%`;
+      const chips = row.createDiv({ cls: "qed-skill-chips" });
+      for (const lecture of mapped) {
+        const p = progress.get(lecture.file.path);
+        const chip = chips.createSpan({ cls: `qed-skill-chip is-${p.status}`, text: `L${pad2(lecture.number)}` });
+        chip.setAttr("aria-label", `${lecture.title}\n${p.got}/${p.total} self-checks`);
+        chip.addEventListener("click", (evt) => this.jumpTo(lecture.file.path, evt.metaKey || evt.ctrlKey));
+      }
+      const quiz = row.createEl("button", { cls: "qed-icon-btn", attr: { "aria-label": `Quiz me on skill ${skill.n}` } });
+      setIcon(quiz, "dices");
+      quiz.addEventListener("click", () => this.plugin.startQuiz((l) => skill.lectures.includes(l.number), `Skill ${skill.n}: ${skill.name}`));
+    }
+    const off = panel.createDiv({ cls: "qed-skill is-off" });
+    off.createSpan({ cls: "qed-skill-num", text: "8" });
+    const offBody = off.createDiv({ cls: "qed-skill-body" });
+    offBody.createDiv({ cls: "qed-skill-title", text: "Computability" });
+    offBody.createDiv({ cls: "qed-muted", text: "\u201cNO COMPUTABILITY\u201d: L25 and L26 are not on the final" });
   }
 
   /* ----- trap of the day ----- */
@@ -946,6 +1012,7 @@ class QuizModal extends Modal {
   pick() {
     const weight = (item) => {
       if (item === this.currentItem) return 0;
+      if (OFF_FINAL.has(item.lecture.number) && this.pool.some((x) => !OFF_FINAL.has(x.lecture.number))) return 0.1;
       if (item.mark === "again") return 4;
       if (item.mark === "got") return 0.4;
       return item.visited ? 2.5 : 1;
@@ -1096,7 +1163,7 @@ class QedSettingTab extends PluginSettingTab {
       .addText((t) => t.setValue(s.examLabel).onChange((v) => ((s.examLabel = v || "Final exam"), update())));
     new Setting(containerEl)
       .setName("Exam date and time")
-      .setDesc("Local time, YYYY-MM-DDTHH:MM. The final is 4:30 pm on Tuesday, December 15, 2026 (CS 810-B L26 slide 14).")
+      .setDesc("Local time, YYYY-MM-DDTHH:MM. The class sitting is 4:15-6:15 pm on Tuesday, December 15, 2026, Burchard 430 (CS 810-B L27 slide 27). Change it if your sitting differs.")
       .addText((t) => t.setValue(s.examAt).onChange((v) => ((s.examAt = v.trim()), update())));
     new Setting(containerEl)
       .setName("Exam note")
@@ -1104,7 +1171,7 @@ class QedSettingTab extends PluginSettingTab {
       .addText((t) => t.setValue(s.examNote).onChange((v) => ((s.examNote = v), update())));
     new Setting(containerEl)
       .setName("Practice-final minutes")
-      .setDesc("The real final's length is not stated in the course materials; pick what you want to train for.")
+      .setDesc("The official practice final allows 150 minutes (L27 lists a two-hour slot for the class sitting).")
       .addText((t) =>
         t.setValue(String(s.practiceMinutes)).onChange((v) => {
           const n = parseInt(v, 10);

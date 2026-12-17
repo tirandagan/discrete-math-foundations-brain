@@ -4,7 +4,7 @@ title: "Notes Sheet Guide"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "evergreen"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 rosen: "1.1-1.8, 2.1-2.3, 2.5, 4.1, 5.1-5.2, 6.1, 6.3, 6.5, 8.2, 8.5, 9.1, 9.5, 10.1-10.4, 11.1, 11.4-11.5, 13.3-13.5"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
@@ -28,6 +28,9 @@ source_urls:
 **How to spend your one page of notes: the front holds Modules 1-5, the back holds Modules 6-8, and the biggest boxes go to the templates you must write under time pressure.**
 
 Both exams allow one page of prepared notes. For the midterm it was one page, stapled to your exam (practice midterm instructions; L12). For the final it is one page, double-sided (CS 810-B L26 slide 14). The page cannot hold the course, so it should hold what you would otherwise reconstruct slowly: proof openers in the instructor's phrasing, the induction skeleton, the counting grid, the LRCC recipe, the pumping-lemma game. Definitions you can already recite should get one line each. The layout below is a recommendation, not an official template.
+
+> [!tip] Updated 2026-12-17: spend the back of the page on the seven skills
+> L27 slide 2 lists what the final tests (graph properties, isomorphism, BFS/DFS, MSTs, counting, linear recurrences, regular or not) and says "NO COMPUTABILITY". Drop the diagonalization and reduction templates from the Module 8 box and give the space to the recurrence recipe (with the $n^m$ multiplicity rule), the pumping-lemma game, and two proof-by-contradiction openings for graph proofs. See [[L27 Final Exam Review]] and [[Practice Final Walkthrough]].
 
 > [!abstract] At a glance
 > - Front = Modules 1-5 (the midterm sheet, refined). Back = Modules 6-8.

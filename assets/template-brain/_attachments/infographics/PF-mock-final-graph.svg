@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="100%" role="img" aria-labelledby="mfg-title mfg-desc">
+<title id="mfg-title">Mock final question 2 graph</title>
+<desc id="mfg-desc">A weighted graph with nine vertices A to I and fifteen edges, used for the Kruskal and breadth-first search parts of mock final question 2. Weights: AB 4, AC 7, BC 3, BD 6, CE 5, DE 4, DF 9, EF 8, EG 6, FH 2, GH 7, GI 5, HI 3, CG 10, BF 11.</desc>
+<defs><filter id="mfg-shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1F2937" flood-opacity="0.12"/></filter></defs>
+<rect width="1200" height="680" rx="28" fill="#FBFAF7"/>
+<text x="48" y="64" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="30" font-weight="700" fill="#1F2937" text-anchor="start">Mock final Q2: nine vertices, fifteen weighted edges</text>
+<text x="48" y="94" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="400" fill="#6B7280" text-anchor="start">Run Kruskal for the MST, then BFS from A (break ties alphabetically).</text>
+<line x1="110" y1="420" x2="290" y2="270" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="110" y1="420" x2="290" y2="570" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="290" y1="270" x2="290" y2="570" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="290" y1="270" x2="480" y2="200" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="290" y1="570" x2="480" y2="420" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="480" y1="200" x2="480" y2="420" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="480" y1="200" x2="680" y2="270" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="480" y1="420" x2="680" y2="270" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="480" y1="420" x2="680" y2="570" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="680" y1="270" x2="880" y2="360" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="680" y1="570" x2="880" y2="360" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="680" y1="570" x2="880" y2="570" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="880" y1="360" x2="880" y2="570" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<line x1="290" y1="570" x2="680" y2="570" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<path d="M290 270 Q485 30 680 270" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-linecap="round"/>
+<rect x="183" y="332" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="200" y="350" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">4</text>
+<rect x="183" y="482" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="200" y="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">7</text>
+<rect x="273" y="407" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="290" y="425" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">3</text>
+<rect x="368" y="222" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="385" y="240" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">6</text>
+<rect x="368" y="482" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="385" y="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">5</text>
+<rect x="463" y="297" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="480" y="315" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">4</text>
+<rect x="563" y="222" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="580" y="240" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">9</text>
+<rect x="563" y="332" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="580" y="350" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">8</text>
+<rect x="563" y="482" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="580" y="500" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">6</text>
+<rect x="763" y="302" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="780" y="320" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">2</text>
+<rect x="763" y="452" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="780" y="470" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">7</text>
+<rect x="763" y="557" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="780" y="575" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">5</text>
+<rect x="863" y="452" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="880" y="470" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">3</text>
+<rect x="468" y="557" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="485" y="575" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">10</text>
+<rect x="468" y="137" width="34" height="26" rx="13" fill="#FFFFFF" stroke="#E5E7EB" stroke-width="1.5"/>
+<text x="485" y="155" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="15" font-weight="700" fill="#1F2937" text-anchor="middle">11</text>
+<circle cx="110" cy="420" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="110" y="426" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">A</text>
+<circle cx="290" cy="270" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="290" y="276" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">B</text>
+<circle cx="290" cy="570" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="290" y="576" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">C</text>
+<circle cx="480" cy="200" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="480" y="206" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">D</text>
+<circle cx="480" cy="420" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="480" y="426" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">E</text>
+<circle cx="680" cy="270" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="680" y="276" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">F</text>
+<circle cx="680" cy="570" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="680" y="576" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">G</text>
+<circle cx="880" cy="360" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="880" y="366" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">H</text>
+<circle cx="880" cy="570" r="19" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" filter="url(#mfg-shadow)"/>
+<text x="880" y="576" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="700" fill="#1F2937" text-anchor="middle">I</text>
+<rect x="980" y="150" width="176" height="170" rx="18" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+<text x="1000" y="186" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" fill="#1F2937" text-anchor="start">Edge list</text>
+<text x="1000" y="214" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">AB 4 · AC 7 · BC 3</text>
+<text x="1000" y="236" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">BD 6 · CE 5 · DE 4</text>
+<text x="1000" y="258" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">DF 9 · EF 8 · EG 6</text>
+<text x="1000" y="280" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">FH 2 · GH 7 · GI 5</text>
+<text x="1000" y="302" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="400" fill="#1F2937" text-anchor="start">HI 3 · CG 10 · BF 11</text>
+<text x="48" y="652" font-family="Inter, 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13" font-weight="400" fill="#6B7280" text-anchor="start">CS 810-B · Practice Final Exam (brain-authored mock) · L16-L18 · Rosen §11.2, §11.5</text>
+</svg>
