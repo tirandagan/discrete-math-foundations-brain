@@ -255,7 +255,7 @@ module.exports = class QedHomePlugin extends Plugin {
     this.addCommands();
     this.registerMarkdownPostProcessor((el, ctx) => this.decorateSelfChecks(el, ctx));
 
-    this.registerEvent(this.app.workspace.on("file-open", (file) => this.onFileOpen(file)));
+    this.registerEvent(this.app.workspace.on("file-open", (file) => this.handleFileOpen(file)));
     this.registerEvent(this.app.vault.on("modify", (file) => this.course.invalidate(file.path)));
     this.registerInterval(window.setInterval(() => this.tickTimer(), 1000));
 
@@ -280,7 +280,7 @@ module.exports = class QedHomePlugin extends Plugin {
     this.data.activity = saved.activity || {};
   }
 
-  save() {
+  saveProgress() {
     window.clearTimeout(this.saveHandle);
     this.saveHandle = window.setTimeout(() => this.saveData(this.data), 400);
   }
@@ -300,7 +300,7 @@ module.exports = class QedHomePlugin extends Plugin {
     if (value) state.checks[id] = value;
     else delete state.checks[id];
     this.bumpActivity();
-    this.save();
+    this.saveProgress();
     this.refreshAll();
   }
 
@@ -308,7 +308,7 @@ module.exports = class QedHomePlugin extends Plugin {
     const state = this.lectureState(path);
     state.mastered = !state.mastered;
     this.bumpActivity();
-    this.save();
+    this.saveProgress();
     this.refreshAll();
     return state.mastered;
   }
@@ -360,13 +360,13 @@ module.exports = class QedHomePlugin extends Plugin {
 
   refreshAll() {
     for (const leaf of this.app.workspace.getLeavesOfType(VIEW_TYPE)) {
-      if (leaf.view instanceof QedHomeView) leaf.view.render();
+      if (leaf.view instanceof QedHomeView) leaf.view.drawHome();
     }
     this.refreshLectureStatus();
     document.querySelectorAll(".qed-chip").forEach((chip) => this.paintChip(chip));
   }
 
-  async onFileOpen(file) {
+  async handleFileOpen(file) {
     if (!(file instanceof TFile) || file.extension !== "md") {
       this.refreshLectureStatus();
       return;
@@ -379,7 +379,7 @@ module.exports = class QedHomePlugin extends Plugin {
     if (file.path.startsWith("wiki/") || (fm && fm.type)) {
       this.data.last = { path: file.path, at: Date.now() };
       this.bumpActivity();
-      this.save();
+      this.saveProgress();
     }
     this.refreshLectureStatus();
   }
@@ -483,7 +483,7 @@ module.exports = class QedHomePlugin extends Plugin {
     const minutes = Number(this.data.settings.practiceMinutes) || 120;
     this.data.timer = { endsAt: Date.now() + minutes * 60 * 1000, minutes };
     this.bumpActivity();
-    this.save();
+    this.saveProgress();
     new Notice(`Practice final started: ${minutes} minutes. Click the timer in the status bar to stop.`);
     this.tickTimer();
   }
@@ -491,7 +491,7 @@ module.exports = class QedHomePlugin extends Plugin {
   stopTimer(announce) {
     if (!this.data.timer) return;
     this.data.timer = null;
-    this.save();
+    this.saveProgress();
     this.tickTimer();
     if (announce) new Notice("Practice-final timer stopped.");
   }
@@ -501,7 +501,7 @@ module.exports = class QedHomePlugin extends Plugin {
       const left = this.data.timer.endsAt - Date.now();
       if (left <= 0) {
         this.data.timer = null;
-        this.save();
+        this.saveProgress();
         new Notice("⏱ Time! Pens down. Grade it with the rubric in the Practice Final Exam note.", 0);
       } else {
         this.timerStatus.show();
@@ -579,7 +579,7 @@ class QedHomeView extends ItemView {
   async onOpen() {
     this.registerInterval(window.setInterval(() => this.updateCountdown(), 1000));
     this.registerEvent(this.app.metadataCache.on("resolved", () => this.renderSoon()));
-    await this.render();
+    await this.drawHome();
   }
 
   async onClose() {
@@ -588,10 +588,10 @@ class QedHomeView extends ItemView {
 
   renderSoon() {
     window.clearTimeout(this.renderHandle);
-    this.renderHandle = window.setTimeout(() => this.render(), 300);
+    this.renderHandle = window.setTimeout(() => this.drawHome(), 300);
   }
 
-  async render() {
+  async drawHome() {
     if (this.rendering) {
       this.renderAgain = true;
       return;
@@ -623,6 +623,13 @@ class QedHomeView extends ItemView {
       this.contentEl.addClass("qed-home-container");
       this.contentEl.appendChild(root);
       this.updateCountdown();
+    } catch (err) {
+      console.error("[Q.E.D. Home] render failed", err);
+      this.contentEl.empty();
+      this.contentEl.addClass("qed-home-container");
+      const box = this.contentEl.createDiv({ cls: "qed-home" }).createDiv({ cls: "qed-panel" });
+      box.createDiv({ cls: "qed-panel-title", text: "Q.E.D. Home could not draw" });
+      box.createEl("pre", { cls: "qed-muted", text: String((err && err.stack) || err) });
     } finally {
       this.rendering = false;
       if (this.renderAgain) {
@@ -632,7 +639,8 @@ class QedHomeView extends ItemView {
     }
   }
 
-  open(linktext, newLeaf) {
+  /* Not named open(): View.open() is Obsidian's own lifecycle hook that calls onOpen(). */
+  jumpTo(linktext, newLeaf) {
     this.plugin.openFromHome(linktext, newLeaf);
   }
 
@@ -728,7 +736,7 @@ class QedHomeView extends ItemView {
         if (lecture.file.path === lastPath) station.addClass("is-here");
         if (p.total && !p.mastered) station.style.setProperty("--qed-fill", `${Math.round((p.got / p.total) * 100)}%`);
         station.setAttr("aria-label", `${lecture.title}\n${p.got}/${p.total} self-checks${p.mastered ? " · mastered" : ""}`);
-        station.addEventListener("click", (evt) => this.open(lecture.file.path, evt.metaKey || evt.ctrlKey));
+        station.addEventListener("click", (evt) => this.jumpTo(lecture.file.path, evt.metaKey || evt.ctrlKey));
       });
 
       const tools = row.createDiv({ cls: "qed-module-tools" });
@@ -738,7 +746,7 @@ class QedHomeView extends ItemView {
       if (mod.quizHeading) {
         const sheet = tools.createEl("button", { cls: "qed-icon-btn", attr: { "aria-label": `Open Quiz ${mod.number} in Module Quizzes` } });
         setIcon(sheet, "list-checks");
-        sheet.addEventListener("click", () => this.open(`Module Quizzes#${mod.quizHeading}`));
+        sheet.addEventListener("click", () => this.jumpTo(`Module Quizzes#${mod.quizHeading}`));
       }
     }
 
@@ -788,15 +796,15 @@ class QedHomeView extends ItemView {
 
     const last = this.plugin.data.last && this.app.vault.getAbstractFileByPath(this.plugin.data.last.path);
     if (last instanceof TFile) {
-      action("play", "Continue", last.basename, () => this.open(last.path), true);
+      action("play", "Continue", last.basename, () => this.jumpTo(last.path), true);
     } else if (lectures[0]) {
-      action("play", "Start", lectures[0].title, () => this.open(lectures[0].file.path), true);
+      action("play", "Start", lectures[0].title, () => this.jumpTo(lectures[0].file.path), true);
     }
     action("dices", "Quiz me", "a random self-check, weighted to your gaps", () => this.plugin.startQuiz(null));
     action("timer", "Practice final", `${this.plugin.data.settings.practiceMinutes} min timer + paper`, () => this.plugin.startPracticeFinal());
-    action("notebook-pen", "Notes sheet", "build your one double-sided page", () => this.open("Notes Sheet Guide"));
-    action("route", "Review pack", "Final Exam Review Pack", () => this.open("Final Exam Review Pack"));
-    action("sigma", "Formula sheet", "notation and formulas", () => this.open("Notation and Formula Sheet"));
+    action("notebook-pen", "Notes sheet", "build your one double-sided page", () => this.jumpTo("Notes Sheet Guide"));
+    action("route", "Review pack", "Final Exam Review Pack", () => this.jumpTo("Final Exam Review Pack"));
+    action("sigma", "Formula sheet", "notation and formulas", () => this.jumpTo("Notation and Formula Sheet"));
   }
 
   /* ----- trap of the day ----- */
@@ -815,7 +823,7 @@ class QedHomeView extends ItemView {
     setIcon(another, "refresh-cw");
     another.addEventListener("click", () => {
       this.trapOffset++;
-      this.render();
+      this.drawHome();
     });
     const card = panel.createDiv({ cls: "qed-trap-card" });
     card.createDiv({ cls: "qed-trap-id", text: `${trap.id} · module ${trap.id.slice(1).split(".")[0]}` });
@@ -824,7 +832,7 @@ class QedHomeView extends ItemView {
     body.querySelectorAll("a.internal-link").forEach((a) =>
       a.addEventListener("click", (evt) => {
         evt.preventDefault();
-        this.open(a.getAttribute("data-href") || a.textContent || "", evt.metaKey || evt.ctrlKey);
+        this.jumpTo(a.getAttribute("data-href") || a.textContent || "", evt.metaKey || evt.ctrlKey);
       })
     );
   }
@@ -841,7 +849,7 @@ class QedHomeView extends ItemView {
     head.createSpan({ cls: "qed-panel-hint", text: prefix || "" });
     const frame = panel.createDiv({ cls: "qed-picture-frame" });
     frame.createEl("img", { attr: { src: this.app.vault.getResourcePath(file), alt: prettyImageName(file.name) } });
-    frame.addEventListener("click", () => this.open(file.path, true));
+    frame.addEventListener("click", () => this.jumpTo(file.path, true));
     const caption = panel.createDiv({ cls: "qed-picture-caption" });
     caption.createSpan({ text: prettyImageName(file.name) });
     if (prefix) {
@@ -849,7 +857,7 @@ class QedHomeView extends ItemView {
         ? this.plugin.course.lectures().find((l) => l.number === Number(prefix.slice(1)))
         : null;
       const link = caption.createEl("a", { cls: "qed-link", text: target ? `open ${prefix} →` : `open ${prefix} walkthrough →` });
-      link.addEventListener("click", () => this.open(target ? target.file.path : `${prefix} Walkthrough`));
+      link.addEventListener("click", () => this.jumpTo(target ? target.file.path : `${prefix} Walkthrough`));
     }
   }
 
@@ -867,11 +875,11 @@ class QedHomeView extends ItemView {
       tile.addEventListener("click", () => {
         if (area.images) {
           const map = this.plugin.course.findNote("Course Map");
-          if (map) this.open(map.path);
+          if (map) this.jumpTo(map.path);
           return;
         }
         const index = this.plugin.course.folderIndex(area.folder);
-        if (index) this.open(index.path);
+        if (index) this.jumpTo(index.path);
       });
     }
   }
@@ -917,7 +925,7 @@ class QuizModal extends Modal {
   onOpen() {
     this.modalEl.addClass("qed-modal");
     document.addEventListener("keydown", this.keyHandler, true);
-    this.next();
+    this.nextQuestion();
   }
 
   onClose() {
@@ -930,14 +938,14 @@ class QuizModal extends Modal {
     if (evt.target instanceof HTMLInputElement || evt.target instanceof HTMLTextAreaElement) return;
     if (evt.key === " " && !this.revealed) {
       evt.preventDefault();
-      this.reveal();
+      this.revealAnswer();
     } else if (this.revealed && evt.key === "1") this.grade("got");
     else if (this.revealed && evt.key === "2") this.grade("again");
   }
 
   pick() {
     const weight = (item) => {
-      if (item === this.current) return 0;
+      if (item === this.currentItem) return 0;
       if (item.mark === "again") return 4;
       if (item.mark === "got") return 0.4;
       return item.visited ? 2.5 : 1;
@@ -945,13 +953,13 @@ class QuizModal extends Modal {
     return pickWeighted(this.pool, weight);
   }
 
-  async next() {
-    this.current = this.pick();
+  async nextQuestion() {
+    this.currentItem = this.pick();
     this.revealed = false;
     if (this.component) this.component.unload();
     this.component = new Component();
     this.component.load();
-    const { lecture, check } = this.current;
+    const { lecture, check } = this.currentItem;
     const el = this.contentEl;
     el.empty();
 
@@ -974,13 +982,13 @@ class QuizModal extends Modal {
 
     const buttons = el.createDiv({ cls: "qed-quiz-buttons" });
     this.revealBtn = buttons.createEl("button", { cls: "mod-cta", text: "Reveal answer  (space)" });
-    this.revealBtn.addEventListener("click", () => this.reveal());
+    this.revealBtn.addEventListener("click", () => this.revealAnswer());
   }
 
-  async reveal() {
+  async revealAnswer() {
     if (this.revealed) return;
     this.revealed = true;
-    const { lecture, check } = this.current;
+    const { lecture, check } = this.currentItem;
     this.answerEl.empty();
     this.answerEl.addClass("is-revealed");
     await renderMarkdown(this.app, check.answer || "_No answer recorded in the note._", this.answerEl, lecture.file.path, this.component);
@@ -993,13 +1001,13 @@ class QuizModal extends Modal {
   }
 
   grade(mark) {
-    const { lecture, check } = this.current;
+    const { lecture, check } = this.currentItem;
     this.asked++;
     if (mark === "got") this.correct++;
-    this.current.mark = mark;
+    this.currentItem.mark = mark;
     this.plugin.data.quizAnswered = (this.plugin.data.quizAnswered || 0) + 1;
     this.plugin.setCheck(lecture.file.path, check.id, mark);
-    this.next();
+    this.nextQuestion();
   }
 }
 
@@ -1016,7 +1024,7 @@ class LectureModal extends Modal {
     this.modalEl.addClass("qed-modal");
     this.component = new Component();
     this.component.load();
-    await this.draw();
+    await this.drawList();
   }
 
   onClose() {
@@ -1024,7 +1032,7 @@ class LectureModal extends Modal {
     this.contentEl.empty();
   }
 
-  async draw() {
+  async drawList() {
     const { lecture, plugin } = this;
     const el = this.contentEl;
     el.empty();
@@ -1046,7 +1054,7 @@ class LectureModal extends Modal {
       chip.addEventListener("click", async () => {
         const next = { undefined: "got", got: "again", again: undefined }[state.checks[check.id]];
         plugin.setCheck(lecture.file.path, check.id, next);
-        await this.draw();
+        await this.drawList();
       });
       const text = row.createDiv({ cls: "qed-check-text" });
       await renderMarkdown(this.app, `**${check.id}.** ${check.prompt}`, text, lecture.file.path, this.component);
@@ -1061,7 +1069,7 @@ class LectureModal extends Modal {
     const mastered = buttons.createEl("button", { text: state.mastered ? "Unmark mastered" : "Mark mastered ∎" });
     mastered.addEventListener("click", async () => {
       plugin.toggleMastered(lecture.file.path);
-      await this.draw();
+      await this.drawList();
     });
   }
 }
@@ -1079,7 +1087,7 @@ class QedSettingTab extends PluginSettingTab {
     const s = this.plugin.data.settings;
     containerEl.empty();
     const update = () => {
-      this.plugin.save();
+      this.plugin.saveProgress();
       this.plugin.refreshAll();
     };
 
