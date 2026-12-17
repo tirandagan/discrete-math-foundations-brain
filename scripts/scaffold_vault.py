@@ -69,11 +69,22 @@ def safe_slug(value: str) -> str:
     return slug
 
 
+def is_personal_obsidian_state(rel: Path) -> bool:
+    """Per-student Obsidian state (open tabs, plugin progress) never travels into a new vault."""
+    if rel.parts[:1] != (".obsidian",):
+        return False
+    if rel.name in {"workspace.json", "workspace-mobile.json"}:
+        return True
+    return len(rel.parts) == 4 and rel.parts[1] == "plugins" and rel.name == "data.json"
+
+
 def copy_template(src: Path, dest: Path, replacements: dict[str, str]) -> None:
     for path in sorted(src.rglob("*")):
         if path.is_dir():
             continue
         rel = path.relative_to(src)
+        if is_personal_obsidian_state(rel):
+            continue
         target = dest / rel
         target.parent.mkdir(parents=True, exist_ok=True)
         data = path.read_bytes()

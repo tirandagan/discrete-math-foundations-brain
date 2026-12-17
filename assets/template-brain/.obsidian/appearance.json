@@ -1,6 +1,9 @@
 {
   "cssTheme": "",
   "enabledCssSnippets": [
-    "brain"
-  ]
+    "brain",
+    "chalkboard"
+  ],
+  "showRibbon": true,
+  "theme": "obsidian"
 }

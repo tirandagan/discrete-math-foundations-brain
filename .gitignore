@@ -16,6 +16,8 @@ dist/
 .brainstein-upgrade.json
 **/.obsidian/workspace.json
 **/.obsidian/workspace-mobile.json
+# Per-student plugin state (progress, personal exam date)
+**/.obsidian/plugins/*/data.json
 
 # Course materials belong to the instructor; keep them local only (see ../cs810b-math-foundations-private)
 assets/template-brain/.raw/sources/cs810b/

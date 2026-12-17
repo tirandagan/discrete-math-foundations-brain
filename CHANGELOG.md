@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Theme: Chalkboard, a dark-mode CSS snippet (`.obsidian/snippets/chalkboard.css`) with a colour for each kind of callout, chalk headings, and paper cards behind the SVG infographics. The vault now opens in dark mode.
+- Plugin: Q.E.D. Home (`.obsidian/plugins/qed-home`), optional and local only. It adds a home screen with an exam countdown, the 26-lecture proof chain with progress rings per module, Quiz me, a practice-final timer, today's trap, a picture of the day and a study streak. Lecture notes get *got it* / *again* marks on their self-checks. Per-student state lives in a gitignored `data.json`.
+- `.obsidian` JSON files now match the format Obsidian writes, so opening the vault no longer leaves the working tree dirty.
+- README: added "Who it's for" and "Outputs" lines.
+
 ## 1.0.0 - 2026-12-10
 
 - Vault: 26 lecture notes (L01-L26, 8 modules), 70 concept cards, 7 homework walkthroughs plus Homework Hub and Grader Insights, Exam Intelligence, Practice Midterm Walkthrough, an 83-question Exam Question Bank, a 7-question Practice Final Exam, 8 Module Quizzes (62 questions), and 8 study hubs (Course Map with canvas, Proof Techniques Toolkit, Misconception Catalog with 56 traps, Midterm and Final Exam Review Packs, Notes Sheet Guide, Notation and Formula Sheet, Study Plan for the Dec 15 final).

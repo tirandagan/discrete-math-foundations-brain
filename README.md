@@ -8,6 +8,10 @@
 
 It follows the Fall 2026 course (instructor William Hendrix) lecture by lecture, from propositional logic to the halting problem. The reference text is Kenneth Rosen's *Discrete Mathematics and Its Applications* (8th edition).
 
+**Who it's for.** The intended buyer is a Stevens graduate student taking CS 810-B, or a similar discrete-math bridge course, who wants to review each lecture, see how homework problems are solved and graded, anticipate quiz and exam questions, and prepare for the midterm and final exam.
+
+**Outputs.** Lecture explanations, one-question-at-a-time quizzes graded with the instructor's rubric, proof checks, homework walkthroughs (hint ladders first for unreleased sets), exam practice in the course's question style, and a plan for your one-page notes sheet.
+
 > **Status:** maturity `market-ready`; the Brainstein audit scores it 97 (SSS+) with all 38 domain evals passing. 26 lecture notes, 70 concept cards, 7 homework walkthroughs, 86 SVG infographics (25 animated), 76 dated sources. It is an unofficial study aid, not affiliated with Stevens or the instructor.
 
 ## Why this is different from asking a chatbot
@@ -39,6 +43,15 @@ Student work referenced in the HW1 and HW2 walkthroughs is anonymized.
 
 1. Open Obsidian, choose **Open folder as vault**, and pick the `assets/template-brain` folder (not the repository root).
 2. Open [Start Here](assets/template-brain/wiki/meta/Start%20Here.md), then the [Course Map](assets/template-brain/wiki/study/Course%20Map.md).
+
+The vault opens in the **Chalkboard** dark theme, a CSS snippet with nothing to install. It also ships an optional plugin, **Q.E.D. Home**. Obsidian asks before it runs community plugins; choose **Trust author and enable plugins** to turn it on, or skip it and the vault works the same without it. When it is on, Obsidian opens on a home screen with:
+
+- a countdown to the final exam (change the date in **Settings → Q.E.D. Home** if yours differs)
+- the proof chain: all 26 lectures as stations grouped by module, with a progress ring per module
+- **Quiz me**: a random self-check, weighted toward the ones you have not got yet, with the answer hidden until you reveal it
+- a practice-final timer, today's trap from the Misconception Catalog, a picture of the day and a four-week study streak
+
+Each lecture's self-check questions get a small **mark** button: click it to cycle through *got it*, *again* and unmarked. Progress is stored in the plugin's own `data.json`, which git ignores; your notes are never changed.
 
 ### Claude Code (recommended)
 
