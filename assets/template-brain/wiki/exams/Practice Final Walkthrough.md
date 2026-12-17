@@ -52,6 +52,12 @@ Occurrences overlap: $0111$ has one $01$ and two $11$s, so it is in $L$; $011101
 2. Let $w = xyz$ be any split with $|xy| \le p$ and $|y| \ge 1$. The first $p$ symbols are all ones, so $y = 1^k$ with $1 \le k \le p$.
 3. Pump down ($i = 0$): $xz = 1^{p+2-k}(01)^p$ has $p+1-k \le p$ elevens and still $p$ zero-ones. So $xz \notin L$, and $L$ is not regular. $\blacksquare$
 
+> [!exam] From the review session (Q1)
+> - **Write the skeleton first, in order:** for every integer $p$; there exists $w \in L$ with $|w| \ge p$; for every split $w = xyz$ with $|y| \ge 1$ and $|xy| \le p$; there exists $i$ with $xy^iz$ **not** in $L$; so $L$ is not regular. (A student wrote "in $L$" at the last step; that is the slip to avoid.)
+> - **"Arbitrary" is the magic word** for a universal statement: "Let $p$ be an arbitrary integer."
+> - **Choosing $w$:** start with at least $p$ copies of one character, so $y$ is forced into that block, and keep $w$ as close to the border of $L$ as you can. A string such as $(111)^p(01)^p$ is in $L$ but far from the border: it is $1^{3p}$ followed by $(01)^p$, with $3p - 1$ copies of $11$. Putting $01$ blocks first would leave many shapes for $y$ to check.
+> - **You are "forced to pump down"**, because pumping up keeps the string in $L$. Then justify by counting: $11$ appears $p - |y|$ times against $p - 1$ copies of $01$ (for $w = 1^{p+1}(01)^{p-1}$), and $|y| \ge 1$ settles it.
+
 > [!tip] The review-session version
 > In the review session the instructor used $w = 1^{p+1}(01)^{p-1}$ instead: $p$ elevens against $p-1$ zero-ones, then pumping down leaves $p - k \le p - 1$ elevens. Either string works. What matters is that the first $p$ symbols are all ones, so $y$ is forced into the block you control, and that $w$ sits **just** inside $L$, so removing one $1$ is enough to fall out.
 
@@ -76,6 +82,12 @@ The exam shows a weighted graph with 10 unlabelled vertices and 16 edges. We lab
 > [!tip] How to bank the 20 points
 > The question says "sketch", so the tree is the answer. Draw it on the given figure (thick or coloured edges, as in the sample solution), and write the acceptance order and the total weight beside it. The order is your justification ("you must justify all answers") and makes a single slip visible rather than fatal.
 
+> [!exam] From the review session (Q2)
+> - **Kruskal:** take edges in increasing weight and **check every one for a cycle**, even early ones; tied edges may go in either order. On this graph the rejected edges are 10, 12, 13, both 14s and both 16s.
+> - **Prim:** the next edge is "the lightest-weight edge that's incident on anything in your current subgraph", not just on the vertex you added last. From the left vertex: 11, 6, 5, 3, 6, 8, 8, 9, 9.
+> - **Do they give the same tree?** Not necessarily; when several MSTs exist, it comes down to how you break ties.
+> - **Cost:** Kruskal sorts every edge, $O(n + m \log m)$; Prim keeps a heap of vertices, $O((n + m)\log n)$. Since $m = O(n^2)$, $\log m \le 2\log n$, so the difference is only a constant factor: Kruskal is slightly slower on dense graphs.
+
 > [!warning] Pitfalls
 > - Stopping at the wrong count. A spanning tree on $n$ vertices has exactly $n - 1$ edges (here 9).
 > - Accepting ED 10 because it is the next cheapest edge. Always check for a cycle.
@@ -95,6 +107,12 @@ The exam shows a weighted graph with 10 unlabelled vertices and 16 edges. We lab
 $$a_n = d_1(-1)^n + d_2 2^n + e_0\, n2^n + e_1\, n^2 2^n.$$
 
 The question asks only for the general form, so stop there. (If you go on to solve, the initial conditions give $d_1 = \tfrac{53}{27}$, $d_2 = -\tfrac{26}{27}$, $e_0 = \tfrac{52}{9}$, $e_1 = -\tfrac{1}{3}$, checked by script against the first fifteen terms. That is a lot of exam time for zero extra points.)
+
+> [!exam] From the review session (Q3)
+> - **Characteristic equation:** drop the nonhomogeneous part entirely, then factor; expect roots that "factor pretty cleanly", not large numbers.
+> - **Copy $s^n$ exactly:** the $2^n$ in the answer is the $2^n$ from the recurrence (a $3^n$, $4^n$ or $(-2)^n$ would be copied the same way). With no exponential, $s = 1$.
+> - **Replace the polynomial with an arbitrary one of the same degree:** $9.5 - n$ has degree 1, so write $e_0 + e_1 n$. The given numbers and their signs do not carry over, and the names of the constants do not matter. The slip a student made in the session was dropping the $e_1 n$ term.
+> - **Signs do matter** in the characteristic polynomial and in the roots: it must be $(-1)^n$, not $1^n$.
 
 > [!warning] Pitfalls
 > - Forgetting the extra factor of $n$. Because $s = 2$ is also a root of the characteristic equation, a guess of $(e_0 + e_1 n)2^n$ overlaps the homogeneous part and fails. This is the 5-point step.
@@ -118,6 +136,11 @@ So $d_1, d_2, \dots, d_k, d_1$ is a cycle in $G$, which contradicts the assumpti
 > [!tip] Where the points are
 > **Structure (5):** open with "Suppose $G$ is acyclic, $G \cong H$, and $H$ has a cycle", and end by naming the contradiction. **Idea (10):** pull the cycle back through $f^{-1}$. **Fully correct (5):** say why the preimages are distinct (one-to-one) and why the edges survive (edge-preserving). The review-session sketch skips the distinctness argument; the sample solution spends a full paragraph on it, which is where the last 5 points live.
 
+> [!exam] From the review session (Q4)
+> - **Negating an if-then:** "if $A$ then $B$" is negated as "$A$ and not $B$", so keep both hypotheses ($G$ acyclic, $G \cong H$) and assume $H$ has a cycle. A student first tried "$G$ is cyclic or ...", which misses that the statement is an implication.
+> - **Draw $G$, $H$ and the bijection, and name everything:** "let $f$ be an isomorphism", "let $C: c_1, \dots, c_k, c_1$ be the cycle in $H$", "let $b_1, \dots, b_k$ be the preimages". Pointing at "some arbitrary adjacent vertices" in $G$ is too vague; the specific vertices are the preimages.
+> - **What he wants to see:** that you use the properties of the isomorphism (onto, one-to-one, edge-preserving) to produce the cycle in $G$, then name the contradiction. "I don't know that it needs to be too much more than this."
+
 > [!warning] Pitfalls
 > - Assuming the wrong negation. "Not acyclic" means "has a cycle"; it does not mean "$G$ has a cycle".
 > - Applying $f$ in the wrong direction. The cycle lives in $H$, so you need preimages; that is why both *onto* and *one-to-one* are used.
@@ -133,6 +156,12 @@ $\omega(G)$ is the size of the largest set of pairwise-adjacent vertices (the la
 **Solution.**
 
 *Proof.* Suppose, for contradiction, that $\omega(G) > \Delta + 1$. Then $G$ has a complete subgraph $S$ with at least $\Delta + 2$ vertices. Pick any vertex $v$ of $S$. Since $S$ is complete, $v$ is adjacent to every other vertex of $S$, so $\deg(v) \ge |S| - 1 \ge \Delta + 1 > \Delta$. That contradicts $\Delta$ being the maximum degree. Hence $\omega(G) \le \Delta + 1$. $\blacksquare$
+
+> [!exam] From the review session (Q5)
+> - **Write the chain and read off the strongest relation:** $\deg(w) \ge |W| - 1 = \omega(G) - 1 > (\Delta + 1) - 1 = \Delta$. One strict step makes the whole chain strict; "equals is only if it's equal all the way across".
+> - **Any vertex of the clique works**, since they are symmetric.
+> - **Do not assume the clique is the whole graph.** A student argued the clique must reach every vertex; it can be "a very small part of a much larger graph", even an isolated component. Only the degree bound is needed.
+> - "The proof here didn't have to be too long."
 
 > [!warning] Pitfalls
 > - Jumping from "$\omega > \Delta + 1$" to "$\omega = \Delta + 2$". The clique has **at least** $\Delta + 2$ vertices, and the argument needs only that.
@@ -152,6 +181,7 @@ Five equal questions give 30 minutes each. Bank the two mechanical questions fir
 
 - CS 810-B Practice Final, Fall 2026: questions, cover instructions and rubric splits; sample solution; review-session annotated copy (alternative pumping string for Q1, proof sketches for Q4 and Q5).
 - CS 810-B L27 Final Exam Review slides, slide 2 (skills list) and slide 27 (exam logistics).
+- CS 810-B Optional Final Exam review session, December 14, 2026 (Teams recording transcript, read in full): the instructor's walk-through of all five questions.
 - Rosen 8th ed., §8.2 (linear nonhomogeneous recurrences), §10.3 (isomorphism), §10.4 (connectivity, cycles), §11.5 (minimum spanning trees), §13.3-13.4 (finite-state machines and language recognition).
 - Kruskal (1956), the minimum-spanning-tree algorithm used in Q2: https://doi.org/10.1090/S0002-9939-1956-0078686-7
 

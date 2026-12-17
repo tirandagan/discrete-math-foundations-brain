@@ -88,6 +88,12 @@ To prove two graphs **are** isomorphic, give the bijection as a table and check 
 > [!example] Counting shortest paths with BFS (slides 14-16)
 > Let $sp(u, v)$ be the number of shortest paths from $u$ to $v$. In the BFS tree from $u$, with $v$ on level $k$, parent $P$ and cross-edge neighbours $C$: $sp(u, u) = 1$, and otherwise $sp(u, v) = sp(u, P) + \sum_{x \in C \cap L_{k-1}} sp(u, x)$. **Why:** a shortest path to $v$ is a shortest path to some neighbour of $v$ on level $k - 1$, followed by $v$; those neighbours are exactly the parent plus the cross-edge neighbours on level $k - 1$. Induction on the distance $d(u, v)$ makes this a proof. See [[Breadth-First Search]].
 
+> [!exam] What Hendrix said about this proof (review session)
+> - **The idea:** in a BFS tree the level of a vertex is its distance from the root. With no cross edges there is exactly one shortest path to every vertex. A cross edge within one level adds no shortest path; a cross edge from the level above does. So a shortest path to $v$ on level $k$ ends with a step from $v$'s parent or from a cross-edge neighbour on level $k - 1$.
+> - **Induction is not required.** "You could probably prove this without induction, as long as you're explaining how you're counting these things and why it's always going to equal this expression." The step barely needs the inductive hypothesis, and stepping through the levels in order is acceptable reasoning.
+> - **At a minimum, address both cases** of the definition ($u = v$, and otherwise) and say why each one holds; the base case "is really easy" but should be stated.
+> - **Erratum:** the slide never defines $k$; it is $d(u, v)$, the level of $v$.
+
 ### Skill 4: minimum spanning trees
 
 Prim grows one tree from a start vertex by always taking the cheapest edge leaving it; Kruskal sorts all edges and accepts each one that does not close a cycle. Both produce an MST ([[L17 MST Algorithms and Correctness]]). The official practice final asks you to sketch one: see [[Practice Final Walkthrough]] Q2, where the answer has weight 65. See [[Kruskal's Algorithm]] and [[Prim's Algorithm]].
@@ -172,6 +178,7 @@ The official practice final uses this list directly: Q1 skill 7, Q2 skill 4, Q3 
 
 - CS 810-B L27 Final Exam Review slides, Fall 2026 (full and short versions): skills list (slide 2), graph vocabulary and handshake lemma (slide 3), degree-sequence exercises (slides 4-5), trees and the $\deg_2$ identity (slides 6-9), isomorphism (slides 10-12), traversals and the shortest-path count (slides 13-16), counting (slides 17-19), recurrences (slides 20-22), automata and the pumping lemma (slides 23-26), logistics (slide 27).
 - CS 810-B L26 slides, slide 14 (the earlier announcement of 4:30 pm) and the official practice final cover (150 minutes).
+- CS 810-B Optional Final Exam review session, December 14, 2026 (Teams recording transcript, read in full): the BFS proof without induction; what the notes page may hold.
 - Rosen 8th ed., §6.1, §6.3, §6.5, §8.2, §8.5, §10.2, §10.3, §11.1, §11.4, §11.5, §13.3, §13.4.
 - Euler (1736), the Königsberg bridges paper, E53: https://scholarlycommons.pacific.edu/euler-works/53/
 

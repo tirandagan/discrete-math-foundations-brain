@@ -29,6 +29,9 @@ source_urls:
 
 Both exams allow one page of prepared notes. For the midterm it was one page, stapled to your exam (practice midterm instructions; L12). For the final it is one page, double-sided (CS 810-B L26 slide 14). The page cannot hold the course, so it should hold what you would otherwise reconstruct slowly: proof openers in the instructor's phrasing, the induction skeleton, the counting grid, the LRCC recipe, the pumping-lemma game. Definitions you can already recite should get one line each. The layout below is a recommendation, not an official template.
 
+> [!exam] Confirmed in the final review session
+> Hendrix: the page is double-sided, and "any definitions you want, any theorems you want", all the steps for nonhomogeneous linear recurrences with constant coefficients, worked examples, proof strategies and De Morgan's laws are "fair game". First-half material is allowed too ("as much of that as you like").
+
 > [!tip] Updated 2026-12-17: spend the back of the page on the seven skills
 > L27 slide 2 lists what the final tests (graph properties, isomorphism, BFS/DFS, MSTs, counting, linear recurrences, regular or not) and says "NO COMPUTABILITY". Drop the diagonalization and reduction templates from the Module 8 box and give the space to the recurrence recipe (with the $n^m$ multiplicity rule), the pumping-lemma game, and two proof-by-contradiction openings for graph proofs. See [[L27 Final Exam Review]] and [[Practice Final Walkthrough]].
 
