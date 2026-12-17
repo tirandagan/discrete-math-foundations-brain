@@ -1,0 +1,2475 @@
+import { describe, test, after } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+
+const REPO_ROOT = path.resolve(import.meta.dirname, "..");
+const VAULT_DIR = path.join(REPO_ROOT, "assets", "template-brain");
+const PLUGIN_DIR = path.join(VAULT_DIR, ".obsidian", "plugins", "qed-home");
+const MAIN_JS_PATH = path.join(PLUGIN_DIR, "main.js");
+const STYLES_CSS_PATH = path.join(PLUGIN_DIR, "styles.css");
+
+const MY_WORK_EXISTED_BEFORE = fs.existsSync(path.join(VAULT_DIR, "my-work"));
+
+const REQUIRED_EXPORTS = [
+  "QedHomeView",
+  "QedStudioView",
+  "QuizModal",
+  "LectureModal",
+  "TimerModal",
+  "DueReviewModal",
+  "CourseIndex",
+  "WorkStore",
+  "RUBRICS",
+  "SCAFFOLD_TEMPLATES",
+  "FINAL_SKILLS",
+  "OFF_FINAL",
+  "OFF_FINAL_BANK",
+  "SKILL_BANK_MAP",
+  "STAGE_DELAYS_MS",
+  "computeRubricScore",
+  "prettyImageName",
+];
+
+const FORBIDDEN_PF_SPOILERS = [
+  "**Solution",
+  "PF-practice-final-mst.svg",
+  "total weight 65",
+  "1^{p+2}",
+  "d_1(-1)^n",
+];
+
+const EXPECTED_SKILL_BANK_MAP = {
+  1: [45, 46, 47, 48, 52, 55, 56, 57],
+  2: [49, 50, 51, 87],
+  3: [54, 84, 85],
+  4: [53, 86],
+  5: [58, 59, 60, 61, 62, 63, 64, 65, 71],
+  6: [66, 67, 68, 69, 70, 72],
+  7: [73, 74, 75, 76, 77, 78],
+};
+
+/* ---------- helpers ---------- */
+
+function normalizeVaultPath(p) {
+  return String(p || "")
+    .replace(/\\/g, "/")
+    .replace(/^\/+/, "")
+    .replace(/\/+/g, "/")
+    .replace(/\/$/, "");
+}
+
+function flushMicrotasks() {
+  return new Promise((resolve) => setImmediate(resolve));
+}
+
+function withMockNow(ms, fn) {
+  const realNow = Date.now;
+  Date.now = () => ms;
+  try {
+    return fn();
+  } finally {
+    Date.now = realNow;
+  }
+}
+
+async function withMockNowAsync(ms, fn) {
+  const realNow = Date.now;
+  Date.now = () => ms;
+  try {
+    return await fn();
+  } finally {
+    Date.now = realNow;
+  }
+}
+
+function callRubricScore(computeRubricScore, rubricId, ids, targetMax) {
+  try {
+    return computeRubricScore(rubricId, new Set(ids), targetMax);
+  } catch (err) {
+    if (err instanceof TypeError) {
+      return computeRubricScore(rubricId, [...ids], targetMax);
+    }
+    throw err;
+  }
+}
+
+/* ---------- extended DOM shim ---------- */
+
+function splitSelectorList(selector) {
+  const parts = [];
+  let depth = 0;
+  let cur = "";
+  for (const ch of selector) {
+    if (ch === "[" || ch === "(") depth++;
+    else if (ch === "]" || ch === ")") depth = Math.max(0, depth - 1);
+    if (ch === "," && depth === 0) {
+      if (cur.trim()) parts.push(cur.trim());
+      cur = "";
+    } else {
+      cur += ch;
+    }
+  }
+  if (cur.trim()) parts.push(cur.trim());
+  return parts;
+}
+
+function matchesSimple(el, simple) {
+  if (!simple) return true;
+  let rest = simple.trim();
+
+  // Handle :not(...)
+  const notRe = /:not\(([^)]+)\)/g;
+  const notExprs = [];
+  rest = rest.replace(notRe, (_, inner) => {
+    notExprs.push(inner.trim());
+    return "";
+  });
+  for (const expr of notExprs) {
+    if (matchesSimple(el, expr)) return false;
+  }
+
+  // Pseudo-classes
+  if (rest.includes(":checked")) {
+    if (!el.checked) return false;
+    rest = rest.replace(/:checked/g, "");
+  }
+  if (rest.includes(":disabled")) {
+    if (!el.disabled) return false;
+    rest = rest.replace(/:disabled/g, "");
+  }
+
+  // Attribute selectors
+  const attrRe = /\[([^\]=]+)(?:=(?:"([^"]*)"|'([^']*)'|([^\]]*)))?\]/g;
+  let m;
+  while ((m = attrRe.exec(rest)) !== null) {
+    const key = m[1].trim();
+    const expected = m[2] ?? m[3] ?? m[4];
+    const actual = el.getAttribute(key);
+    if (expected === undefined) {
+      if (actual === undefined || actual === null) return false;
+    } else if (String(actual) !== expected) {
+      return false;
+    }
+  }
+  rest = rest.replace(attrRe, "");
+
+  // Tag, #id, .class
+  const tokens = rest.match(/[#.][^#.]+|[^#.]+/g) || [];
+  for (const tok of tokens) {
+    if (tok.startsWith(".")) {
+      if (!el.classes.has(tok.slice(1))) return false;
+    } else if (tok.startsWith("#")) {
+      if (el.attrs.id !== tok.slice(1)) return false;
+    } else if (tok !== "*") {
+      if (el.tag.toLowerCase() !== tok.toLowerCase()) return false;
+    }
+  }
+  return true;
+}
+
+function matchesCompound(el, selector) {
+  // Tokenize descendant and direct-child combinators
+  const tokens = [];
+  let buf = "";
+  let bracketDepth = 0;
+  for (let i = 0; i < selector.length; i++) {
+    const ch = selector[i];
+    if (ch === "[" || ch === "(") bracketDepth++;
+    else if (ch === "]" || ch === ")") bracketDepth = Math.max(0, bracketDepth - 1);
+    if (bracketDepth === 0 && ch === ">") {
+      if (buf.trim()) tokens.push(buf.trim());
+      tokens.push(">");
+      buf = "";
+    } else if (bracketDepth === 0 && /\s/.test(ch)) {
+      if (buf.trim()) {
+        tokens.push(buf.trim());
+        buf = "";
+      }
+    } else {
+      buf += ch;
+    }
+  }
+  if (buf.trim()) tokens.push(buf.trim());
+  if (!tokens.length) return false;
+
+  let idx = tokens.length - 1;
+  if (!matchesSimple(el, tokens[idx])) return false;
+  idx--;
+  let cur = el;
+  while (idx >= 0) {
+    if (tokens[idx] === ">") {
+      idx--;
+      cur = cur.parentElement;
+      if (!cur || !matchesSimple(cur, tokens[idx])) return false;
+      idx--;
+    } else {
+      let p = cur.parentElement;
+      let found = null;
+      while (p) {
+        if (matchesSimple(p, tokens[idx])) {
+          found = p;
+          break;
+        }
+        p = p.parentElement;
+      }
+      if (!found) return false;
+      cur = found;
+      idx--;
+    }
+  }
+  return true;
+}
+
+function createElementForTag(tag) {
+  const lower = String(tag || "div").toLowerCase();
+  if (lower === "input") return new HTMLInputElement("input");
+  if (lower === "textarea") return new HTMLTextAreaElement("textarea");
+  return new El(lower);
+}
+
+class El {
+  constructor(tag = "div") {
+    this.tag = String(tag).toLowerCase();
+    this.tagName = this.tag.toUpperCase();
+    this.children = [];
+    this.classes = new Set();
+    this.attrs = {};
+    this.dataset = new Proxy(
+      {},
+      {
+        get: (target, prop) => target[prop],
+        set: (target, prop, val) => {
+          target[prop] = String(val);
+          const attrName = "data-" + String(prop).replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+          this.attrs[attrName] = String(val);
+          return true;
+        },
+        deleteProperty: (target, prop) => {
+          delete target[prop];
+          const attrName = "data-" + String(prop).replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+          delete this.attrs[attrName];
+          return true;
+        },
+      }
+    );
+    this.text = "";
+    this.value = "";
+    this.checked = false;
+    this.disabled = false;
+    this.hidden = false;
+    this.open = false;
+    this.files = [];
+    this.selectionStart = 0;
+    this.selectionEnd = 0;
+    this.focused = false;
+    this.listeners = {};
+    this.parentElement = null;
+    const st = {};
+    st.setProperty = (k, v) => {
+      st[k] = v;
+    };
+    st.removeProperty = (k) => {
+      delete st[k];
+    };
+    this.style = st;
+    this.classList = {
+      add: (...cs) => this.addClass(...cs),
+      remove: (...cs) => this.removeClass(...cs),
+      toggle: (c, force) => {
+        const on = force === undefined ? !this.classes.has(c) : Boolean(force);
+        this.toggleClass(c, on);
+        return on;
+      },
+      contains: (c) => this.classes.has(c),
+      [Symbol.iterator]: () => this.classes[Symbol.iterator](),
+    };
+  }
+
+  get className() {
+    return [...this.classes].join(" ");
+  }
+
+  set className(val) {
+    this.classes.clear();
+    if (val) String(val).split(/\s+/).filter(Boolean).forEach((c) => this.classes.add(c));
+  }
+
+  get type() {
+    return this.attrs.type || "";
+  }
+
+  set type(val) {
+    this.attrs.type = String(val);
+  }
+
+  get placeholder() {
+    return this.attrs.placeholder || "";
+  }
+
+  set placeholder(val) {
+    this.attrs.placeholder = String(val);
+  }
+
+  _add(child, prepend = false) {
+    if (!child) return child;
+    if (typeof child === "string") {
+      this.text += child;
+      return child;
+    }
+    child.parentElement = this;
+    if (prepend) this.children.unshift(child);
+    else this.children.push(child);
+    return child;
+  }
+
+  createEl(tag, o = {}) {
+    const opts = typeof o === "string" ? { cls: o } : o || {};
+    const e = createElementForTag(tag);
+    this._add(e, Boolean(opts.prepend));
+    if (opts.cls) {
+      const list = Array.isArray(opts.cls) ? opts.cls : String(opts.cls).split(/\s+/);
+      list.filter(Boolean).forEach((c) => e.classes.add(c));
+    }
+    if (opts.text != null) e.text = String(opts.text);
+    if (opts.value != null) e.value = String(opts.value);
+    if (opts.type != null) e.setAttribute("type", opts.type);
+    if (opts.placeholder != null) e.setAttribute("placeholder", opts.placeholder);
+    if (opts.href != null) e.setAttribute("href", opts.href);
+    if (opts.title != null) e.setAttribute("title", opts.title);
+    if (opts.attr) {
+      for (const [k, v] of Object.entries(opts.attr)) {
+        if (v !== undefined && v !== null) e.setAttribute(k, v);
+      }
+    }
+    return e;
+  }
+
+  createDiv(o) {
+    return this.createEl("div", typeof o === "string" ? { cls: o } : o || {});
+  }
+
+  createSpan(o) {
+    return this.createEl("span", typeof o === "string" ? { cls: o } : o || {});
+  }
+
+  appendChild(c) {
+    return this._add(c);
+  }
+
+  append(...cs) {
+    cs.forEach((c) => this._add(c));
+  }
+
+  prepend(...cs) {
+    for (let i = cs.length - 1; i >= 0; i--) this._add(cs[i], true);
+  }
+
+  removeChild(c) {
+    const idx = this.children.indexOf(c);
+    if (idx >= 0) {
+      this.children.splice(idx, 1);
+      c.parentElement = null;
+    }
+    return c;
+  }
+
+  remove() {
+    if (this.parentElement) this.parentElement.removeChild(this);
+  }
+
+  setAttribute(k, v) {
+    const val = String(v);
+    this.attrs[k] = val;
+    if (k === "class") this.className = val;
+    else if (k === "disabled") this.disabled = val !== "false";
+    else if (k === "open") this.open = val !== "false";
+    else if (k.startsWith("data-")) {
+      const camel = k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+      this.dataset[camel] = val;
+    }
+  }
+
+  setAttr(k, v) {
+    if (v === null || v === undefined) this.removeAttribute(k);
+    else this.setAttribute(k, v);
+  }
+
+  getAttribute(k) {
+    if (k === "class") return this.className;
+    if (k === "disabled") return this.disabled ? "" : undefined;
+    if (k === "open") return this.open ? "" : undefined;
+    return this.attrs[k];
+  }
+
+  hasAttribute(k) {
+    return this.getAttribute(k) !== undefined;
+  }
+
+  removeAttribute(k) {
+    delete this.attrs[k];
+    if (k === "disabled") this.disabled = false;
+    if (k === "open") this.open = false;
+  }
+
+  addClass(...cs) {
+    for (const c of cs) {
+      if (!c) continue;
+      String(c).split(/\s+/).filter(Boolean).forEach((x) => this.classes.add(x));
+    }
+  }
+
+  removeClass(...cs) {
+    for (const c of cs) {
+      if (!c) continue;
+      String(c).split(/\s+/).filter(Boolean).forEach((x) => this.classes.delete(x));
+    }
+  }
+
+  toggleClass(c, on) {
+    if (on) this.addClass(c);
+    else this.removeClass(c);
+  }
+
+  hasClass(c) {
+    return this.classes.has(c);
+  }
+
+  setText(t) {
+    this.children = [];
+    this.text = t == null ? "" : String(t);
+  }
+
+  empty() {
+    this.children = [];
+    this.text = "";
+  }
+
+  show() {
+    this.hidden = false;
+    delete this.style.display;
+  }
+
+  hide() {
+    this.hidden = true;
+    this.style.display = "none";
+  }
+
+  focus() {
+    this.focused = true;
+    if (globalThis.document) globalThis.document.activeElement = this;
+  }
+
+  blur() {
+    this.focused = false;
+    if (globalThis.document && globalThis.document.activeElement === this) {
+      globalThis.document.activeElement = null;
+    }
+  }
+
+  scrollIntoView() {}
+
+  setSelectionRange(start, end) {
+    this.selectionStart = start;
+    this.selectionEnd = end;
+  }
+
+  addEventListener(type, fn) {
+    if (!this.listeners[type]) this.listeners[type] = [];
+    this.listeners[type].push(fn);
+  }
+
+  removeEventListener(type, fn) {
+    if (!this.listeners[type]) return;
+    this.listeners[type] = this.listeners[type].filter((f) => f !== fn);
+  }
+
+  dispatchEvent(rawEvt) {
+    const evt =
+      typeof rawEvt === "string"
+        ? { type: rawEvt }
+        : Object.assign({}, rawEvt);
+    evt.target = evt.target || this;
+    evt.defaultPrevented = false;
+    let stopped = false;
+    evt.preventDefault = () => {
+      evt.defaultPrevented = true;
+    };
+    evt.stopPropagation = () => {
+      stopped = true;
+    };
+    let cur = this;
+    while (cur) {
+      evt.currentTarget = cur;
+      const fns = (cur.listeners[evt.type] || []).slice();
+      for (const fn of fns) fn.call(cur, evt);
+      if (stopped || evt.bubbles === false) break;
+      cur = cur.parentElement;
+    }
+    return !evt.defaultPrevented;
+  }
+
+  click(extra = {}) {
+    if (this.disabled) return;
+    if (this.tag === "label") {
+      const innerInput = this.querySelector('input[type="checkbox"], input[type="radio"]');
+      if (innerInput) {
+        innerInput.click(extra);
+        return;
+      }
+    }
+    if (this.tag === "input" && this.type === "checkbox") {
+      this.checked = !this.checked;
+      this.dispatchEvent(Object.assign({ type: "click" }, extra));
+      this.dispatchEvent(Object.assign({ type: "change" }, extra));
+      return;
+    }
+    this.dispatchEvent(Object.assign({ type: "click" }, extra));
+  }
+
+  setInputValue(val) {
+    this.value = String(val);
+    this.dispatchEvent({ type: "input" });
+    this.dispatchEvent({ type: "change" });
+  }
+
+  matches(selector) {
+    return splitSelectorList(selector).some((s) => matchesCompound(this, s));
+  }
+
+  closest(selector) {
+    let cur = this;
+    while (cur) {
+      if (cur.matches(selector)) return cur;
+      cur = cur.parentElement;
+    }
+    return null;
+  }
+
+  all() {
+    return [this, ...this.children.flatMap((c) => c.all())];
+  }
+
+  querySelectorAll(selector) {
+    const descendants = this.all().slice(1);
+    return descendants.filter((node) => node.matches(selector));
+  }
+
+  querySelector(selector) {
+    return this.querySelectorAll(selector)[0] || null;
+  }
+
+  get textContent() {
+    return this.text + this.children.map((c) => c.textContent).join(" ");
+  }
+
+  set textContent(v) {
+    this.setText(v);
+  }
+
+  get innerText() {
+    return this.textContent;
+  }
+
+  set innerText(v) {
+    this.setText(v);
+  }
+}
+
+class HTMLInputElement extends El {
+  constructor() {
+    super("input");
+  }
+}
+
+class HTMLTextAreaElement extends El {
+  constructor() {
+    super("textarea");
+  }
+}
+
+/* ---------- read-only virtual vault & Obsidian mock harness ---------- */
+
+function walkVault(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.startsWith(".")) continue;
+    const abs = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walkVault(abs));
+    else out.push(abs);
+  }
+  return out;
+}
+
+const REAL_VAULT_ABS = walkVault(VAULT_DIR);
+
+function parseFrontmatterAndHeadings(text) {
+  const fmMatch = text.match(/^---\n([\s\S]*?)\n---/);
+  const fm = {};
+  if (fmMatch) {
+    for (const line of fmMatch[1].split("\n")) {
+      const kv = line.match(/^(\w+):\s*"?([^"]*)"?$/);
+      if (kv) fm[kv[1]] = kv[2];
+    }
+  }
+  const headings = [...text.matchAll(/^(#{1,6})\s+(.+)$/gm)].map((h) => ({
+    level: h[1].length,
+    heading: h[2].trim(),
+  }));
+  return { frontmatter: fm, headings };
+}
+
+function createHarness(options = {}) {
+  const { savedData = null, hideFiles = new Set() } = options;
+
+  // Controllable fake timers (never keep Node event loop alive)
+  let nextTimerId = 1;
+  const pendingTimeouts = new Map();
+  const activeIntervals = new Map();
+  const docListeners = {};
+  const body = new El("body");
+
+  globalThis.HTMLElement = El;
+  globalThis.HTMLInputElement = HTMLInputElement;
+  globalThis.HTMLTextAreaElement = HTMLTextAreaElement;
+  globalThis.window = {
+    setTimeout(fn, ms = 0) {
+      const id = nextTimerId++;
+      pendingTimeouts.set(id, { id, fn, ms });
+      return id;
+    },
+    clearTimeout(id) {
+      pendingTimeouts.delete(id);
+    },
+    setInterval(fn, ms = 0) {
+      const id = nextTimerId++;
+      activeIntervals.set(id, { id, fn, ms });
+      return id;
+    },
+    clearInterval(id) {
+      activeIntervals.delete(id);
+    },
+  };
+  globalThis.document = {
+    body,
+    activeElement: null,
+    createElement: (t) => createElementForTag(t),
+    createElementNS: (_ns, t) => new El(t),
+    querySelectorAll: (sel) => body.querySelectorAll(sel),
+    querySelector: (sel) => body.querySelector(sel),
+    addEventListener(type, fn) {
+      if (!docListeners[type]) docListeners[type] = [];
+      docListeners[type].push(fn);
+    },
+    removeEventListener(type, fn) {
+      if (!docListeners[type]) return;
+      docListeners[type] = docListeners[type].filter((f) => f !== fn);
+    },
+  };
+  globalThis.createDiv = (o) => new El("div").createDiv(o);
+  globalThis.createSpan = (o) => new El("span").createSpan(o);
+  globalThis.createEl = (tag, o) => new El("div").createEl(tag, o);
+
+  // Obsidian mock classes
+  class Component {
+    constructor() {
+      this._children = [];
+      this._unloaded = false;
+    }
+    load() {
+      this._unloaded = false;
+    }
+    unload() {
+      this._unloaded = true;
+      for (const c of this._children) c.unload();
+    }
+    addChild(c) {
+      this._children.push(c);
+      return c;
+    }
+    removeChild(c) {
+      this._children = this._children.filter((x) => x !== c);
+      if (c && c.unload) c.unload();
+    }
+    registerInterval(id) {
+      return id;
+    }
+    registerEvent(ref) {
+      return ref;
+    }
+    register(fn) {
+      return fn;
+    }
+  }
+
+  class ItemView extends Component {
+    constructor(leaf) {
+      super();
+      this.leaf = leaf;
+      this.app = leaf.app;
+      this.contentEl = new El("div");
+      this.containerEl = new El("div");
+      this.containerEl.appendChild(this.contentEl);
+    }
+  }
+
+  const openedModals = [];
+  class Modal {
+    constructor(app) {
+      this.app = app;
+      this.modalEl = new El("div");
+      this.contentEl = new El("div");
+      this.modalEl.appendChild(this.contentEl);
+      this.scope = { register() {} };
+    }
+    open() {
+      openedModals.push(this);
+      this.isOpen = true;
+      return this.onOpen();
+    }
+    close() {
+      this.isOpen = false;
+      return this.onClose();
+    }
+    onOpen() {}
+    onClose() {}
+  }
+
+  class TAbstractFile {}
+  class TFile extends TAbstractFile {}
+  class TFolder extends TAbstractFile {}
+
+  const notices = [];
+  class Notice {
+    constructor(message, timeout) {
+      this.message = String(message);
+      this.timeout = timeout;
+      notices.push({ message: this.message, timeout });
+    }
+  }
+
+  const savedSnapshots = [];
+  const commands = new Map();
+  const views = new Map();
+  const postProcessors = [];
+  const statusBarItems = [];
+
+  class Plugin extends Component {
+    constructor(app, manifest = {}) {
+      super();
+      this.app = app;
+      this.manifest = manifest;
+    }
+    async loadData() {
+      return savedData ? structuredClone(savedData) : null;
+    }
+    async saveData(data) {
+      savedSnapshots.push(structuredClone(data));
+    }
+    addRibbonIcon() {
+      return new El("div");
+    }
+    addSettingTab(tab) {
+      this._settingTab = tab;
+    }
+    registerView(type, creator) {
+      views.set(type, creator);
+    }
+    addCommand(cmd) {
+      commands.set(cmd.id, cmd);
+      return cmd;
+    }
+    registerMarkdownPostProcessor(fn) {
+      postProcessors.push(fn);
+      return fn;
+    }
+    addStatusBarItem() {
+      const el = new El("div");
+      statusBarItems.push(el);
+      return el;
+    }
+  }
+
+  class PluginSettingTab {
+    constructor(app, plugin) {
+      this.app = app;
+      this.plugin = plugin;
+      this.containerEl = new El("div");
+    }
+  }
+
+  class Setting {
+    constructor(containerEl) {
+      this.containerEl = containerEl;
+    }
+    setName() {
+      return this;
+    }
+    setDesc() {
+      return this;
+    }
+    setHeading() {
+      return this;
+    }
+    addText(cb) {
+      const ctrl = {
+        inputEl: createElementForTag("input"),
+        setValue() {
+          return this;
+        },
+        setPlaceholder() {
+          return this;
+        },
+        onChange() {
+          return this;
+        },
+      };
+      cb(ctrl);
+      return this;
+    }
+    addToggle(cb) {
+      const ctrl = {
+        setValue() {
+          return this;
+        },
+        onChange() {
+          return this;
+        },
+      };
+      cb(ctrl);
+      return this;
+    }
+    addDropdown(cb) {
+      const ctrl = {
+        addOption() {
+          return this;
+        },
+        setValue() {
+          return this;
+        },
+        onChange() {
+          return this;
+        },
+      };
+      cb(ctrl);
+      return this;
+    }
+    addButton(cb) {
+      const ctrl = {
+        buttonEl: new El("button"),
+        setButtonText() {
+          return this;
+        },
+        setWarning() {
+          return this;
+        },
+        setCta() {
+          return this;
+        },
+        onClick() {
+          return this;
+        },
+      };
+      cb(ctrl);
+      return this;
+    }
+  }
+
+  const renderedMarkdown = [];
+  const MarkdownRenderer = {
+    async render(_app, md, el) {
+      const text = String(md || "");
+      renderedMarkdown.push(text);
+      el.setText(text);
+      // Create clickable internal-link anchors for [[...]] wikilinks
+      for (const match of text.matchAll(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g)) {
+        const a = el.createEl("a", {
+          cls: "internal-link",
+          text: match[2] || match[1],
+          attr: { "data-href": match[1], href: "#" },
+        });
+        a.dataset.href = match[1];
+      }
+    },
+    async renderMarkdown(md, el, _sourcePath, _component) {
+      return MarkdownRenderer.render(null, md, el);
+    },
+  };
+
+  // Virtual filesystem overlaid on read-only real vault
+  const realFiles = [];
+  const realFileMap = new Map();
+  for (const abs of REAL_VAULT_ABS) {
+    const rel = normalizeVaultPath(path.relative(VAULT_DIR, abs));
+    if (hideFiles.has(rel) || hideFiles.has(path.basename(rel))) continue;
+    const ext = path.extname(rel).slice(1);
+    const f = Object.assign(new TFile(), {
+      path: rel,
+      extension: ext,
+      name: path.basename(rel),
+      basename: path.basename(rel, ext ? "." + ext : ""),
+      parent: { name: path.basename(path.dirname(rel)), path: normalizeVaultPath(path.dirname(rel)) },
+    });
+    realFiles.push(f);
+    realFileMap.set(rel, f);
+  }
+
+  const virtualFolders = new Set();
+  const virtualFiles = new Map(); // relPath -> string | Uint8Array
+  const virtualTFiles = new Map(); // relPath -> TFile
+
+  function assertWritablePath(rawPath) {
+    const norm = normalizeVaultPath(rawPath);
+    if (!norm || norm === "wiki" || norm.startsWith("wiki/")) {
+      throw new assert.AssertionError({
+        message: `Forbidden write inside wiki/: "${rawPath}"`,
+      });
+    }
+    return norm;
+  }
+
+  function makeVirtualTFile(normPath) {
+    const ext = path.extname(normPath).slice(1);
+    const parentPath = normalizeVaultPath(path.dirname(normPath));
+    const tf = Object.assign(new TFile(), {
+      path: normPath,
+      extension: ext,
+      name: path.basename(normPath),
+      basename: path.basename(normPath, ext ? "." + ext : ""),
+      parent: { name: path.basename(parentPath), path: parentPath === "." ? "" : parentPath },
+    });
+    virtualTFiles.set(normPath, tf);
+    return tf;
+  }
+
+  function allFiles() {
+    const map = new Map(realFileMap);
+    for (const [p, tf] of virtualTFiles.entries()) map.set(p, tf);
+    return [...map.values()];
+  }
+
+  const fileCacheMap = new Map();
+  function readFileTextSync(f) {
+    if (!f) return "";
+    if (virtualFiles.has(f.path)) {
+      const v = virtualFiles.get(f.path);
+      return typeof v === "string" ? v : Buffer.from(v).toString("utf8");
+    }
+    return fs.readFileSync(path.join(VAULT_DIR, f.path), "utf8");
+  }
+
+  function getFileCache(f) {
+    if (!f) return null;
+    if (!virtualFiles.has(f.path) && fileCacheMap.has(f.path)) return fileCacheMap.get(f.path);
+    const parsed = parseFrontmatterAndHeadings(readFileTextSync(f));
+    if (!virtualFiles.has(f.path)) fileCacheMap.set(f.path, parsed);
+    return parsed;
+  }
+
+  const vaultEvents = {};
+  const workspaceEvents = {};
+  const openedLinks = [];
+  let activeFile = null;
+  let layoutReadyCallbacks = [];
+  const homeLeaves = [];
+  const studioLeaves = [];
+
+  const vault = {
+    getMarkdownFiles: () => allFiles().filter((f) => f.extension === "md"),
+    getFiles: () => allFiles(),
+    cachedRead: async (f) => readFileTextSync(f),
+    read: async (f) => readFileTextSync(f),
+    getAbstractFileByPath(p) {
+      const norm = normalizeVaultPath(p);
+      if (virtualTFiles.has(norm)) return virtualTFiles.get(norm);
+      if (realFileMap.has(norm)) return realFileMap.get(norm);
+      if (virtualFolders.has(norm)) {
+        return Object.assign(new TFolder(), { path: norm, name: path.basename(norm) });
+      }
+      const abs = path.join(VAULT_DIR, norm);
+      if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) {
+        return Object.assign(new TFolder(), { path: norm, name: path.basename(norm) });
+      }
+      return null;
+    },
+    getResourcePath: (f) => "app://" + f.path,
+    async createFolder(p) {
+      const norm = assertWritablePath(p);
+      const parts = norm.split("/");
+      let acc = "";
+      for (const part of parts) {
+        acc = acc ? `${acc}/${part}` : part;
+        virtualFolders.add(acc);
+      }
+      return Object.assign(new TFolder(), { path: norm, name: path.basename(norm) });
+    },
+    async create(p, data) {
+      const norm = assertWritablePath(p);
+      const dir = normalizeVaultPath(path.dirname(norm));
+      if (dir && dir !== ".") await vault.createFolder(dir);
+      virtualFiles.set(norm, String(data));
+      return makeVirtualTFile(norm);
+    },
+    async createBinary(p, buf) {
+      const norm = assertWritablePath(p);
+      const dir = normalizeVaultPath(path.dirname(norm));
+      if (dir && dir !== ".") await vault.createFolder(dir);
+      const bytes = buf instanceof Uint8Array ? new Uint8Array(buf) : new Uint8Array(buf);
+      virtualFiles.set(norm, bytes);
+      return makeVirtualTFile(norm);
+    },
+    async modify(file, data) {
+      const norm = assertWritablePath(typeof file === "string" ? file : file.path);
+      virtualFiles.set(norm, String(data));
+      if (!virtualTFiles.has(norm)) makeVirtualTFile(norm);
+    },
+    async append(file, data) {
+      const norm = assertWritablePath(typeof file === "string" ? file : file.path);
+      const cur = virtualFiles.has(norm) ? String(virtualFiles.get(norm)) : "";
+      virtualFiles.set(norm, cur + String(data));
+      if (!virtualTFiles.has(norm)) makeVirtualTFile(norm);
+    },
+    async process(file, fn) {
+      const norm = assertWritablePath(typeof file === "string" ? file : file.path);
+      const cur = virtualFiles.has(norm)
+        ? String(virtualFiles.get(norm))
+        : realFileMap.has(norm)
+          ? readFileTextSync(realFileMap.get(norm))
+          : "";
+      const next = fn(cur);
+      virtualFiles.set(norm, String(next));
+      if (!virtualTFiles.has(norm)) makeVirtualTFile(norm);
+      return next;
+    },
+    async delete(file) {
+      assertWritablePath(typeof file === "string" ? file : file.path);
+    },
+    async trash(file) {
+      assertWritablePath(typeof file === "string" ? file : file.path);
+    },
+    async rename(file, newPath) {
+      assertWritablePath(typeof file === "string" ? file : file.path);
+      assertWritablePath(newPath);
+    },
+    adapter: {
+      async exists(p) {
+        const norm = normalizeVaultPath(p);
+        return (
+          virtualFiles.has(norm) ||
+          virtualFolders.has(norm) ||
+          realFileMap.has(norm) ||
+          fs.existsSync(path.join(VAULT_DIR, norm))
+        );
+      },
+      async read(p) {
+        const norm = normalizeVaultPath(p);
+        if (virtualFiles.has(norm)) return String(virtualFiles.get(norm));
+        return fs.readFileSync(path.join(VAULT_DIR, norm), "utf8");
+      },
+      async write(p, data) {
+        const norm = assertWritablePath(p);
+        virtualFiles.set(norm, String(data));
+        makeVirtualTFile(norm);
+      },
+      async mkdir(p) {
+        await vault.createFolder(p);
+      },
+    },
+    on(event, cb) {
+      if (!vaultEvents[event]) vaultEvents[event] = [];
+      vaultEvents[event].push(cb);
+      return { event, cb };
+    },
+    off() {},
+  };
+
+  const rootSplit = { id: "root" };
+  const workspace = {
+    rootSplit,
+    on(event, cb) {
+      if (!workspaceEvents[event]) workspaceEvents[event] = [];
+      workspaceEvents[event].push(cb);
+      return { event, cb };
+    },
+    off() {},
+    onLayoutReady(cb) {
+      layoutReadyCallbacks.push(cb);
+    },
+    getLeavesOfType(type) {
+      if (type === "qed-home") return homeLeaves;
+      if (type === "qed-studio") return studioLeaves;
+      return [];
+    },
+    getActiveFile: () => activeFile,
+    getLeaf() {
+      return {
+        app,
+        pinned: false,
+        getRoot: () => rootSplit,
+        async setViewState(st) {
+          this.viewState = st;
+        },
+      };
+    },
+    revealLeaf() {},
+    setActiveLeaf() {},
+    async openLinkText(linktext, sourcePath, newLeaf) {
+      openedLinks.push({ linktext, sourcePath, newLeaf });
+    },
+  };
+
+  const metadataCache = {
+    getFileCache,
+    getCache: (p) => {
+      const f = vault.getAbstractFileByPath(p);
+      return f instanceof TFile ? getFileCache(f) : null;
+    },
+    getFirstLinkpathDest(linkpath) {
+      const clean = String(linkpath || "").replace(/\.md$/i, "");
+      return (
+        allFiles().find((f) => f.basename === clean || f.path === linkpath || f.path === `${clean}.md`) ||
+        null
+      );
+    },
+    on() {
+      return {};
+    },
+  };
+
+  const app = {
+    vault,
+    metadataCache,
+    workspace,
+    setting: {
+      opened: false,
+      tabId: null,
+      open() {
+        this.opened = true;
+      },
+      openTabById(id) {
+        this.tabId = id;
+      },
+    },
+  };
+
+  const obsidianMock = {
+    Component,
+    ItemView,
+    MarkdownRenderer,
+    Modal,
+    Notice,
+    Plugin,
+    PluginSettingTab,
+    Setting,
+    TAbstractFile,
+    TFile,
+    TFolder,
+    normalizePath: normalizeVaultPath,
+    setIcon(el, name) {
+      el.dataset.icon = name;
+    },
+  };
+
+  // Load CommonJS plugin module with injected mocked "obsidian"
+  const src = fs.readFileSync(MAIN_JS_PATH, "utf8");
+  const mod = { exports: {} };
+  const localRequire = createRequire(MAIN_JS_PATH);
+  const customRequire = (name) => (name === "obsidian" ? obsidianMock : localRequire(name));
+  const runner = new Function("require", "module", "exports", "__filename", "__dirname", src);
+  runner(customRequire, mod, mod.exports, MAIN_JS_PATH, path.dirname(MAIN_JS_PATH));
+
+  const PluginClass = mod.exports;
+  const plugin = new PluginClass(app, { id: "qed-home", name: "Q.E.D. Home" });
+
+  return {
+    app,
+    PluginClass,
+    plugin,
+    obsidianMock,
+    virtualFiles,
+    virtualFolders,
+    virtualTFiles,
+    notices,
+    savedSnapshots,
+    commands,
+    views,
+    postProcessors,
+    statusBarItems,
+    openedModals,
+    openedLinks,
+    renderedMarkdown,
+    pendingTimeouts,
+    activeIntervals,
+    setActiveFile(f) {
+      activeFile = f;
+    },
+    runLayoutReady() {
+      for (const cb of layoutReadyCallbacks) cb();
+      layoutReadyCallbacks = [];
+    },
+    getFile(basename) {
+      return metadataCache.getFirstLinkpathDest(basename);
+    },
+    triggerWorkspace(event, ...args) {
+      for (const cb of workspaceEvents[event] || []) cb(...args);
+    },
+    triggerVault(event, ...args) {
+      for (const cb of vaultEvents[event] || []) cb(...args);
+    },
+    createStudioView() {
+      const leaf = { app, pinned: false, getRoot: () => rootSplit };
+      const view = new PluginClass.QedStudioView(leaf, plugin);
+      leaf.view = view;
+      studioLeaves.push(leaf);
+      return view;
+    },
+    createHomeView() {
+      const leaf = { app, pinned: false, getRoot: () => rootSplit };
+      const view = new PluginClass.QedHomeView(leaf, plugin);
+      leaf.view = view;
+      homeLeaves.push(leaf);
+      return view;
+    },
+  };
+}
+
+/* ========================================================================
+ * 1. Contract exports, commands, view types, rubrics & source hygiene
+ * ======================================================================== */
+
+describe("Contract exports, commands, rubrics & hygiene", () => {
+  test("main.js exposes all required static exports on QedHomePlugin", () => {
+    const { PluginClass } = createHarness();
+    for (const key of REQUIRED_EXPORTS) {
+      assert.ok(
+        PluginClass[key] !== undefined,
+        `Missing required static export QedHomePlugin.${key}`
+      );
+    }
+  });
+
+  test("onload registers both views and all 12 commands (8 preserved + 4 new)", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    assert.ok(h.views.has("qed-home"), "View qed-home must be registered");
+    assert.ok(h.views.has("qed-studio"), "View qed-studio must be registered");
+
+    const requiredCommands = [
+      "open-home",
+      "quiz-me",
+      "quiz-me-module",
+      "track-lecture",
+      "toggle-mastered",
+      "practice-final",
+      "official-practice-final",
+      "stop-timer",
+      "open-proof-studio",
+      "start-30m-sprint",
+      "start-due-reviews",
+      "open-micro-drills",
+    ];
+    for (const id of requiredCommands) {
+      assert.ok(h.commands.has(id), `Command "${id}" must be registered`);
+    }
+  });
+
+  test("RUBRICS defines all 7 atomic rubrics with exact A2 provenance values", () => {
+    const { PluginClass } = createHarness();
+    const { RUBRICS } = PluginClass;
+    assert.ok(RUBRICS && typeof RUBRICS === "object", "RUBRICS must be exported");
+
+    const expectedProvenance = {
+      "contradiction-graph": "course",
+      induction: "course",
+      "non-induction-proof": "course",
+      recurrence: "course",
+      "pumping-lemma": "brain",
+      "dfa-regular": "brain",
+      "algo-counting": "brain",
+    };
+
+    for (const [id, prov] of Object.entries(expectedProvenance)) {
+      const rubric = RUBRICS[id];
+      assert.ok(rubric, `RUBRICS["${id}"] must exist`);
+      assert.equal(
+        rubric.provenance,
+        prov,
+        `RUBRICS["${id}"].provenance must be "${prov}" (Amendment A2)`
+      );
+      assert.ok(Array.isArray(rubric.buckets) && rubric.buckets.length >= 2, `RUBRICS["${id}"].buckets must be populated`);
+      const totalPts = rubric.buckets.reduce(
+        (sum, b) => sum + b.items.reduce((s, item) => s + Number(item.pts ?? item.points ?? 0), 0),
+        0
+      );
+      assert.equal(totalPts, 20, `RUBRICS["${id}"] base points must sum to 20`);
+    }
+  });
+
+  test("DEFAULT_DATA honors Amendment A1 (class sitting default, settingsVersion 3) and plugin sources contain no personal schedule or local paths", async () => {
+    const h = createHarness({ savedData: null });
+    await h.plugin.loadState();
+
+    assert.equal(h.plugin.data.settingsVersion, 3);
+    assert.equal(h.plugin.data.settings.examAt, "2026-12-15T16:15");
+    assert.equal(h.plugin.data.settings.practiceMinutes, 150);
+    assert.equal(h.plugin.data.settings.homeMode, "final");
+    assert.equal(h.plugin.data.settings.workFolder, "my-work");
+
+    const mainSrc = fs.readFileSync(MAIN_JS_PATH, "utf8");
+    const cssSrc = fs.readFileSync(STYLES_CSS_PATH, "utf8");
+    for (const [name, src] of [
+      ["main.js", mainSrc],
+      ["styles.css", cssSrc],
+    ]) {
+      assert.ok(!src.includes("/" + "Users/"), `${name} must not contain local home directory paths`);
+      assert.ok(!src.includes("2026-12-2" + "2"), `${name} must not ship personal exam date`);
+      assert.ok(!src.includes("Dec " + "22"), `${name} must not ship personal exam date`);
+      assert.ok(!src.includes("Hendrix's " + "office"), `${name} must not ship personal exam location`);
+    }
+  });
+
+  test("virtual vault blocks any write inside wiki/", async () => {
+    const h = createHarness();
+    await assert.rejects(
+      async () => h.app.vault.create("wiki/exams/illegal.md", "nope"),
+      /Forbidden write inside wiki/
+    );
+    await assert.rejects(
+      async () => h.app.vault.modify("wiki/index.md", "nope"),
+      /Forbidden write inside wiki/
+    );
+  });
+});
+
+/* ========================================================================
+ * 2. Vault parsers & spoiler safety
+ * ======================================================================== */
+
+describe("Vault parsers & spoiler safety", () => {
+  test("course.bankQuestions() parses all 87 questions with exact skill & offFinal splits", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const qs = await h.plugin.course.bankQuestions();
+
+    assert.equal(qs.length, 87, "Exam Question Bank must have 87 questions (Q1-Q87)");
+
+    const byId = new Map(qs.map((q) => [q.id, q]));
+    for (let n = 1; n <= 87; n++) {
+      const q = byId.get(`EQB-Q${n}`);
+      assert.ok(q, `Missing bank question EQB-Q${n}`);
+      assert.ok(q.prompt && q.prompt.trim().length > 0, `EQB-Q${n} prompt must be non-empty`);
+      assert.ok(q.solution && q.solution.trim().length > 0, `EQB-Q${n} solution must be non-empty`);
+      assert.equal(q.provenance, "unofficial", `EQB-Q${n} must be badged unofficial`);
+    }
+
+    const finalScope = qs.filter((q) => q.skill >= 1 && q.skill <= 7 && !q.offFinal);
+    assert.equal(finalScope.length, 38, "Final-scope bank questions must total 38 (Q45-Q78, Q84-Q87)");
+
+    for (const [skillStr, nums] of Object.entries(EXPECTED_SKILL_BANK_MAP)) {
+      const skill = Number(skillStr);
+      for (const n of nums) {
+        const q = byId.get(`EQB-Q${n}`);
+        assert.equal(q.skill, skill, `EQB-Q${n} must map to Skill ${skill}`);
+        assert.equal(Boolean(q.offFinal), false, `EQB-Q${n} must not be offFinal`);
+      }
+    }
+
+    const offFinal = qs.filter((q) => q.offFinal);
+    assert.deepEqual(
+      offFinal.map((q) => q.id).sort(),
+      ["EQB-Q79", "EQB-Q80", "EQB-Q81", "EQB-Q82", "EQB-Q83"],
+      "Exactly Q79-Q83 must be flagged offFinal"
+    );
+
+    // Pre-midterm Q1-Q44
+    for (let n = 1; n <= 44; n++) {
+      const q = byId.get(`EQB-Q${n}`);
+      assert.equal(q.skill, 0, `EQB-Q${n} should have skill 0`);
+      assert.equal(Boolean(q.offFinal), false, `EQB-Q${n} should not be offFinal`);
+    }
+
+    // Spot-check default rubric assignments
+    assert.equal(byId.get("EQB-Q73").rubricId || byId.get("EQB-Q73").rubric, "dfa-regular");
+    assert.equal(byId.get("EQB-Q76").rubricId || byId.get("EQB-Q76").rubric, "pumping-lemma");
+    assert.equal(byId.get("EQB-Q53").rubricId || byId.get("EQB-Q53").rubric, "algo-counting");
+    assert.equal(byId.get("EQB-Q66").rubricId || byId.get("EQB-Q66").rubric, "recurrence");
+    assert.equal(byId.get("EQB-Q84").rubricId || byId.get("EQB-Q84").rubric, "contradiction-graph");
+    assert.equal(byId.get("EQB-Q86").rubricId || byId.get("EQB-Q86").rubric, "algo-counting");
+  });
+
+  test("course.microDrills() parses 15 drills covering Skills 1-7 with valid rubrics and degrades cleanly if absent", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const drills = await h.plugin.course.microDrills();
+    const { RUBRICS } = h.PluginClass;
+
+    assert.equal(drills.length, 15, "Final Exam Micro-Drills must contain 15 drills (D1-D15)");
+    const coveredSkills = new Set();
+    for (let i = 1; i <= 15; i++) {
+      const d = drills.find((x) => x.id === `MD-D${i}`);
+      assert.ok(d, `Missing micro-drill MD-D${i}`);
+      assert.ok(d.prompt && d.prompt.trim().length > 0, `MD-D${i} prompt must be non-empty`);
+      assert.ok(d.skeleton && d.skeleton.trim().length > 0, `MD-D${i} skeleton must be non-empty`);
+      assert.ok(d.solution && d.solution.trim().length > 0, `MD-D${i} solution must be non-empty`);
+      assert.equal(d.provenance, "unofficial", `MD-D${i} must be unofficial`);
+      const rubricId = d.rubric || d.rubricId;
+      assert.ok(RUBRICS[rubricId], `MD-D${i} rubric "${rubricId}" must exist in RUBRICS`);
+      coveredSkills.add(d.skill);
+    }
+
+    for (let s = 1; s <= 7; s++) {
+      assert.ok(coveredSkills.has(s), `Micro-drills must cover Skill ${s}`);
+    }
+
+    // Graceful fallback when Final Exam Micro-Drills.md is missing
+    const hMissing = createHarness({ hideFiles: new Set(["Final Exam Micro-Drills.md"]) });
+    await hMissing.plugin.onload();
+    const emptyDrills = await hMissing.plugin.course.microDrills();
+    assert.deepEqual(emptyDrills, [], "microDrills() must return [] when file is absent");
+  });
+
+  test("course.practicePaperQuestions('Practice Final Walkthrough') is official and strictly spoiler-free", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const qs = await h.plugin.course.practicePaperQuestions("Practice Final Walkthrough");
+
+    assert.equal(qs.length, 5, "Official practice final must parse into 5 questions");
+    const expected = [
+      { id: "PF-Q1", skill: 7, rubric: "pumping-lemma" },
+      { id: "PF-Q2", skill: 4, rubric: "algo-counting" },
+      { id: "PF-Q3", skill: 6, rubric: "recurrence" },
+      { id: "PF-Q4", skill: 2, rubric: "contradiction-graph" },
+      { id: "PF-Q5", skill: 1, rubric: "non-induction-proof" },
+    ];
+
+    for (let i = 0; i < 5; i++) {
+      const q = qs[i];
+      assert.equal(q.id, expected[i].id);
+      assert.equal(q.skill, expected[i].skill);
+      assert.equal(q.rubricId || q.rubric, expected[i].rubric);
+      assert.equal(q.provenance, "official");
+      assert.equal(q.maxScore, 20);
+      assert.ok(q.prompt && q.prompt.trim().length > 0, `${q.id} prompt must be non-empty`);
+      assert.ok(q.solution && q.solution.trim().length > 0, `${q.id} solution must be non-empty`);
+      for (const spoiler of FORBIDDEN_PF_SPOILERS) {
+        assert.ok(
+          !q.prompt.includes(spoiler),
+          `Spoiler "${spoiler}" leaked into ${q.id} prompt`
+        );
+      }
+    }
+
+    // Raw markdown check on Practice Final Walkthrough.md (WP-CONTENT spoiler folding)
+    const rawWalkthrough = fs.readFileSync(
+      path.join(VAULT_DIR, "wiki", "exams", "Practice Final Walkthrough.md"),
+      "utf8"
+    );
+    const nonCalloutLines = rawWalkthrough
+      .split("\n")
+      .filter((line) => !line.trimStart().startsWith(">"));
+    for (const line of nonCalloutLines) {
+      assert.ok(
+        !/^\*\*Solution/i.test(line.trim()),
+        `Unfolded solution found in Practice Final Walkthrough.md: ${line}`
+      );
+      assert.ok(
+        !line.includes("PF-practice-final-mst.svg"),
+        "PF-practice-final-mst.svg must be folded inside a callout in Practice Final Walkthrough.md"
+      );
+    }
+  });
+
+  test("course.practicePaperQuestions('Practice Final Exam') parses 5 unofficial mock questions keeping Q2 graph SVG", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const qs = await h.plugin.course.practicePaperQuestions("Practice Final Exam");
+
+    assert.equal(qs.length, 5);
+    const ids = qs.map((q) => q.id);
+    assert.deepEqual(ids, ["MOCK-Q1", "MOCK-Q2", "MOCK-Q3", "MOCK-Q4", "MOCK-Q5"]);
+    for (const q of qs) {
+      assert.equal(q.provenance, "unofficial");
+      assert.equal(q.maxScore, 20);
+      assert.ok(q.prompt && q.prompt.trim().length > 0);
+      assert.ok(q.solution && q.solution.trim().length > 0);
+    }
+    assert.ok(
+      qs[1].prompt.includes("PF-mock-final-graph.svg"),
+      "MOCK-Q2 prompt must retain unsolved PF-mock-final-graph.svg"
+    );
+  });
+
+  test("course.examTwins() parses 5 twins and course.finalScopeQuestions() excludes Q79-Q83, HW6/HW7, and un-sat Boss papers", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const walkthrough = h.getFile("Practice Final Walkthrough");
+    assert.ok(walkthrough, "Practice Final Walkthrough file must exist");
+
+    const twins = await h.plugin.course.examTwins(walkthrough);
+    assert.equal(twins.length, 5);
+    assert.deepEqual(
+      twins.map((t) => t.id),
+      ["PF-Q1-twin", "PF-Q2-twin", "PF-Q3-twin", "PF-Q4-twin", "PF-Q5-twin"]
+    );
+    assert.deepEqual(
+      twins.map((t) => t.skill),
+      [7, 4, 6, 2, 1]
+    );
+    for (const t of twins) {
+      assert.equal(t.provenance, "unofficial");
+      assert.equal(t.maxScore, 20);
+      assert.ok(t.prompt && t.solution);
+    }
+
+    const pool = await h.plugin.course.finalScopeQuestions();
+    assert.ok(pool.length >= 38, "finalScopeQuestions() should include final-scope bank questions");
+    for (const q of pool) {
+      assert.ok(!/^EQB-Q(79|80|81|82|83)$/.test(q.id), `Off-final ${q.id} leaked into finalScopeQuestions()`);
+      assert.ok(!/HW[67]/i.test(String(q.id) + " " + String(q.sourcePath || "")), `HW6/HW7 leaked: ${q.id}`);
+      assert.ok(!/^PF-Q[1-5]$/.test(q.id), `Un-sat official paper ${q.id} leaked into finalScopeQuestions()`);
+      assert.ok(!/^MOCK-Q[1-5]$/.test(q.id), `Un-sat mock paper ${q.id} leaked into finalScopeQuestions()`);
+    }
+  });
+});
+
+/* ========================================================================
+ * 3. Proof Studio commit-gate, rubrics, fading & WorkStore
+ * ======================================================================== */
+
+describe("Proof Studio commit-gate, rubrics, fading & WorkStore", () => {
+  test("computeRubricScore computes exact Hendrix splits, structureFull, and proportional scaling", () => {
+    const { PluginClass } = createHarness();
+    const { computeRubricScore } = PluginClass;
+
+    // contradiction-graph: 5 (negation 3, contradiction 2) / 10 (setup-objects 5, key-transfer 5) / 5 (onto 1, one-to-one 2, edge-pres 2)
+    const cgFull = callRubricScore(
+      computeRubricScore,
+      "contradiction-graph",
+      ["negation", "contradiction", "setup-objects", "key-transfer", "onto", "one-to-one", "edge-pres"],
+      20
+    );
+    assert.equal(cgFull.score, 20);
+    assert.equal(cgFull.structureFull, true);
+
+    const cgNoStruct = callRubricScore(
+      computeRubricScore,
+      "contradiction-graph",
+      ["negation", "setup-objects", "key-transfer"],
+      20
+    );
+    assert.equal(cgNoStruct.score, 13);
+    assert.equal(cgNoStruct.structureFull, false);
+
+    // recurrence: 5 (signs 2, roots 3) / 10 (homog-terms 5, repeated 5) / 5 (poly-base 2, shift 3)
+    const recStruct = callRubricScore(computeRubricScore, "recurrence", ["signs", "roots"], 20);
+    assert.equal(recStruct.score, 5);
+    assert.equal(recStruct.structureFull, true);
+    const recMid = callRubricScore(
+      computeRubricScore,
+      "recurrence",
+      ["signs", "roots", "homog-terms", "repeated"],
+      20
+    );
+    assert.equal(recMid.score, 15);
+    const recFull = callRubricScore(
+      computeRubricScore,
+      "recurrence",
+      ["signs", "roots", "homog-terms", "repeated", "poly-base", "shift"],
+      20
+    );
+    assert.equal(recFull.score, 20);
+
+    // pumping-lemma: 6 (order 4, negated-end 2) / 7 (w-choice 4, split 3) / 7 (pump-dir 3, count-justify 4)
+    const plStruct = callRubricScore(computeRubricScore, "pumping-lemma", ["order", "negated-end"], 20);
+    assert.equal(plStruct.score, 6);
+    assert.equal(plStruct.structureFull, true);
+    const plFull = callRubricScore(
+      computeRubricScore,
+      "pumping-lemma",
+      ["order", "negated-end", "w-choice", "split", "pump-dir", "count-justify"],
+      20
+    );
+    assert.equal(plFull.score, 20);
+
+    // induction scaled to targetMax = 25 (base 2, ih 2, close 1 | expose-ih 5, use-ih 5 | bound 2, details 3)
+    const indFull25 = callRubricScore(
+      computeRubricScore,
+      "induction",
+      ["base", "ih", "close", "expose-ih", "use-ih", "bound", "details"],
+      25
+    );
+    assert.equal(indFull25.score, 25);
+    assert.equal(indFull25.structureFull, true);
+
+    const indPart25 = callRubricScore(
+      computeRubricScore,
+      "induction",
+      ["base", "ih", "close", "expose-ih"],
+      25
+    );
+    // 10 / 20 scaled to 25 -> 12.5 (or rounded 13)
+    assert.ok(indPart25.score === 12.5 || indPart25.score === 13, `Expected ~12.5/13, got ${indPart25.score}`);
+    assert.equal(indPart25.structureFull, true);
+  });
+
+  test("QedStudioView commit gate requires draft/scan/receipt + confidence, freezes lines on commit, and enforces A2 brain-rubric notice", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const qs = await h.plugin.course.practicePaperQuestions("Practice Final Walkthrough");
+    const pfQ1 = qs[0]; // pumping-lemma (provenance: "brain")
+
+    const view = h.createStudioView();
+    await view.loadQuestion(pfQ1, { fade: "F3" });
+
+    // Empty input + no confidence -> cannot commit
+    assert.equal(view.canCommit(), false);
+
+    // Select confidence only -> still cannot commit
+    const confPills = view.contentEl.querySelectorAll(".qed-confidence-pill");
+    assert.ok(confPills.length >= 3, "Studio must render 3 confidence pills");
+    const solidPill = confPills.find((p) => /solid/i.test(p.textContent)) || confPills[2];
+    solidPill.click();
+    assert.equal(view.canCommit(), false, "Confidence without proof must not unlock commit");
+
+    // Type >= 2 lines into blank editor -> canCommit() becomes true
+    const editor = view.contentEl.querySelector(".qed-blank-editor");
+    assert.ok(editor, "F3 mode must render .qed-blank-editor");
+    editor.setInputValue(
+      "Let p >= 1 be arbitrary.\nChoose w = 1^{p+2}(01)^p in L with |w| >= p.\nLet w = xyz with |xy| <= p and |y| >= 1.\nPump down i = 0 so xz is not in L."
+    );
+    assert.equal(view.canCommit(), true, "Typed proof + confidence must unlock commit");
+
+    // Commit freezes committedLines and enters grade phase
+    await view.commitAttempt();
+    assert.ok(Array.isArray(view.committedLines) && view.committedLines.length >= 2);
+    const snapshot = [...view.committedLines];
+    assert.ok(view.contentEl.querySelector(".qed-grade-split"), "Commit must enter grade split view");
+    assert.ok(view.contentEl.querySelectorAll(".qed-diff-line").length >= 2, "Frozen lines must render as .qed-diff-line");
+
+    // Verify Amendment A2 notice appears for "brain" rubric ("pumping-lemma")
+    const rubricPanel = view.contentEl.querySelector(".qed-rubric-panel");
+    assert.ok(rubricPanel, "Grade view must render .qed-rubric-panel");
+    assert.ok(
+      rubricPanel.textContent.includes(
+        "Brain-authored checklist. The official practice final gives this question 20 points without a published split."
+      ),
+      "Brain-authored rubric must display A2 notice"
+    );
+
+    // Editing original editor reference does not mutate committedLines
+    editor.setInputValue("mutated after commit");
+    assert.deepEqual(view.committedLines, snapshot, "committedLines must stay frozen after commit");
+
+    // Grade guard: canSaveGrade() blocks until allEquivalent OR (firstDivergenceLine >= 1 + >= 5-char explanation)
+    assert.equal(view.canSaveGrade(), false, "Cannot save grade before marking divergence or equivalence");
+
+    const diffLines = view.contentEl.querySelectorAll(".qed-diff-line");
+    diffLines[1].click(); // Select L2 as first diverging line
+    const noteInput = view.contentEl.querySelector(".qed-divergence-note");
+    assert.ok(noteInput, "Grade view must render .qed-divergence-note");
+    noteInput.setInputValue("oops"); // 4 chars -> still blocked
+    assert.equal(view.canSaveGrade(), false, "< 5-char divergence explanation must block save");
+
+    noteInput.setInputValue("Forgot to justify why y lies in the leading 1s block");
+    assert.equal(view.canSaveGrade(), true, "Divergence line + >=5-char explanation unlocks save");
+
+    // Check only 2 rubric boxes (< 80%) while confidence === "solid" -> overconfident
+    const checkboxes = rubricPanel.querySelectorAll('.qed-rubric-item input[type="checkbox"]');
+    assert.ok(checkboxes.length >= 4, "Rubric must render item checkboxes");
+    checkboxes[0].click();
+    checkboxes[1].click();
+
+    await view.saveGrade();
+
+    // Verify virtual attempt markdown written under my-work/attempts/
+    const attemptPaths = [...h.virtualFiles.keys()].filter((p) => p.startsWith("my-work/attempts/"));
+    assert.equal(attemptPaths.length, 1, "saveGrade() must write one note under my-work/attempts/");
+    const attemptMd = String(h.virtualFiles.get(attemptPaths[0]));
+    assert.match(attemptMd, /^---\n[\s\S]*type:\s*"?proof-attempt"?/);
+    assert.match(attemptMd, /question_id:\s*"?PF-Q1"?/);
+    assert.match(attemptMd, /confidence:\s*"?solid"?/);
+    assert.match(attemptMd, /first_divergence_line:\s*2/);
+    assert.match(attemptMd, /\[\[Practice Final Walkthrough(?:#[^\]]+)?\]\]/, "Attempt note must link back via wikilink");
+
+    // Verify state updates and overconfidence flag
+    assert.ok(h.plugin.data.attempts["PF-Q1"], "data.attempts must record PF-Q1");
+    assert.equal(h.plugin.data.attempts["PF-Q1"].overconfident, true, "Solid confidence + <80% score must flag overconfident");
+    assert.equal(h.plugin.data.attemptLog.length, 1);
+    assert.equal(h.plugin.data.attemptLog[0].overconfident, true);
+    assert.ok(Object.values(h.plugin.data.activity).some((n) => n > 0), "Graded attempt must bump retrieval activity");
+
+    // Also test Paper Mode commit via 3-line receipt AND via scan, plus course rubric has no A2 brain notice
+    const pfQ4 = qs[3]; // contradiction-graph (provenance: "course")
+    const paperView = h.createStudioView();
+    await paperView.loadQuestion(pfQ4, { fade: "F3", mode: "paper" });
+    // Toggle to paper mode if constructor/loadQuestion defaulted to typed
+    const modeBtns = paperView.contentEl.querySelectorAll(".qed-studio-mode-toggle button, button.qed-studio-mode-toggle");
+    const paperBtn = modeBtns.find((b) => /paper/i.test(b.textContent));
+    if (paperBtn && !paperView.contentEl.querySelector(".qed-paper-panel")) {
+      paperBtn.click();
+    }
+    assert.ok(paperView.contentEl.querySelector(".qed-paper-panel"), "Paper mode must render .qed-paper-panel");
+    assert.equal(paperView.canCommit(), false);
+
+    // Fill 3-line receipt + select confidence
+    const receiptInputs = paperView.contentEl.querySelectorAll(".qed-receipt-input");
+    assert.ok(receiptInputs.length >= 3, "Paper mode must render 3 .qed-receipt-input fields");
+    receiptInputs[0].setInputValue("Proof by contradiction on implication");
+    receiptInputs[1].setInputValue("Assume G acyclic, f: G->H iso, cycle c1..ck in H");
+    receiptInputs[2].setInputValue("Preimages d1..dk form cycle in G, contradiction");
+    const pConf = paperView.contentEl.querySelectorAll(".qed-confidence-pill")[1];
+    pConf.click();
+    assert.equal(paperView.canCommit(), true, "3-line paper receipt + confidence must unlock commit");
+
+    await paperView.commitAttempt();
+    const courseRubricPanel = paperView.contentEl.querySelector(".qed-rubric-panel");
+    assert.ok(
+      !courseRubricPanel.textContent.includes("Brain-authored checklist."),
+      "Course-sourced rubric must not show the brain-authored checklist disclaimer"
+    );
+
+    // All-equivalent toggle unlocks canSaveGrade() without divergence note
+    const allEquiv = paperView.contentEl.querySelector(".qed-all-equiv");
+    assert.ok(allEquiv, "Grade view must render .qed-all-equiv");
+    allEquiv.click();
+    assert.equal(paperView.canSaveGrade(), true, "All-equivalent toggle must unlock saveGrade");
+  });
+
+  test("Paper scan commit gate works via saveScan + file/drop attachment", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    // Direct WorkStore.saveScan writes binary file to virtual my-work/scans/
+    const store = h.plugin.workStore || new h.PluginClass.WorkStore(h.app, h.plugin);
+    const pngBytes = new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]);
+    const scanPath = await store.saveScan("EQB-Q48", pngBytes.buffer, "png");
+    const resolvedPath = typeof scanPath === "string" ? scanPath : scanPath?.path;
+    assert.ok(resolvedPath && resolvedPath.startsWith("my-work/scans/") && resolvedPath.endsWith(".png"));
+    assert.ok(h.virtualFiles.has(resolvedPath), "Scan binary must exist in virtual vault");
+
+    // In QedStudioView paper mode, attaching a scan + selecting confidence enables canCommit()
+    const qs = await h.plugin.course.bankQuestions();
+    const q48 = qs.find((q) => q.id === "EQB-Q48");
+    const view = h.createStudioView();
+    await view.loadQuestion(q48, { fade: "F3", mode: "paper" });
+    const paperBtn = view.contentEl
+      .querySelectorAll(".qed-studio-mode-toggle button, button.qed-studio-mode-toggle")
+      .find((b) => /paper/i.test(b.textContent));
+    if (paperBtn && !view.contentEl.querySelector(".qed-paper-panel")) paperBtn.click();
+
+    const fileInput = view.contentEl.querySelector('.qed-paper-panel input[type="file"]');
+    const dropzone = view.contentEl.querySelector(".qed-dropzone");
+    const mockFile = {
+      name: "proof.png",
+      type: "image/png",
+      async arrayBuffer() {
+        return pngBytes.buffer;
+      },
+    };
+    if (fileInput) {
+      fileInput.files = [mockFile];
+      fileInput.dispatchEvent({ type: "change" });
+    } else if (dropzone) {
+      dropzone.dispatchEvent({ type: "drop", dataTransfer: { files: [mockFile] } });
+    }
+    await flushMicrotasks();
+
+    const confPill = view.contentEl.querySelectorAll(".qed-confidence-pill")[0];
+    confPill.click();
+    assert.equal(view.canCommit(), true, "Attached scan photo + confidence must unlock commit");
+  });
+
+  test("updateSkillFade advances F1 -> F2 -> F3 -> ready strictly per thresholds", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F1");
+
+    // F1 -> F2 requires >= 10 chars self-explanation
+    h.plugin.updateSkillFade(2, { fade: "F1", f1SelfExplain: "too short" });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F1");
+
+    h.plugin.updateSkillFade(2, {
+      fade: "F1",
+      f1SelfExplain: "Assume G acyclic, G iso H, and H has a cycle; pull back via f^-1.",
+    });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F2");
+
+    // F2 -> F3 requires score/maxScore >= 0.8 AND structureFull
+    h.plugin.updateSkillFade(2, { fade: "F2", score: 15, maxScore: 20, structureFull: true });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F2");
+
+    h.plugin.updateSkillFade(2, { fade: "F2", score: 18, maxScore: 20, structureFull: false });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F2");
+
+    h.plugin.updateSkillFade(2, { fade: "F2", score: 16, maxScore: 20, structureFull: true });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F3");
+
+    // F3 -> ready requires score/maxScore >= 0.9 AND structureFull AND !usedHint
+    h.plugin.updateSkillFade(2, { fade: "F3", score: 18, maxScore: 20, structureFull: true, usedHint: true });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "F3");
+
+    h.plugin.updateSkillFade(2, { fade: "F3", score: 18, maxScore: 20, structureFull: true, usedHint: false });
+    assert.equal(h.plugin.skillFade(2).fade ?? h.plugin.skillFade(2), "ready");
+  });
+
+  test("pinToNotesSheet writes once under matching ## Skill N heading without duplicating headings or entries", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const patch1 = {
+      skill: 4,
+      trapId: "M6.5",
+      questionId: "PF-Q2",
+      text: "Check every Kruskal edge for a cycle, even early ones.",
+    };
+    await h.plugin.pinToNotesSheet(patch1);
+    await h.plugin.pinToNotesSheet(patch1); // duplicate call
+
+    const patchPath = "my-work/Notes Sheet Patches.md";
+    assert.ok(h.virtualFiles.has(patchPath), "pinToNotesSheet must create my-work/Notes Sheet Patches.md");
+    let md = String(h.virtualFiles.get(patchPath));
+    assert.equal((md.match(/^##\s+Skill\s+4\b/gm) || []).length, 1, "Must have exactly one ## Skill 4 heading");
+    assert.equal(
+      md.split(patch1.text).length - 1,
+      1,
+      "Duplicate pin must not duplicate the patch line"
+    );
+
+    const patch2 = {
+      skill: 4,
+      trapId: "M6.5",
+      questionId: "MD-D6",
+      text: "Prim considers edges incident on ANY vertex in the current tree.",
+    };
+    await h.plugin.pinToNotesSheet(patch2);
+    md = String(h.virtualFiles.get(patchPath));
+    assert.equal((md.match(/^##\s+Skill\s+4\b/gm) || []).length, 1, "Appending under Skill 4 must not duplicate heading");
+    assert.ok(md.includes(patch1.text) && md.includes(patch2.text));
+  });
+});
+
+/* ========================================================================
+ * 4. Blind 150-minute exam sitting & safe timer
+ * ======================================================================== */
+
+describe("Blind 150-minute exam sitting & safe timer", () => {
+  test("loadExamSitting renders 5 blind tabs with zero spoilers, tracks per-question laps, and pensDown produces 0-100 report", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const t0 = new Date("2026-12-12T10:00:00").getTime();
+    const view = h.createStudioView();
+
+    await withMockNowAsync(t0, async () => {
+      await view.loadExamSitting("Practice Final Walkthrough");
+    });
+
+    const tabs = view.contentEl.querySelectorAll(".qed-sitting-tab");
+    assert.equal(tabs.length, 5, "Blind sitting must render 5 .qed-sitting-tab buttons");
+
+    // Zero solution spoilers visible across all 5 tabs before pensDown()
+    for (let i = 0; i < 5; i++) {
+      await withMockNowAsync(t0 + i * 30_000, async () => {
+        const currentTabs = view.contentEl.querySelectorAll(".qed-sitting-tab");
+        currentTabs[i].click();
+        await flushMicrotasks();
+      });
+      const visibleText = view.contentEl.textContent;
+      for (const spoiler of FORBIDDEN_PF_SPOILERS) {
+        assert.ok(
+          !visibleText.includes(spoiler),
+          `Blind sitting Q${i + 1} leaked spoiler "${spoiler}" before Pens Down`
+        );
+      }
+      // Write a brief draft for each question
+      const editor = view.contentEl.querySelector(".qed-blank-editor");
+      if (editor) editor.setInputValue(`Draft line 1 for Q${i + 1}\nDraft line 2 for Q${i + 1}`);
+    }
+
+    // Advance 90s on Q5 then call pensDown()
+    await withMockNowAsync(t0 + 210_000, async () => {
+      await view.pensDown();
+    });
+
+    // Verify lap times were recorded on sitting state
+    const sitting = view.sitting || h.plugin.data.activeSitting;
+    assert.ok(sitting, "Sitting state must exist during grading");
+    const elapsedList = (sitting.entries || sitting.questions || sitting.laps || []).map(
+      (q) => Number(q.elapsedSec ?? q.elapsedMs ?? 0)
+    );
+    assert.ok(
+      elapsedList.some((v) => v > 0),
+      "Lap switching must accumulate non-zero per-question elapsed time"
+    );
+
+    // Grade Q1 -> Q5 sequentially to produce the 0-100 exam report
+    for (let i = 0; i < 5; i++) {
+      const checkboxes = view.contentEl.querySelectorAll('.qed-rubric-item input[type="checkbox"]');
+      if (checkboxes.length) checkboxes[0].click();
+      const allEquiv = view.contentEl.querySelector(".qed-all-equiv");
+      if (allEquiv) allEquiv.click();
+      const saveBtn = view.contentEl.querySelector(".qed-save-grade-btn");
+      if (saveBtn && !saveBtn.disabled) {
+        saveBtn.click();
+        await flushMicrotasks();
+      } else if (typeof view.saveGrade === "function") {
+        await view.saveGrade();
+      }
+    }
+
+    const examFiles = [...h.virtualFiles.keys()].filter((p) => p.startsWith("my-work/exams/"));
+    assert.equal(examFiles.length, 1, "Completing sitting grading must write report under my-work/exams/");
+    assert.equal(h.plugin.data.papers.length, 1, "Completing sitting grading must push summary into data.papers");
+    const paper = h.plugin.data.papers[0];
+    assert.equal(paper.maxScore, 100);
+    assert.ok(paper.totalScore >= 0 && paper.totalScore <= 100);
+    assert.equal(paper.questions.length, 5);
+  });
+
+  test("safe timer stores paper name, opens TimerModal instead of 1-click delete, supports pause/resume, and announces actual paper on expiry", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const t0 = new Date("2026-12-12T10:00:00").getTime();
+    await withMockNowAsync(t0, async () => {
+      await h.plugin.startPracticeFinal("Practice Final Walkthrough");
+    });
+
+    assert.ok(h.plugin.data.timer, "Timer must be active");
+    assert.equal(h.plugin.data.timer.paper, "Practice Final Walkthrough");
+
+    // Clicking status bar timer must NOT immediately delete timer (must open TimerModal)
+    h.plugin.timerStatus.click();
+    assert.ok(h.plugin.data.timer, "Single click on timerStatus must NOT delete timer");
+    const timerModal = h.openedModals.find((m) => m instanceof h.PluginClass.TimerModal);
+    assert.ok(timerModal, "Clicking timerStatus must open TimerModal");
+
+    // Pause via TimerModal button or plugin helper
+    const pauseBtn = timerModal.contentEl
+      .querySelectorAll("button")
+      .find((b) => /pause/i.test(b.textContent));
+    assert.ok(pauseBtn, "TimerModal must provide a Pause button");
+    withMockNow(t0 + 60_000, () => {
+      pauseBtn.click();
+    });
+    assert.ok(
+      Number(h.plugin.data.timer.pausedLeftMs) > 0,
+      "Pausing timer must record pausedLeftMs"
+    );
+
+    // Resume via TimerModal button
+    const resumeBtn = timerModal.contentEl
+      .querySelectorAll("button")
+      .find((b) => /resume/i.test(b.textContent) && !/sitting/i.test(b.textContent));
+    assert.ok(resumeBtn, "TimerModal must provide a Resume button when paused");
+    withMockNow(t0 + 120_000, () => {
+      resumeBtn.click();
+    });
+    assert.ok(!h.plugin.data.timer.pausedLeftMs, "Resuming timer must clear pausedLeftMs");
+
+    // Expiry announces actual paper name
+    const afterExpiry = h.plugin.data.timer.endsAt + 1000;
+    h.notices.length = 0;
+    withMockNow(afterExpiry, () => {
+      h.plugin.tickTimer();
+    });
+    assert.equal(h.plugin.data.timer, null, "Expired timer must clear");
+    assert.ok(
+      h.notices.some((n) => n.message.includes("Practice Final Walkthrough")),
+      `Expiry notice must name the actual paper; got: ${h.notices.map((n) => n.message).join(" | ")}`
+    );
+  });
+});
+
+/* ========================================================================
+ * 5. Honest readiness, 4-day spaced review queue, Home IA & migrations
+ * ======================================================================== */
+
+describe("Honest readiness, 4-day spaced queue, Home IA & migrations", () => {
+  test("reading/mastering L13-L24 leaves all skills untested and handleFileOpen does not inflate streak", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const lectures = h.plugin.course.lectures().filter((l) => l.number >= 13 && l.number <= 24);
+    assert.equal(lectures.length, 12);
+
+    // Open all 12 lectures via handleFileOpen -> streak must stay 0 (no passive activity inflation)
+    for (const lec of lectures) {
+      await h.plugin.handleFileOpen(lec.file);
+    }
+    assert.equal(h.plugin.streak(), 0, "handleFileOpen() must not inflate study streak");
+    assert.equal(Object.keys(h.plugin.data.activity).length, 0, "handleFileOpen() must not bump activity");
+
+    // Even after mastering all L13-L24 and marking self-checks got, readiness stays untested
+    for (const lec of lectures) {
+      const checks = await h.plugin.course.selfChecks(lec.file);
+      for (const c of checks) h.plugin.setCheck(lec.file.path, c.id, "got");
+      h.plugin.data.lectures[lec.file.path].mastered = true;
+    }
+
+    for (let s = 1; s <= 7; s++) {
+      const r = h.plugin.skillReadiness(s);
+      assert.equal(r.tier, "untested", `Skill ${s} must remain untested without graded attempts`);
+      assert.equal(r.pct, 0, `Skill ${s} pct must be 0 when untested`);
+    }
+  });
+
+  test("skillReadiness transitions: 1 cold 18/20 -> patchy; 2nd cold 19/20 -> ready; overdue review -> shaky; overconfident miss -> shaky", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const now = new Date("2026-12-12T12:00:00").getTime();
+
+    // 1 cold 18/20 -> patchy (Amendment A3 requires >= 2 graded reps)
+    h.plugin.data.attemptLog.push({
+      questionId: "EQB-Q48",
+      skill: 1,
+      fade: "F3",
+      score: 18,
+      maxScore: 20,
+      usedHint: false,
+      overconfident: false,
+      elapsedSec: 300,
+      misconception: null,
+      at: now - 3600_000,
+    });
+    assert.equal(h.plugin.skillReadiness(1, now).tier, "patchy");
+
+    // 2nd cold 19/20 -> ready
+    h.plugin.data.attemptLog.push({
+      questionId: "EQB-Q52",
+      skill: 1,
+      fade: "F3",
+      score: 19,
+      maxScore: 20,
+      usedHint: false,
+      overconfident: false,
+      elapsedSec: 280,
+      misconception: null,
+      at: now - 1800_000,
+    });
+    assert.equal(h.plugin.skillReadiness(1, now).tier, "ready");
+
+    // Overdue drill review drops tier to shaky
+    h.plugin.data.reviews["EQB-Q48"] = {
+      kind: "drill",
+      key: "EQB-Q48",
+      skill: 1,
+      stage: 0,
+      lapses: 1,
+      dueAt: now - 60_000,
+      lastAt: now - 1200_000,
+    };
+    assert.equal(h.plugin.skillReadiness(1, now).tier, "shaky");
+
+    // Clear overdue review, add latest overconfident miss -> shaky
+    delete h.plugin.data.reviews["EQB-Q48"];
+    h.plugin.data.attemptLog.push({
+      questionId: "EQB-Q55",
+      skill: 1,
+      fade: "F3",
+      score: 12,
+      maxScore: 20,
+      usedHint: false,
+      overconfident: true,
+      elapsedSec: 400,
+      misconception: "M6.3",
+      at: now - 60_000,
+    });
+    assert.equal(h.plugin.skillReadiness(1, now).tier, "shaky");
+  });
+
+  test("scheduleReview advances 20m -> 4h -> 18h -> 30h (clamped <= examAt - 4h), graduates, resets on miss, and dueReviews excludes L25/L26 and Q79-Q83", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const examMs = new Date("2026-12-15T16:15:00").getTime();
+    h.plugin.data.settings.examAt = "2026-12-15T16:15";
+    const t0 = new Date("2026-12-10T10:00:00").getTime();
+
+    // First miss -> stage 0, lapses 0, +20m
+    h.plugin.scheduleReview("EQB-Q48", { kind: "drill", key: "EQB-Q48", skill: 1 }, false, t0);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].stage, 0);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].lapses, 0);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].dueAt, t0 + 20 * 60e3);
+
+    // Second miss -> resets stage 0, lapses++
+    const tFail = t0 + 20 * 60e3;
+    h.plugin.scheduleReview("EQB-Q48", { kind: "drill", key: "EQB-Q48", skill: 1 }, false, tFail);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].stage, 0);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].lapses, 1);
+
+    // Pass -> Stage 1 (+4h)
+    const t1 = tFail + 20 * 60e3;
+    h.plugin.scheduleReview("EQB-Q48", { kind: "drill", key: "EQB-Q48", skill: 1 }, true, t1);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].stage, 1);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].dueAt, t1 + 4 * 3600e3);
+
+    // Pass -> Stage 2 (+18h)
+    const t2 = t1 + 4 * 3600e3;
+    h.plugin.scheduleReview("EQB-Q48", { kind: "drill", key: "EQB-Q48", skill: 1 }, true, t2);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].stage, 2);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].dueAt, t2 + 18 * 3600e3);
+
+    // Pass -> Stage 3 (+30h)
+    const t3 = t2 + 18 * 3600e3;
+    h.plugin.scheduleReview("EQB-Q48", { kind: "drill", key: "EQB-Q48", skill: 1 }, true, t3);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].stage, 3);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"].dueAt, t3 + 30 * 3600e3);
+
+    // Pass from Stage 3 -> graduated (deleted)
+    const t4 = t3 + 30 * 3600e3;
+    h.plugin.scheduleReview("EQB-Q48", { kind: "drill", key: "EQB-Q48", skill: 1 }, true, t4);
+    assert.equal(h.plugin.data.reviews["EQB-Q48"], undefined, "Passing stage 3 must graduate and delete review");
+
+    // Clamping test: near examAt, +18h must clamp to examMs - 4h
+    const nearExam = examMs - 10 * 3600e3;
+    h.plugin.scheduleReview("EQB-Q53", { kind: "drill", key: "EQB-Q53", skill: 4 }, false, nearExam - 3600e3);
+    h.plugin.scheduleReview("EQB-Q53", { kind: "drill", key: "EQB-Q53", skill: 4 }, true, nearExam - 1800e3);
+    h.plugin.scheduleReview("EQB-Q53", { kind: "drill", key: "EQB-Q53", skill: 4 }, true, nearExam);
+    assert.equal(
+      h.plugin.data.reviews["EQB-Q53"].dueAt,
+      examMs - 4 * 3600e3,
+      "Due time must clamp to examAt - 4h"
+    );
+
+    // dueReviews() sorting & off-final exclusion (L25/L26 and Q79-Q83)
+    const checkNow = examMs - 2 * 3600e3;
+    h.plugin.data.reviews["EQB-Q79"] = { kind: "drill", key: "EQB-Q79", skill: 0, stage: 0, lapses: 0, dueAt: checkNow - 5000, lastAt: checkNow - 9000 };
+    h.plugin.data.reviews["wiki/lectures/L25 Countability and Diagonalization.md::Q1"] = {
+      kind: "check",
+      key: "wiki/lectures/L25 Countability and Diagonalization.md::Q1",
+      path: "wiki/lectures/L25 Countability and Diagonalization.md",
+      skill: 0,
+      stage: 0,
+      lapses: 0,
+      dueAt: checkNow - 4000,
+      lastAt: checkNow - 9000,
+    };
+    h.plugin.data.reviews["wiki/lectures/L26 Computability and Reductions.md::Q1"] = {
+      kind: "check",
+      key: "wiki/lectures/L26 Computability and Reductions.md::Q1",
+      path: "wiki/lectures/L26 Computability and Reductions.md",
+      skill: 0,
+      stage: 0,
+      lapses: 0,
+      dueAt: checkNow - 3000,
+      lastAt: checkNow - 9000,
+    };
+    h.plugin.data.reviews["MD-D1"] = {
+      kind: "drill",
+      key: "MD-D1",
+      skill: 7,
+      stage: 0,
+      lapses: 0,
+      dueAt: examMs - 5 * 3600e3, // strictly earlier than EQB-Q53 (examMs - 4h)
+      lastAt: examMs - 6 * 3600e3,
+    };
+
+    const due = h.plugin.dueReviews(checkNow);
+    const dueKeys = due.map((d) => d.key || d.itemKey);
+    assert.ok(!dueKeys.some((k) => /EQB-Q(79|80|81|82|83)/.test(k)), "dueReviews() must exclude Q79-Q83");
+    assert.ok(!dueKeys.some((k) => /L25|L26/.test(k)), "dueReviews() must exclude L25 and L26");
+    assert.equal(dueKeys[0], "MD-D1", "dueReviews() must sort ascending by dueAt");
+    assert.equal(dueKeys[1], "EQB-Q53");
+  });
+
+  test("QedHomeView in final mode puts .qed-skills before .qed-chain, excludes L27 from M8, hides trap explanation & excludes M8.5-M8.7, and shifts countdown phases", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    h.plugin.data.settings.homeMode = "final";
+    h.plugin.data.settings.examAt = "2026-12-15T16:15";
+
+    const view = h.createHomeView();
+    const drillTime = new Date("2026-12-11T16:15:00").getTime();
+    await withMockNowAsync(drillTime, async () => {
+      await view.onOpen();
+    });
+
+    const all = view.contentEl.all();
+    const skillsEl = view.contentEl.querySelector(".qed-skills");
+    const chainEl = view.contentEl.querySelector(".qed-chain");
+    assert.ok(skillsEl, "Home view must render .qed-skills");
+    assert.ok(chainEl, "Home view must render .qed-chain");
+    assert.ok(
+      all.indexOf(skillsEl) < all.indexOf(chainEl),
+      ".qed-skills must appear before .qed-chain in DOM order in final mode"
+    );
+
+    // Proof chain collapsed inside <details class="qed-drawer">
+    const drawer = view.contentEl.querySelector("details.qed-drawer");
+    assert.ok(drawer, "Proof chain must be wrapped in <details class='qed-drawer'> in final mode");
+    assert.equal(drawer.open, false, "Proof chain drawer must default collapsed in final mode");
+
+    // Module 8 contains stations 23, 24, 25, 26 (no 27)
+    const modules = view.contentEl.querySelectorAll(".qed-module");
+    assert.equal(modules.length, 8);
+    const m8Stations = modules[7]
+      .querySelectorAll(".qed-station")
+      .map((s) => s.textContent.trim());
+    assert.deepEqual(m8Stations, ["23", "24", "25", "26"], "M8 must contain only L23-L26 (L27 unbundled)");
+
+    // Active-recall trap card hides explanation initially and excludes M8.5-M8.7
+    const explanation = view.contentEl.querySelector(".qed-trap-explanation");
+    assert.ok(explanation, "Trap card must render .qed-trap-explanation");
+    assert.ok(explanation.hasClass("is-hidden"), "Trap explanation must start hidden (.is-hidden)");
+    const revealBtn = view.contentEl.querySelector(".qed-trap-reveal");
+    assert.ok(revealBtn, "Trap card must render .qed-trap-reveal button");
+    revealBtn.click();
+    assert.equal(explanation.hasClass("is-hidden"), false, "Clicking .qed-trap-reveal must reveal explanation");
+
+    const seenTrapIds = new Set();
+    const trapPanel = view.contentEl.querySelector(".qed-trap");
+    assert.ok(trapPanel, "Home view must render .qed-trap panel");
+    for (let step = 0; step < 60; step++) {
+      const idEl = trapPanel.querySelector(".qed-trap-id");
+      if (idEl) {
+        const m = idEl.textContent.match(/M\d+\.\d+/);
+        if (m) seenTrapIds.add(m[0]);
+      }
+      const nextBtn = trapPanel.querySelector('button[aria-label="Another trap"]');
+      if (nextBtn) {
+        nextBtn.click();
+        await flushMicrotasks();
+      } else {
+        view.trapOffset++;
+        await view.renderTrap(trapPanel, "final");
+      }
+    }
+    assert.ok(seenTrapIds.size >= 10, "Cycling traps should visit multiple misconceptions");
+    for (const offTrap of ["M8.5", "M8.6", "M8.7"]) {
+      assert.ok(!seenTrapIds.has(offTrap), `Final-mode trap card must exclude ${offTrap}`);
+    }
+
+    // Countdown has edit button and shifts phase classes across mock timestamps
+    assert.ok(view.contentEl.querySelector(".qed-countdown-edit"), "Countdown must include .qed-countdown-edit button");
+    const examMs = new Date("2026-12-15T16:15:00").getTime();
+    const seenPhases = new Set();
+    for (const hoursBefore of [96, 72, 60, 48, 36, 24, 18, 12]) {
+      withMockNow(examMs - hoursBefore * 3600e3, () => {
+        view.updateCountdown();
+        for (const cls of ["is-phase-drill", "is-phase-rehearsal", "is-phase-taper"]) {
+          if (view.countdownEl.hasClass(cls)) seenPhases.add(cls);
+        }
+      });
+    }
+    assert.ok(seenPhases.has("is-phase-drill"), "Countdown must enter is-phase-drill");
+    assert.ok(seenPhases.has("is-phase-rehearsal"), "Countdown must enter is-phase-rehearsal");
+    assert.ok(seenPhases.has("is-phase-taper"), "Countdown must enter is-phase-taper");
+
+    withMockNow(new Date("2026-12-15T10:00:00").getTime(), () => {
+      view.updateCountdown();
+      assert.ok(view.countdownEl.hasClass("is-today"), "Exam morning must add is-today");
+    });
+    withMockNow(examMs + 30 * 60e3, () => {
+      view.updateCountdown();
+      assert.ok(view.countdownEl.hasClass("is-live"), "During exam window must add is-live");
+    });
+    withMockNow(examMs + 5 * 3600e3, () => {
+      view.updateCountdown();
+      assert.ok(view.countdownEl.hasClass("is-done"), "After exam window must add is-done");
+    });
+
+    // onClose clears renderHandle
+    view.renderSoon();
+    const handle = view.renderHandle;
+    await view.onClose();
+    assert.equal(h.pendingTimeouts.has(handle), false, "QedHomeView.onClose() must clear pending renderHandle");
+  });
+
+  test("loadState() migrates practiceMinutes 120->150, keeps custom examAt, and does NOT rewrite 2026-12-15T16:15 (Amendment A1)", async () => {
+    // Saved custom examAt is preserved while 120 -> 150 migrates
+    const hCustom = createHarness({
+      savedData: {
+        settings: { practiceMinutes: 120, examAt: "2026-12-19T14:00" },
+      },
+    });
+    await hCustom.plugin.loadState();
+    assert.equal(hCustom.plugin.data.settings.practiceMinutes, 150);
+    assert.equal(hCustom.plugin.data.settings.examAt, "2026-12-19T14:00");
+    assert.equal(hCustom.plugin.data.settingsVersion, 3);
+    assert.ok(hCustom.plugin.data.attempts && Array.isArray(hCustom.plugin.data.attemptLog));
+    assert.ok(hCustom.plugin.data.reviews && Array.isArray(hCustom.plugin.data.papers));
+
+    // Saved class-sitting date 2026-12-15T16:15 is NOT rewritten (Amendment A1)
+    const hClass = createHarness({
+      savedData: {
+        settingsVersion: 2,
+        settings: { practiceMinutes: 150, examAt: "2026-12-15T16:15" },
+      },
+    });
+    await hClass.plugin.loadState();
+    assert.equal(
+      hClass.plugin.data.settings.examAt,
+      "2026-12-15T16:15",
+      "Migration must NOT rewrite saved 2026-12-15T16:15 (Amendment A1)"
+    );
+    assert.equal(hClass.plugin.data.settingsVersion, 3);
+  });
+});
+
+/* ========================================================================
+ * 6. UX-audit regression tests
+ * ======================================================================== */
+
+describe("UX-audit regressions", () => {
+  test("onunload() flushes pending debounced saveData immediately", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    h.savedSnapshots.length = 0;
+    h.plugin.data.quizAnswered = 7;
+    h.plugin.saveProgress();
+    assert.equal(h.savedSnapshots.length, 0, "Debounced saveProgress should not fire synchronously");
+
+    h.plugin.onunload();
+    assert.equal(h.savedSnapshots.length, 1, "onunload() must flush pending debounced saveData");
+    assert.equal(h.savedSnapshots[0].quizAnswered, 7);
+  });
+
+  test("QuizModal ignores Cmd/Ctrl/Alt+1 and excludes L25/L26 by default", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    const pool = await h.plugin.quizPool(null);
+    assert.ok(pool.length > 0);
+    const quiz = new h.PluginClass.QuizModal(h.plugin, pool, "Final scope");
+    await quiz.open();
+    await flushMicrotasks();
+    await quiz.revealAnswer();
+
+    // Modifier chords must NOT grade the card
+    for (const mod of [{ metaKey: true }, { ctrlKey: true }, { altKey: true }]) {
+      quiz.onKey(Object.assign({ key: "1", target: new El("div"), preventDefault() {} }, mod));
+      assert.equal(quiz.asked, 0, `QuizModal.onKey must ignore modifier chord ${JSON.stringify(mod)}`);
+    }
+
+    // Default QuizModal / quizPool excludes L25 and L26
+    for (let i = 0; i < 40; i++) {
+      const picked = quiz.pick();
+      assert.ok(
+        picked.lecture.number !== 25 && picked.lecture.number !== 26,
+        `Default QuizModal must exclude L25/L26; picked L${picked.lecture.number}`
+      );
+    }
+
+    // Explicit filter can still query L25/L26 when asked
+    const offPool = await h.plugin.quizPool((l) => [25, 26].includes(l.number));
+    assert.ok(offPool.length > 0, "Explicit L25/L26 quizPool filter must still work");
+    quiz.close();
+  });
+
+  test("toggleMastered() toggles cleanly at both 0/N and N/N self-checks, and prettyImageName strips PF-", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+
+    assert.equal(h.PluginClass.prettyImageName("PF-practice-final-mst.svg"), "practice final mst");
+
+    const l08 = h.plugin.course.lectures().find((l) => l.number === 8);
+    const l09 = h.plugin.course.lectures().find((l) => l.number === 9);
+    assert.ok(l08 && l09, "L08 and L09 lectures must exist");
+    const checks09 = await h.plugin.course.selfChecks(l09.file);
+    assert.ok(checks09.length >= 5, "L09 must have self-checks");
+
+    // At 0/N (L08): toggle ON then OFF
+    assert.equal(h.plugin.toggleMastered(l08.file.path), true);
+    assert.equal((await h.plugin.lectureProgress(l08)).mastered, true);
+    assert.equal(h.plugin.toggleMastered(l08.file.path), false);
+    assert.equal((await h.plugin.lectureProgress(l08)).mastered, false);
+
+    // At N/N (fresh L09): mark all self-checks "got" -> auto-mastered
+    for (const c of checks09) h.plugin.setCheck(l09.file.path, c.id, "got");
+    assert.equal((await h.plugin.lectureProgress(l09)).mastered, true);
+
+    // Toggle OFF at N/N must actually unmaster (no auto-mastery contradiction)
+    assert.equal(h.plugin.toggleMastered(l09.file.path), false);
+    assert.equal((await h.plugin.lectureProgress(l09)).mastered, false);
+
+    // Toggle back ON at N/N
+    assert.equal(h.plugin.toggleMastered(l09.file.path), true);
+    assert.equal((await h.plugin.lectureProgress(l09)).mastered, true);
+  });
+
+  test("self-check post-processor renders .qed-chip-open on collapsed callouts (zero fake credit) and accessible Solid/Again buttons when open", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const l08File = h.getFile("L08 Mathematical Induction");
+    assert.ok(l08File);
+    assert.ok(h.postProcessors.length >= 1, "Markdown post-processor must be registered");
+
+    // 1) Collapsed callout -> .qed-chip-open, clicking does NOT mark "got"
+    const containerCollapsed = new El("div");
+    const collapsed = containerCollapsed.createDiv({
+      cls: "callout is-collapsed",
+      attr: { "data-callout": "question" },
+    });
+    collapsed.createDiv({ cls: "callout-title", text: "Q1. State the base case." });
+    collapsed.createDiv({ cls: "callout-content", text: "Check P(1)." });
+
+    for (const pp of h.postProcessors) {
+      pp(containerCollapsed, { sourcePath: l08File.path, frontmatter: { type: "lecture" } });
+    }
+
+    const openChip = collapsed.querySelector(".qed-chip-open");
+    assert.ok(openChip, "Collapsed self-check callout must render .qed-chip-open");
+    assert.equal(collapsed.querySelector(".qed-chip-solid"), null, "Collapsed callout must not render 1-click solid credit");
+
+    openChip.click();
+    const stateAfterCollapsedClick = h.plugin.data.lectures[l08File.path];
+    assert.equal(
+      stateAfterCollapsedClick?.checks?.Q1,
+      undefined,
+      "Clicking .qed-chip-open on collapsed callout must not award fake credit"
+    );
+
+    // 2) Unfolded callout -> accessible Solid and Again <button> controls
+    const containerOpen = new El("div");
+    const unfolded = containerOpen.createDiv({
+      cls: "callout",
+      attr: { "data-callout": "question" },
+    });
+    unfolded.createDiv({ cls: "callout-title", text: "Q1. State the base case." });
+    unfolded.createDiv({ cls: "callout-content", text: "Check P(1)." });
+
+    for (const pp of h.postProcessors) {
+      pp(containerOpen, { sourcePath: l08File.path, frontmatter: { type: "lecture" } });
+    }
+
+    const solidBtn = unfolded.querySelector(".qed-chip-solid");
+    const againBtn = unfolded.querySelector(".qed-chip-again");
+    assert.ok(solidBtn && solidBtn.tag === "button", "Unfolded callout must render .qed-chip-solid <button>");
+    assert.ok(againBtn && againBtn.tag === "button", "Unfolded callout must render .qed-chip-again <button>");
+    assert.ok(solidBtn.getAttribute("aria-label"), ".qed-chip-solid must have aria-label");
+    assert.ok(againBtn.getAttribute("aria-label"), ".qed-chip-again must have aria-label");
+
+    solidBtn.click();
+    assert.equal(h.plugin.data.lectures[l08File.path].checks.Q1, "got");
+  });
+});
+
+/* ========================================================================
+ * 7. Zero-plugin templates & read-only disk invariant
+ * ======================================================================== */
+
+describe("Zero-plugin templates & read-only disk guarantee", () => {
+  test("zero-plugin templates _templates/proof-attempt.md and _templates/exam-sitting.md exist", () => {
+    for (const rel of ["_templates/proof-attempt.md", "_templates/exam-sitting.md"]) {
+      const abs = path.join(VAULT_DIR, rel);
+      assert.ok(fs.existsSync(abs), `Missing template ${rel}`);
+      assert.ok(fs.readFileSync(abs, "utf8").trim().length > 100, `Template ${rel} must be populated`);
+    }
+  });
+});
+
+after(() => {
+  if (!MY_WORK_EXISTED_BEFORE) {
+    assert.equal(
+      fs.existsSync(path.join(VAULT_DIR, "my-work")),
+      false,
+      "Test suite must never write real files into assets/template-brain/my-work/"
+    );
+  }
+});

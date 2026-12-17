@@ -4,7 +4,7 @@ title: "Exams Folder"
 domain: "Logic, proofs and foundational discrete mathematics (Stevens CS 810-B, Rosen 8th ed.)"
 status: "active"
 created: "2026-12-10"
-updated: "2026-12-10"
+updated: "2026-12-17"
 tags:
   - "domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua"
   - "type/hub"
@@ -13,6 +13,8 @@ confidence: "evidence-based"
 related:
   - "[[Exam Intelligence]]"
   - "[[Practice Midterm Walkthrough]]"
+  - "[[Practice Final Walkthrough]]"
+  - "[[Final Exam Micro-Drills]]"
   - "[[Exam Question Bank]]"
   - "[[Practice Final Exam]]"
   - "[[Module Quizzes]]"
@@ -30,6 +32,7 @@ Everything for anticipating and practicing exam questions. Both exam formats are
 - [[Exam Intelligence]]
 - [[Practice Midterm Walkthrough]]
 - [[Practice Final Walkthrough]] (official practice final)
+- [[Final Exam Micro-Drills]] (15 review-session micro-drills across all 7 skills)
 - [[Exam Question Bank]]
 - [[Practice Final Exam]] (brain-authored mock in the official format)
 - [[Module Quizzes]]

@@ -1,9 +1,9 @@
 {
   "id": "qed-home",
   "name": "Q.E.D. Home",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "minAppVersion": "1.4.0",
-  "description": "Chalkboard home screen for the Discrete Math Foundations Brain: exam countdown, the 26-lecture proof chain, self-check tracking, quiz-me, the trap of the day and a study streak. Local only; no network.",
+  "description": "Chalkboard home screen and Proof Studio for the Discrete Math Foundations Brain: the seven final-exam skills with readiness from graded attempts, write-first proof practice with rubric self-grading, blind 150-minute practice sittings, a spaced review queue, and the 27-lecture proof chain. Local only; no network.",
   "author": "Tiran Dagan",
   "isDesktopOnly": false
 }

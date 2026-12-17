@@ -27,19 +27,19 @@ source_urls:
 
 # Exam Question Bank
 
-**Eighty-three original practice questions, written in the instructor's style, sorted by module and tagged by exam question type, each with a point rubric and a folded full solution.**
+**Eighty-seven original practice questions, written in the instructor's style, sorted by module and tagged by exam question type, each with a point rubric and a folded full solution.**
 
-The midterm format is known: four questions (formal logic, a non-induction proof, an induction proof, and a set, function or relation question), scored as "proof idea" points plus "fully correct" points, with "proof structure" points added for induction (CS 810-B L12 and the practice midterm). The final's format is not published. This bank copies the known archetypes from the homework and the practice midterm, then adds four post-midterm types (graph proof, counting, recurrence, automata and computability) that the later homework and lectures point toward. None of these questions is a homework problem. HW6 and HW7 have no released solutions, so the graph and counting questions here are fresh variants, never those problems.
+The midterm format is known: four questions (formal logic, a non-induction proof, an induction proof, and a set, function or relation question), scored as "proof idea" points plus "fully correct" points, with "proof structure" points added for induction (CS 810-B L12 and the practice midterm). The final's format is documented in [[L27 Final Exam Review]] and [[Practice Final Walkthrough]] (5 × 20 points, 150 minutes, seven post-midterm skills, no computability). This bank copies the known archetypes from the homework, practice midterm, and practice final, adds four post-midterm types (graph proof, counting, recurrence, automata and computability), and closes the final-exam Skills 2, 3 and 4 gap with four dedicated 20-point boosters (`Q84`–`Q87`). None of these questions is a homework problem. HW6 and HW7 have no released solutions, so the graph and counting questions here are fresh variants, never those problems.
 
 > [!warning] Inferred from course patterns
-> The question types and rubrics for Modules 1 to 5 copy the published midterm pattern. The rubrics for graph, counting, recurrence and automata questions are **inferred** (confidence: practitioner). Every numeric answer in this note was checked with `python3` (truth tables, divisibility, counts, recurrences, BFS/DFS orders, MST weights and DFA behaviour by brute force).
+> The question types and rubrics for Modules 1 to 5 copy the published midterm pattern. The rubrics for graph, counting, recurrence and automata questions are **inferred** (confidence: practitioner) unless they mirror a published practice-final split. Every numeric answer in this note was checked with `python3` (truth tables, divisibility, counts, recurrences, BFS/DFS orders, topological sorts, MST weights and DFA behaviour by brute force).
 
 > [!abstract] At a glance
-> - 83 questions: Module 1 (Q1-Q9), 2 (Q10-Q19), 3 (Q20-Q28), 4 (Q29-Q37), 5 (Q38-Q44), 6 (Q45-Q57), 7 (Q58-Q72), 8 (Q73-Q83).
+> - 87 questions: Module 1 (Q1-Q9), 2 (Q10-Q19), 3 (Q20-Q28), 4 (Q29-Q37), 5 (Q38-Q44), 6 (Q45-Q57), 7 (Q58-Q72), 8 (Q73-Q83), plus Final-exam gap boosters (Q84-Q87).
 > - Difficulty labels: **Easy** (one idea, one definition), **Medium** (two moves or a case split), **Hard** (a trick, a strong hypothesis or a construction).
-> - Rubric shapes: non-induction proof 20 points (idea 10, fully correct 10); induction 25 points (structure 5, idea 10, fully correct 10); other types say their split inline.
+> - Rubric shapes: non-induction proof 20 points (idea 10, fully correct 10); contradiction graph/isomorphism proof 20 points (structure 5, idea 10, fully correct 5); induction 25 points (structure 5, idea 10, fully correct 10); other types say their split inline.
 > - How to use it: cover the solution, write a full answer, then grade yourself with the rubric before you open the fold.
-> - Companion notes: [[Practice Final Exam]] for a timed run, [[Module Quizzes]] for quick recall, [[Proof Techniques Toolkit]] for templates.
+> - Companion notes: [[Practice Final Walkthrough]] for the official paper, [[Practice Final Exam]] for a timed mock, [[Final Exam Micro-Drills]] for focused 10-point drills, [[Module Quizzes]] for quick recall, [[Proof Techniques Toolkit]] for templates.
 
 ## Index by exam question type
 
@@ -49,7 +49,7 @@ The midterm format is known: four questions (formal logic, a non-induction proof
 | Non-induction proof | Q10-Q19, Q28, Q48 | [[HW3 Walkthrough]], practice midterm Q1 |
 | Induction proof | Q29-Q37, Q56, Q67(b) | [[HW5 Walkthrough]], practice midterm Q4 |
 | Set, function or relation | Q20-Q27, Q38-Q44 | [[HW4 Walkthrough]], practice midterm Q2, L12 exercises |
-| Graph proof | Q45-Q57 | L13-L18 lecture exercises (fresh variants, not [[HW6 Walkthrough]] or [[HW7 Walkthrough]] problems) |
+| Graph proof | Q45-Q57, Q84-Q87 | L13-L18 and L27 exercises (fresh variants, not [[HW6 Walkthrough]] or [[HW7 Walkthrough]] problems) |
 | Counting | Q58-Q66, Q71 | L19-L20 exercises |
 | Recurrence | Q66-Q70, Q72 | L20-L23 exercises |
 | Automata and computability | Q73-Q83 | L23-L26 exercises |
@@ -987,6 +987,126 @@ Decidable or undecidable? (a) $\{\langle M\rangle \mid 0101 \in L(M)\}$ (b) $\{\
 
 ---
 
+## Final-exam gap boosters (Skills 2, 3 and 4)
+
+Links: [[L27 Final Exam Review]] · [[L18 Graph Traversals]] · [[L17 MST Algorithms and Correctness]] · [[L15 Isomorphisms and Trees]] · [[Breadth-First Search]] · [[Depth-First Search]] · [[Minimum Spanning Trees]] · [[Graph Isomorphism]] · [[Final Exam Micro-Drills]]
+
+### Q84. BFS non-tree edges never skip a level
+**Type:** graph proof · **Difficulty:** Hard · **Points:** 20 (proof structure 5, proof idea 10, fully correct 5)
+
+Let $T$ be a breadth-first search tree of a connected undirected graph $G = (V, E)$ rooted at vertex $r$, and let $\operatorname{level}(v)$ denote the level (depth) of vertex $v$ in $T$, with $\operatorname{level}(r) = 0$. Use **proof by contradiction** to prove that no non-tree edge (indeed, no edge at all) of $G$ connects two vertices whose levels differ by $2$ or more; that is, for every edge $(u, v) \in E$, $|\operatorname{level}(u) - \operatorname{level}(v)| \le 1$.
+
+> [!success]- Solution and rubric
+> *Proof.* Suppose, for contradiction, that $T$ is a BFS tree of $G$ rooted at $r$, yet $G$ contains a non-tree edge $(u, v) \in E$ with $|\operatorname{level}(u) - \operatorname{level}(v)| \ge 2$. Without loss of generality, suppose $\operatorname{level}(u) < \operatorname{level}(v)$, so $\operatorname{level}(v) \ge \operatorname{level}(u) + 2$.
+>
+> By the definition of breadth-first search, BFS processes vertices in non-decreasing order of level using a FIFO queue: every vertex on level $k$ is dequeued and all of its neighbors are examined before any vertex on level $k + 1$ is dequeued. Consider the step when $u$ (at level $k = \operatorname{level}(u)$) is dequeued and its neighbor $v$ is scanned across edge $(u, v)$:
+> - *Case 1: $v$ is unvisited at that moment.* Then BFS immediately discovers $v$ as a child of $u$ and assigns $\operatorname{level}(v) = \operatorname{level}(u) + 1$, contradicting $\operatorname{level}(v) \ge \operatorname{level}(u) + 2$.
+> - *Case 2: $v$ was already visited before $u$ was dequeued.* Because BFS discovers vertices in non-decreasing level order and only vertices of level at most $k$ have been dequeued up to that moment, $v$ was discovered by a vertex of level at most $k$, so $\operatorname{level}(v) \le k + 1 = \operatorname{level}(u) + 1$, again contradicting $\operatorname{level}(v) \ge \operatorname{level}(u) + 2$.
+>
+> In both cases we reach a contradiction. $\Rightarrow\Leftarrow$ Therefore every edge $(u, v) \in E$ satisfies $|\operatorname{level}(u) - \operatorname{level}(v)| \le 1$. $\blacksquare$
+>
+> **Rubric (20 pts, mirrors course 5/10/5 contradiction split):** proof structure 5 (assume $T$ is a BFS tree and an edge $(u, v)$ has $|\operatorname{level}(u) - \operatorname{level}(v)| \ge 2$; name the contradiction at the end) · proof idea 10 (WLOG $\operatorname{level}(u) < \operatorname{level}(v)$ and inspect what happens when BFS processes $u$ and scans edge $(u, v)$) · fully correct 5 (explicitly covering both cases — $v$ unvisited vs. $v$ already visited — using the FIFO level-order property of BFS).
+
+### Q85. DAG topological sort and BFS shortest-path counts
+**Type:** graph proof (computation) · **Difficulty:** Medium · **Points:** 20 ((a) 10, (b) 10)
+
+Consider the 7-vertex directed acyclic graph $D$ on $\{a, b, c, d, e, f, g\}$ with 10 directed edges:
+$$a \to c,\quad a \to d,\quad b \to d,\quad b \to e,\quad c \to e,\quad c \to f,\quad d \to e,\quad d \to f,\quad e \to g,\quad f \to g.$$
+
+- (a) Run depth-first search on $D$ iterating over outer starting vertices and outgoing neighbors in alphabetical order. Give the DFS discovery order, the DFS finishing order, and the resulting topological order (note where DFS must restart). Explain in one sentence why the discovery order itself is **not** a valid topological order.
+- (b) Now ignore edge directions to form the underlying undirected graph $G$, and run breadth-first search from $a$ (alphabetical neighbors). Give the BFS visiting order, each vertex's level $d(a, v)$, and the BFS tree edges. Then compute $sp(a, v)$ — the number of shortest paths from $a$ to $v$ — for every vertex $v \in V$, justifying your formula directly by cases ($v = a$ and $v \ne a$; induction is optional).
+
+> [!success]- Solution and rubric
+> **(a) Alphabetical DFS and topological sort (10 pts):**
+> - Start at $a$: $a \to c \to e \to g$ (finish $g$, then finish $e$); back at $c$, visit $f$ ($g$ already visited, finish $f$, finish $c$); back at $a$, visit $d$ ($e, f$ already visited, finish $d$, finish $a$).
+> - Restart at the first unvisited vertex $b$: neighbors $d, e$ are already visited, so finish $b$.
+> - **Discovery order:** $a, c, e, g, f, d, b$.
+> - **Finishing order:** $g, e, f, c, d, a, b$.
+> - **Topological order (reverse finishing order):** $b, a, d, c, f, e, g$. (Check: every directed edge points left to right.)
+> - **Why discovery order fails:** edge $b \to d$ points backward in the discovery order because $d$ was discovered from $a$ before DFS ever restarted at $b$.
+>
+> **(b) BFS on the underlying undirected graph $G$ from $a$ and $sp(a, v)$ (10 pts):**
+> - **BFS visiting order:** $a, c, d, e, f, b, g$.
+> - **Levels / distances $d(a, v)$:** $L_0 = \{a\}$ ($0$); $L_1 = \{c, d\}$ ($1$); $L_2 = \{e, f, b\}$ ($2$); $L_3 = \{g\}$ ($3$).
+> - **BFS tree edges:** $ac, ad, ce, cf, db, eg$ (6 edges). **Cross edges:** $be$ ($L_2$–$L_2$, same level), $de$ ($L_1$–$L_2$), $df$ ($L_1$–$L_2$), $fg$ ($L_2$–$L_3$).
+> - **Direct case justification (no induction required):**
+>   - *Case $v = a$:* there is a unique length-0 path $(a)$, so $sp(a, a) = 1$.
+>   - *Case $v \ne a$ (level $k \ge 1$):* every shortest path from $a$ to $v$ has length $k$, so its penultimate vertex must be a neighbor of $v$ on level $k - 1$ (either its BFS parent $p$ or a cross-edge neighbor in $L_{k-1}$; same-level cross edges such as $be$ produce paths of length $k + 1$ and do not contribute). Summing over disjoint choices of the penultimate vertex gives $sp(a, v) = sp(a, p) + \sum_{x \in C \cap L_{k-1}} sp(a, x)$.
+> - **Exact counts (verified by brute-force script):**
+>   - $sp(a, a) = 1$
+>   - $sp(a, c) = 1$, $sp(a, d) = 1$
+>   - $sp(a, b) = sp(a, d) = 1$
+>   - $sp(a, e) = sp(a, c) + sp(a, d) = 1 + 1 = 2$ *(note: same-level edge $be$ does not add to $sp(a, e)$)*
+>   - $sp(a, f) = sp(a, c) + sp(a, d) = 1 + 1 = 2$
+>   - $sp(a, g) = sp(a, e) + sp(a, f) = 2 + 2 = \mathbf{4}$ (paths $aceg, adeg, acfg, adfg$).
+>
+> **Rubric (20 pts):** (a) 10 (DFS restart at $b$ and finishing order 4; reversed topological order 4; explaining why discovery order fails on $b \to d$ 2) · (b) 10 (BFS order, levels, tree edges 4; direct two-case justification excluding same-level cross edge $be$ 3; exact $sp(a, v)$ counts ending in $sp(a, g) = 4$ 3).
+
+### Q86. Kruskal and Prim with tied weights plus the unique lightest-edge exchange proof
+**Type:** graph proof (computation) · **Difficulty:** Medium · **Points:** 20 ((a) 10, (b) 10)
+
+Consider the 8-vertex connected weighted graph $G$ on $\{a, b, c, d, e, f, g, h\}$ with 13 edges:
+$$ef{:}2,\quad ab{:}3,\quad fh{:}3,\quad bc{:}4,\quad ce{:}4,\quad de{:}4,\quad ac{:}5,\quad bd{:}5,\quad cd{:}6,\quad eg{:}6,\quad fg{:}6,\quad df{:}7,\quad gh{:}8.$$
+
+- (a) Run **Kruskal's algorithm** (breaking ties in alphabetical order of endpoint pairs), listing every accepted edge, every rejected edge before termination with the cycle it closes, and the total weight. Then run **Prim's algorithm** starting at vertex $a$ (breaking any weight tie in favor of the alphabetically **later** endpoint pair). Verify that the two runs produce **two distinct** valid MSTs of equal minimum weight.
+- (b) Prove by contradiction (exchange argument) that in **any** connected weighted graph, if a vertex $v$ has a **unique** lightest incident edge $e^*$ (that is, $w(e^*) < w(e')$ strictly for every other edge $e'$ incident on $v$), then $e^*$ belongs to **every** minimum spanning tree of the graph.
+
+> [!success]- Solution and rubric
+> **(a) Kruskal and Prim with ties (10 pts):**
+> - **Kruskal (alphabetical tie-break):** sorted order $ef{:}2$, $ab{:}3$, $fh{:}3$, $bc{:}4$, $ce{:}4$, $de{:}4$, $ac{:}5$, $bd{:}5$, $cd{:}6$, $eg{:}6$, $fg{:}6$, $df{:}7$, $gh{:}8$.
+>   1. Accept $ef{:}2$, $ab{:}3$, $fh{:}3$, $bc{:}4$, $ce{:}4$, $de{:}4$ (6 edges; no cycles yet).
+>   2. **Reject $ac{:}5$** (closes $a - b - c - a$).
+>   3. **Reject $bd{:}5$** (closes $b - c - e - d - b$).
+>   4. **Reject $cd{:}6$** (closes $c - e - d - c$).
+>   5. Accept **$eg{:}6$** (7 edges $= n - 1$, stop).
+>   - Tree $T_1 = \{ef, ab, fh, bc, ce, de, eg\}$, total weight $2 + 3 + 3 + 4 + 4 + 4 + 6 = \mathbf{26}$.
+> - **Prim from $a$ (reverse-alphabetical tie-break):**
+>   1. $\{a\} \to$ **$ab{:}3$** (unique lightest).
+>   2. $\{a, b\} \to$ **$bc{:}4$** (vs. $ac{:}5, bd{:}5$).
+>   3. $\{a, b, c\} \to$ **$ce{:}4$** (vs. $bd{:}5, cd{:}6$).
+>   4. $\{a, b, c, e\} \to$ **$ef{:}2$**.
+>   5. $\{a, b, c, e, f\} \to$ **$fh{:}3$**.
+>   6. $\{a, b, c, e, f, h\} \to$ **$de{:}4$** *(touches earlier tree vertex $e$, NOT last-added vertex $h$ whose only remaining edge is $gh{:}8$!)*.
+>   7. $\{a, b, c, d, e, f, h\} \to$ frontier edges to $g$ are $eg{:}6$, $fg{:}6$, $gh{:}8$; breaking the weight-6 tie in favor of the later pair chooses **$fg{:}6$**.
+>   - Tree $T_2 = \{ab, bc, ce, ef, fh, de, fg\}$, total weight $3 + 4 + 4 + 2 + 3 + 4 + 6 = \mathbf{26}$.
+> - Both $T_1$ and $T_2$ are spanning trees of weight $26$, and $T_1 \ne T_2$ (they swap $eg{:}6$ for $fg{:}6$; brute force over all $\binom{13}{7}$ subsets confirms these are the exact 2 MSTs of $G$).
+>
+> **(b) Unique lightest incident edge proof (10 pts):**
+> *Proof.* Let $G$ be a connected weighted graph and let $e^* = (v, u)$ be the unique lightest edge incident on vertex $v$. Suppose, for contradiction, that some minimum spanning tree $T$ of $G$ does not contain $e^*$.
+>
+> Because $T$ is a spanning tree, $T$ is connected and contains both $v$ and $u$, so $T$ has a unique simple $(v, u)$-path $P : v = x_0, x_1, \dots, x_m = u$ (with $m \ge 2$ since $e^* \notin T$). Let $e' = (v, x_1)$ be the first edge of $P$. Notice that $e'$ is incident on $v$ and $e' \ne e^*$ (since $e' \in T$ while $e^* \notin T$). By the strict uniqueness of $e^*$, we have $w(e^*) < w(e')$.
+>
+> Adding $e^*$ to $T$ creates the unique cycle $C = P + e^*$, which contains $e'$. Define $T' = T + e^* - e'$. Removing an edge of the unique cycle $C$ keeps $T'$ connected, and $|E(T')| = |E(T)| = n - 1$, so $T'$ is a spanning tree of $G$. Its total weight is
+> $$w(T') = w(T) + w(e^*) - w(e') < w(T),$$
+> contradicting the assumption that $T$ is a minimum spanning tree. $\Rightarrow\Leftarrow$ Therefore $e^*$ belongs to every MST of $G$. $\blacksquare$
+> *(Sanity check on part (a): $ab{:}3$ at $a$, $ef{:}2$ at $e$ and $f$, and $fh{:}3$ at $h$ are each uniquely lightest at their vertex, and indeed all three lie in both $T_1$ and $T_2$.)*
+>
+> **Rubric (20 pts):** (a) 10 (Kruskal order + all three rejections $ac, bd, cd$ with cycles 5; Prim order catching $de{:}4$ at Step 6 and $fg{:}6$ at Step 7 + equal weight 26 5) · (b) 10 (contradiction opening 2; unique cycle $P + e^*$ and picking first edge $e'$ at $v$ 3; verifying $T' = T + e^* - e'$ is a spanning tree and strict inequality $w(T') < w(T)$ gives contradiction 5).
+
+### Q87. $K_{3,3}$ and the triangular prism: same degree sequence, not isomorphic
+**Type:** graph proof · **Difficulty:** Medium · **Points:** 20 (proof structure 5, proof idea 10, fully correct 5)
+
+Let $K_{3,3}$ be the complete bipartite graph with bipartition $U = \{u_1, u_2, u_3\}$ and $W = \{w_1, w_2, w_3\}$ (edges join every $u_i$ to every $w_j$). Let $H$ be the **triangular prism** on 6 vertices $\{a_1, a_2, a_3, b_1, b_2, b_3\}$ with edges forming two triangles ($a_1 a_2, a_2 a_3, a_3 a_1$ and $b_1 b_2, b_2 b_3, b_3 b_1$) plus the three rungs $a_1 b_1, a_2 b_2, a_3 b_3$.
+
+- (a) Show that $K_{3,3}$ and $H$ have the same number of vertices, the same number of edges, and the same degree sequence.
+- (b) Use **proof by contradiction** and a cycle-length invariant to prove that $K_{3,3} \not\cong H$. Name the assumed isomorphism $f$ and every vertex explicitly, and state which properties of $f$ each step uses.
+
+> [!success]- Solution and rubric
+> **(a) Matching basic invariants:** Both $K_{3,3}$ and $H$ have $6$ vertices, $9$ edges, and are $3$-regular (degree sequence $3, 3, 3, 3, 3, 3$; check by Handshake Lemma: $6 \cdot 3 = 18 = 2 \cdot 9$). Thus vertex count, edge count, and degree sequence cannot distinguish them (`M6.1`).
+>
+> **(b) Non-isomorphism via 3-cycles.**
+> *Proof.* Suppose, for contradiction, that $H \cong K_{3,3}$, and let $f : V(H) \to V(K_{3,3})$ be an isomorphism. In $H$, the vertices $a_1, a_2, a_3$ are pairwise distinct and form a 3-cycle: $a_1 a_2, a_2 a_3, a_3 a_1 \in E(H)$.
+>
+> Consider their images $x_1 = f(a_1)$, $x_2 = f(a_2)$, and $x_3 = f(a_3)$ in $V(K_{3,3})$.
+> - Because $f$ is **one-to-one** and $a_1, a_2, a_3$ are distinct, the vertices $x_1, x_2, x_3$ are pairwise distinct.
+> - Because $f$ **preserves edges**, $a_1 a_2, a_2 a_3, a_3 a_1 \in E(H)$ implies $x_1 x_2, x_2 x_3, x_3 x_1 \in E(K_{3,3})$, so $x_1, x_2, x_3, x_1$ is a 3-cycle (triangle) in $K_{3,3}$.
+>
+> However, $K_{3,3}$ is bipartite with two partite sets $U$ and $W$, and no edge joins two vertices in the same set. Since there are $3$ vertices $x_1, x_2, x_3$ placed into $2$ sets $U$ and $W$, by the pigeonhole principle at least two of them — say $x_i$ and $x_j$ ($i \ne j$) — belong to the same partite set. Then $x_i x_j \notin E(K_{3,3})$, contradicting $x_i x_j \in E(K_{3,3})$ from the 3-cycle above. $\Rightarrow\Leftarrow$ (Equivalently, $K_{3,3}$ contains $0$ triangles while $H$ contains $2$, verified by script.) Hence $K_{3,3} \not\cong H$. $\blacksquare$
+>
+> **Rubric (20 pts, mirrors course 5/10/5 isomorphism contradiction split):** proof structure 5 (assume $f : V(H) \to V(K_{3,3})$ is an isomorphism; end by naming the contradiction) · proof idea 10 (identify matching $6, 9, 3$-regular invariants, pick the explicit 3-cycle $a_1, a_2, a_3$ in $H$, map it forward through $f$, and refute 3-cycles in bipartite $K_{3,3}$) · fully correct 5 (explicitly using one-to-one for distinctness of $x_1, x_2, x_3$, edge preservation for all three edges, and justifying why $K_{3,3}$ has no 3-cycle).
+
+---
+
 ## Sources
 
 - CS 810-B Fall 2026 lecture decks L01-L26 (plain, short and in-class marked versions), especially the exercises in L12 (Midterm Review), L13-L18, L19-L22 and L23-L26.
@@ -996,6 +1116,6 @@ Decidable or undecidable? (a) $\{\langle M\rangle \mid 0101 \in L(M)\}$ (b) $\{\
 
 ## Related
 
-- [[Practice Final Exam]] · [[Module Quizzes]] · [[Exam Intelligence]] · [[Practice Midterm Walkthrough]]
+- [[Practice Final Walkthrough]] · [[Practice Final Exam]] · [[Final Exam Micro-Drills]] · [[Module Quizzes]] · [[Exam Intelligence]] · [[Practice Midterm Walkthrough]]
 - [[Proof Techniques Toolkit]] · [[Misconception Catalog]] · [[Notation and Formula Sheet]]
 - [[Midterm Review Pack]] · [[Final Exam Review Pack]] · [[Study Plan]] · [[Homework Hub]] · [[Course Map]]

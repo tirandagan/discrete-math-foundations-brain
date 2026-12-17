@@ -70,7 +70,9 @@ def safe_slug(value: str) -> str:
 
 
 def is_personal_obsidian_state(rel: Path) -> bool:
-    """Per-student Obsidian state (open tabs, plugin progress) never travels into a new vault."""
+    """Per-student state (open tabs, plugin progress, Proof Studio work) never travels into a new vault."""
+    if rel.parts[:1] == ("my-work",):
+        return True
     if rel.parts[:1] != (".obsidian",):
         return False
     if rel.name in {"workspace.json", "workspace-mobile.json"}:

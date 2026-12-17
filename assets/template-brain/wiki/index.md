@@ -28,7 +28,7 @@ source_urls: []
 
 - [[Start Here]] · [[Course Map]] · [[L27 Final Exam Review]] · [[wiki/lectures/_index|Lectures Hub]] · [[wiki/concepts/_index|Concepts Hub]]
 - Homework: [[Homework Hub]] · [[Grader Insights]] · [[HW1 Walkthrough]] · [[HW2 Walkthrough]] · [[HW3 Walkthrough]] · [[HW4 Walkthrough]] · [[HW5 Walkthrough]] · [[HW6 Walkthrough]] · [[HW7 Walkthrough]]
-- Exams: [[Exam Intelligence]] · [[Practice Midterm Walkthrough]] · [[Practice Final Walkthrough]] · [[Exam Question Bank]] · [[Practice Final Exam]] · [[Module Quizzes]]
+- Exams: [[Exam Intelligence]] · [[Practice Midterm Walkthrough]] · [[Practice Final Walkthrough]] · [[Final Exam Micro-Drills]] · [[Exam Question Bank]] · [[Practice Final Exam]] · [[Module Quizzes]]
 - Sources: [[research-pack-2026-12-10]] · Folders: [[wiki/study/_index|Study Folder]] · [[wiki/exams/_index|Exams Folder]] · [[wiki/homework/_index|Homework Folder]]
 - Study hubs: [[Proof Techniques Toolkit]] · [[Misconception Catalog]] · [[Midterm Review Pack]] · [[Final Exam Review Pack]] · [[Notes Sheet Guide]] · [[Notation and Formula Sheet]] · [[Study Plan]]
 

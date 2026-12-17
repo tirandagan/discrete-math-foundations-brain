@@ -20,7 +20,7 @@ A general chatbot answers from whatever it absorbed about "discrete math". This 
 
 - **Same notation, same conventions.** Definitions, precedence rules and proof phrasing follow the lecture slides, including the worked exercises from the in-class "marked" decks. The pumping lemma, for example, is stated exactly as L24 states it.
 - **Grading literacy.** Every homework problem shows what earns the "proof idea" points and what earns the "fully correct" points. [Grader Insights](assets/template-brain/wiki/homework/Grader%20Insights.md) collects the structure the sample solutions use.
-- **Exam anticipation.** [Exam Intelligence](assets/template-brain/wiki/exams/Exam%20Intelligence.md) documents the four-question midterm format (formal logic, a non-induction proof, an induction proof, a set/function/relation question). It counts which question archetypes recur across the homework and the practice midterm. That analysis drives an [83-question bank](assets/template-brain/wiki/exams/Exam%20Question%20Bank.md) and a [practice final](assets/template-brain/wiki/exams/Practice%20Final%20Exam.md).
+- **Exam anticipation.** [Exam Intelligence](assets/template-brain/wiki/exams/Exam%20Intelligence.md) documents the four-question midterm format (formal logic, a non-induction proof, an induction proof, a set/function/relation question). It counts which question archetypes recur across the homework and the practice midterm. That analysis drives an [87-question bank](assets/template-brain/wiki/exams/Exam%20Question%20Bank.md), [15 micro-drills](assets/template-brain/wiki/exams/Final%20Exam%20Micro-Drills.md) built from the slips students made in the final review session, and a [practice final](assets/template-brain/wiki/exams/Practice%20Final%20Exam.md).
 - **Errata.** Slide and solution typos found while building it are flagged and corrected in the notes, never copied.
 - **Honest limits.** The final's format and scope come from the official practice final and the L27 review slides (5 questions × 20 points, 150 minutes, seven listed skills, no computability). The actual questions are not public, so every prediction about them is labeled "Inferred from course patterns".
 
@@ -31,7 +31,7 @@ A general chatbot answers from whatever it absorbed about "discrete math". This 
 | `wiki/lectures/` | L01 to L27 (L27 is the final-exam review): hook, at-a-glance box with Rosen sections, the story behind the idea, infographics, definitions and theorems with worked examples, how it is tested, common mistakes, a foldable self-check (175 questions in total) |
 | `wiki/concepts/` | 70 concept cards: definition, intuition, picture, worked example, non-example, proof template, traps |
 | `wiki/homework/` | HW1 to HW7 walkthroughs, Homework Hub, Grader Insights. HW1 to HW5 follow the released sample solutions in our own words. HW6 and HW7 (no released solutions) give a hint ladder first, then a folded solution marked unofficial. Answers to counting problems were checked by brute force. |
-| `wiki/exams/` | Exam Intelligence, Practice Midterm Walkthrough, Practice Final Walkthrough (the official paper, solved), Exam Question Bank, Practice Final Exam (a brain-authored mock in the official format), Module Quizzes |
+| `wiki/exams/` | Exam Intelligence, Practice Midterm Walkthrough, Practice Final Walkthrough (the official paper, with every solution folded so you can attempt it first), Exam Question Bank (87 questions; Q84-Q87 cover BFS, MST ties and isomorphism), Final Exam Micro-Drills (15 short drills with skeleton hints), Practice Final Exam (a brain-authored mock in the official format), Module Quizzes |
 | `wiki/study/` | Course Map, Proof Techniques Toolkit, Misconception Catalog (56 traps), Midterm and Final Exam Review Packs, Notes Sheet Guide (your one double-sided page), Notation and Formula Sheet, Study Plan |
 | `_attachments/infographics/` | 89 SVGs: quantifier game boards, Venn atlases, induction dominoes, Kruskal and Prim step-throughs, BFS vs DFS, stars and bars, recurrence ladders, DFA traces, Cantor's diagonal, and more |
 
@@ -44,15 +44,15 @@ Student work referenced in the HW1 and HW2 walkthroughs is anonymized.
 1. Open Obsidian, choose **Open folder as vault**, and pick the `assets/template-brain` folder (not the repository root).
 2. Open [Start Here](assets/template-brain/wiki/meta/Start%20Here.md), then the [Course Map](assets/template-brain/wiki/study/Course%20Map.md).
 
-The vault opens in the **Chalkboard** dark theme, a CSS snippet with nothing to install. It also ships an optional plugin, **Q.E.D. Home**. Obsidian asks before it runs community plugins; choose **Trust author and enable plugins** to turn it on, or skip it and the vault works the same without it. When it is on, Obsidian opens on a home screen with:
+The vault opens in the **Chalkboard** dark theme, a CSS snippet with nothing to install. It also ships an optional plugin, **Q.E.D. Home**. Obsidian asks before it runs community plugins; choose **Trust author and enable plugins** to turn it on, or skip it and the vault works the same without it. When it is on, Obsidian opens on a home screen built for the last days before the final:
 
-- a countdown to the final exam (change the date in **Settings → Q.E.D. Home** if yours differs)
-- the proof chain: all 27 lectures as stations grouped by module, with a progress ring per module; lectures that are not on the final are dimmed
-- the final-exam skills from L27, each with its lectures, a progress bar and its own quiz button
-- **Quiz me**: a random self-check, weighted toward the ones you have not got yet, with the answer hidden until you reveal it
-- 150-minute timers for the official practice final and the mock, today's trap from the Misconception Catalog, a picture of the day and a four-week study streak
+- **The seven final-exam skills from L27 come first.** Each shows a readiness level (untested, shaky, patchy, exam-ready) computed only from graded attempts, never from reading, plus its lectures and buttons to prove or quiz.
+- **Proof Studio.** Pick a question and write your answer first: typed, with a strip of math symbols, or on real paper and then attached as a photo or summarised in three lines. You choose a confidence level and commit, and only then does the solution unlock. You grade yourself line by line against the course rubric (proof structure, proof idea, fully correct; or characteristic equation, homogeneous, nonhomogeneous) and mark the first line where you went wrong. Checklists that are not from the course are labelled "brain-authored". Each skill fades from a worked example to a skeleton (written in the order the instructor grades) to a blank page.
+- **Blind practice sittings.** The official practice final and the mock run as 150-minute sittings with a tab and lap timer per question; no answer is visible until you press Pens Down, then you grade the paper out of 100.
+- **A spaced review queue** brings back anything you missed (20 minutes, 4 hours, 18 hours, 30 hours), with a count in the status bar.
+- The exam countdown (set your own sitting with the ✎ button), a "Spot the Flaw" card from the Misconception Catalog, **Quiz me**, and the 27-lecture proof chain in a drawer; lectures that are not on the final are dimmed.
 
-Each lecture's self-check questions get a small **mark** button: click it to cycle through *got it*, *again* and unmarked. Progress is stored in the plugin's own `data.json`, which git ignores; your notes are never changed.
+Each lecture's self-check gets **Solid** and **Again** buttons once you have opened it. Progress lives in the plugin's own `data.json`; your attempts, scanned pages, exam reports and notes-sheet fixes are saved as ordinary notes in a `my-work/` folder. Git ignores both, and the course notes are never changed. Without the plugin, `_templates/proof-attempt.md` and `_templates/exam-sitting.md` give the same workflow on paper.
 
 ### Claude Code (recommended)
 
