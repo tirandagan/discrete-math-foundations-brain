@@ -2721,3 +2721,165 @@ describe("Math-Brain chat", () => {
     assert.doesNotThrow(() => tab.display());
   });
 });
+
+/* ========================================================================
+ * 8. Math-Brain review: rubric-anchored LLM grading of committed answers
+ * ======================================================================== */
+
+describe("Math-Brain review", () => {
+  const PL_REVIEW = {
+    items: [
+      { id: "order", earned: true, comment: "L1 declares $p$ arbitrary." },
+      { id: "negated-end", earned: false, comment: "L4 never states $xy^0z \\notin L$." },
+      { id: "w-choice", earned: true, comment: "L2 picks $1^{p+2}(01)^p$ with $|w| \\ge p$." },
+      { id: "split", earned: true, comment: "L3 takes an arbitrary split with both constraints." },
+      { id: "pump-dir", earned: "partial", comment: "Pumps down but does not say why up fails." },
+      { id: "count-justify", earned: false, comment: "No count of 11 versus 01 after pumping." },
+      { id: "bogus-id", earned: true, comment: "ignored" },
+    ],
+    firstDivergenceLine: 4,
+    verdict: "Right construction, unfinished justification.",
+    strengths: ["Borderline string", "Arbitrary split"],
+    fixes: ["State that $xz$ has at most $p+1$ ones so #11 ≤ #01.", "Close with 'so L is not regular'."],
+    misconception: "M8.1",
+    confidence: "high",
+  };
+
+  function reviewHarness(script) {
+    const h = createHarness();
+    const fake = fakeClaude(script);
+    return h.plugin.onload().then(() => {
+      const client = h.plugin.brainClient;
+      client.spawnImpl = fake.spawn;
+      client._resolved = { command: "claude", path: "/fake/bin/claude", env: { PATH: "/fake/bin" } };
+      return { h, fake, client };
+    });
+  }
+
+  const jsonResult = (review, extra = {}) => ({
+    events: [{ type: "result", subtype: "success", is_error: false, result: JSON.stringify(review), session_id: "g-1", total_cost_usd: 0.42, ...extra }],
+  });
+
+  test("normalizeReview recomputes the score from earned rubric ids (partial and unknown ids ignored, missing ids added as not earned)", async () => {
+    const { client, h } = await reviewHarness(() => ({}));
+    const rubric = h.PluginClass.RUBRICS["pumping-lemma"];
+    const packet = { rubric, maxScore: 20 };
+    const r = client.normalizeReview(PL_REVIEW, packet);
+    assert.deepEqual([...r.earnedIds].sort(), ["order", "split", "w-choice"]);
+    const expected = callRubricScore(h.PluginClass.computeRubricScore, "pumping-lemma", ["order", "split", "w-choice"], 20);
+    assert.equal(r.score, expected.score, "score is the course split applied to the earned ids");
+    assert.equal(r.maxScore, 20);
+    assert.equal(r.items.length, 6, "exactly the rubric's items, no bogus ones");
+    assert.ok(r.items.every((it) => typeof it.earned === "boolean"));
+    assert.equal(r.firstDivergenceLine, 4);
+    assert.equal(r.misconception, "M8.1");
+    assert.equal(r.strengths.length, 2);
+    // Same review twice -> same numbers (consistency is structural, not model-dependent)
+    assert.equal(client.normalizeReview(PL_REVIEW, packet).score, r.score);
+    // Quiz rubric sums item points directly
+    const quiz = client.normalizeReview(
+      { items: [{ id: "claim", earned: true }, { id: "definition", earned: true }, { id: "reasoning", earned: false }, { id: "notation", earned: false }] },
+      { rubric: h.PluginClass.QUIZ_RUBRIC, maxScore: 10 }
+    );
+    assert.equal(quiz.score, 6);
+    assert.equal(quiz.maxScore, 10);
+    assert.throws(() => client.parseReview("Sorry, I cannot grade this."), /no usable review/);
+    assert.equal(client.parseReview("```json\n" + JSON.stringify(PL_REVIEW) + "\n```").items.length, 7, "fenced JSON is accepted");
+  });
+
+  test("Proof Studio: feedback appears only after commit, grades via one-shot json run with the principles, applies to the checklist and is saved with the attempt", async () => {
+    const { h, fake } = await reviewHarness(() => jsonResult(PL_REVIEW));
+    const qs = await h.plugin.course.practicePaperQuestions("Practice Final Walkthrough");
+    const view = h.createStudioView();
+    await view.loadQuestion(qs[0], { fade: "F3" });
+    assert.ok(!view.contentEl.querySelector(".qed-review-btn"), "no feedback button before commit (write first)");
+
+    const confPills = view.contentEl.querySelectorAll(".qed-confidence-pill");
+    (confPills.find((p) => /solid/i.test(p.textContent)) || confPills[2]).click();
+    view.contentEl.querySelector(".qed-blank-editor").setInputValue(
+      "Let p >= 1 be arbitrary.\nChoose w = 1^{p+2}(01)^p in L with |w| >= p.\nLet w = xyz with |xy| <= p and |y| >= 1.\nPump down i = 0."
+    );
+    await view.commitAttempt();
+    assert.ok(view.contentEl.querySelector(".qed-review-btn"), "feedback button in the grade phase");
+
+    const review = await view.requestBrainReview();
+    assert.ok(review, "review returned");
+    assert.equal(fake.calls.length, 1);
+    const { args, child, opts } = fake.calls[0];
+    assert.equal(args[args.indexOf("--output-format") + 1], "json");
+    assert.ok(args.includes("--no-session-persistence") && !args.includes("--resume"), "grading is one-shot, independent of the chat session");
+    assert.equal(args[args.indexOf("--tools") + 1], "Read,Grep,Glob");
+    assert.equal(opts.cwd, REPO_ROOT);
+    const sys = args[args.indexOf("--append-system-prompt") + 1];
+    for (const note of h.PluginClass.GRADER_PRINCIPLE_NOTES) assert.ok(sys.includes(note), `grader prompt names ${note}`);
+    assert.ok(sys.includes("identical answers must receive identical marks"));
+    const packet = child.stdin.ended;
+    assert.ok(packet.includes("[Rubric] Pumping lemma") || packet.includes("[Rubric]"), "rubric section present");
+    for (const id of ["order", "negated-end", "w-choice", "split", "pump-dir", "count-justify"]) assert.ok(packet.includes(`- ${id}:`), `rubric id ${id} in packet`);
+    assert.ok(packet.includes("L1: Let p >= 1 be arbitrary.") && packet.includes("L4: Pump down i = 0."), "committed lines in packet");
+    assert.ok(packet.includes("[Reference solution]") && packet.includes("fade F3"));
+    assert.ok(packet.includes("Practice Final Walkthrough"), "source note named");
+
+    const card = view.contentEl.querySelector(".qed-review-body");
+    assert.ok(card, "review card rendered");
+    assert.ok(h.renderedMarkdown.some((md) => md.includes("Suggested score: 11/20") && md.includes("First diverging line: **L4**")));
+    assert.equal(review.costUsd, 0.42);
+
+    view.contentEl.querySelector(".qed-review-apply").click();
+    assert.deepEqual([...view.checkedRubric].sort(), ["order", "split", "w-choice"]);
+    assert.equal(view.firstDivergenceLine, 4);
+    assert.equal(view.allEquivalent, false);
+    assert.equal(view.selectedTrap, "M8.1");
+    assert.ok(view.divergenceNote.startsWith("State that"));
+    assert.equal(view.canSaveGrade(), true, "applied review satisfies the save guard");
+    assert.equal(view.computeScore().score, 11);
+
+    const saved = await view.saveGrade();
+    const savedPath = saved && saved.path;
+    assert.ok(savedPath && savedPath.startsWith("my-work/attempts/"));
+    const note = h.virtualFiles.get(savedPath);
+    assert.ok(note.includes("## Math-Brain Review") && note.includes("Suggested score: 11/20"), "review stored with the attempt");
+    assert.ok(note.includes("grade of record"));
+    for (const p of h.virtualFiles.keys()) assert.ok(!p.startsWith("wiki/"));
+  });
+
+  test("grading errors stay in the card; quiz typed answers get a 10-point review after the reveal", async () => {
+    const { h, fake } = await reviewHarness((n) =>
+      n === 1
+        ? { code: 1, stderr: "Not logged in" }
+        : jsonResult({ items: [{ id: "claim", earned: true, comment: "Correct." }, { id: "definition", earned: true, comment: "Names BFS levels." }, { id: "reasoning", earned: false, comment: "No argument given." }, { id: "notation", earned: false, comment: "Writes d(v) for d(a,v)." }], firstDivergenceLine: 2, verdict: "Right answer, thin reasoning.", strengths: [], fixes: ["Say why the level equals the distance."], misconception: "", confidence: "medium" })
+    );
+    const qs = await h.plugin.course.practicePaperQuestions("Practice Final Walkthrough");
+    const view = h.createStudioView();
+    await view.loadQuestion(qs[0], { fade: "F3" });
+    const confPills = view.contentEl.querySelectorAll(".qed-confidence-pill");
+    (confPills.find((p) => /shaky/i.test(p.textContent)) || confPills[0]).click();
+    view.contentEl.querySelector(".qed-blank-editor").setInputValue("Line one.\nLine two.");
+    await view.commitAttempt();
+    const r = await view.requestBrainReview();
+    assert.equal(r, null);
+    assert.match(view.brainReviewError, /exited with code 1/);
+    assert.ok(view.contentEl.querySelector(".qed-review .qed-chat-error"), "error shown inside the review card");
+    assert.ok(view.contentEl.querySelector(".qed-review-btn"), "button still available for a retry");
+
+    const pool = await h.plugin.quizPool(null);
+    const quiz = new h.PluginClass.QuizModal(h.plugin, pool, "Final scope");
+    await quiz.open();
+    await flushMicrotasks();
+    const typed = quiz.contentEl.querySelector(".qed-quiz-typed");
+    assert.ok(typed, "typed-answer box offered before reveal");
+    assert.ok(!quiz.contentEl.querySelector(".qed-quiz-review"), "no review before reveal");
+    typed.setInputValue("The level of v equals d(a, v) because BFS dequeues level k before level k+1.");
+    await quiz.revealAnswer();
+    assert.ok(quiz.contentEl.querySelector(".qed-quiz-review .qed-review-btn"), "feedback button after reveal");
+    const qr = await quiz.requestQuizReview();
+    assert.equal(qr.score, 6);
+    assert.equal(qr.maxScore, 10);
+    const packet = fake.calls[1].child.stdin.ended;
+    assert.ok(packet.includes("- claim:") && packet.includes("- notation:") && packet.includes("brain-authored checklist"));
+    assert.ok(packet.includes("L1: The level of v equals"));
+    assert.ok(h.renderedMarkdown.some((md) => md.includes("Suggested score: 6/10")));
+    assert.equal(quiz.asked, 0, "review never marks the card; the student still chooses Got it / Not yet");
+    quiz.close();
+  });
+});

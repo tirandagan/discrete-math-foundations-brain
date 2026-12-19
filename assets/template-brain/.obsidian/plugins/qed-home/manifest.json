@@ -1,9 +1,9 @@
 {
   "id": "qed-home",
   "name": "Q.E.D. Home",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "minAppVersion": "1.4.0",
-  "description": "Chalkboard home screen, Proof Studio and Math-Brain chat for the Discrete Math Foundations Brain: the seven final-exam skills with readiness from graded attempts, write-first proof practice with rubric self-grading, blind 150-minute practice sittings, a spaced review queue, the 27-lecture proof chain, and a chat panel that runs your own Claude Code install read-only on the vault with the brain's tutor rules preloaded, rendering answers with math.",
+  "description": "Chalkboard home screen, Proof Studio and Math-Brain chat for the Discrete Math Foundations Brain: the seven final-exam skills with readiness from graded attempts, write-first proof practice with rubric self-grading, blind 150-minute practice sittings, a spaced review queue, the 27-lecture proof chain, and a chat panel that runs your own Claude Code install read-only on the vault with the brain's tutor rules preloaded, rendering answers with math, and rubric-anchored Math-Brain feedback on committed proofs and quiz answers.",
   "author": "Tiran Dagan",
   "isDesktopOnly": false
 }

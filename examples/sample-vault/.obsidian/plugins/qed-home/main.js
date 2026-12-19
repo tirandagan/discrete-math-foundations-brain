@@ -29,6 +29,39 @@ const CHAT_MAX_MESSAGES = 200;
 const CHAT_RENDER_THROTTLE_MS = 250;
 const CHAT_READ_TOOLS = "Read,Grep,Glob";
 const BRAIN_SKILL_FOLDER = "discrete-math-foundations-brain";
+/* Notes the grader must read before marking: the course's own grading conventions. */
+const GRADER_PRINCIPLE_NOTES = [
+  "wiki/homework/Grader Insights.md",
+  "wiki/study/Proof Techniques Toolkit.md",
+  "wiki/study/Misconception Catalog.md",
+];
+/* Short self-check answers have no course split; this brain-authored 10-point checklist keeps quiz feedback consistent. */
+const QUIZ_RUBRIC = {
+  id: "self-check",
+  name: "Self-check answer",
+  provenance: "brain",
+  maxPoints: 10,
+  buckets: [
+    {
+      name: "Answer",
+      points: 4,
+      items: [{ id: "claim", label: "States the correct result or conclusion", points: 4 }],
+    },
+    {
+      name: "Justification",
+      points: 4,
+      items: [
+        { id: "definition", label: "Invokes the relevant definition or theorem explicitly", points: 2 },
+        { id: "reasoning", label: "Gives the key step that makes the result follow", points: 2 },
+      ],
+    },
+    {
+      name: "Precision",
+      points: 2,
+      items: [{ id: "notation", label: "Notation and quantifiers are precise (no missing cases or wrong direction)", points: 2 }],
+    },
+  ],
+};
 const CHAT_SUGGESTIONS = [
   { label: "Explain the open note", text: "Explain the note I have open: the big idea, the formal definition, one worked example and the trap students fall into." },
   { label: "Quiz my weakest skill", text: "Quiz me on my weakest final-exam skill: one question at a time, wait for my answer, then grade it with the instructor's rubric." },
@@ -1395,6 +1428,9 @@ class WorkStore {
       divSummary,
       record.misconception ? `\n- **Trap tagged:** ${record.misconception} ([[Misconception Catalog]])` : "",
       "",
+      ...(record.brainReview
+        ? ["## Math-Brain Review", "", "_Claude Code's second opinion against the same rubric; your checklist above is the grade of record._", "", this.plugin.brainClient.reviewMarkdown(record.brainReview), ""]
+        : []),
     ].join("\n");
 
     await this.app.vault.create(filePath, body);
@@ -2762,6 +2798,8 @@ class QedStudioView extends ItemView {
     this.divergenceNote = "";
     this.selectedTrap = "";
     this.lastSavedPath = null;
+    this.brainReview = null;
+    this.grading = false;
     if (this.sprintSecLeft != null) this._startSprintInterval();
     await this.render();
     return true;
@@ -2844,6 +2882,8 @@ class QedStudioView extends ItemView {
     if (!this.sitting) return;
     const entry = this.sitting.entries[idx];
     this.question = this.sitting.questions[idx];
+    this.brainReview = null;
+    this.grading = false;
     this.fade = "F3";
     this.inputMode = entry.inputMode || "typed";
     this.draftText = entry.draftText || "";
@@ -3077,6 +3117,7 @@ class QedStudioView extends ItemView {
       scanPath: this.scanPath || null,
       provenance: q.provenance || "unofficial",
       rubricBreakdown: res,
+      brainReview: this.brainReview || null,
       at: now,
     };
 
@@ -3804,6 +3845,8 @@ class QedStudioView extends ItemView {
     this._calibrationWarnEl = rubricPanel.createDiv({ cls: "qed-calibration-warn" });
     this._refreshRubricTotals(rubricPanel);
 
+    this._renderBrainReview(rubricPanel, mdTasks);
+
     const actions = rubricPanel.createDiv({ cls: "qed-grade-actions" });
     const pinBtn = actions.createEl("button", {
       cls: "qed-pin-btn",
@@ -3844,6 +3887,105 @@ class QedStudioView extends ItemView {
         if (nextQ) this.loadQuestion(nextQ);
       });
     }
+  }
+
+  /* ----- Math-Brain review: a second opinion on the committed lines, anchored to the same rubric ----- */
+
+  gradePacket() {
+    const q = this.question;
+    const rubric = RUBRICS[q.rubricId] || RUBRICS["non-induction-proof"];
+    return {
+      id: q.id || q.questionId || "",
+      title: q.title || "",
+      skill: q.skill || 0,
+      prompt: q.prompt || "",
+      solution: q.solution || "",
+      provenance: q.provenance || "unofficial",
+      sourcePath: q.sourcePath || "",
+      rubric,
+      maxScore: q.maxScore || rubric.maxPoints,
+      answerLines: [...(this.committedLines || [])],
+      mode: this.committedMode || "typed",
+      fade: this.viewMode === "sitting" ? "F3" : this.fade,
+      usedHint: !!this.usedHint,
+      scanPath: this.scanPath ? this._absoluteVaultPath(this.scanPath) : null,
+    };
+  }
+
+  _absoluteVaultPath(rel) {
+    const base = this.plugin.brainClient ? this.plugin.brainClient.vaultPath() : "";
+    return base ? `${base.replace(/[\\/]+$/, "")}/${rel}` : rel;
+  }
+
+  async requestBrainReview() {
+    if (this.phase !== "grade" || !this.question || this.grading) return null;
+    this.grading = true;
+    this.brainReviewError = null;
+    await this.render();
+    try {
+      this.brainReview = await this.plugin.brainClient.grade(this.gradePacket());
+    } catch (err) {
+      this.brainReviewError = (err && err.message) || String(err);
+    }
+    this.grading = false;
+    await this.render();
+    return this.brainReview;
+  }
+
+  /** The student keeps the final say: applying copies the suggested marks into the checklist, which stays editable. */
+  applyBrainReview() {
+    const r = this.brainReview;
+    if (!r) return;
+    this.checkedRubric = new Set(r.earnedIds);
+    if (r.firstDivergenceLine > 0) {
+      this.allEquivalent = false;
+      this.firstDivergenceLine = r.firstDivergenceLine;
+    } else if (r.score === r.maxScore) {
+      this.allEquivalent = true;
+      this.firstDivergenceLine = 0;
+    }
+    if (!String(this.divergenceNote || "").trim() && r.fixes.length) this.divergenceNote = r.fixes[0];
+    if (r.misconception) this.selectedTrap = r.misconception;
+    this.render();
+  }
+
+  _renderBrainReview(panel, mdTasks) {
+    const box = panel.createDiv({ cls: "qed-review" });
+    const head = box.createDiv({ cls: "qed-review-head" });
+    head.createSpan({ cls: "qed-panel-title", text: "Math-Brain review" });
+    const available = this.plugin.brainClient && this.plugin.brainClient.isAvailable();
+    const btn = head.createEl("button", {
+      cls: "qed-icon-btn qed-review-btn",
+      text: this.grading ? "Grading…" : this.brainReview ? "Grade again" : "Get Math-Brain feedback",
+      attr: { type: "button", "aria-busy": this.grading ? "true" : "false" },
+    });
+    btn.disabled = this.grading || !available;
+    btn.addEventListener("click", () => this.requestBrainReview());
+    if (!available) {
+      box.createDiv({ cls: "qed-muted", text: "Needs Obsidian on the desktop with Claude Code installed." });
+      return;
+    }
+    if (this.grading) {
+      box.createDiv({ cls: "qed-muted", text: "Reading Grader Insights, the Proof Toolkit and your lines…" });
+      return;
+    }
+    if (this.brainReviewError) box.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.brainReviewError });
+    const r = this.brainReview;
+    if (!r) {
+      box.createDiv({ cls: "qed-muted", text: "Claude Code grades your frozen lines against the same rubric and explains each mark. Your own checklist stays the grade of record." });
+      return;
+    }
+    const body = box.createDiv({ cls: "qed-review-body" });
+    mdTasks.push(
+      renderMarkdown(this.app, this.plugin.brainClient.reviewMarkdown(r), body, this.question.sourcePath || "", this.renderChild).then(() =>
+        bindInternalLinks(body, (href, nl) => this.plugin.openFromHome(href, nl))
+      )
+    );
+    const row = box.createDiv({ cls: "qed-review-actions" });
+    const mine = this.computeScore();
+    row.createSpan({ cls: "qed-muted", text: `Your checklist: ${mine.score}/${mine.maxScore} · Math-Brain: ${r.score}/${r.maxScore}` });
+    const apply = row.createEl("button", { cls: "qed-prove-btn qed-review-apply", text: "Apply to checklist", attr: { type: "button" } });
+    apply.addEventListener("click", () => this.applyBrainReview());
   }
 
   _refreshRubricTotals() {
@@ -4771,6 +4913,22 @@ class QuizModal extends Modal {
     this.answerEl = el.createDiv({ cls: "qed-quiz-answer" });
     this.answerEl.createDiv({ cls: "qed-muted", text: "Work it out on paper first. Then reveal." });
 
+    // Optional typed answer: it unlocks Math-Brain feedback after the reveal and is never required.
+    this.typedAnswer = "";
+    this.quizReview = null;
+    this.quizReviewError = null;
+    this.quizGrading = false;
+    const canReview = this.plugin.brainClient && this.plugin.brainClient.isAvailable();
+    if (canReview) {
+      this.typedEl = el.createEl("textarea", {
+        cls: "qed-quiz-typed",
+        attr: { rows: "3", placeholder: "Optional: type your answer here to get Math-Brain feedback after the reveal.", "aria-label": "Your answer (optional)" },
+      });
+      this.typedEl.addEventListener("input", () => {
+        this.typedAnswer = this.typedEl.value;
+      });
+    }
+
     const buttons = el.createDiv({ cls: "qed-quiz-buttons" });
     const studioBtn = buttons.createEl("button", {
       cls: "qed-prove-btn",
@@ -4848,9 +5006,78 @@ class QuizModal extends Modal {
       attr: { type: "button" },
     });
     again.addEventListener("click", () => this.grade("again"));
+    if (String(this.typedAnswer || "").trim()) {
+      if (this.typedEl && typeof this.typedEl.setAttr === "function") this.typedEl.setAttr("readonly", "true");
+      this.reviewEl = this.answerEl.createDiv({ cls: "qed-quiz-review" });
+      this._drawQuizReview();
+    }
     this.revealed = true;
     this.revealing = false;
     if (typeof got.focus === "function") got.focus();
+  }
+
+  quizGradePacket() {
+    const { lecture, check } = this.currentItem;
+    return {
+      id: `SC-L${pad2(lecture.number)}-${check.id}`,
+      title: `${lecture.title} · Self-check ${check.id}`,
+      skill: this.plugin.skillForLecture(lecture.number),
+      prompt: check.prompt,
+      solution: check.answer || "",
+      provenance: "unofficial",
+      sourcePath: lecture.file.path,
+      rubric: QUIZ_RUBRIC,
+      maxScore: QUIZ_RUBRIC.maxPoints,
+      answerLines: String(this.typedAnswer || "").split("\n").map((l) => l.trim()).filter(Boolean),
+      mode: "typed",
+    };
+  }
+
+  async requestQuizReview() {
+    if (!this.currentItem || this.quizGrading || !String(this.typedAnswer || "").trim()) return null;
+    this.quizGrading = true;
+    this.quizReviewError = null;
+    this._drawQuizReview();
+    try {
+      this.quizReview = await this.plugin.brainClient.grade(this.quizGradePacket());
+    } catch (err) {
+      this.quizReviewError = (err && err.message) || String(err);
+    }
+    this.quizGrading = false;
+    this._drawQuizReview();
+    return this.quizReview;
+  }
+
+  _drawQuizReview() {
+    const box = this.reviewEl;
+    if (!box) return;
+    box.empty();
+    const head = box.createDiv({ cls: "qed-review-head" });
+    head.createSpan({ cls: "qed-panel-title", text: "Math-Brain review" });
+    const btn = head.createEl("button", {
+      cls: "qed-icon-btn qed-review-btn",
+      text: this.quizGrading ? "Grading…" : this.quizReview ? "Grade again" : "Get Math-Brain feedback",
+      attr: { type: "button", "aria-busy": this.quizGrading ? "true" : "false" },
+    });
+    btn.disabled = this.quizGrading;
+    btn.addEventListener("click", () => this.requestQuizReview());
+    if (this.quizGrading) {
+      box.createDiv({ cls: "qed-muted", text: "Comparing your answer with the note…" });
+      return;
+    }
+    if (this.quizReviewError) box.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.quizReviewError });
+    if (!this.quizReview) {
+      box.createDiv({ cls: "qed-muted", text: "Grades your typed answer out of 10 (answer, justification, precision) with a comment per item. Then mark Got it or Not yet yourself." });
+      return;
+    }
+    const body = box.createDiv({ cls: "qed-review-body" });
+    const { lecture } = this.currentItem;
+    renderMarkdown(this.app, this.plugin.brainClient.reviewMarkdown(this.quizReview), body, lecture.file.path, this.component).then(() =>
+      bindInternalLinks(body, (href, nl) => {
+        this.close();
+        this.plugin.openFromHome(href, nl);
+      })
+    );
   }
 
   grade(mark) {
@@ -5436,6 +5663,218 @@ class MathBrainClient {
     return child;
   }
 
+  /* ----- grading: one-shot, no session, rubric-anchored ----- */
+
+  /** Run claude -p once with --output-format json and resolve with the parsed result object. */
+  runOnce(args, input) {
+    return new Promise((resolve, reject) => {
+      if (!this.isAvailable()) return reject(new Error("Math-Brain grading needs Obsidian on the desktop, with Claude Code installed."));
+      const resolved = this.resolveCommand();
+      if (!resolved.path) return reject(new Error(this.notFoundMessage(resolved.command)));
+      const spawn = this.spawnImpl || (this._node("child_process") || {}).spawn;
+      if (typeof spawn !== "function") return reject(new Error("This build of Obsidian cannot start external programs."));
+      const cwd = this.brainRoot().dir || this.vaultPath() || undefined;
+      let child;
+      try {
+        child = spawn(resolved.path, args, { cwd, env: resolved.env, stdio: ["pipe", "pipe", "pipe"] });
+      } catch (err) {
+        return reject(err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err);
+      }
+      let out = "";
+      let errText = "";
+      let settled = false;
+      const done = (fn, v) => {
+        if (settled) return;
+        settled = true;
+        fn(v);
+      };
+      if (child.stdout && child.stdout.on) child.stdout.on("data", (c) => (out += String(c)));
+      if (child.stderr && child.stderr.on) child.stderr.on("data", (c) => (errText = (errText + String(c)).slice(-8000)));
+      child.on("error", (err) => done(reject, err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err));
+      child.on("close", (code) => {
+        let obj = null;
+        try {
+          obj = JSON.parse(out);
+        } catch (_err) {
+          for (const line of out.trim().split("\n").reverse()) {
+            try {
+              const candidate = JSON.parse(line);
+              if (candidate && candidate.type === "result") {
+                obj = candidate;
+                break;
+              }
+            } catch (_e) {
+              // not JSON
+            }
+          }
+        }
+        if (obj && obj.is_error) return done(reject, new Error(String(obj.result || obj.error || "Claude Code reported an error.")));
+        if (!obj && code !== 0) {
+          const tail = errText.trim().split("\n").slice(-3).join(" ").trim();
+          return done(reject, new Error(`Claude Code exited with code ${code}${tail ? `: ${tail}` : ""}`));
+        }
+        done(resolve, obj || { result: out });
+      });
+      try {
+        child.stdin.end(input);
+      } catch (err) {
+        done(reject, err);
+      }
+    });
+  }
+
+  buildGraderPrompt() {
+    const vault = this.vaultPath();
+    return [
+      "You are the grader for Stevens CS 810-B (Logic, Proofs, and Foundational Math), marking a student's practice answer the way the course's instructor grades, inside the student's Obsidian vault.",
+      `The vault folder is: ${vault || "(unknown)"}. You may only read files; never create, edit or delete anything.`,
+      "",
+      "Before marking, read these notes with the Read tool and apply them; they are the course's grading conventions:",
+      ...GRADER_PRINCIPLE_NOTES.map((p) => `- ${p}`),
+      "Also read the question's source note when one is named, so the reference solution is understood in context.",
+      "",
+      "Grading principles (apply them the same way every time):",
+      "- Grade only what is written. A rubric item is earned only when the student's lines do it explicitly: definitions invoked by name, arbitrary elements declared before universal claims, the induction hypothesis stated and then used, both directions of an iff, a negation written as A and not-B, named objects (f, the cycle, the preimages).",
+      "- No credit for restating the claim, the conclusion or the question. Hidden steps and 'clearly' earn nothing.",
+      "- Each item is earned or not earned; there is no partial. Notation slips do not cost proof-idea items but do cost fully-correct items.",
+      "- Consistency: identical answers must receive identical marks; do not reward length, confidence or polish.",
+      "- firstDivergenceLine is the number of the first line that is wrong, unjustified, or where the argument stops following the reference's logic; 0 when the whole answer is correct.",
+      "- Comments cite line numbers (L1, L2, …), name the missing phrase or step, and stay to one or two sentences. Be direct; no praise padding.",
+      "- Write math between $...$ in comments. Mention a misconception id (like M6.2) only when the Misconception Catalog has one that fits.",
+      "",
+      "Reply with ONE JSON object and nothing else: no prose before or after, no code fences. Schema:",
+      '{"items":[{"id":"<rubric item id>","earned":true|false,"comment":"<why, citing L-numbers>"}],"firstDivergenceLine":<integer>,"verdict":"<one sentence>","strengths":["<at most 3>"],"fixes":["<at most 4, each starting with a verb>"],"misconception":"<id or empty string>","confidence":"high"|"medium"|"low"}',
+      "Every rubric item id from the packet must appear exactly once in items.",
+    ].join("\n");
+  }
+
+  buildGradeArgs() {
+    const s = this.settings;
+    const vault = this.vaultPath();
+    const root = this.brainRoot();
+    const args = [
+      "-p",
+      "--output-format",
+      "json",
+      "--no-session-persistence",
+      "--tools",
+      CHAT_READ_TOOLS,
+      "--permission-mode",
+      "dontAsk",
+      "--append-system-prompt",
+      this.buildGraderPrompt(),
+    ];
+    if (vault) args.push("--add-dir", vault);
+    if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
+    if (s.model) args.push("--model", s.model);
+    return args;
+  }
+
+  /** The grading packet: question, reference, rubric items by id, and the student's lines. */
+  composeGradePacket(packet) {
+    const rubric = packet.rubric;
+    const lines = [
+      "Grade this attempt. Reply with the JSON object only.",
+      "",
+      `[Question] id: ${packet.id || "?"}${packet.title ? ` · ${packet.title}` : ""}${packet.skill ? ` · final-exam skill ${packet.skill}` : ""}${
+        packet.sourcePath ? ` · source note: ${packet.sourcePath}` : ""
+      }`,
+      String(packet.prompt || "").trim() || "(no prompt text)",
+      "",
+      `[Reference solution] ${packet.provenance === "official" ? "official sample solution" : "brain-authored, unofficial"}`,
+      String(packet.solution || "").trim() || "(none recorded: grade against the course's definitions and standard proofs)",
+      "",
+      `[Rubric] ${rubric.name} (${rubric.provenance === "course" ? "the course's own split" : "brain-authored checklist"}), total ${packet.maxScore} points`,
+    ];
+    for (const bucket of rubric.buckets) {
+      lines.push(`${bucket.name}:`);
+      for (const item of bucket.items) lines.push(`- ${item.id}: ${item.label} (+${item.points})`);
+    }
+    lines.push("", `[Student answer] mode: ${packet.mode || "typed"}${packet.fade ? ` · fade ${packet.fade}` : ""}${packet.usedHint ? " · skeleton hint used" : ""}`);
+    const answerLines = Array.isArray(packet.answerLines) ? packet.answerLines : [];
+    if (answerLines.length) lines.push(...answerLines.map((l, i) => `L${i + 1}: ${l}`));
+    else lines.push("(no lines)");
+    if (packet.scanPath) lines.push(`Handwritten page: ${packet.scanPath} (read it with the Read tool; the lines above are the student's receipt).`);
+    return lines.join("\n");
+  }
+
+  parseReview(text) {
+    let raw = String(text || "").trim();
+    raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/```\s*$/, "");
+    const start = raw.indexOf("{");
+    const end = raw.lastIndexOf("}");
+    if (start < 0 || end <= start) throw new Error("Math-Brain returned no usable review. Try again.");
+    const obj = JSON.parse(raw.slice(start, end + 1));
+    if (!obj || !Array.isArray(obj.items)) throw new Error("Math-Brain returned no usable review. Try again.");
+    return obj;
+  }
+
+  /** The score is recomputed from the earned rubric ids, never copied from the model, so it always matches the course split. */
+  normalizeReview(obj, packet) {
+    const rubric = packet.rubric;
+    const known = new Map();
+    for (const b of rubric.buckets) for (const it of b.items) known.set(it.id, it);
+    const items = [];
+    const earnedIds = new Set();
+    for (const it of obj.items) {
+      if (!it || !known.has(String(it.id))) continue;
+      const id = String(it.id);
+      const earned = it.earned === true;
+      if (earned) earnedIds.add(id);
+      items.push({ id, label: known.get(id).label, points: known.get(id).points, earned, comment: String(it.comment || "").trim() });
+    }
+    for (const [id, it] of known) if (!items.some((x) => x.id === id)) items.push({ id, label: it.label, points: it.points, earned: false, comment: "Not assessed." });
+    let score;
+    let maxScore = Number(packet.maxScore) || rubric.maxPoints;
+    let structureFull = true;
+    if (RUBRICS[rubric.id]) {
+      const res = computeRubricScore(rubric.id, earnedIds, maxScore);
+      score = res.score;
+      maxScore = res.maxScore;
+      structureFull = res.structureFull;
+    } else {
+      score = items.filter((x) => x.earned).reduce((n, x) => n + x.points, 0);
+    }
+    const list = (v, n) => (Array.isArray(v) ? v.map((s) => String(s).trim()).filter(Boolean).slice(0, n) : []);
+    return {
+      rubricId: rubric.id,
+      score,
+      maxScore,
+      structureFull,
+      earnedIds: [...earnedIds],
+      items,
+      firstDivergenceLine: Math.max(0, parseInt(obj.firstDivergenceLine, 10) || 0),
+      verdict: String(obj.verdict || "").trim(),
+      strengths: list(obj.strengths, 3),
+      fixes: list(obj.fixes, 4),
+      misconception: /^M\d+\.\d+$/.test(String(obj.misconception || "").trim()) ? String(obj.misconception).trim() : "",
+      confidence: ["high", "medium", "low"].includes(obj.confidence) ? obj.confidence : "medium",
+      model: this.settings.model || "default",
+      at: Date.now(),
+    };
+  }
+
+  /** Grade one attempt. packet: { id, title, skill, prompt, solution, provenance, sourcePath, rubric, maxScore, answerLines, mode, fade, usedHint, scanPath }. */
+  async grade(packet) {
+    const result = await this.runOnce(this.buildGradeArgs(), this.composeGradePacket(packet));
+    const review = this.normalizeReview(this.parseReview(result.result), packet);
+    if (typeof result.total_cost_usd === "number") review.costUsd = result.total_cost_usd;
+    return review;
+  }
+
+  /** Review as Markdown for cards and saved notes. */
+  reviewMarkdown(review) {
+    const md = [];
+    if (review.verdict) md.push(`**${review.verdict}**`, "");
+    md.push(`**Suggested score: ${review.score}/${review.maxScore}**${review.structureFull === false ? " · structure incomplete" : ""} (confidence ${review.confidence})`, "");
+    for (const it of review.items) md.push(`- ${it.earned ? "✓" : "✗"} **${it.label}** (+${it.points}) — ${it.comment || (it.earned ? "earned." : "not shown.")}`);
+    if (review.firstDivergenceLine) md.push("", `First diverging line: **L${review.firstDivergenceLine}**`);
+    if (review.strengths.length) md.push("", "**Kept:** " + review.strengths.join(" · "));
+    if (review.fixes.length) md.push("", "**Fix next time:**", ...review.fixes.map((f) => `1. ${f}`));
+    if (review.misconception) md.push("", `Trap: ${review.misconception} ([[Misconception Catalog]])`);
+    return md.join("\n");
+  }
+
   stop() {
     const child = this.child;
     if (!child) return false;
@@ -5890,6 +6329,8 @@ Object.assign(QedHomePlugin, {
   MathBrainClient,
   CHAT_VIEW_TYPE,
   DEFAULT_CHAT_SETTINGS,
+  QUIZ_RUBRIC,
+  GRADER_PRINCIPLE_NOTES,
   normalizeMath,
   stripBanner,
   QuizModal,
