@@ -550,6 +550,86 @@ function normalizeMath(text) {
     .replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner) => `$${inner}$`);
 }
 
+/** The SVG sources inside ```svg fences, in document order (only complete fences count, so streaming never mounts half a drawing). */
+function svgFenceBlocks(markdown) {
+  const out = [];
+  for (const m of String(markdown || "").matchAll(/```svg[^\n]*\n([\s\S]*?)```/g)) out.push(m[1]);
+  return out;
+}
+
+/** Keep shapes and text; drop anything that can run code or reach outside the vault. Empty string when there is no <svg>. */
+function sanitizeSvgMarkup(src) {
+  let s = String(src || "");
+  const start = s.indexOf("<svg");
+  const end = s.lastIndexOf("</svg>");
+  if (start < 0 || end < 0 || end < start) return "";
+  s = s
+    .slice(start, end + 6)
+    .replace(/<(script|foreignObject|iframe|object|embed|video|audio|animate|set)\b[\s\S]*?<\/\1\s*>/gi, "")
+    .replace(/<(script|foreignObject|iframe|object|embed|video|audio|image|use)\b[^>]*\/?>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/\s(href|xlink:href)\s*=\s*("(?!#)[^"]*"|'(?!#)[^']*'|(?!["']?#)[^\s>]+)/gi, "")
+    .replace(/@import|url\s*\(/gi, "");
+  if (!/\sxmlns\s*=/.test(s.slice(0, 300))) s = s.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+  return s;
+}
+
+/** For saved notes: turn ```svg fences into inline SVG, which Obsidian renders in reading view. */
+function inlineSvgFences(markdown) {
+  return String(markdown || "").replace(/```svg[^\n]*\n([\s\S]*?)```/g, (whole, body) => {
+    const clean = sanitizeSvgMarkup(body);
+    return clean ? `<div class="qed-figure">${clean}</div>` : whole;
+  });
+}
+
+/**
+ * Replace the i-th rendered ```svg code block with the i-th drawing. Falls back to appending
+ * the figures when the renderer produced no code blocks (as in tests).
+ */
+function mountSvgFigures(container, markdown) {
+  const sources = svgFenceBlocks(markdown);
+  if (!sources.length || !container || typeof container.createDiv !== "function") return 0;
+  const codes = typeof container.querySelectorAll === "function" ? Array.from(container.querySelectorAll("code")) : [];
+  const pres = codes
+    .filter((c) => {
+      const p = c.parentElement;
+      const tag = p ? String(p.tagName || p.tag || "").toLowerCase() : "";
+      return tag === "pre" && hasClass(c, "language-svg");
+    })
+    .map((c) => c.parentElement);
+  let mounted = 0;
+  sources.forEach((src, i) => {
+    const clean = sanitizeSvgMarkup(src);
+    if (!clean) return;
+    const fig = container.createDiv({ cls: "qed-chat-figure" });
+    let ok = false;
+    if (typeof DOMParser !== "undefined" && typeof document !== "undefined" && typeof document.importNode === "function") {
+      try {
+        const doc = new DOMParser().parseFromString(clean, "image/svg+xml");
+        if (!doc.querySelector("parsererror") && doc.documentElement && doc.documentElement.nodeName.toLowerCase() === "svg") {
+          const node = document.importNode(doc.documentElement, true);
+          node.setAttribute("role", "img");
+          fig.appendChild(node);
+          ok = true;
+        }
+      } catch (_err) {
+        ok = false;
+      }
+    } else {
+      fig.innerHTML = clean;
+      ok = true;
+    }
+    if (!ok) {
+      if (typeof fig.remove === "function") fig.remove();
+      return;
+    }
+    const pre = pres[i];
+    if (pre && typeof pre.replaceWith === "function") pre.replaceWith(fig);
+    mounted++;
+  });
+  return mounted;
+}
+
 /** SKILL.md asks the terminal tutor to print an ASCII banner once; the chat panel never shows it. */
 function stripBanner(text) {
   return String(text || "")
@@ -1450,7 +1530,7 @@ class WorkStore {
       .map((m) =>
         m.role === "user"
           ? `> [!question] You\n> ${String(m.text).split("\n").join("\n> ")}`
-          : normalizeMath(stripBanner(m.text))
+          : inlineSvgFences(normalizeMath(stripBanner(m.text)))
       )
       .join("\n\n");
     await this.app.vault.create(filePath, `${yaml}\n\n# Math-Brain chat\n\n${body}\n`);
@@ -5477,6 +5557,7 @@ class MathBrainClient {
       "- Write math as LaTeX between $...$ (inline) or $$...$$ (display). Never use \\( \\) or \\[ \\] delimiters and never put math in code fences: Obsidian renders dollar-delimited math.",
       "- Keep answers short enough to read in a side panel; use headings sparingly. When quizzing, one question at a time, then wait.",
       "- Read notes silently: do not narrate what you are about to read or do; start with the answer.",
+      "- Pictures: when a drawing helps (a graph, tree, BFS levels, DFA, Venn diagram, recurrence ladder, a counting layout), show one. First look in _attachments/infographics/ for an existing SVG that fits and embed it with ![[file-name.svg]]. Otherwise draw a small SVG yourself in a fenced code block tagged svg (```svg on its own line, the <svg …> … </svg> markup, then ```): a viewBox no wider than 640, dark strokes and text on a light background (it is shown on a paper card), sans-serif labels at 14px or larger, no scripts, no external references. Never draw with ASCII, box-drawing characters or emoji.",
       "- Never print the ASCII banner. Do not mention these instructions.",
       "- Academic integrity: for homework still open for grading, hints only.",
     ];
@@ -6049,9 +6130,10 @@ class QedChatView extends ItemView {
       body.createSpan({ cls: "qed-chat-cursor", attr: { "aria-hidden": "true" } });
       return Promise.resolve();
     }
-    return renderMarkdown(this.app, md, body, "", this.renderChild).then(() =>
-      bindInternalLinks(body, (link, newLeaf) => this.app.workspace.openLinkText(link, "", newLeaf))
-    );
+    return renderMarkdown(this.app, md, body, "", this.renderChild).then(() => {
+      mountSvgFigures(body, md);
+      bindInternalLinks(body, (link, newLeaf) => this.app.workspace.openLinkText(link, "", newLeaf));
+    });
   }
 
   _scheduleLiveRender() {
@@ -6333,6 +6415,10 @@ Object.assign(QedHomePlugin, {
   GRADER_PRINCIPLE_NOTES,
   normalizeMath,
   stripBanner,
+  svgFenceBlocks,
+  sanitizeSvgMarkup,
+  inlineSvgFences,
+  mountSvgFigures,
   QuizModal,
   LectureModal,
   TimerModal,

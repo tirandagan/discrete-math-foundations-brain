@@ -2883,3 +2883,58 @@ describe("Math-Brain review", () => {
     quiz.close();
   });
 });
+
+/* ========================================================================
+ * 9. Drawings in Math-Brain answers: SVG fences become inline figures
+ * ======================================================================== */
+
+describe("Math-Brain drawings", () => {
+  const STAR_SVG = '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="60" r="8"/><text x="96" y="40" font-size="14">c</text></svg>';
+  const DIRTY_SVG =
+    '<svg viewBox="0 0 10 10" onload="alert(1)"><script>alert(2)</script><a href="https://evil.example/x"><rect width="5" height="5" onclick="x()"/></a><image href="http://evil.example/p.png"/><use href="#ok"/><foreignObject><div>hi</div></foreignObject><style>@import url(x); .a{fill:red}</style></svg>';
+
+  test("sanitizeSvgMarkup keeps shapes and drops scripts, handlers, external links and embeds; fences are found and inlined", () => {
+    const h = createHarness();
+    const { sanitizeSvgMarkup, svgFenceBlocks, inlineSvgFences } = h.PluginClass;
+    const clean = sanitizeSvgMarkup(DIRTY_SVG);
+    assert.ok(clean.startsWith("<svg") && clean.endsWith("</svg>"));
+    assert.ok(clean.includes("<rect") && clean.includes(".a{fill:red}"), "shapes and plain styles survive");
+    for (const bad of ["<script", "onload", "onclick", "evil.example", "<image", "<use", "foreignObject", "@import", "url("]) {
+      assert.ok(!clean.includes(bad), `sanitized SVG must not contain ${bad}`);
+    }
+    assert.equal(sanitizeSvgMarkup("no drawing here"), "");
+    assert.ok(sanitizeSvgMarkup('<svg viewBox="0 0 1 1"></svg>').includes('xmlns="http://www.w3.org/2000/svg"'), "namespace added when missing");
+
+    const md = "Here:\n\n```svg\n" + STAR_SVG + "\n```\n\nand an unfinished one:\n\n```svg\n<svg viewBox";
+    assert.equal(svgFenceBlocks(md).length, 1, "only complete fences count");
+    const inlined = inlineSvgFences(md);
+    assert.ok(inlined.includes('<div class="qed-figure"><svg') && !inlined.includes("```svg\n<svg viewBox=\"0 0 200"), "complete fence inlined, unfinished one left alone");
+  });
+
+  test("an answer with an ```svg fence shows a figure in the bubble, the prompt forbids ASCII art, and the saved note inlines the drawing", async () => {
+    const h = createHarness();
+    const fake = fakeClaude(() => ({
+      events: streamedAnswer("sess-svg", "The star $K_{1,4}$:\n\n```svg\n" + STAR_SVG + "\n```\n\nThe leaves are independent. See [[Graphs]]."),
+    }));
+    await h.plugin.onload();
+    const client = h.plugin.brainClient;
+    client.spawnImpl = fake.spawn;
+    client._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+    const view = h.createChatView();
+    await view.drawChat();
+    await view.submit("Show me a pictorial example of an independent set.");
+    assert.ok(await settleChat(view));
+
+    const sys = fake.calls[0].args[fake.calls[0].args.indexOf("--append-system-prompt") + 1];
+    assert.ok(sys.includes("Never draw with ASCII") && sys.includes("_attachments/infographics/") && sys.includes("```svg"), "prompt asks for SVG, not text art");
+
+    const fig = view.contentEl.querySelector(".qed-chat-msg.is-assistant .qed-chat-figure");
+    assert.ok(fig, "figure mounted in the assistant bubble");
+    assert.ok(String(fig.innerHTML || fig.textContent).includes("<svg") || fig.children.length > 0, "figure holds the SVG");
+    assert.ok(view.contentEl.querySelector(".qed-chat-msg.is-assistant a.internal-link"), "wikilink still clickable after mounting");
+
+    const saved = await view.saveTranscript();
+    const note = h.virtualFiles.get(saved);
+    assert.ok(note.includes('<div class="qed-figure"><svg') && !note.includes("```svg"), "saved note carries inline SVG for reading view");
+  });
+});

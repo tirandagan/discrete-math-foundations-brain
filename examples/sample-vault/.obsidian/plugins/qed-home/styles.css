@@ -2242,3 +2242,33 @@
   font-size: 0.92em;
   line-height: 1.45;
 }
+
+/* ----- drawings in Math-Brain answers: a paper card, like the vault's infographics ----- */
+
+.qed-chat-figure,
+.qed-figure {
+  margin: 10px 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f6f1e4;
+  border: 1px solid rgba(20, 32, 27, 0.25);
+  overflow-x: auto;
+}
+
+.qed-chat-figure svg,
+.qed-figure svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+.qed-chat-msg.is-assistant .qed-chat-body .internal-embed img,
+.qed-chat-msg.is-assistant .qed-chat-body img {
+  display: block;
+  max-width: 100%;
+  margin: 10px auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f6f1e4;
+}
