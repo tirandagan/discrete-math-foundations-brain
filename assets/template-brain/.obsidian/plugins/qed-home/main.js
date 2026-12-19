@@ -6092,6 +6092,127 @@ class MathBrainClient {
   }
 }
 
+/** Full-screen view of a drawing or embedded image from a Math-Brain answer: zoom with buttons, wheel or keys, drag to pan. */
+class FigureLightbox extends Modal {
+  constructor(app, node, label) {
+    super(app);
+    this.node = node;
+    this.label = label || "Figure";
+    this.scale = 1;
+    this.tx = 0;
+    this.ty = 0;
+    this._drag = null;
+  }
+
+  static MIN = 0.25;
+  static MAX = 8;
+  static STEP = 1.25;
+
+  onOpen() {
+    this.modalEl.addClass("qed-modal", "qed-lightbox");
+    const el = this.contentEl;
+    el.empty();
+    el.addClass("qed-lightbox-content");
+
+    const bar = el.createDiv({ cls: "qed-lightbox-bar" });
+    bar.createSpan({ cls: "qed-lightbox-title", text: this.label });
+    const tools = bar.createDiv({ cls: "qed-lightbox-tools" });
+    const mk = (text, aria, fn, cls) => {
+      const b = tools.createEl("button", { cls: `qed-icon-btn ${cls || ""}`.trim(), text, attr: { type: "button", "aria-label": aria } });
+      b.addEventListener("click", (evt) => {
+        if (evt && evt.stopPropagation) evt.stopPropagation();
+        fn();
+      });
+      return b;
+    };
+    mk("−", "Zoom out", () => this.zoomBy(1 / FigureLightbox.STEP), "qed-lightbox-out");
+    this._pct = tools.createSpan({ cls: "qed-lightbox-pct", text: "100%" });
+    mk("+", "Zoom in", () => this.zoomBy(FigureLightbox.STEP), "qed-lightbox-in");
+    mk("Fit", "Reset zoom", () => this.resetZoom(), "qed-lightbox-reset");
+    mk("✕", "Close (Esc)", () => this.close(), "qed-lightbox-close");
+
+    this._stage = el.createDiv({ cls: "qed-lightbox-stage", attr: { role: "img", "aria-label": this.label } });
+    this._inner = this._stage.createDiv({ cls: "qed-lightbox-inner" });
+    const copy = typeof this.node.cloneNode === "function" ? this.node.cloneNode(true) : null;
+    if (copy) this._inner.appendChild(copy);
+    else if (this.node.innerHTML != null) this._inner.innerHTML = this.node.innerHTML;
+
+    this._stage.addEventListener("wheel", (evt) => {
+      if (evt && evt.preventDefault) evt.preventDefault();
+      const dy = evt && typeof evt.deltaY === "number" ? evt.deltaY : 0;
+      if (dy) this.zoomBy(dy < 0 ? 1.1 : 1 / 1.1);
+    });
+    this._stage.addEventListener("dblclick", () => (this.scale > 1 ? this.resetZoom() : this.zoomBy(2)));
+    this._stage.addEventListener("pointerdown", (evt) => {
+      this._drag = { x: evt.clientX || 0, y: evt.clientY || 0, tx: this.tx, ty: this.ty };
+      if (evt && evt.preventDefault) evt.preventDefault();
+    });
+    const endDrag = () => (this._drag = null);
+    this._stage.addEventListener("pointerup", endDrag);
+    this._stage.addEventListener("pointerleave", endDrag);
+    this._stage.addEventListener("pointermove", (evt) => {
+      if (!this._drag) return;
+      this.tx = this._drag.tx + ((evt.clientX || 0) - this._drag.x);
+      this.ty = this._drag.ty + ((evt.clientY || 0) - this._drag.y);
+      this.applyTransform();
+    });
+    if (this.scope && typeof this.scope.register === "function") {
+      this.scope.register([], "+", () => this.zoomBy(FigureLightbox.STEP));
+      this.scope.register([], "=", () => this.zoomBy(FigureLightbox.STEP));
+      this.scope.register([], "-", () => this.zoomBy(1 / FigureLightbox.STEP));
+      this.scope.register([], "0", () => this.resetZoom());
+    }
+    this.applyTransform();
+  }
+
+  onClose() {
+    this._drag = null;
+    this.contentEl.empty();
+  }
+
+  zoomBy(factor) {
+    this.scale = Math.min(FigureLightbox.MAX, Math.max(FigureLightbox.MIN, this.scale * factor));
+    this.applyTransform();
+  }
+
+  resetZoom() {
+    this.scale = 1;
+    this.tx = 0;
+    this.ty = 0;
+    this.applyTransform();
+  }
+
+  applyTransform() {
+    if (this._inner && this._inner.style) {
+      const t = `translate(${Math.round(this.tx)}px, ${Math.round(this.ty)}px) scale(${this.scale.toFixed(3)})`;
+      if (typeof this._inner.style.setProperty === "function") this._inner.style.setProperty("transform", t);
+      else this._inner.style.transform = t;
+    }
+    if (this._pct) this._pct.setText(`${Math.round(this.scale * 100)}%`);
+    if (this._stage) this._stage.toggleClass("is-zoomed", this.scale !== 1);
+  }
+}
+
+/** Make every drawing and embedded image in a rendered answer open the lightbox on click. */
+function bindFigureLightbox(app, container, label) {
+  if (!container || typeof container.querySelectorAll !== "function") return 0;
+  let n = 0;
+  const targets = [...container.querySelectorAll(".qed-chat-figure"), ...container.querySelectorAll("img")];
+  for (const t of targets) {
+    if (t.dataset && t.dataset.qedLightbox === "1") continue;
+    if (t.dataset) t.dataset.qedLightbox = "1";
+    if (typeof t.addClass === "function") t.addClass("qed-zoomable");
+    if (typeof t.setAttr === "function") t.setAttr("title", "Click to enlarge");
+    t.addEventListener("click", (evt) => {
+      if (evt && evt.preventDefault) evt.preventDefault();
+      if (evt && evt.stopPropagation) evt.stopPropagation();
+      new FigureLightbox(app, t, label).open();
+    });
+    n++;
+  }
+  return n;
+}
+
 class QedChatView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -6254,6 +6375,7 @@ class QedChatView extends ItemView {
     }
     return renderMarkdown(this.app, md, body, "", this.renderChild).then(() => {
       mountSvgFigures(body, md);
+      bindFigureLightbox(this.app, body, "Math-Brain figure");
       bindInternalLinks(body, (link, newLeaf) => this.app.workspace.openLinkText(link, "", newLeaf));
     });
   }
@@ -6542,6 +6664,8 @@ Object.assign(QedHomePlugin, {
   sanitizeSvgMarkup,
   inlineSvgFences,
   mountSvgFigures,
+  FigureLightbox,
+  bindFigureLightbox,
   QuizModal,
   LectureModal,
   TimerModal,

@@ -3031,3 +3031,66 @@ describe("Micro-drill feedback", () => {
     for (const p of h.virtualFiles.keys()) assert.ok(!p.startsWith("wiki/"), "the drills note is never modified");
   });
 });
+
+/* ========================================================================
+ * 11. Figure lightbox: click a drawing to view it full-screen and zoom
+ * ======================================================================== */
+
+describe("Figure lightbox", () => {
+  test("clicking a mounted drawing opens a full-screen modal with zoom in/out, wheel zoom, reset and clamped scale", async () => {
+    const h = createHarness();
+    const svg = '<svg viewBox="0 0 100 50" xmlns="http://www.w3.org/2000/svg"><rect width="10" height="10"/></svg>';
+    const fake = fakeClaude(() => ({ events: streamedAnswer("sess-lb", "Look:\n\n```svg\n" + svg + "\n```\n") }));
+    await h.plugin.onload();
+    h.plugin.brainClient.spawnImpl = fake.spawn;
+    h.plugin.brainClient._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+    const view = h.createChatView();
+    await view.drawChat();
+    await view.submit("draw a rectangle");
+    assert.ok(await settleChat(view));
+
+    const fig = view.contentEl.querySelector(".qed-chat-figure");
+    assert.ok(fig, "figure mounted");
+    assert.ok(hasClassShim(fig, "qed-zoomable"), "figure marked zoomable");
+    const before = h.openedModals.length;
+    fig.click();
+    assert.equal(h.openedModals.length, before + 1, "click opens a modal");
+    const lb = h.openedModals.at(-1);
+    assert.ok(lb instanceof h.PluginClass.FigureLightbox);
+    assert.ok(hasClassShim(lb.modalEl, "qed-lightbox"), "modal styled full-screen");
+    assert.ok(lb.contentEl.querySelector(".qed-lightbox-stage"), "stage rendered");
+    assert.equal(lb.contentEl.querySelector(".qed-lightbox-pct").textContent.trim(), "100%");
+
+    lb.contentEl.querySelector(".qed-lightbox-in").click();
+    assert.equal(lb.scale, 1.25);
+    assert.equal(lb.contentEl.querySelector(".qed-lightbox-pct").textContent.trim(), "125%");
+    lb.contentEl.querySelector(".qed-lightbox-out").click();
+    assert.ok(Math.abs(lb.scale - 1) < 1e-9);
+
+    for (let i = 0; i < 40; i++) lb.zoomBy(2);
+    assert.equal(lb.scale, h.PluginClass.FigureLightbox.MAX, "zoom clamped at the maximum");
+    for (let i = 0; i < 40; i++) lb.zoomBy(0.5);
+    assert.equal(lb.scale, h.PluginClass.FigureLightbox.MIN, "zoom clamped at the minimum");
+
+    lb.contentEl.querySelector(".qed-lightbox-reset").click();
+    assert.equal(lb.scale, 1);
+    assert.equal(lb.tx, 0);
+
+    // Wheel up zooms in, wheel down zooms out
+    const stage = lb.contentEl.querySelector(".qed-lightbox-stage");
+    for (const fn of stage.listeners.wheel || []) fn({ deltaY: -100, preventDefault() {} });
+    assert.ok(lb.scale > 1, "wheel up zooms in");
+    for (const fn of stage.listeners.wheel || []) fn({ deltaY: 100, preventDefault() {} });
+    assert.ok(Math.abs(lb.scale - 1) < 1e-9, "wheel down zooms back out");
+
+    lb.contentEl.querySelector(".qed-lightbox-close").click();
+    assert.equal(lb.isOpen, false, "close button closes the modal");
+  });
+});
+
+function hasClassShim(el, cls) {
+  if (!el) return false;
+  if (el.classes && typeof el.classes.has === "function") return el.classes.has(cls);
+  if (el.classList && typeof el.classList.contains === "function") return el.classList.contains(cls);
+  return String(el.className || "").split(/\s+/).includes(cls);
+}
