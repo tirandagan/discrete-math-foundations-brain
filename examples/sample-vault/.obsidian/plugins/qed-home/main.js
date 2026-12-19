@@ -430,6 +430,7 @@ const DEFAULT_DATA = {
     chat: Object.assign({}, DEFAULT_CHAT_SETTINGS),
   },
   chat: { sessionId: null, startedAt: null, messages: [] },
+  drillWork: {},
   lectures: {},
   activity: {},
   last: null,
@@ -1773,6 +1774,7 @@ class QedHomePlugin extends Plugin {
     this.data.notesPatches = Array.isArray(saved.notesPatches) ? saved.notesPatches : [];
     this.data.activeSitting = saved.activeSitting || null;
     this.data.settings.chat = Object.assign({}, DEFAULT_CHAT_SETTINGS, (saved.settings && saved.settings.chat) || {});
+    this.data.drillWork = saved.drillWork && typeof saved.drillWork === "object" ? saved.drillWork : {};
     const savedChat = saved.chat || {};
     this.data.chat = {
       sessionId: savedChat.sessionId || null,
@@ -2498,7 +2500,116 @@ class QedHomePlugin extends Plugin {
         const d = drills.find((x) => x.num === num);
         if (d) this.openStudio(d);
       });
+
+      // An answer box under the heading, graded by Math-Brain against the drill's own rubric.
+      const panel = el.createDiv({ cls: "qed-drill-feedback" });
+      panel.dataset.drill = String(num);
+      if (typeof h3.insertAdjacentElement === "function") h3.insertAdjacentElement("afterend", panel);
+      this._paintDrillPanel(panel, num);
     });
+  }
+
+  /* ----- micro-drill answers: typed under the drill, reviewed with the Proof Studio grader ----- */
+
+  drillWork(num) {
+    const id = `MD-D${num}`;
+    if (!this.data.drillWork) this.data.drillWork = {};
+    if (!this.data.drillWork[id]) this.data.drillWork[id] = { draft: "", review: null, at: null, error: null };
+    return this.data.drillWork[id];
+  }
+
+  _paintDrillPanel(panel, num) {
+    const work = this.drillWork(num);
+    const busy = !!panel._grading;
+    panel.empty();
+    const available = this.brainClient && this.brainClient.isAvailable();
+    const ta = panel.createEl("textarea", {
+      cls: "qed-drill-answer",
+      attr: {
+        rows: "4",
+        placeholder: `Your answer to D${num}, one step per line. Write it before unfolding the skeleton or solution.`,
+        "aria-label": `Your answer to micro-drill D${num}`,
+      },
+    });
+    ta.value = work.draft || "";
+    ta.addEventListener("input", () => {
+      work.draft = ta.value;
+      this.saveProgress();
+    });
+    const row = panel.createDiv({ cls: "qed-drill-row" });
+    const btn = row.createEl("button", {
+      cls: "qed-icon-btn qed-review-btn qed-drill-feedback-btn",
+      text: busy ? "Grading…" : work.review ? "Grade again" : "Get Math-Brain feedback",
+      attr: { type: "button", "aria-busy": busy ? "true" : "false", "aria-label": `Get Math-Brain feedback on D${num}` },
+    });
+    btn.disabled = busy || !available;
+    btn.addEventListener("click", () => this.requestDrillReview(num, panel));
+    const status = row.createSpan({ cls: "qed-drill-status" });
+    if (!available) status.setText("Needs Obsidian on the desktop with Claude Code installed.");
+    else if (busy) status.setText("Reading Grader Insights, the Toolkit and your lines…");
+    else if (work.review) status.setText(`Math-Brain: ${work.review.score}/${work.review.maxScore} · ${new Date(work.at || Date.now()).toLocaleString()}`);
+    else status.setText("Graded against this drill's rubric; the score is recomputed from the course split.");
+    if (work.review || work.draft) {
+      const clear = row.createEl("button", { cls: "qed-icon-btn qed-drill-clear", text: "Clear", attr: { type: "button", "aria-label": `Clear your D${num} answer and review` } });
+      clear.addEventListener("click", () => {
+        this.data.drillWork[`MD-D${num}`] = { draft: "", review: null, at: null, error: null };
+        this.saveProgress();
+        this._paintDrillPanel(panel, num);
+      });
+    }
+    if (work.error && !busy) panel.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: work.error });
+    if (work.review && !busy) {
+      const card = panel.createDiv({ cls: "qed-review qed-drill-review" });
+      const body = card.createDiv({ cls: "qed-review-body" });
+      const drillsPath = this.course.findNote("Final Exam Micro-Drills");
+      renderMarkdown(this.app, this.brainClient.reviewMarkdown(work.review), body, drillsPath ? drillsPath.path : "", this).then(() =>
+        bindInternalLinks(body, (href, nl) => this.openFromHome(href, nl))
+      );
+    }
+  }
+
+  async requestDrillReview(num, panel) {
+    const work = this.drillWork(num);
+    const lines = String(work.draft || "").split("\n").map((l) => l.trim()).filter(Boolean);
+    if (!lines.length) {
+      new Notice(`Type your answer to D${num} first.`);
+      return null;
+    }
+    if (panel._grading) return null;
+    const drills = await this.course.microDrills();
+    const d = drills.find((x) => x.num === num);
+    if (!d) {
+      new Notice(`Micro-drill D${num} not found in the note.`);
+      return null;
+    }
+    panel._grading = true;
+    work.error = null;
+    this._paintDrillPanel(panel, num);
+    try {
+      const rubric = RUBRICS[d.rubricId] || RUBRICS["non-induction-proof"];
+      work.review = await this.brainClient.grade({
+        id: d.id,
+        title: d.heading,
+        skill: d.skill,
+        prompt: d.prompt,
+        solution: d.solution,
+        provenance: d.provenance,
+        sourcePath: d.sourcePath,
+        rubric,
+        maxScore: d.maxScore || rubric.maxPoints,
+        answerLines: lines,
+        mode: "typed",
+        fade: "F3",
+        focus: d.reviewFocus,
+      });
+      work.at = Date.now();
+    } catch (err) {
+      work.error = (err && err.message) || String(err);
+    }
+    panel._grading = false;
+    this.saveProgress();
+    this._paintDrillPanel(panel, num);
+    return work.review;
   }
 
   _decorateWalkthroughTwins(el) {
@@ -5589,10 +5700,20 @@ class MathBrainClient {
     return args;
   }
 
+  /** Picture requests get a per-turn reminder, because a resumed session may have drawn ASCII art before the rule existed. */
+  static wantsPicture(text) {
+    return /\b(draw|drawing|picture|pictorial|pictorially|diagram|graphical|graphically|visual|visually|visuali[sz]e|illustrat\w*|sketch|figure|show me)\b/i.test(String(text || ""));
+  }
+
   /** The student's words plus what Obsidian knows: the open note, or the Proof Studio question. */
   composeMessage(text, context) {
     const parts = [String(text || "").trim()];
     const ctx = [];
+    if (MathBrainClient.wantsPicture(text)) {
+      ctx.push(
+        "This asks for a picture: answer with a drawing, not text art. Either embed a fitting vault infographic with ![[file-name.svg]] (the embed itself, not just its path) or draw an SVG inside a ```svg fenced block. Never use ASCII, box-drawing characters or emoji to draw."
+      );
+    }
     if (context && context.kind === "note") {
       ctx.push(`The student has this note open: ${context.path} (cite it as [[${context.basename}]]).`);
     } else if (context && context.kind === "studio") {
@@ -5871,6 +5992,7 @@ class MathBrainClient {
       lines.push(`${bucket.name}:`);
       for (const item of bucket.items) lines.push(`- ${item.id}: ${item.label} (+${item.points})`);
     }
+    if (packet.focus) lines.push("", `Review focus: ${packet.focus} (the one slip this drill isolates; weigh it first).`);
     lines.push("", `[Student answer] mode: ${packet.mode || "typed"}${packet.fade ? ` · fade ${packet.fade}` : ""}${packet.usedHint ? " · skeleton hint used" : ""}`);
     const answerLines = Array.isArray(packet.answerLines) ? packet.answerLines : [];
     if (answerLines.length) lines.push(...answerLines.map((l, i) => `L${i + 1}: ${l}`));
@@ -6394,6 +6516,7 @@ class QedSettingTab extends PluginSettingTab {
               papers: [],
               notesPatches: [],
               activeSitting: null,
+              drillWork: {},
             });
             update();
             new Notice("Q.E.D. progress reset.");

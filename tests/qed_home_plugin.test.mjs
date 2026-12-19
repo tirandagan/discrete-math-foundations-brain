@@ -2927,6 +2927,10 @@ describe("Math-Brain drawings", () => {
 
     const sys = fake.calls[0].args[fake.calls[0].args.indexOf("--append-system-prompt") + 1];
     assert.ok(sys.includes("Never draw with ASCII") && sys.includes("_attachments/infographics/") && sys.includes("```svg"), "prompt asks for SVG, not text art");
+    const sent = fake.calls[0].child.stdin.ended;
+    assert.ok(sent.includes("Never use ASCII") && sent.includes("```svg"), "a picture request carries a per-turn reminder (resumed sessions may have drawn ASCII before)");
+    assert.ok(h.PluginClass.MathBrainClient.wantsPicture("show me a graphical example of isomorphism"));
+    assert.ok(!h.PluginClass.MathBrainClient.wantsPicture("what is a BFS tree?"), "plain questions get no reminder");
 
     const fig = view.contentEl.querySelector(".qed-chat-msg.is-assistant .qed-chat-figure");
     assert.ok(fig, "figure mounted in the assistant bubble");
@@ -2936,5 +2940,94 @@ describe("Math-Brain drawings", () => {
     const saved = await view.saveTranscript();
     const note = h.virtualFiles.get(saved);
     assert.ok(note.includes('<div class="qed-figure"><svg') && !note.includes("```svg"), "saved note carries inline SVG for reading view");
+  });
+});
+
+/* ========================================================================
+ * 10. Micro-drill answer boxes: typed answers graded in place
+ * ======================================================================== */
+
+describe("Micro-drill feedback", () => {
+  const D1_REVIEW = {
+    items: [
+      { id: "order", earned: true, comment: "L1 states the run rule." },
+      { id: "negated-end", earned: false, comment: "No conclusion drawn." },
+      { id: "w-choice", earned: true, comment: "L2 counts $p+1$ copies of $11$." },
+      { id: "split", earned: false, comment: "Boundary check missing." },
+      { id: "pump-dir", earned: false, comment: "Not addressed." },
+      { id: "count-justify", earned: true, comment: "L3 justifies the count in a sentence." },
+    ],
+    firstDivergenceLine: 2,
+    verdict: "Counts right, boundary unchecked.",
+    strengths: ["Run rule"],
+    fixes: ["Inspect the two symbols where the blocks meet."],
+    misconception: "",
+    confidence: "high",
+  };
+
+  function drillsDom() {
+    const container = new El("div");
+    container.createEl("h3", { text: "D1. Counting overlapping substrings cleanly" });
+    return container;
+  }
+
+  test("each drill heading gets an answer box; drafts persist, feedback grades against the drill's rubric and focus, and the review survives a re-render", async () => {
+    const h = createHarness();
+    const fake = fakeClaude(() => ({ events: [{ type: "result", subtype: "success", is_error: false, result: JSON.stringify(D1_REVIEW), total_cost_usd: 0.3 }] }));
+    await h.plugin.onload();
+    const client = h.plugin.brainClient;
+    client.spawnImpl = fake.spawn;
+    client._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+    const drillsFile = h.getFile("Final Exam Micro-Drills");
+    assert.ok(drillsFile);
+
+    const dom = drillsDom();
+    for (const pp of h.postProcessors) pp(dom, { sourcePath: drillsFile.path, frontmatter: { type: "exam" } });
+    const panel = dom.querySelector(".qed-drill-feedback");
+    assert.ok(panel, "answer panel rendered under the drill heading");
+    assert.ok(dom.querySelector("h3 .qed-inline-prove"), "Prove button kept");
+    const box = panel.querySelector(".qed-drill-answer");
+    assert.ok(box, "textarea present");
+    const btn = panel.querySelector(".qed-drill-feedback-btn");
+    assert.ok(btn && !btn.disabled, "feedback button enabled on desktop");
+
+    // Empty answer -> notice, no spawn
+    await h.plugin.requestDrillReview(1, panel);
+    assert.equal(fake.calls.length, 0);
+    assert.ok(h.notices.some((n) => /Type your answer to D1/.test(typeof n === "string" ? n : n && n.message)));
+
+    box.setInputValue("A run of m identical symbols holds m-1 overlapping pairs.\nSo 1^{p+2} has p+1 copies of 11 and (01)^p has p copies of 01.\nDeleting k ones leaves p+1-k <= p copies, as a sentence.");
+    assert.equal(h.plugin.data.drillWork["MD-D1"].draft.split("\n").length, 3, "draft persisted in data");
+
+    const review = await h.plugin.requestDrillReview(1, panel);
+    assert.ok(review, "review returned");
+    assert.equal(fake.calls.length, 1);
+    const { args, child } = fake.calls[0];
+    assert.equal(args[args.indexOf("--output-format") + 1], "json");
+    const packet = child.stdin.ended;
+    assert.ok(packet.includes("MD-D1") && packet.includes("Counting overlapping substrings cleanly"));
+    assert.ok(packet.includes("How many copies of $11$ appear in $1^m$"), "drill prompt in packet");
+    assert.ok(packet.includes("Review focus: overlapping-substrings"), "drill focus in packet");
+    assert.ok(packet.includes("- count-justify:") && packet.includes("- w-choice:"), "pumping-lemma rubric ids in packet");
+    assert.ok(packet.includes("L1: A run of m identical symbols"), "typed lines in packet");
+    const expected = callRubricScore(h.PluginClass.computeRubricScore, "pumping-lemma", ["order", "w-choice", "count-justify"], 10);
+    assert.equal(review.score, expected.score, "score recomputed from earned ids at the drill's 10-point scale");
+    assert.equal(review.maxScore, 10);
+    assert.equal(h.plugin.data.drillWork["MD-D1"].review.score, review.score, "review stored");
+    assert.ok(panel.querySelector(".qed-drill-review"), "review card rendered under the drill");
+    assert.ok(h.renderedMarkdown.some((md) => md.includes(`Suggested score: ${review.score}/10`)));
+    assert.ok(panel.querySelector(".qed-drill-status").textContent.includes(`Math-Brain: ${review.score}/10`));
+
+    // Re-render (Obsidian re-runs post-processors) restores the draft and review
+    const dom2 = drillsDom();
+    for (const pp of h.postProcessors) pp(dom2, { sourcePath: drillsFile.path, frontmatter: { type: "exam" } });
+    assert.ok(dom2.querySelector(".qed-drill-answer").value.startsWith("A run of m"), "draft restored");
+    assert.ok(dom2.querySelector(".qed-drill-review"), "review restored");
+    assert.deepEqual(Object.keys(h.plugin.data.skills || {}), [], "drill feedback never touches skill readiness");
+
+    dom2.querySelector(".qed-drill-clear").click();
+    assert.equal(h.plugin.data.drillWork["MD-D1"].draft, "");
+    assert.equal(h.plugin.data.drillWork["MD-D1"].review, null);
+    for (const p of h.virtualFiles.keys()) assert.ok(!p.startsWith("wiki/"), "the drills note is never modified");
   });
 });

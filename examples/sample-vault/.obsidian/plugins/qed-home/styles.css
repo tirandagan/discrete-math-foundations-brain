@@ -2272,3 +2272,48 @@
   border-radius: 10px;
   background: #f6f1e4;
 }
+
+/* ----- micro-drill answer box (inside the Final Exam Micro-Drills note, theme colours) ----- */
+
+.qed-drill-feedback {
+  margin: 8px 0 14px;
+  padding: 10px 12px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 10px;
+  background: var(--background-secondary);
+}
+
+.qed-drill-answer {
+  width: 100%;
+  min-height: 84px;
+  resize: vertical;
+  font: inherit;
+  line-height: 1.45;
+}
+
+.qed-drill-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+}
+
+.qed-drill-status {
+  font-size: 0.82em;
+  color: var(--text-muted);
+  min-width: 0;
+}
+
+.qed-drill-clear {
+  margin-left: auto;
+}
+
+.qed-drill-review {
+  margin-top: 10px;
+  background: var(--background-primary);
+}
+
+.qed-drill-review .qed-review-body {
+  margin-top: 0;
+}
