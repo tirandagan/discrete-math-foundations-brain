@@ -982,6 +982,7 @@ function createHarness(options = {}) {
   const homeLeaves = [];
   const studioLeaves = [];
   const chatLeaves = [];
+  const readerLeaves = [];
 
   const vault = {
     getMarkdownFiles: () => allFiles().filter((f) => f.extension === "md"),
@@ -1109,6 +1110,7 @@ function createHarness(options = {}) {
       if (type === "qed-home") return homeLeaves;
       if (type === "qed-studio") return studioLeaves;
       if (type === "qed-chat") return chatLeaves;
+      if (type === "qed-reader") return readerLeaves;
       return [];
     },
     getActiveFile: () => activeFile,
@@ -1247,6 +1249,13 @@ function createHarness(options = {}) {
       const view = new PluginClass.QedChatView(leaf, plugin);
       leaf.view = view;
       chatLeaves.push(leaf);
+      return view;
+    },
+    createReaderView() {
+      const leaf = { app, pinned: false, getRoot: () => rootSplit };
+      const view = new PluginClass.QedReaderView(leaf, plugin);
+      leaf.view = view;
+      readerLeaves.push(leaf);
       return view;
     },
   };
@@ -2783,6 +2792,15 @@ describe("Math-Brain review", () => {
     );
     assert.equal(quiz.score, 6);
     assert.equal(quiz.maxScore, 10);
+    // Multi-part short answers: the answer item may be fractional (3 of 5 values right), nothing else
+    const partial = client.normalizeReview(
+      { items: [{ id: "claim", earned: 0.6, comment: "three of five" }, { id: "definition", earned: 0.5 }, { id: "reasoning", earned: false }, { id: "notation", earned: false }] },
+      { rubric: h.PluginClass.QUIZ_RUBRIC, maxScore: 10 }
+    );
+    assert.equal(partial.score, 2.5, "4 × 0.6 = 2.4 rounds to the half point; the fractional definition item counts as not earned");
+    assert.ok(client.reviewMarkdown(partial).includes("◐ 2.5/4"), "partial credit shown on the item");
+    const proofPartial = client.normalizeReview({ items: [{ id: "order", earned: 0.9 }] }, { rubric, maxScore: 20 });
+    assert.equal(proofPartial.score, 0, "proof rubrics never take fractions");
     assert.throws(() => client.parseReview("Sorry, I cannot grade this."), /no usable review/);
     assert.equal(client.parseReview("```json\n" + JSON.stringify(PL_REVIEW) + "\n```").items.length, 7, "fenced JSON is accepted");
   });
@@ -2806,8 +2824,10 @@ describe("Math-Brain review", () => {
     assert.ok(review, "review returned");
     assert.equal(fake.calls.length, 1);
     const { args, child, opts } = fake.calls[0];
-    assert.equal(args[args.indexOf("--output-format") + 1], "json");
+    assert.equal(args[args.indexOf("--output-format") + 1], "stream-json", "grading streams like the chat; single-JSON mode dies on dead ends");
     assert.ok(args.includes("--no-session-persistence") && !args.includes("--resume"), "grading is one-shot, independent of the chat session");
+    assert.equal(args[args.indexOf("--model") + 1], "sonnet", "grading defaults to a fast model");
+    assert.ok(args.includes("--max-turns"), "grading has a turn cap");
     assert.equal(args[args.indexOf("--tools") + 1], "Read,Grep,Glob");
     assert.equal(opts.cwd, REPO_ROOT);
     const sys = args[args.indexOf("--append-system-prompt") + 1];
@@ -3003,9 +3023,12 @@ describe("Micro-drill feedback", () => {
     assert.ok(review, "review returned");
     assert.equal(fake.calls.length, 1);
     const { args, child } = fake.calls[0];
-    assert.equal(args[args.indexOf("--output-format") + 1], "json");
+    assert.equal(args[args.indexOf("--output-format") + 1], "stream-json");
     const packet = child.stdin.ended;
     assert.ok(packet.includes("MD-D1") && packet.includes("Counting overlapping substrings cleanly"));
+    assert.ok(packet.includes(path.join(VAULT_DIR, "wiki/exams/Final Exam Micro-Drills.md")), "source note given as an absolute path");
+    const sysPrompt = args[args.indexOf("--append-system-prompt") + 1];
+    assert.ok(sysPrompt.includes(path.join(VAULT_DIR, "wiki/homework/Grader Insights.md")), "principle notes given as absolute paths");
     assert.ok(packet.includes("How many copies of $11$ appear in $1^m$"), "drill prompt in packet");
     assert.ok(packet.includes("Review focus: overlapping-substrings"), "drill focus in packet");
     assert.ok(packet.includes("- count-justify:") && packet.includes("- w-choice:"), "pumping-lemma rubric ids in packet");
@@ -3094,3 +3117,166 @@ function hasClassShim(el, cls) {
   if (el.classList && typeof el.classList.contains === "function") return el.classList.contains(cls);
   return String(el.className || "").split(/\s+/).includes(cls);
 }
+
+/* ========================================================================
+ * 12. Note cards: links from answers open a reading card, metadata in a drawer
+ * ======================================================================== */
+
+describe("Note cards", () => {
+  test("a card renders the note body without frontmatter or duplicate title, with hero, drawer metadata, contents, in-card navigation and history", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const l18 = h.getFile("L18 Graph Traversals");
+    const view = h.createReaderView();
+    assert.ok(await view.showNote(l18));
+
+    assert.equal(view.getState().path, l18.path);
+    assert.equal(view.getDisplayText(), "L18 Graph Traversals");
+    assert.equal(view.contentEl.querySelector(".qed-reader-title").textContent.trim(), "L18 Graph Traversals");
+    assert.equal(view.contentEl.querySelector(".qed-reader-kicker"), null, "no eyebrow above the title");
+    const facts = view.contentEl.querySelector(".qed-reader-facts").textContent;
+    assert.ok(/^Lecture/.test(facts) && /Module \d/.test(facts), `facts line under the title shows type and module: ${facts}`);
+    assert.equal(view.contentEl.querySelector(".qed-reader-back").dataset.icon, "arrow-left", "nav uses drawn icons, not glyphs");
+    assert.ok(view.contentEl.querySelector(".qed-reader-badge.is-lecture"), "type badge");
+
+    const rendered = h.renderedMarkdown.at(-1);
+    assert.ok(!rendered.startsWith("---"), "frontmatter never rendered");
+    assert.ok(!/^#\s+L18 Graph Traversals/m.test(rendered), "duplicate H1 dropped");
+    assert.ok(rendered.includes("BFS") || rendered.includes("breadth"), "body rendered");
+
+    const drawer = view.contentEl.querySelector(".qed-reader-drawer");
+    assert.ok(drawer && !hasClassShim(drawer, "is-open"), "drawer closed by default");
+    const labels = [...drawer.querySelectorAll(".qed-reader-meta-label")].map((l) => l.textContent.trim());
+    for (const want of ["Type", "Module", "Rosen", "Updated", "Tags", "Related"]) assert.ok(labels.includes(want), `drawer lists ${want}`);
+    assert.ok(drawer.querySelectorAll(".qed-reader-tag").length > 0, "tags as chips, domain/ tag dropped");
+    assert.ok(![...drawer.querySelectorAll(".qed-reader-tag")].some((t) => t.textContent.startsWith("domain/")));
+    assert.ok(drawer.querySelectorAll(".qed-reader-toc-item").length >= 3, "table of contents from headings");
+
+    view.contentEl.querySelector(".qed-reader-info").click();
+    assert.ok(hasClassShim(view.contentEl.querySelector(".qed-reader-drawer"), "is-open"), "Info toggles the drawer");
+    assert.equal(view.contentEl.querySelector(".qed-reader-info").getAttribute("aria-expanded"), "true");
+
+    // Follow an in-body wikilink: stays in the card, history works
+    const link = view.contentEl.querySelector(".qed-reader-body a.internal-link");
+    assert.ok(link, "body has internal links");
+    const targetName = link.getAttribute("data-href");
+    const before = h.openedLinks.length;
+    link.click();
+    await flushMicrotasks();
+    assert.notEqual(view.path, l18.path, "navigated inside the card");
+    assert.equal(h.openedLinks.length, before, "no editor tab opened");
+    assert.equal(view.getDisplayText(), h.getFile(targetName).basename);
+    assert.ok(!view.contentEl.querySelector(".qed-reader-back").disabled, "Back enabled");
+    await view.goBack();
+    assert.equal(view.path, l18.path, "Back returns to the first note");
+    await view.goForward();
+    assert.notEqual(view.path, l18.path, "Forward re-applies");
+
+    // Cmd-click goes to the editor
+    const link2 = view.contentEl.querySelector(".qed-reader-body a.internal-link");
+    for (const fn of link2.listeners.click || []) fn({ metaKey: true, preventDefault() {} });
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before + 1, "Cmd-click opens the editor");
+
+    const { bodyMarkdown } = h.PluginClass.QedReaderView;
+    assert.equal(bodyMarkdown("---\ntitle: X\n---\n\n# X\n\nBody", "X"), "Body");
+    assert.equal(bodyMarkdown("# Other\n\nBody", "X"), "# Other\n\nBody");
+  });
+
+  test("a wikilink in a Math-Brain answer opens the note card (reusing one card); Cmd-click and the editor setting use the editor", async () => {
+    const h = createHarness();
+    const fake = fakeClaude(() => ({ events: streamedAnswer("sess-card", "See [[Breadth-First Search]] and [[Graphs]].") }));
+    await h.plugin.onload();
+    h.plugin.brainClient.spawnImpl = fake.spawn;
+    h.plugin.brainClient._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+    const ws = h.app.workspace;
+    const leaves = [];
+    const origGetLeaf = ws.getLeaf;
+    ws.getLeaf = (...a) => {
+      const l = origGetLeaf.apply(ws, a);
+      leaves.push(l);
+      return l;
+    };
+
+    const view = h.createChatView();
+    await view.drawChat();
+    await view.submit("what is a BFS tree?");
+    assert.ok(await settleChat(view));
+    const links = view.contentEl.querySelectorAll(".qed-chat-msg.is-assistant a.internal-link");
+    assert.equal(links.length, 2);
+
+    const before = h.openedLinks.length;
+    links[0].click();
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before, "plain click does not open an editor tab");
+    assert.equal(leaves.length, 1, "a tab leaf was requested for the card");
+    assert.equal(leaves[0].viewState.type, "qed-reader");
+    assert.equal(leaves[0].viewState.state.path, h.getFile("Breadth-First Search").path);
+
+    // An existing card is reused
+    const reader = h.createReaderView();
+    await reader.showNote(h.getFile("Graphs"));
+    links[0].click();
+    await flushMicrotasks();
+    assert.equal(leaves.length, 1, "no second leaf");
+    assert.equal(reader.path, h.getFile("Breadth-First Search").path, "existing card navigated");
+
+    // Cmd-click -> editor
+    for (const fn of links[1].listeners.click || []) fn({ metaKey: true, preventDefault() {} });
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before + 1, "Cmd-click opens the editor");
+
+    // Setting: editor tabs
+    h.plugin.data.settings.chat.linkTarget = "editor";
+    links[1].click();
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before + 2, "editor setting routes plain clicks to the editor");
+
+    assert.ok(h.commands.has("open-note-card"), "command registered");
+    assert.ok(h.views.has("qed-reader"), "reader view registered");
+  });
+});
+
+describe("Note cards from quizzes and reviews", () => {
+  test("a link in a revealed quiz answer opens the note card, closes the modal, and never opens an editor tab", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const ws = h.app.workspace;
+    const leaves = [];
+    const origGetLeaf = ws.getLeaf;
+    ws.getLeaf = (...a) => {
+      const l = origGetLeaf.apply(ws, a);
+      leaves.push(l);
+      return l;
+    };
+    const pool = await h.plugin.quizPool(null);
+    const withLink = pool.find((x) => /\[\[[^\]]+\]\]/.test(x.check.answer || ""));
+    assert.ok(withLink, "some self-check answer links to a note");
+    const quiz = new h.PluginClass.QuizModal(h.plugin, [withLink], "Final scope");
+    quiz.pick = () => withLink;
+    await quiz.open();
+    await flushMicrotasks();
+    await quiz.revealAnswer();
+    const link = quiz.answerEl.querySelector("a.internal-link");
+    assert.ok(link, "revealed answer renders its wikilink");
+    const before = h.openedLinks.length;
+    link.click();
+    await flushMicrotasks();
+    assert.equal(quiz.isOpen, false, "modal closes when a link is followed");
+    assert.equal(h.openedLinks.length, before, "no editor tab");
+    assert.equal(leaves.length, 1);
+    assert.equal(leaves[0].viewState.type, "qed-reader");
+    assert.ok(leaves[0].viewState.state.path.endsWith(".md"));
+
+    // Cmd-click still reaches the editor
+    const quiz2 = new h.PluginClass.QuizModal(h.plugin, [withLink], "Final scope");
+    quiz2.pick = () => withLink;
+    await quiz2.open();
+    await flushMicrotasks();
+    await quiz2.revealAnswer();
+    const link2 = quiz2.answerEl.querySelector("a.internal-link");
+    for (const fn of link2.listeners.click || []) fn({ metaKey: true, preventDefault() {} });
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before + 1, "Cmd-click opens the editor");
+  });
+});

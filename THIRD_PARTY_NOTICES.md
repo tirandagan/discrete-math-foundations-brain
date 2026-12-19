@@ -22,4 +22,6 @@ This brain contains original explanations, diagrams, worked solutions and practi
 
 ## Fonts and icons
 
-- SVG infographics use system font stacks (Inter, Segoe UI, system-ui, STIX Two Math, Cambria Math, Georgia); no font files are bundled.
+- SVG infographics use system font stacks (Inter, Segoe UI, system-ui, STIX Two Math, Cambria Math, Georgia); no font files are bundled for them.
+- Patrick Hand by Patrick Wagesreiter, SIL Open Font License 1.1 (https://fonts.google.com/specimen/Patrick+Hand), is embedded as WOFF2 data in `assets/template-brain/.obsidian/plugins/qed-home/styles.css` and `assets/template-brain/.obsidian/snippets/chalkboard.css` for the chalk lettering.
+- Control icons come from Lucide (ISC) through Obsidian's built-in icon set; nothing is bundled.

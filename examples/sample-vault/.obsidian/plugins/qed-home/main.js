@@ -25,6 +25,16 @@ const {
 const VIEW_TYPE = "qed-home";
 const STUDIO_VIEW_TYPE = "qed-studio";
 const CHAT_VIEW_TYPE = "qed-chat";
+const READER_VIEW_TYPE = "qed-reader";
+const NOTE_TYPE_LABELS = {
+  lecture: "Lecture",
+  concept: "Concept card",
+  homework: "Homework",
+  exam: "Exam prep",
+  study: "Study hub",
+  source: "Source",
+  meta: "Guide",
+};
 const CHAT_MAX_MESSAGES = 200;
 const CHAT_RENDER_THROTTLE_MS = 250;
 const CHAT_READ_TOOLS = "Read,Grep,Glob";
@@ -414,7 +424,11 @@ const DEFAULT_CHAT_SETTINGS = {
   model: "",
   brainRoot: "",
   includeOpenNote: true,
+  linkTarget: "card",
+  gradeModel: "sonnet",
 };
+const GRADE_TIMEOUT_MS = 3 * 60 * 1000;
+const GRADE_MAX_TURNS = 16;
 
 const DEFAULT_DATA = {
   settingsVersion: 4,
@@ -1695,6 +1709,7 @@ class QedHomePlugin extends Plugin {
     this.registerView(VIEW_TYPE, (leaf) => new QedHomeView(leaf, this));
     this.registerView(STUDIO_VIEW_TYPE, (leaf) => new QedStudioView(leaf, this));
     this.registerView(CHAT_VIEW_TYPE, (leaf) => new QedChatView(leaf, this));
+    this.registerView(READER_VIEW_TYPE, (leaf) => new QedReaderView(leaf, this));
     this.addRibbonIcon("sigma", "Open Q.E.D. home", () => this.activateHome());
     this.addRibbonIcon("messages-square", "Ask Math-Brain", () => this.activateChat());
     this.addSettingTab(new QedSettingTab(this.app, this));
@@ -2189,6 +2204,31 @@ class QedHomePlugin extends Plugin {
     return { kind: "note", path: file.path, basename: file.basename };
   }
 
+  /* ----- note cards: links from Math-Brain open as a reading card instead of a plain editor tab ----- */
+
+  async openNoteCard(linktext, opts = {}) {
+    const target = (this.brainClient && this.brainClient.settings.linkTarget) || "card";
+    if (opts.newLeaf || target === "editor") return this.openFromHome(linktext, !!opts.newLeaf);
+    const raw = String(linktext || "");
+    const clean = raw.split("#")[0].split("|")[0].trim();
+    const anchor = raw.includes("#") ? raw.split("#")[1].split("|")[0].trim() : null;
+    const file = this.app.metadataCache.getFirstLinkpathDest(clean, opts.sourcePath || "");
+    if (!(file instanceof TFile) || file.extension !== "md") return this.openFromHome(linktext, false);
+    const workspace = this.app.workspace;
+    let leaf = (workspace.getLeavesOfType(READER_VIEW_TYPE) || [])[0] || null;
+    if (leaf && leaf.view instanceof QedReaderView) {
+      await leaf.view.showNote(file, { anchor });
+    } else {
+      leaf = workspace.getLeaf("tab");
+      if (leaf && typeof leaf.setViewState === "function") {
+        await leaf.setViewState({ type: READER_VIEW_TYPE, active: true, state: { path: file.path, anchor } });
+      }
+      if (leaf && leaf.view instanceof QedReaderView && leaf.view.path !== file.path) await leaf.view.showNote(file, { anchor });
+    }
+    if (leaf && typeof workspace.revealLeaf === "function") workspace.revealLeaf(leaf);
+    return leaf;
+  }
+
   resetChat() {
     if (this.brainClient) this.brainClient.stop();
     this.data.chat = { sessionId: null, startedAt: null, messages: [] };
@@ -2563,7 +2603,7 @@ class QedHomePlugin extends Plugin {
       const body = card.createDiv({ cls: "qed-review-body" });
       const drillsPath = this.course.findNote("Final Exam Micro-Drills");
       renderMarkdown(this.app, this.brainClient.reviewMarkdown(work.review), body, drillsPath ? drillsPath.path : "", this).then(() =>
-        bindInternalLinks(body, (href, nl) => this.openFromHome(href, nl))
+        bindInternalLinks(body, (href, nl) => this.openNoteCard(href, { newLeaf: nl }))
       );
     }
   }
@@ -2847,6 +2887,16 @@ class QedHomePlugin extends Plugin {
       callback: () => this.openFromHome("Final Exam Micro-Drills"),
     });
     this.addCommand({ id: "ask-brain", name: "Ask Math-Brain", callback: () => this.activateChat({ focus: true }) });
+    this.addCommand({
+      id: "open-note-card",
+      name: "Open this note as a card",
+      checkCallback: (checking) => {
+        const ctx = this.activeNoteContext();
+        if (!ctx) return false;
+        if (!checking) this.openNoteCard(ctx.basename, { sourcePath: ctx.path });
+        return true;
+      },
+    });
     this.addCommand({
       id: "ask-brain-note",
       name: "Ask Math-Brain about this note",
@@ -3495,7 +3545,7 @@ class QedStudioView extends ItemView {
     const promptBody = promptCard.createDiv({ cls: "qed-studio-prompt-body" });
     mdTasks.push(
       renderMarkdown(this.app, this.question.prompt || "", promptBody, this.question.sourcePath || "", this.renderChild).then(() =>
-        bindInternalLinks(promptBody, (href, nl) => this.plugin.openFromHome(href, nl))
+        bindInternalLinks(promptBody, (href, nl) => this.plugin.openNoteCard(href, { newLeaf: nl }))
       )
     );
 
@@ -3553,7 +3603,9 @@ class QedStudioView extends ItemView {
       cls: `qed-provenance-badge ${isOfficial ? "is-official" : "is-unofficial"}`,
       text: isOfficial ? "Official sample solution" : "Brain-authored · unofficial",
     });
-    left.createDiv({ cls: "qed-studio-title", text: q.title || q.id });
+    // Titles can carry LaTeX (the practice final's Q1 does), so they render as Markdown, not plain text.
+    const titleEl = left.createDiv({ cls: "qed-studio-title" });
+    renderMarkdown(this.app, q.title || q.id, titleEl, q.sourcePath || "", this.renderChild);
 
     const controls = head.createDiv({ cls: "qed-studio-controls" });
     if (this.viewMode === "single" && this.phase === "compose") {
@@ -3660,7 +3712,7 @@ class QedStudioView extends ItemView {
       const exBody = f1.createDiv({ cls: "qed-f1-solution" });
       mdTasks.push(
         renderMarkdown(this.app, q.solution || "_No worked solution recorded._", exBody, q.sourcePath || "", this.renderChild).then(() =>
-          bindInternalLinks(exBody, (href, nl) => this.plugin.openFromHome(href, nl))
+          bindInternalLinks(exBody, (href, nl) => this.plugin.openNoteCard(href, { newLeaf: nl }))
         )
       );
       f1.createDiv({ cls: "qed-muted", text: "Write a 1-line self-explanation of the key proof move (≥ 10 characters) to unlock F2 Skeleton." });
@@ -4000,7 +4052,7 @@ class QedStudioView extends ItemView {
     const solBody = right.createDiv({ cls: "qed-solution-body" });
     mdTasks.push(
       renderMarkdown(this.app, q.solution || "_No solution recorded._", solBody, q.sourcePath || "", this.renderChild).then(() =>
-        bindInternalLinks(solBody, (href, nl) => this.plugin.openFromHome(href, nl))
+        bindInternalLinks(solBody, (href, nl) => this.plugin.openNoteCard(href, { newLeaf: nl }))
       )
     );
 
@@ -4169,7 +4221,7 @@ class QedStudioView extends ItemView {
     const body = box.createDiv({ cls: "qed-review-body" });
     mdTasks.push(
       renderMarkdown(this.app, this.plugin.brainClient.reviewMarkdown(r), body, this.question.sourcePath || "", this.renderChild).then(() =>
-        bindInternalLinks(body, (href, nl) => this.plugin.openFromHome(href, nl))
+        bindInternalLinks(body, (href, nl) => this.plugin.openNoteCard(href, { newLeaf: nl }))
       )
     );
     const row = box.createDiv({ cls: "qed-review-actions" });
@@ -5091,14 +5143,14 @@ class QuizModal extends Modal {
     link.addEventListener("click", (evt) => {
       if (evt && evt.preventDefault) evt.preventDefault();
       this.close();
-      this.plugin.openFromHome(`${lecture.file.path}#Self-check`);
+      this.plugin.openNoteCard(`${lecture.file.basename}#Self-check`);
     });
 
     const prompt = el.createDiv({ cls: "qed-quiz-prompt" });
     await renderMarkdown(this.app, check.prompt, prompt, lecture.file.path, this.component);
     bindInternalLinks(prompt, (href, nl) => {
       this.close();
-      this.plugin.openFromHome(href, nl);
+      this.plugin.openNoteCard(href, { newLeaf: nl });
     });
 
     this.answerEl = el.createDiv({ cls: "qed-quiz-answer" });
@@ -5175,7 +5227,7 @@ class QuizModal extends Modal {
     );
     bindInternalLinks(this.answerEl, (href, nl) => {
       this.close();
-      this.plugin.openFromHome(href, nl);
+      this.plugin.openNoteCard(href, { newLeaf: nl });
     });
     const buttons = this.revealBtn.parentElement;
     buttons.empty();
@@ -5266,7 +5318,7 @@ class QuizModal extends Modal {
     renderMarkdown(this.app, this.plugin.brainClient.reviewMarkdown(this.quizReview), body, lecture.file.path, this.component).then(() =>
       bindInternalLinks(body, (href, nl) => {
         this.close();
-        this.plugin.openFromHome(href, nl);
+        this.plugin.openNoteCard(href, { newLeaf: nl });
       })
     );
   }
@@ -5339,7 +5391,7 @@ class LectureModal extends Modal {
       await renderMarkdown(this.app, `**${check.id}.** ${check.prompt}`, text, lecture.file.path, this.component);
       bindInternalLinks(text, (href, nl) => {
         this.close();
-        plugin.openFromHome(href, nl);
+        plugin.openNoteCard(href, { newLeaf: nl });
       });
     }
 
@@ -5390,7 +5442,9 @@ class TimerModal extends Modal {
     }
     const paused = t.pausedLeftMs != null;
     const left = paused ? t.pausedLeftMs : Math.max(0, t.endsAt - Date.now());
-    el.createDiv({ cls: "qed-countdown-value", text: `${paused ? "⏸ " : "⏱ "}${formatDuration(left)}` });
+    const value = el.createDiv({ cls: "qed-countdown-value qed-timer-value" });
+    setIcon(value.createSpan({ cls: "qed-timer-icon", attr: { "aria-hidden": "true" } }), paused ? "pause" : "timer");
+    value.createSpan({ text: formatDuration(left) });
     el.createDiv({
       cls: "qed-muted",
       text: paused ? "Timer paused. Resume when you are back at your desk." : "Exam clock running. Abandoning requires two clicks.",
@@ -5408,7 +5462,7 @@ class TimerModal extends Modal {
       this.draw();
     });
 
-    const resumeSitting = buttons.createEl("button", { text: "Resume Sitting", attr: { type: "button" } });
+    const resumeSitting = buttons.createEl("button", { cls: "qed-icon-btn", text: "Resume sitting", attr: { type: "button" } });
     resumeSitting.addEventListener("click", () => {
       this.close();
       this.plugin.startExamSitting(t.paper || "Practice Final Walkthrough");
@@ -5577,6 +5631,12 @@ class MathBrainClient {
       if (skillPath && this._exists(skillPath)) return Object.assign({ skillPath }, c);
     }
     return { dir: vault, how: "vault", skillPath: null };
+  }
+
+  absoluteVaultPath(rel) {
+    const base = this.vaultPath().replace(/[\\/]+$/, "");
+    const clean = String(rel || "").replace(/^[\\/]+/, "");
+    return base ? `${base}/${clean}` : clean;
   }
 
   /** Obsidian launched from Finder has a bare PATH; these are where Claude Code usually lands. */
@@ -5867,8 +5927,12 @@ class MathBrainClient {
 
   /* ----- grading: one-shot, no session, rubric-anchored ----- */
 
-  /** Run claude -p once with --output-format json and resolve with the parsed result object. */
-  runOnce(args, input) {
+  /**
+   * Run claude -p once (no session) and resolve with { result, total_cost_usd, duration_ms }.
+   * Uses stream-json and keeps the last assistant message: the single-JSON output mode fails with
+   * "No messages returned from query" whenever a run ends on a denied tool call or a dead end.
+   */
+  runOnce(args, input, opts = {}) {
     return new Promise((resolve, reject) => {
       if (!this.isAvailable()) return reject(new Error("Math-Brain grading needs Obsidian on the desktop, with Claude Code installed."));
       const resolved = this.resolveCommand();
@@ -5882,40 +5946,67 @@ class MathBrainClient {
       } catch (err) {
         return reject(err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err);
       }
-      let out = "";
-      let errText = "";
-      let settled = false;
+      const state = { buffer: "", lastAssistant: "", result: null, errText: "", settled: false, timedOut: false };
+      const timeoutMs = Number(opts.timeoutMs) > 0 ? Number(opts.timeoutMs) : GRADE_TIMEOUT_MS;
+      const timer = typeof setTimeout === "function" ? setTimeout(() => {
+        state.timedOut = true;
+        try {
+          child.kill();
+        } catch (_err) {
+          // already gone
+        }
+      }, timeoutMs) : null;
       const done = (fn, v) => {
-        if (settled) return;
-        settled = true;
+        if (state.settled) return;
+        state.settled = true;
+        if (timer) clearTimeout(timer);
         fn(v);
       };
-      if (child.stdout && child.stdout.on) child.stdout.on("data", (c) => (out += String(c)));
-      if (child.stderr && child.stderr.on) child.stderr.on("data", (c) => (errText = (errText + String(c)).slice(-8000)));
-      child.on("error", (err) => done(reject, err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err));
-      child.on("close", (code) => {
-        let obj = null;
-        try {
-          obj = JSON.parse(out);
-        } catch (_err) {
-          for (const line of out.trim().split("\n").reverse()) {
-            try {
-              const candidate = JSON.parse(line);
-              if (candidate && candidate.type === "result") {
-                obj = candidate;
-                break;
-              }
-            } catch (_e) {
-              // not JSON
-            }
+      const handle = (ev) => {
+        if (!ev || typeof ev !== "object") return;
+        if (ev.type === "assistant" && ev.message && Array.isArray(ev.message.content)) {
+          const text = ev.message.content.filter((b) => b && b.type === "text").map((b) => b.text || "").join("").trim();
+          if (text) state.lastAssistant = text;
+        } else if (ev.type === "result") {
+          state.result = ev;
+        }
+      };
+      const consume = (chunk, flush) => {
+        state.buffer += String(chunk || "");
+        let idx;
+        while ((idx = state.buffer.indexOf("\n")) >= 0) {
+          const line = state.buffer.slice(0, idx).trim();
+          state.buffer = state.buffer.slice(idx + 1);
+          if (!line) continue;
+          try {
+            handle(JSON.parse(line));
+          } catch (_err) {
+            // not JSON
           }
         }
-        if (obj && obj.is_error) return done(reject, new Error(String(obj.result || obj.error || "Claude Code reported an error.")));
-        if (!obj && code !== 0) {
-          const tail = errText.trim().split("\n").slice(-3).join(" ").trim();
-          return done(reject, new Error(`Claude Code exited with code ${code}${tail ? `: ${tail}` : ""}`));
+        if (flush && state.buffer.trim()) {
+          try {
+            handle(JSON.parse(state.buffer.trim()));
+          } catch (_err) {
+            // not JSON
+          }
+          state.buffer = "";
         }
-        done(resolve, obj || { result: out });
+      };
+      if (child.stdout && child.stdout.on) child.stdout.on("data", (c) => consume(c, false));
+      if (child.stderr && child.stderr.on) child.stderr.on("data", (c) => (state.errText = (state.errText + String(c)).slice(-8000)));
+      child.on("error", (err) => done(reject, err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err));
+      child.on("close", (code) => {
+        consume("", true);
+        if (state.timedOut) return done(reject, new Error(`Grading took longer than ${Math.round(timeoutMs / 60000)} minutes and was stopped. Try again, or pick a faster grading model in settings.`));
+        const r = state.result || {};
+        const text = state.lastAssistant || (typeof r.result === "string" ? r.result : "");
+        if (r.is_error && !text) return done(reject, new Error(String(r.result || r.error || r.subtype || "Claude Code reported an error.")));
+        if (!text) {
+          const tail = state.errText.trim().split("\n").slice(-3).join(" ").trim();
+          return done(reject, new Error(code && code !== 0 ? `Claude Code exited with code ${code}${tail ? `: ${tail}` : ""}` : "Math-Brain returned no review. Try again."));
+        }
+        done(resolve, { result: text, total_cost_usd: typeof r.total_cost_usd === "number" ? r.total_cost_usd : undefined, duration_ms: r.duration_ms, is_error: !!r.is_error });
       });
       try {
         child.stdin.end(input);
@@ -5927,18 +6018,22 @@ class MathBrainClient {
 
   buildGraderPrompt() {
     const vault = this.vaultPath();
+    const abs = (rel) => this.absoluteVaultPath(rel);
+    const [insights, toolkit, traps] = GRADER_PRINCIPLE_NOTES;
     return [
       "You are the grader for Stevens CS 810-B (Logic, Proofs, and Foundational Math), marking a student's practice answer the way the course's instructor grades, inside the student's Obsidian vault.",
-      `The vault folder is: ${vault || "(unknown)"}. You may only read files; never create, edit or delete anything.`,
+      `The vault folder is: ${vault || "(unknown)"}. You may only read files (use the exact absolute paths given); never create, edit or delete anything, and never search the web.`,
       "",
-      "Before marking, read these notes with the Read tool and apply them; they are the course's grading conventions:",
-      ...GRADER_PRINCIPLE_NOTES.map((p) => `- ${p}`),
-      "Also read the question's source note when one is named, so the reference solution is understood in context.",
+      "Before marking, read these two notes with the Read tool and apply them; they are the course's grading conventions:",
+      `- ${abs(insights)}`,
+      `- ${abs(toolkit)}`,
+      `Read the question's source note too when its path is given. Open ${abs(traps)} only if you want to tag a misconception id. Read nothing else: at most four files in all, then answer.`,
       "",
       "Grading principles (apply them the same way every time):",
       "- Grade only what is written. A rubric item is earned only when the student's lines do it explicitly: definitions invoked by name, arbitrary elements declared before universal claims, the induction hypothesis stated and then used, both directions of an iff, a negation written as A and not-B, named objects (f, the cycle, the preimages).",
       "- No credit for restating the claim, the conclusion or the question. Hidden steps and 'clearly' earn nothing.",
-      "- Each item is earned or not earned; there is no partial. Notation slips do not cost proof-idea items but do cost fully-correct items.",
+      "- Proof-rubric items are earned or not earned; there is no partial. Notation slips do not cost proof-idea items but do cost fully-correct items.",
+      "- Exception, short answers only: on the self-check checklist, the item 'States the correct result or conclusion' may be a fraction for a multi-part question: earned = parts correct ÷ parts asked (for example 0.6 when three of five values are right). Every other item stays true or false.",
       "- Consistency: identical answers must receive identical marks; do not reward length, confidence or polish.",
       "- firstDivergenceLine is the number of the first line that is wrong, unjustified, or where the argument stops following the reference's logic; 0 when the whole answer is correct.",
       "- Comments cite line numbers (L1, L2, …), name the missing phrase or step, and stay to one or two sentences. Be direct; no praise padding.",
@@ -5957,8 +6052,11 @@ class MathBrainClient {
     const args = [
       "-p",
       "--output-format",
-      "json",
+      "stream-json",
+      "--verbose",
       "--no-session-persistence",
+      "--max-turns",
+      String(GRADE_MAX_TURNS),
       "--tools",
       CHAT_READ_TOOLS,
       "--permission-mode",
@@ -5968,7 +6066,8 @@ class MathBrainClient {
     ];
     if (vault) args.push("--add-dir", vault);
     if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
-    if (s.model) args.push("--model", s.model);
+    const model = String(s.gradeModel == null ? "sonnet" : s.gradeModel).trim();
+    if (model) args.push("--model", model);
     return args;
   }
 
@@ -5979,7 +6078,7 @@ class MathBrainClient {
       "Grade this attempt. Reply with the JSON object only.",
       "",
       `[Question] id: ${packet.id || "?"}${packet.title ? ` · ${packet.title}` : ""}${packet.skill ? ` · final-exam skill ${packet.skill}` : ""}${
-        packet.sourcePath ? ` · source note: ${packet.sourcePath}` : ""
+        packet.sourcePath ? ` · source note: ${this.absoluteVaultPath(packet.sourcePath)}` : ""
       }`,
       String(packet.prompt || "").trim() || "(no prompt text)",
       "",
@@ -6022,11 +6121,14 @@ class MathBrainClient {
     for (const it of obj.items) {
       if (!it || !known.has(String(it.id))) continue;
       const id = String(it.id);
-      const earned = it.earned === true;
+      // Short-answer credit can be a fraction on the answer item; proof rubrics stay boolean.
+      const fractional = rubric.id === QUIZ_RUBRIC.id && id === "claim" && typeof it.earned === "number";
+      const fraction = fractional ? Math.min(1, Math.max(0, it.earned)) : it.earned === true ? 1 : 0;
+      const earned = fraction >= 1;
       if (earned) earnedIds.add(id);
-      items.push({ id, label: known.get(id).label, points: known.get(id).points, earned, comment: String(it.comment || "").trim() });
+      items.push({ id, label: known.get(id).label, points: known.get(id).points, earned, fraction, comment: String(it.comment || "").trim() });
     }
-    for (const [id, it] of known) if (!items.some((x) => x.id === id)) items.push({ id, label: it.label, points: it.points, earned: false, comment: "Not assessed." });
+    for (const [id, it] of known) if (!items.some((x) => x.id === id)) items.push({ id, label: it.label, points: it.points, earned: false, fraction: 0, comment: "Not assessed." });
     let score;
     let maxScore = Number(packet.maxScore) || rubric.maxPoints;
     let structureFull = true;
@@ -6036,7 +6138,8 @@ class MathBrainClient {
       maxScore = res.maxScore;
       structureFull = res.structureFull;
     } else {
-      score = items.filter((x) => x.earned).reduce((n, x) => n + x.points, 0);
+      // Half-point resolution keeps a 3-of-5 answer visible without pretending to more precision than the checklist has.
+      score = Math.round(items.reduce((n, x) => n + x.points * (x.fraction || 0), 0) * 2) / 2;
     }
     const list = (v, n) => (Array.isArray(v) ? v.map((s) => String(s).trim()).filter(Boolean).slice(0, n) : []);
     return {
@@ -6070,7 +6173,11 @@ class MathBrainClient {
     const md = [];
     if (review.verdict) md.push(`**${review.verdict}**`, "");
     md.push(`**Suggested score: ${review.score}/${review.maxScore}**${review.structureFull === false ? " · structure incomplete" : ""} (confidence ${review.confidence})`, "");
-    for (const it of review.items) md.push(`- ${it.earned ? "✓" : "✗"} **${it.label}** (+${it.points}) — ${it.comment || (it.earned ? "earned." : "not shown.")}`);
+    for (const it of review.items) {
+      const partial = !it.earned && it.fraction > 0;
+      const mark = it.earned ? "✓" : partial ? `◐ ${Math.round(it.fraction * it.points * 2) / 2}/${it.points}` : "✗";
+      md.push(`- ${mark} **${it.label}** (+${it.points}) — ${it.comment || (it.earned ? "earned." : "not shown.")}`);
+    }
     if (review.firstDivergenceLine) md.push("", `First diverging line: **L${review.firstDivergenceLine}**`);
     if (review.strengths.length) md.push("", "**Kept:** " + review.strengths.join(" · "));
     if (review.fixes.length) md.push("", "**Fix next time:**", ...review.fixes.map((f) => `1. ${f}`));
@@ -6117,19 +6224,20 @@ class FigureLightbox extends Modal {
     const bar = el.createDiv({ cls: "qed-lightbox-bar" });
     bar.createSpan({ cls: "qed-lightbox-title", text: this.label });
     const tools = bar.createDiv({ cls: "qed-lightbox-tools" });
-    const mk = (text, aria, fn, cls) => {
-      const b = tools.createEl("button", { cls: `qed-icon-btn ${cls || ""}`.trim(), text, attr: { type: "button", "aria-label": aria } });
+    const mk = (icon, aria, fn, cls) => {
+      const b = tools.createEl("button", { cls: `qed-icon-btn ${cls || ""}`.trim(), attr: { type: "button", "aria-label": aria, title: aria } });
+      setIcon(b, icon);
       b.addEventListener("click", (evt) => {
         if (evt && evt.stopPropagation) evt.stopPropagation();
         fn();
       });
       return b;
     };
-    mk("−", "Zoom out", () => this.zoomBy(1 / FigureLightbox.STEP), "qed-lightbox-out");
+    mk("zoom-out", "Zoom out", () => this.zoomBy(1 / FigureLightbox.STEP), "qed-lightbox-out");
     this._pct = tools.createSpan({ cls: "qed-lightbox-pct", text: "100%" });
-    mk("+", "Zoom in", () => this.zoomBy(FigureLightbox.STEP), "qed-lightbox-in");
-    mk("Fit", "Reset zoom", () => this.resetZoom(), "qed-lightbox-reset");
-    mk("✕", "Close (Esc)", () => this.close(), "qed-lightbox-close");
+    mk("zoom-in", "Zoom in", () => this.zoomBy(FigureLightbox.STEP), "qed-lightbox-in");
+    mk("maximize-2", "Fit to window", () => this.resetZoom(), "qed-lightbox-reset");
+    mk("x", "Close (Esc)", () => this.close(), "qed-lightbox-close");
 
     this._stage = el.createDiv({ cls: "qed-lightbox-stage", attr: { role: "img", "aria-label": this.label } });
     this._inner = this._stage.createDiv({ cls: "qed-lightbox-inner" });
@@ -6376,7 +6484,7 @@ class QedChatView extends ItemView {
     return renderMarkdown(this.app, md, body, "", this.renderChild).then(() => {
       mountSvgFigures(body, md);
       bindFigureLightbox(this.app, body, "Math-Brain figure");
-      bindInternalLinks(body, (link, newLeaf) => this.app.workspace.openLinkText(link, "", newLeaf));
+      bindInternalLinks(body, (link, newLeaf) => this.plugin.openNoteCard(link, { newLeaf, sourcePath: "" }));
     });
   }
 
@@ -6481,6 +6589,377 @@ class QedChatView extends ItemView {
   }
 }
 
+/* ---------- note card: a reading view for one note, metadata in a drawer ---------- */
+
+class QedReaderView extends ItemView {
+  constructor(leaf, plugin) {
+    super(leaf);
+    this.plugin = plugin;
+    this.path = null;
+    this.file = null;
+    this.meta = {};
+    this.headings = [];
+    this.title = "";
+    this.anchor = null;
+    this.history = [];
+    this.future = [];
+    this.drawerOpen = false;
+    this.renderChild = null;
+  }
+
+  getViewType() {
+    return READER_VIEW_TYPE;
+  }
+
+  getDisplayText() {
+    return this.title || "Note card";
+  }
+
+  getIcon() {
+    return "book-open";
+  }
+
+  getState() {
+    return { path: this.path };
+  }
+
+  async setState(state, result) {
+    if (state && state.path && state.path !== this.path) await this.showNote(state.path, { push: false, anchor: state.anchor || null });
+    const base = Object.getPrototypeOf(QedReaderView.prototype).setState;
+    if (typeof base === "function") return base.call(this, state, result);
+    return undefined;
+  }
+
+  async onOpen() {
+    if (this.path) await this.drawCard();
+    else this.drawEmpty();
+  }
+
+  async onClose() {
+    this.contentEl.empty();
+  }
+
+  drawEmpty() {
+    const el = this.contentEl;
+    el.empty();
+    el.addClass("qed-reader-container");
+    const root = el.createDiv({ cls: "qed-reader" });
+    root.createDiv({ cls: "qed-reader-empty", text: "Click a note link in a Math-Brain answer, or run “Open this note as a card”." });
+  }
+
+  resolveLink(linktext) {
+    const clean = String(linktext || "").split("#")[0].split("|")[0].trim();
+    const file = this.app.metadataCache.getFirstLinkpathDest(clean, this.path || "");
+    return file instanceof TFile && file.extension === "md" ? file : null;
+  }
+
+  async showNote(pathOrFile, opts = {}) {
+    const file = pathOrFile instanceof TFile ? pathOrFile : this.app.vault.getAbstractFileByPath(String(pathOrFile || ""));
+    if (!(file instanceof TFile)) return false;
+    if (opts.push !== false && this.path && this.path !== file.path) {
+      this.history.push(this.path);
+      this.future = [];
+    }
+    this.path = file.path;
+    this.file = file;
+    this.text = await this.app.vault.cachedRead(file);
+    const cache = (this.app.metadataCache.getFileCache && this.app.metadataCache.getFileCache(file)) || {};
+    // The cache is the source of truth, but it can lag or flatten lists; the note's own frontmatter fills the gaps.
+    const parsed = QedReaderView.parseFrontmatter(this.text);
+    const fromCache = cache.frontmatter || {};
+    this.meta = Object.assign({}, parsed);
+    for (const [k, v] of Object.entries(fromCache)) {
+      if (v == null || v === "" || (Array.isArray(v) && !v.length)) continue;
+      this.meta[k] = v;
+    }
+    this.headings = Array.isArray(cache.headings) && cache.headings.length ? cache.headings : QedReaderView.parseHeadings(this.text);
+    this.title = String(this.meta.title || file.basename);
+    this.anchor = opts.anchor || null;
+    if (this.leaf && typeof this.leaf.updateHeader === "function") this.leaf.updateHeader();
+    await this.drawCard();
+    return true;
+  }
+
+  goBack() {
+    if (!this.history.length) return Promise.resolve(false);
+    this.future.push(this.path);
+    return this.showNote(this.history.pop(), { push: false });
+  }
+
+  goForward() {
+    if (!this.future.length) return Promise.resolve(false);
+    this.history.push(this.path);
+    return this.showNote(this.future.pop(), { push: false });
+  }
+
+  followLink(href, newLeaf) {
+    if (newLeaf) return this.plugin.openFromHome(href, true);
+    const raw = String(href || "");
+    const file = this.resolveLink(raw);
+    const anchor = raw.includes("#") ? raw.split("#")[1].split("|")[0].trim() : null;
+    if (file) return this.showNote(file, { anchor });
+    return this.app.workspace.openLinkText(raw, this.path || "", false);
+  }
+
+  /** Flat YAML only, which is all the vault's conventions allow: scalars and "- item" lists. */
+  static parseFrontmatter(text) {
+    const m = String(text || "").match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+    if (!m) return {};
+    const out = {};
+    let listKey = null;
+    const unquote = (s) => {
+      const v = String(s).trim();
+      return /^".*"$/.test(v) || /^'.*'$/.test(v) ? v.slice(1, -1) : v;
+    };
+    for (const line of m[1].split("\n")) {
+      const item = line.match(/^\s+-\s+(.*)$/);
+      if (item && listKey) {
+        out[listKey].push(unquote(item[1]));
+        continue;
+      }
+      const kv = line.match(/^([A-Za-z_][\w-]*):\s*(.*)$/);
+      if (!kv) continue;
+      const [, key, rest] = kv;
+      if (rest.trim() === "") {
+        out[key] = [];
+        listKey = key;
+      } else if (/^\[.*\]$/.test(rest.trim())) {
+        out[key] = rest.trim().slice(1, -1).split(",").map(unquote).filter(Boolean);
+        listKey = null;
+      } else {
+        const v = unquote(rest);
+        out[key] = /^-?\d+(\.\d+)?$/.test(v) ? Number(v) : v;
+        listKey = null;
+      }
+    }
+    return out;
+  }
+
+  static parseHeadings(text) {
+    const body = String(text || "").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+    const out = [];
+    let inFence = false;
+    for (const line of body.split("\n")) {
+      if (/^```/.test(line)) inFence = !inFence;
+      if (inFence) continue;
+      const h = line.match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+      if (h) out.push({ level: h[1].length, heading: h[2] });
+    }
+    return out;
+  }
+
+  /** Frontmatter never renders; the first H1 is dropped when the hero already shows that title. */
+  static bodyMarkdown(text, title) {
+    let md = String(text || "").replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n?/, "");
+    const m = md.match(/^\s*#\s+(.+?)\s*$/m);
+    if (m && m.index !== undefined && md.slice(0, m.index).trim() === "" && m[1].trim().toLowerCase() === String(title || "").trim().toLowerCase()) {
+      md = md.slice(m.index + m[0].length);
+    }
+    return md.replace(/^\s+/, "");
+  }
+
+  kicker() {
+    const meta = this.meta || {};
+    const parts = [];
+    const kind = String(meta.type || "").toLowerCase();
+    parts.push(NOTE_TYPE_LABELS[kind] || (kind ? kind[0].toUpperCase() + kind.slice(1) : "Note"));
+    if (meta.module != null && meta.module !== "") parts.push(`Module ${meta.module}`);
+    if (meta.rosen) parts.push(`Rosen §${String(meta.rosen).replace(/^§\s*/, "")}`);
+    return parts.join(" · ");
+  }
+
+  static shortTag(tag) {
+    const t = String(tag || "").replace(/^#/, "");
+    if (t.startsWith("domain/")) return null;
+    return t.includes("/") ? t.split("/").slice(1).join("/") : t;
+  }
+
+  static hostOf(url) {
+    const m = String(url || "").match(/^https?:\/\/([^/]+)/i);
+    return m ? m[1].replace(/^www\./, "") : String(url || "");
+  }
+
+  async drawCard() {
+    if (this.renderChild) this.removeChild(this.renderChild);
+    this.renderChild = this.addChild(new Component());
+    const el = this.contentEl;
+    el.empty();
+    el.addClass("qed-reader-container");
+    const root = el.createDiv({ cls: "qed-reader" });
+    const file = this.file;
+    const meta = this.meta || {};
+    const kind = String(meta.type || "").toLowerCase();
+
+    const progress = root.createDiv({ cls: "qed-reader-progress", attr: { "aria-hidden": "true" } });
+    this._progress = progress.createDiv({ cls: "qed-reader-progress-fill" });
+
+    const bar = root.createDiv({ cls: "qed-reader-bar" });
+    const nav = bar.createDiv({ cls: "qed-reader-nav" });
+    const back = nav.createEl("button", { cls: "qed-icon-btn qed-reader-back", attr: { type: "button", "aria-label": "Back" } });
+    setIcon(back, "arrow-left");
+    back.disabled = !this.history.length;
+    back.addEventListener("click", () => this.goBack());
+    const fwd = nav.createEl("button", { cls: "qed-icon-btn qed-reader-forward", attr: { type: "button", "aria-label": "Forward" } });
+    setIcon(fwd, "arrow-right");
+    fwd.disabled = !this.future.length;
+    fwd.addEventListener("click", () => this.goForward());
+
+    const crumb = bar.createDiv({ cls: "qed-reader-crumb" });
+    const folder = file && file.parent && file.parent.name ? String(file.parent.name) : "";
+    if (folder && folder !== "/") crumb.createSpan({ cls: "qed-reader-folder", text: folder });
+    crumb.createSpan({ cls: `qed-reader-badge is-${kind || "note"}`, text: NOTE_TYPE_LABELS[kind] || "Note" });
+
+    const tools = bar.createDiv({ cls: "qed-reader-tools" });
+    const info = tools.createEl("button", {
+      cls: `qed-chat-tool qed-reader-info${this.drawerOpen ? " is-on" : ""}`,
+      text: "Info",
+      attr: { type: "button", "aria-expanded": this.drawerOpen ? "true" : "false", "aria-controls": "qed-reader-drawer", "aria-label": "Show note details and contents" },
+    });
+    info.addEventListener("click", () => this.toggleDrawer());
+    const ask = tools.createEl("button", { cls: "qed-chat-tool", text: "Ask Math-Brain", attr: { type: "button", "aria-label": "Ask Math-Brain about this note" } });
+    ask.addEventListener("click", () =>
+      this.plugin.activateChat({
+        context: { kind: "note", path: file.path, basename: file.basename },
+        prefill: `Explain [[${file.basename}]]: the big idea, the formal definition, one worked example and the trap to avoid.`,
+        focus: true,
+      })
+    );
+    const edit = tools.createEl("button", { cls: "qed-chat-tool", text: "Edit", attr: { type: "button", "aria-label": "Open this note in the editor" } });
+    edit.addEventListener("click", () => this.plugin.openFromHome(file.path, true));
+
+    this._drawer = root.createDiv({
+      cls: `qed-reader-drawer${this.drawerOpen ? " is-open" : ""}`,
+      attr: { id: "qed-reader-drawer", "aria-hidden": this.drawerOpen ? "false" : "true" },
+    });
+    this._paintDrawer(this._drawer, meta);
+
+    this._scroll = root.createDiv({ cls: "qed-reader-scroll" });
+    this._scroll.addEventListener("scroll", () => this._updateProgress());
+    const paper = this._scroll.createDiv({ cls: "qed-reader-paper" });
+    // The title stands alone; what the note is sits under it as a facts line, never as a label above it.
+    const hero = paper.createDiv({ cls: "qed-reader-hero" });
+    hero.createEl("h1", { cls: "qed-reader-title", text: this.title });
+    const facts = [this.kicker()];
+    if (meta.status) facts.push(String(meta.status));
+    if (meta.confidence) facts.push(`confidence ${meta.confidence}`);
+    if (meta.updated) facts.push(`updated ${meta.updated}`);
+    hero.createDiv({ cls: "qed-reader-facts", text: facts.join(" · ") });
+
+    const body = paper.createDiv({ cls: "qed-reader-body markdown-rendered" });
+    const text = this.text != null ? this.text : await this.app.vault.cachedRead(file);
+    const md = QedReaderView.bodyMarkdown(text, this.title);
+    await renderMarkdown(this.app, md, body, file.path, this.renderChild);
+    bindInternalLinks(body, (href, newLeaf) => this.followLink(href, newLeaf));
+    bindFigureLightbox(this.app, body, this.title);
+
+    const foot = paper.createDiv({ cls: "qed-reader-foot" });
+    const related = Array.isArray(meta.related) ? meta.related : [];
+    if (related.length) {
+      foot.createDiv({ cls: "qed-reader-foot-title", text: "Related" });
+      const chips = foot.createDiv({ cls: "qed-reader-chips" });
+      for (const r of related.slice(0, 12)) {
+        const name = String(r).replace(/^\[\[|\]\]$/g, "").split("|")[0];
+        const chip = chips.createEl("button", { cls: "qed-reader-chip", text: name, attr: { type: "button" } });
+        chip.addEventListener("click", (evt) => this.followLink(name, !!(evt && (evt.metaKey || evt.ctrlKey))));
+      }
+    }
+    const openLink = foot.createEl("button", { cls: "qed-reader-open", text: `Open ${file.basename} in the editor`, attr: { type: "button" } });
+    openLink.addEventListener("click", () => this.plugin.openFromHome(file.path, true));
+
+    this._updateProgress();
+    if (this.anchor) this.scrollToHeading(this.anchor);
+  }
+
+  _paintDrawer(drawer, meta) {
+    drawer.empty();
+    const grid = drawer.createDiv({ cls: "qed-reader-meta" });
+    const row = (label, value) => {
+      if (value == null || value === "" || (Array.isArray(value) && !value.length)) return null;
+      const r = grid.createDiv({ cls: `qed-reader-meta-row${Array.isArray(value) ? " is-wide" : ""}` });
+      r.createSpan({ cls: "qed-reader-meta-label", text: label });
+      const v = r.createDiv({ cls: "qed-reader-meta-value" });
+      if (!Array.isArray(value)) v.setText(String(value));
+      return v;
+    };
+    row("Type", NOTE_TYPE_LABELS[String(meta.type || "").toLowerCase()] || meta.type);
+    row("Status", meta.status);
+    row("Confidence", meta.confidence);
+    row("Module", meta.module);
+    row("Rosen", meta.rosen ? `§${String(meta.rosen).replace(/^§\s*/, "")}` : null);
+    row("Created", meta.created);
+    row("Updated", meta.updated);
+    const tags = (Array.isArray(meta.tags) ? meta.tags : meta.tags ? [meta.tags] : []).map(QedReaderView.shortTag).filter(Boolean);
+    const tagsEl = row("Tags", tags);
+    if (tagsEl) for (const t of tags) tagsEl.createSpan({ cls: "qed-reader-tag", text: t });
+    const related = Array.isArray(meta.related) ? meta.related : [];
+    const relEl = row("Related", related);
+    if (relEl) {
+      for (const r of related) {
+        const name = String(r).replace(/^\[\[|\]\]$/g, "").split("|")[0];
+        const b = relEl.createEl("button", { cls: "qed-reader-chip", text: name, attr: { type: "button" } });
+        b.addEventListener("click", (evt) => this.followLink(name, !!(evt && (evt.metaKey || evt.ctrlKey))));
+      }
+    }
+    const sources = Array.isArray(meta.source_urls) ? meta.source_urls : [];
+    const srcEl = row("Sources", sources);
+    if (srcEl) {
+      for (const u of sources) {
+        srcEl.createEl("a", { cls: "qed-reader-source", text: QedReaderView.hostOf(u), attr: { href: String(u), rel: "noopener", target: "_blank" } });
+      }
+    }
+    const toc = this.headings.filter((h) => h && h.level >= 2 && h.level <= 3);
+    if (toc.length) {
+      drawer.createDiv({ cls: "qed-reader-toc-title", text: "Contents" });
+      const list = drawer.createDiv({ cls: "qed-reader-toc" });
+      for (const h of toc) {
+        const b = list.createEl("button", { cls: `qed-reader-toc-item is-h${h.level}`, text: String(h.heading), attr: { type: "button" } });
+        b.addEventListener("click", () => {
+          this.scrollToHeading(h.heading);
+          this.toggleDrawer(false);
+        });
+      }
+    }
+  }
+
+  toggleDrawer(force) {
+    this.drawerOpen = typeof force === "boolean" ? force : !this.drawerOpen;
+    if (this._drawer) {
+      this._drawer.toggleClass("is-open", this.drawerOpen);
+      if (this._drawer.setAttr) this._drawer.setAttr("aria-hidden", this.drawerOpen ? "false" : "true");
+    }
+    const btn = this.contentEl.querySelector ? this.contentEl.querySelector(".qed-reader-info") : null;
+    if (btn) {
+      btn.toggleClass("is-on", this.drawerOpen);
+      if (btn.setAttr) btn.setAttr("aria-expanded", this.drawerOpen ? "true" : "false");
+    }
+    return this.drawerOpen;
+  }
+
+  scrollToHeading(text) {
+    const body = this.contentEl.querySelector ? this.contentEl.querySelector(".qed-reader-body") : null;
+    if (!body || typeof body.querySelectorAll !== "function") return false;
+    const want = String(text || "").trim().toLowerCase();
+    const heads = [...body.querySelectorAll("h1, h2, h3, h4, h5, h6")];
+    const hit = heads.find((h) => {
+      const dh = typeof h.getAttribute === "function" ? h.getAttribute("data-heading") : null;
+      return String(dh || h.textContent || "").trim().toLowerCase() === want;
+    });
+    if (!hit) return false;
+    if (typeof hit.scrollIntoView === "function") hit.scrollIntoView({ block: "start", behavior: "smooth" });
+    return true;
+  }
+
+  _updateProgress() {
+    const s = this._scroll;
+    if (!s || !this._progress || !this._progress.style) return;
+    const range = (s.scrollHeight || 0) - (s.clientHeight || 0);
+    const pct = range > 0 ? Math.min(1, Math.max(0, (s.scrollTop || 0) / range)) : 0;
+    const w = `${Math.round(pct * 100)}%`;
+    if (typeof this._progress.style.setProperty === "function") this._progress.style.setProperty("width", w);
+    else this._progress.style.width = w;
+  }
+}
+
 class QedSettingTab extends PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
@@ -6581,6 +7060,15 @@ class QedSettingTab extends PluginSettingTab {
         })
       );
     new Setting(containerEl)
+      .setName("Grading model")
+      .setDesc("Used by Get Math-Brain feedback. A fast model keeps grading under a minute; blank uses your Claude Code default.")
+      .addText((t) =>
+        t.setPlaceholder("sonnet").setValue(chat.gradeModel == null ? "sonnet" : chat.gradeModel).onChange((v) => {
+          chat.gradeModel = v.trim();
+          update();
+        })
+      );
+    new Setting(containerEl)
       .setName("Brain folder")
       .setDesc(
         `The folder that holds the brain's SKILL.md; blank auto-detects. ${
@@ -6592,6 +7080,19 @@ class QedSettingTab extends PluginSettingTab {
           chat.brainRoot = v.trim();
           update();
         })
+      );
+    new Setting(containerEl)
+      .setName("Links in answers open in")
+      .setDesc("A note card is a scrollable reading view with the metadata in a drawer; Cmd/Ctrl-click always opens the editor.")
+      .addDropdown((d) =>
+        d
+          .addOption("card", "Note card")
+          .addOption("editor", "Editor tab")
+          .setValue(chat.linkTarget === "editor" ? "editor" : "card")
+          .onChange((v) => {
+            chat.linkTarget = v === "editor" ? "editor" : "card";
+            update();
+          })
       );
     new Setting(containerEl)
       .setName("Include the open note")
@@ -6666,6 +7167,8 @@ Object.assign(QedHomePlugin, {
   mountSvgFigures,
   FigureLightbox,
   bindFigureLightbox,
+  QedReaderView,
+  READER_VIEW_TYPE,
   QuizModal,
   LectureModal,
   TimerModal,
