@@ -14,6 +14,7 @@ const {
   MarkdownRenderer,
   Modal,
   Notice,
+  Platform,
   Plugin,
   PluginSettingTab,
   Setting,
@@ -23,6 +24,17 @@ const {
 
 const VIEW_TYPE = "qed-home";
 const STUDIO_VIEW_TYPE = "qed-studio";
+const CHAT_VIEW_TYPE = "qed-chat";
+const CHAT_MAX_MESSAGES = 200;
+const CHAT_RENDER_THROTTLE_MS = 250;
+const CHAT_READ_TOOLS = "Read,Grep,Glob";
+const BRAIN_SKILL_FOLDER = "discrete-math-foundations-brain";
+const CHAT_SUGGESTIONS = [
+  { label: "Explain the open note", text: "Explain the note I have open: the big idea, the formal definition, one worked example and the trap students fall into." },
+  { label: "Quiz my weakest skill", text: "Quiz me on my weakest final-exam skill: one question at a time, wait for my answer, then grade it with the instructor's rubric." },
+  { label: "Check my proof", text: "I will paste a proof. Check it the way the course grades: definitions invoked, arbitrary elements declared, quantifier order, both directions of every iff.\n\n" },
+  { label: "Practice-final question", text: "Give me one question in the style of the official practice final, with its 20-point rubric split. Do not show the solution until I answer." },
+];
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EXAM_WINDOW_MS = 3 * 60 * 60 * 1000;
 const QUIZ_COOLDOWN_MS = 5 * 60 * 1000;
@@ -362,10 +374,17 @@ const SCAFFOLD_TEMPLATES = {
   ],
 };
 
-const SETTINGS_VERSION = 3;
+const SETTINGS_VERSION = 4;
+
+const DEFAULT_CHAT_SETTINGS = {
+  command: "claude",
+  model: "",
+  brainRoot: "",
+  includeOpenNote: true,
+};
 
 const DEFAULT_DATA = {
-  settingsVersion: 3,
+  settingsVersion: 4,
   settings: {
     examAt: "2026-12-15T16:15",
     examLabel: "Final exam",
@@ -375,7 +394,9 @@ const DEFAULT_DATA = {
     homeMode: "final",
     workFolder: "my-work",
     writeMarkdownLogs: true,
+    chat: Object.assign({}, DEFAULT_CHAT_SETTINGS),
   },
+  chat: { sessionId: null, startedAt: null, messages: [] },
   lectures: {},
   activity: {},
   last: null,
@@ -487,6 +508,20 @@ async function renderMarkdown(app, markdown, el, sourcePath, component) {
   } else if (MarkdownRenderer.renderMarkdown) {
     await MarkdownRenderer.renderMarkdown(markdown, el, sourcePath, component);
   }
+}
+
+/** Obsidian renders only $…$ and $$…$$; models often answer with \( \) and \[ \]. */
+function normalizeMath(text) {
+  return String(text || "")
+    .replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner) => `$$${inner}$$`)
+    .replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner) => `$${inner}$`);
+}
+
+/** SKILL.md asks the terminal tutor to print an ASCII banner once; the chat panel never shows it. */
+function stripBanner(text) {
+  return String(text || "")
+    .replace(/```[^\n]*\n\s*\.-{20,}\.\n[\s\S]*?```\s*/g, "")
+    .trim();
 }
 
 function bankQuestionSkill(num) {
@@ -1366,6 +1401,26 @@ class WorkStore {
     return filePath;
   }
 
+  /** A Math-Brain transcript as an ordinary note, so the math renders in reading view and stays searchable. */
+  async saveChat(messages) {
+    if (typeof this.app.vault.create !== "function") return null;
+    const turns = Array.isArray(messages) ? messages.filter((m) => m && m.text) : [];
+    if (!turns.length) return null;
+    const folder = await this.ensureFolder(`${this.workFolder()}/chats`);
+    const now = new Date();
+    const filePath = this._uniquePath(`${folder}/${fileStamp(now)}-math-brain-chat`, "md");
+    const yaml = ["---", `type: "math-brain-chat"`, `saved_at: "${localIso(now)}"`, `turns: ${turns.length}`, "---"].join("\n");
+    const body = turns
+      .map((m) =>
+        m.role === "user"
+          ? `> [!question] You\n> ${String(m.text).split("\n").join("\n> ")}`
+          : normalizeMath(stripBanner(m.text))
+      )
+      .join("\n\n");
+    await this.app.vault.create(filePath, `${yaml}\n\n# Math-Brain chat\n\n${body}\n`);
+    return filePath;
+  }
+
   async saveScan(questionId, arrayBuffer, ext) {
     const cleanExt = ["png", "jpg", "jpeg", "webp"].includes(String(ext || "").toLowerCase())
       ? String(ext).toLowerCase()
@@ -1518,9 +1573,13 @@ class QedHomePlugin extends Plugin {
     this.saveHandle = null;
     this.timerIntervalHandle = null;
 
+    this.brainClient = new MathBrainClient(this);
+
     this.registerView(VIEW_TYPE, (leaf) => new QedHomeView(leaf, this));
     this.registerView(STUDIO_VIEW_TYPE, (leaf) => new QedStudioView(leaf, this));
+    this.registerView(CHAT_VIEW_TYPE, (leaf) => new QedChatView(leaf, this));
     this.addRibbonIcon("sigma", "Open Q.E.D. home", () => this.activateHome());
+    this.addRibbonIcon("messages-square", "Ask Math-Brain", () => this.activateChat());
     this.addSettingTab(new QedSettingTab(this.app, this));
 
     this.lectureStatus = this.addStatusBarItem();
@@ -1569,6 +1628,7 @@ class QedHomePlugin extends Plugin {
   }
 
   onunload() {
+    if (this.brainClient) this.brainClient.stop();
     if (this.saveHandle) {
       window.clearTimeout(this.saveHandle);
       this.saveHandle = null;
@@ -1596,6 +1656,13 @@ class QedHomePlugin extends Plugin {
     this.data.papers = Array.isArray(saved.papers) ? saved.papers : [];
     this.data.notesPatches = Array.isArray(saved.notesPatches) ? saved.notesPatches : [];
     this.data.activeSitting = saved.activeSitting || null;
+    this.data.settings.chat = Object.assign({}, DEFAULT_CHAT_SETTINGS, (saved.settings && saved.settings.chat) || {});
+    const savedChat = saved.chat || {};
+    this.data.chat = {
+      sessionId: savedChat.sessionId || null,
+      startedAt: savedChat.startedAt || null,
+      messages: Array.isArray(savedChat.messages) ? savedChat.messages.slice(-CHAT_MAX_MESSAGES) : [],
+    };
 
     if (prevVersion < 2 && Number(this.data.settings.practiceMinutes) === 120) {
       this.data.settings.practiceMinutes = 150;
@@ -1973,6 +2040,47 @@ class QedHomePlugin extends Plugin {
       await leaf.setViewState({ type: VIEW_TYPE, active: true });
     }
     if (leaf && this.app.workspace.revealLeaf) this.app.workspace.revealLeaf(leaf);
+  }
+
+  /* ----- Math-Brain chat ----- */
+
+  async activateChat(opts = {}) {
+    const workspace = this.app.workspace;
+    let leaf = (workspace.getLeavesOfType(CHAT_VIEW_TYPE) || [])[0] || null;
+    if (!leaf) {
+      leaf = typeof workspace.getRightLeaf === "function" ? workspace.getRightLeaf(false) : null;
+      if (!leaf) leaf = workspace.getLeaf("tab");
+      if (leaf && typeof leaf.setViewState === "function") {
+        await leaf.setViewState({ type: CHAT_VIEW_TYPE, active: true });
+      }
+    }
+    if (leaf && typeof workspace.revealLeaf === "function") workspace.revealLeaf(leaf);
+    const view = leaf && leaf.view instanceof QedChatView ? leaf.view : null;
+    if (view) {
+      if (opts.context) view.pendingContext = opts.context;
+      if (opts.prefill) view.setDraft(opts.prefill, !!opts.focus);
+      if (opts.send) await view.submit(opts.send);
+    }
+    return view;
+  }
+
+  /** Context for "Ask about this note": a wikilink to the active note, or null. */
+  activeNoteContext() {
+    const file = this.app.workspace.getActiveFile && this.app.workspace.getActiveFile();
+    if (!(file instanceof TFile)) return null;
+    return { kind: "note", path: file.path, basename: file.basename };
+  }
+
+  resetChat() {
+    if (this.brainClient) this.brainClient.stop();
+    this.data.chat = { sessionId: null, startedAt: null, messages: [] };
+    this.saveProgress();
+    for (const leaf of this.app.workspace.getLeavesOfType(CHAT_VIEW_TYPE) || []) {
+      if (leaf.view instanceof QedChatView) {
+        leaf.view.error = null;
+        leaf.view.drawChat();
+      }
+    }
   }
 
   async _getOrCreateStudioView() {
@@ -2510,6 +2618,23 @@ class QedHomePlugin extends Plugin {
       id: "open-micro-drills",
       name: "Open Final Exam Micro-Drills",
       callback: () => this.openFromHome("Final Exam Micro-Drills"),
+    });
+    this.addCommand({ id: "ask-brain", name: "Ask Math-Brain", callback: () => this.activateChat({ focus: true }) });
+    this.addCommand({
+      id: "ask-brain-note",
+      name: "Ask Math-Brain about this note",
+      checkCallback: (checking) => {
+        const ctx = this.activeNoteContext();
+        if (!ctx) return false;
+        if (!checking) {
+          this.activateChat({
+            context: ctx,
+            prefill: `Explain [[${ctx.basename}]]: the big idea, the formal definition, one worked example and the trap to avoid.`,
+            focus: true,
+          });
+        }
+        return true;
+      },
     });
   }
 }
@@ -3252,6 +3377,45 @@ class QedStudioView extends ItemView {
         this.render();
       });
     }
+
+    // Never during a blind sitting: the brain would turn an exam rehearsal into an open-book one.
+    if (this.question && this.viewMode === "single") {
+      const hinting = this.phase === "compose";
+      const askBtn = controls.createEl("button", {
+        cls: "qed-icon-btn qed-ask-brain",
+        text: "Ask Math-Brain",
+        attr: {
+          type: "button",
+          "aria-label": hinting ? "Ask Math-Brain for a hint on this question" : "Ask Math-Brain about this question",
+        },
+      });
+      askBtn.addEventListener("click", () =>
+        this.plugin.activateChat({
+          context: this.brainContext(),
+          prefill: hinting
+            ? "Give me one hint for this question without revealing the solution."
+            : "Walk me through the solution and rubric for this question, and compare it with my committed lines.",
+          focus: true,
+        })
+      );
+    }
+  }
+
+  /** What Math-Brain is told about the question on the desk; hints only until the student commits. */
+  brainContext() {
+    const q = this.question;
+    if (!q) return null;
+    const committed = this.phase !== "compose";
+    return {
+      kind: "studio",
+      id: q.id || q.questionId || "",
+      title: q.title || "",
+      skill: q.skill || 0,
+      prompt: q.prompt || "",
+      sourcePath: q.sourcePath || "",
+      committed,
+      committedLines: committed ? [...(this.committedLines || [])] : [],
+    };
   }
 
   _renderCompose(root, mdTasks) {
@@ -4273,6 +4437,12 @@ class QedHomeView extends ItemView {
       () => this.plugin.startQuiz(null)
     );
     action(
+      "messages-square",
+      "Ask Math-Brain",
+      "chat with the brain · answers cite the notes",
+      () => this.plugin.activateChat({ focus: true })
+    );
+    action(
       "notebook-pen",
       patchCount ? `Notes sheet (${patchCount})` : "Notes sheet",
       patchCount ? `${patchCount} pinned patches · double-sided page` : "build your one double-sided page",
@@ -4924,6 +5094,628 @@ class DueReviewModal extends Modal {
 
 /* ---------- settings ---------- */
 
+/* ---------- Math-Brain chat: Claude Code as a read-only tutor on this vault ---------- */
+
+/**
+ * Runs one `claude -p` process per turn and keeps the conversation going with --resume.
+ * Desktop only (needs child_process). The brain is preloaded through the system prompt
+ * (SKILL.md's Study Tutor Mode) and the working directory (the repo's CLAUDE.md), and the
+ * child may only Read/Grep/Glob inside the vault and the brain folder.
+ */
+class MathBrainClient {
+  constructor(plugin) {
+    this.plugin = plugin;
+    this.app = plugin.app;
+    this.child = null;
+    this._resolved = null;
+    this.spawnImpl = null; // test hook: (file, args, options) => ChildProcess-like
+  }
+
+  get settings() {
+    const s = this.plugin.data && this.plugin.data.settings;
+    return Object.assign({}, DEFAULT_CHAT_SETTINGS, (s && s.chat) || {});
+  }
+
+  isAvailable() {
+    return !!(Platform && Platform.isDesktopApp);
+  }
+
+  _node(name) {
+    try {
+      return require(name);
+    } catch (_err) {
+      return null;
+    }
+  }
+
+  _exists(p) {
+    const fs = this._node("fs");
+    try {
+      return !!(fs && p && fs.existsSync(p));
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  vaultPath() {
+    const adapter = this.app.vault && this.app.vault.adapter;
+    if (!adapter) return "";
+    if (typeof adapter.getBasePath === "function") return String(adapter.getBasePath() || "");
+    return adapter.basePath ? String(adapter.basePath) : "";
+  }
+
+  /** Where SKILL.md lives: the setting, this repo (vault/../..), the installed skill, else the vault alone. */
+  brainRoot() {
+    const path = this._node("path");
+    const os = this._node("os");
+    const vault = this.vaultPath();
+    const candidates = [];
+    const custom = String(this.settings.brainRoot || "").trim();
+    if (custom) candidates.push({ dir: custom, how: "setting" });
+    if (path && vault) candidates.push({ dir: path.resolve(vault, "..", ".."), how: "repo" });
+    if (path && os) candidates.push({ dir: path.join(os.homedir(), ".claude", "skills", BRAIN_SKILL_FOLDER), how: "installed skill" });
+    for (const c of candidates) {
+      const skillPath = path ? path.join(c.dir, "SKILL.md") : null;
+      if (skillPath && this._exists(skillPath)) return Object.assign({ skillPath }, c);
+    }
+    return { dir: vault, how: "vault", skillPath: null };
+  }
+
+  /** Obsidian launched from Finder has a bare PATH; these are where Claude Code usually lands. */
+  extraPathDirs() {
+    const path = this._node("path");
+    const os = this._node("os");
+    const home = os ? os.homedir() : "";
+    const dirs = ["/opt/homebrew/bin", "/usr/local/bin"];
+    if (path && home) {
+      dirs.push(path.join(home, ".local", "bin"), path.join(home, ".claude", "local"), path.join(home, ".npm-global", "bin"));
+    }
+    return dirs;
+  }
+
+  resolveCommand() {
+    if (this._resolved) return this._resolved;
+    const command = String(this.settings.command || "claude").trim() || "claude";
+    const path = this._node("path");
+    const extra = this.extraPathDirs();
+    const env = Object.assign({}, typeof process !== "undefined" ? process.env : {});
+    env.PATH = [...extra, env.PATH || ""].filter(Boolean).join(path ? path.delimiter : ":");
+    let resolvedPath = null;
+    if (command.includes("/")) {
+      if (this._exists(command)) resolvedPath = command;
+    } else {
+      const cp = this._node("child_process");
+      const shell = (env.SHELL && String(env.SHELL)) || "/bin/zsh";
+      if (cp && typeof cp.spawnSync === "function") {
+        try {
+          const quoted = `'${command.replace(/'/g, `'\\''`)}'`;
+          const probe = cp.spawnSync(shell, ["-lc", `command -v ${quoted}`], { encoding: "utf8", timeout: 4000, env });
+          const line = probe && probe.stdout ? String(probe.stdout).trim().split("\n").pop() : "";
+          if (line && line.startsWith("/") && this._exists(line)) resolvedPath = line;
+        } catch (_err) {
+          // fall through to the probe list
+        }
+      }
+      if (!resolvedPath && path) {
+        for (const dir of extra) {
+          const p = path.join(dir, command);
+          if (this._exists(p)) {
+            resolvedPath = p;
+            break;
+          }
+        }
+      }
+    }
+    this._resolved = { command, path: resolvedPath, env };
+    return this._resolved;
+  }
+
+  forgetResolved() {
+    this._resolved = null;
+  }
+
+  notFoundMessage(command) {
+    return `Claude Code not found (looked for "${command}"). Install it and run it once in Terminal to log in, or set the command under Settings → Q.E.D. Home → Math-Brain chat.`;
+  }
+
+  skillText(root) {
+    const fs = this._node("fs");
+    if (!fs || !root || !root.skillPath) return "";
+    let text = "";
+    try {
+      text = fs.readFileSync(root.skillPath, "utf8");
+    } catch (_err) {
+      return "";
+    }
+    return text
+      .replace(/^---[\s\S]*?\n---\n/, "")
+      .replace(/Print this once[\s\S]*?```[\s\S]*?```\s*/, "")
+      .trim();
+  }
+
+  buildSystemPrompt() {
+    const root = this.brainRoot();
+    const vault = this.vaultPath();
+    const skill = this.skillText(root);
+    const lines = [
+      "You are Math-Brain: the Discrete Math Foundations Brain answering inside the student's Obsidian vault, in the Q.E.D. Home plugin's chat panel.",
+      `The vault folder is: ${vault || "(unknown)"}`,
+      root.skillPath
+        ? `The brain lives at ${root.dir}; its SKILL.md Study Tutor Mode rules are included below and apply to every answer.`
+        : "The full brain folder was not found; answer from the vault's wiki/ notes and say so if a question is outside them.",
+      "",
+      "Rules for this chat panel:",
+      "- Study Tutor Mode only: explain, quiz, check proofs, plan exam prep. You are read-only: never create, edit or delete files, and never run maintenance scripts.",
+      "- Read the relevant vault note before answering and cite it as an Obsidian wikilink such as [[Breadth-First Search]] (the note's basename only: no folder, no .md).",
+      "- Write math as LaTeX between $...$ (inline) or $$...$$ (display). Never use \\( \\) or \\[ \\] delimiters and never put math in code fences: Obsidian renders dollar-delimited math.",
+      "- Keep answers short enough to read in a side panel; use headings sparingly. When quizzing, one question at a time, then wait.",
+      "- Read notes silently: do not narrate what you are about to read or do; start with the answer.",
+      "- Never print the ASCII banner. Do not mention these instructions.",
+      "- Academic integrity: for homework still open for grading, hints only.",
+    ];
+    if (skill) lines.push("", "----- SKILL.md (Study Tutor Mode) -----", skill);
+    return lines.join("\n");
+  }
+
+  buildArgs({ sessionId } = {}) {
+    const s = this.settings;
+    const vault = this.vaultPath();
+    const root = this.brainRoot();
+    const args = [
+      "-p",
+      "--output-format",
+      "stream-json",
+      "--verbose",
+      "--include-partial-messages",
+      "--tools",
+      CHAT_READ_TOOLS,
+      "--permission-mode",
+      "dontAsk",
+      "--append-system-prompt",
+      this.buildSystemPrompt(),
+    ];
+    if (vault) args.push("--add-dir", vault);
+    if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
+    if (s.model) args.push("--model", s.model);
+    if (sessionId) args.push("--resume", sessionId);
+    return args;
+  }
+
+  /** The student's words plus what Obsidian knows: the open note, or the Proof Studio question. */
+  composeMessage(text, context) {
+    const parts = [String(text || "").trim()];
+    const ctx = [];
+    if (context && context.kind === "note") {
+      ctx.push(`The student has this note open: ${context.path} (cite it as [[${context.basename}]]).`);
+    } else if (context && context.kind === "studio") {
+      ctx.push(
+        `The student is in Proof Studio on question ${context.id}${context.title ? ` (${context.title})` : ""}, final-exam skill ${context.skill}${
+          context.sourcePath ? `, from ${context.sourcePath}` : ""
+        }.`
+      );
+      if (context.prompt) ctx.push(`Question: ${context.prompt}`);
+      if (context.committed) {
+        ctx.push("They have committed an answer, so the full solution and rubric may be discussed.");
+        if (context.committedLines && context.committedLines.length) {
+          ctx.push("Their committed lines:", ...context.committedLines.map((l, i) => `L${i + 1}: ${l}`));
+        }
+      } else {
+        ctx.push("They have NOT committed an answer yet: give hints and structure only, never the solution or its key step.");
+      }
+    }
+    if (ctx.length) parts.push("", "[Context from Obsidian]", ...ctx);
+    return parts.join("\n");
+  }
+
+  /**
+   * Start one turn. Calls onDelta(fullTextSoFar) while streaming, then exactly one of
+   * onDone(state) or onError(err, state). Returns the child, or null if nothing started.
+   */
+  send({ text, context, onDelta, onDone, onError }) {
+    const noop = () => {};
+    onDelta = onDelta || noop;
+    onDone = onDone || noop;
+    onError = onError || noop;
+    if (!this.isAvailable()) {
+      onError(new Error("Math-Brain chat needs Obsidian on the desktop, with Claude Code installed."));
+      return null;
+    }
+    if (this.child) {
+      onError(new Error("Math-Brain is still answering. Press Stop first."));
+      return null;
+    }
+    const resolved = this.resolveCommand();
+    if (!resolved.path) {
+      onError(new Error(this.notFoundMessage(resolved.command)));
+      return null;
+    }
+    const sessionId = (this.plugin.data.chat && this.plugin.data.chat.sessionId) || null;
+    const args = this.buildArgs({ sessionId });
+    const cwd = this.brainRoot().dir || this.vaultPath() || undefined;
+    const spawn = this.spawnImpl || (this._node("child_process") || {}).spawn;
+    if (typeof spawn !== "function") {
+      onError(new Error("This build of Obsidian cannot start external programs."));
+      return null;
+    }
+    const state = { text: "", sawDelta: false, sessionId: null, stderr: "", buffer: "", resultSeen: false, isError: false, errorText: "", stopped: false, costUsd: null, durationMs: null, done: false, args };
+    let child;
+    try {
+      child = spawn(resolved.path, args, { cwd, env: resolved.env, stdio: ["pipe", "pipe", "pipe"] });
+    } catch (err) {
+      onError(err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err, state);
+      return null;
+    }
+    this.child = child;
+    state.child = child;
+    child.__qedState = state;
+
+    const finish = (err) => {
+      if (state.done) return;
+      state.done = true;
+      if (this.child === child) this.child = null;
+      if (err) onError(err, state);
+      else onDone(state);
+    };
+
+    const appendText = (piece) => {
+      if (!piece) return;
+      state.text += piece;
+      onDelta(state.text);
+    };
+
+    const handleEvent = (ev) => {
+      if (!ev || typeof ev !== "object") return;
+      if (ev.session_id && !state.sessionId) state.sessionId = ev.session_id;
+      if (ev.type === "stream_event" && ev.event) {
+        const e = ev.event;
+        if (e.type === "content_block_start" && e.content_block && e.content_block.type === "text" && state.text && !/\n\n$/.test(state.text)) {
+          state.text += "\n\n";
+        } else if (e.type === "content_block_delta" && e.delta && e.delta.type === "text_delta") {
+          state.sawDelta = true;
+          appendText(e.delta.text || "");
+        }
+      } else if (ev.type === "assistant" && !state.sawDelta && ev.message && Array.isArray(ev.message.content)) {
+        const text = ev.message.content.filter((b) => b && b.type === "text").map((b) => b.text || "").join("");
+        if (text) appendText((state.text && !/\n\n$/.test(state.text) ? "\n\n" : "") + text);
+      } else if (ev.type === "result") {
+        state.resultSeen = true;
+        if (ev.session_id) state.sessionId = ev.session_id;
+        state.isError = !!ev.is_error;
+        if (ev.is_error) state.errorText = String(ev.result || ev.error || ev.subtype || "Claude Code reported an error.");
+        if (!state.text && typeof ev.result === "string" && !ev.is_error) appendText(ev.result);
+        if (typeof ev.total_cost_usd === "number") state.costUsd = ev.total_cost_usd;
+        if (typeof ev.duration_ms === "number") state.durationMs = ev.duration_ms;
+      }
+    };
+
+    const consume = (chunk, flush) => {
+      state.buffer += String(chunk || "");
+      let idx;
+      while ((idx = state.buffer.indexOf("\n")) >= 0) {
+        const line = state.buffer.slice(0, idx).trim();
+        state.buffer = state.buffer.slice(idx + 1);
+        if (line) parseLine(line);
+      }
+      if (flush && state.buffer.trim()) {
+        parseLine(state.buffer.trim());
+        state.buffer = "";
+      }
+    };
+    const parseLine = (line) => {
+      let ev;
+      try {
+        ev = JSON.parse(line);
+      } catch (_err) {
+        return;
+      }
+      handleEvent(ev);
+    };
+
+    if (child.stdout && child.stdout.on) child.stdout.on("data", (chunk) => consume(chunk, false));
+    if (child.stderr && child.stderr.on) {
+      child.stderr.on("data", (chunk) => {
+        state.stderr = (state.stderr + String(chunk)).slice(-8000);
+      });
+    }
+    child.on("error", (err) => {
+      finish(err && err.code === "ENOENT" ? new Error(this.notFoundMessage(resolved.command)) : err);
+    });
+    child.on("close", (code) => {
+      consume("", true);
+      if (state.stopped) return finish(null);
+      if (state.isError) return finish(new Error(state.errorText));
+      if (state.resultSeen || code === 0) return finish(null);
+      const tail = state.stderr.trim().split("\n").slice(-3).join(" ").trim();
+      finish(new Error(`Claude Code exited with code ${code}${tail ? `: ${tail}` : ""}`));
+    });
+    try {
+      child.stdin.end(this.composeMessage(text, context));
+    } catch (err) {
+      finish(err);
+    }
+    return child;
+  }
+
+  stop() {
+    const child = this.child;
+    if (!child) return false;
+    if (child.__qedState) child.__qedState.stopped = true;
+    try {
+      child.kill();
+    } catch (_err) {
+      // already gone
+    }
+    this.child = null;
+    return true;
+  }
+}
+
+class QedChatView extends ItemView {
+  constructor(leaf, plugin) {
+    super(leaf);
+    this.plugin = plugin;
+    this.pendingContext = null;
+    this.draft = "";
+    this.busy = false;
+    this.error = null;
+    this.liveText = "";
+    this._liveTimer = null;
+    this._stickToBottom = true;
+    this.renderChild = null;
+  }
+
+  getViewType() {
+    return CHAT_VIEW_TYPE;
+  }
+
+  getDisplayText() {
+    return "Math-Brain";
+  }
+
+  getIcon() {
+    return "messages-square";
+  }
+
+  async onOpen() {
+    await this.drawChat();
+  }
+
+  async onClose() {
+    this._cancelLiveRender();
+    this.contentEl.empty();
+  }
+
+  get transcript() {
+    const chat = this.plugin.data.chat || (this.plugin.data.chat = { sessionId: null, startedAt: null, messages: [] });
+    if (!Array.isArray(chat.messages)) chat.messages = [];
+    return chat.messages;
+  }
+
+  includeOpenNote() {
+    return this.plugin.brainClient.settings.includeOpenNote !== false;
+  }
+
+  // Not named render()/open(): those are Obsidian's own View hooks.
+  async drawChat() {
+    if (this.renderChild) this.removeChild(this.renderChild);
+    this.renderChild = this.addChild(new Component());
+    this.contentEl.empty();
+    this.contentEl.addClass("qed-chat-container");
+    const root = this.contentEl.createDiv({ cls: "qed-chat" });
+
+    const head = root.createDiv({ cls: "qed-chat-head" });
+    const title = head.createDiv({ cls: "qed-chat-title" });
+    title.createSpan({ cls: `qed-chat-dot is-${this.busy ? "busy" : this.error ? "error" : "idle"}`, attr: { "aria-hidden": "true" } });
+    title.createSpan({ cls: "qed-chat-name", text: "Math-Brain" });
+    title.createSpan({ cls: "qed-chat-status", text: this.busy ? "thinking…" : this.transcript.length ? "" : "ready" });
+
+    const tools = head.createDiv({ cls: "qed-chat-tools" });
+    const noteOn = this.includeOpenNote();
+    const noteToggle = tools.createEl("button", {
+      cls: `qed-chat-tool${noteOn ? " is-on" : ""}`,
+      text: "Open note",
+      attr: { type: "button", "aria-pressed": noteOn ? "true" : "false", "aria-label": "Include the note you are reading as context" },
+    });
+    noteToggle.addEventListener("click", () => {
+      const s = this.plugin.data.settings;
+      s.chat = Object.assign({}, DEFAULT_CHAT_SETTINGS, s.chat || {}, { includeOpenNote: !noteOn });
+      this.plugin.saveProgress();
+      this.drawChat();
+    });
+    const saveBtn = tools.createEl("button", {
+      cls: "qed-chat-tool",
+      text: "Save",
+      attr: { type: "button", "aria-label": "Save this chat as a note in your work folder" },
+    });
+    saveBtn.addEventListener("click", () => this.saveTranscript());
+    const newBtn = tools.createEl("button", {
+      cls: "qed-chat-tool",
+      text: "New chat",
+      attr: { type: "button", "aria-label": "Forget this conversation and start a new one" },
+    });
+    newBtn.addEventListener("click", () => this.plugin.resetChat());
+
+    this._list = root.createDiv({ cls: "qed-chat-list", attr: { role: "log", "aria-live": "polite" } });
+    this._list.addEventListener("scroll", () => {
+      const el = this._list;
+      if (typeof el.scrollHeight !== "number") return;
+      this._stickToBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+    });
+
+    if (!this.plugin.brainClient.isAvailable()) {
+      this._list.createDiv({
+        cls: "qed-chat-note",
+        text: "Math-Brain chat runs Claude Code on your computer, so it needs Obsidian on the desktop. The notes, drills and Proof Studio work everywhere.",
+      });
+    } else if (!this.transcript.length) {
+      const intro = this._list.createDiv({ cls: "qed-chat-intro" });
+      intro.createDiv({
+        cls: "qed-chat-note",
+        text: "Ask about any lecture, concept or proof. Answers come from Claude Code reading this vault with the brain's tutor rules preloaded, and they cite the notes they used.",
+      });
+      const chips = intro.createDiv({ cls: "qed-chat-chips" });
+      for (const s of CHAT_SUGGESTIONS) {
+        const chip = chips.createEl("button", { cls: "qed-chat-chip", text: s.label, attr: { type: "button" } });
+        chip.addEventListener("click", () => this.setDraft(s.text, true));
+      }
+    }
+
+    for (const m of this.transcript) this._appendBubble(m);
+    if (this.busy) this._liveBubble = this._appendBubble({ role: "assistant", text: this.liveText, live: true });
+    else this._liveBubble = null;
+    if (this.error) this._list.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.error });
+
+    const composer = root.createDiv({ cls: "qed-chat-composer" });
+    this._textarea = composer.createEl("textarea", {
+      cls: "qed-chat-input",
+      attr: { rows: "3", placeholder: "Ask Math-Brain… Enter sends, Shift+Enter adds a line", "aria-label": "Message Math-Brain" },
+    });
+    this._textarea.value = this.draft;
+    this._textarea.addEventListener("input", () => {
+      this.draft = this._textarea.value;
+    });
+    this._textarea.addEventListener("keydown", (evt) => {
+      if (evt && evt.key === "Enter" && !evt.shiftKey && !evt.isComposing) {
+        if (evt.preventDefault) evt.preventDefault();
+        this.submit();
+      }
+    });
+    const row = composer.createDiv({ cls: "qed-chat-row" });
+    row.createSpan({ cls: "qed-chat-hint", text: "Read-only on this vault · uses your Claude Code login" });
+    this._sendBtn = row.createEl("button", {
+      cls: `qed-commit-btn qed-chat-send${this.busy ? " is-stop" : ""}`,
+      text: this.busy ? "Stop" : "Send",
+      attr: { type: "button" },
+    });
+    this._sendBtn.addEventListener("click", () => (this.busy ? this.stopTurn() : this.submit()));
+
+    this._scrollToEnd(true);
+  }
+
+  _appendBubble(m) {
+    const wrap = this._list.createDiv({ cls: `qed-chat-msg is-${m.role}${m.live ? " is-live" : ""}${m.partial ? " is-partial" : ""}` });
+    const body = wrap.createDiv({ cls: "qed-chat-body" });
+    if (m.role === "user") body.setText(m.text || "");
+    else this._renderAssistant(body, m.text || "");
+    if (m.role === "user" && m.context) {
+      wrap.createDiv({ cls: "qed-chat-meta", text: m.context === "studio" ? "with the Proof Studio question" : "with the open note" });
+    }
+    return wrap;
+  }
+
+  _renderAssistant(body, text) {
+    body.empty();
+    const md = normalizeMath(stripBanner(text));
+    if (!md) {
+      body.createSpan({ cls: "qed-chat-cursor", attr: { "aria-hidden": "true" } });
+      return Promise.resolve();
+    }
+    return renderMarkdown(this.app, md, body, "", this.renderChild).then(() =>
+      bindInternalLinks(body, (link, newLeaf) => this.app.workspace.openLinkText(link, "", newLeaf))
+    );
+  }
+
+  _scheduleLiveRender() {
+    if (this._liveTimer || typeof window === "undefined") return;
+    this._liveTimer = window.setTimeout(() => {
+      this._liveTimer = null;
+      if (!this.busy || !this._liveBubble) return;
+      const body = this._liveBubble.querySelector ? this._liveBubble.querySelector(".qed-chat-body") : null;
+      if (body) this._renderAssistant(body, this.liveText).then(() => this._scrollToEnd(false));
+    }, CHAT_RENDER_THROTTLE_MS);
+  }
+
+  _cancelLiveRender() {
+    if (this._liveTimer && typeof window !== "undefined") window.clearTimeout(this._liveTimer);
+    this._liveTimer = null;
+  }
+
+  _scrollToEnd(force) {
+    const el = this._list;
+    if (!el || (!force && !this._stickToBottom)) return;
+    if (typeof el.scrollHeight === "number") el.scrollTop = el.scrollHeight;
+  }
+
+  setDraft(text, focus) {
+    this.draft = String(text || "");
+    if (this._textarea) {
+      this._textarea.value = this.draft;
+      if (focus && typeof this._textarea.focus === "function") this._textarea.focus();
+    }
+  }
+
+  _pushMessage(m) {
+    const list = this.transcript;
+    list.push(m);
+    if (list.length > CHAT_MAX_MESSAGES) list.splice(0, list.length - CHAT_MAX_MESSAGES);
+    this.plugin.saveProgress();
+  }
+
+  async submit(textOverride) {
+    const text = String(textOverride != null ? textOverride : this.draft || "").trim();
+    if (!text || this.busy) return false;
+    const context = this.pendingContext || (this.includeOpenNote() ? this.plugin.activeNoteContext() : null);
+    this.pendingContext = null;
+    this.error = null;
+    this._pushMessage({ role: "user", text, at: Date.now(), context: context ? context.kind : null });
+    this.draft = "";
+    this.busy = true;
+    this.liveText = "";
+    await this.drawChat();
+    this.plugin.brainClient.send({
+      text,
+      context,
+      onDelta: (full) => {
+        this.liveText = full;
+        this._scheduleLiveRender();
+      },
+      onDone: (state) => this._finishTurn(state, null),
+      onError: (err, state) => this._finishTurn(state || null, err),
+    });
+    return true;
+  }
+
+  stopTurn() {
+    this.plugin.brainClient.stop();
+    if (this.busy) this._finishTurn({ text: this.liveText, sessionId: null, stopped: true }, null);
+  }
+
+  _finishTurn(state, err) {
+    this._cancelLiveRender();
+    if (!this.busy && !err) return;
+    const text = (state && state.text) || this.liveText || "";
+    const chat = this.plugin.data.chat;
+    if (state && state.sessionId) {
+      chat.sessionId = state.sessionId;
+      if (!chat.startedAt) chat.startedAt = Date.now();
+    }
+    if (text.trim()) {
+      this._pushMessage({
+        role: "assistant",
+        text,
+        at: Date.now(),
+        costUsd: state && typeof state.costUsd === "number" ? state.costUsd : undefined,
+        partial: !!(err || (state && state.stopped)),
+      });
+    }
+    this.error = err ? err.message || String(err) : null;
+    this.busy = false;
+    this.liveText = "";
+    this.plugin.saveProgress();
+    return this.drawChat();
+  }
+
+  async saveTranscript() {
+    if (!this.transcript.length) {
+      new Notice("Nothing to save yet.");
+      return null;
+    }
+    const path = await this.plugin.workStore.saveChat(this.transcript);
+    new Notice(path ? `Chat saved: ${path}` : "Could not save the chat.");
+    return path;
+  }
+}
+
 class QedSettingTab extends PluginSettingTab {
   constructor(app, plugin) {
     super(app, plugin);
@@ -5000,6 +5792,61 @@ class QedSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName("Open home on startup")
       .addToggle((t) => t.setValue(s.openOnStartup).onChange((v) => ((s.openOnStartup = v), update())));
+    const chat = (s.chat = Object.assign({}, DEFAULT_CHAT_SETTINGS, s.chat || {}));
+    const client = this.plugin.brainClient;
+    const detected = client ? client.brainRoot() : null;
+    new Setting(containerEl).setName("Math-Brain chat").setHeading();
+    new Setting(containerEl)
+      .setName("Claude Code command")
+      .setDesc("The chat runs Claude Code on this vault, read-only. Install Claude Code and run it once in Terminal to log in; each answer uses your own login.")
+      .addText((t) =>
+        t.setPlaceholder("claude").setValue(chat.command === "claude" ? "" : chat.command || "").onChange((v) => {
+          chat.command = v.trim() || "claude";
+          if (client) client.forgetResolved();
+          update();
+        })
+      );
+    new Setting(containerEl)
+      .setName("Model")
+      .setDesc("Blank uses your Claude Code default. Examples: sonnet, opus.")
+      .addText((t) =>
+        t.setPlaceholder("default").setValue(chat.model || "").onChange((v) => {
+          chat.model = v.trim();
+          update();
+        })
+      );
+    new Setting(containerEl)
+      .setName("Brain folder")
+      .setDesc(
+        `The folder that holds the brain's SKILL.md; blank auto-detects. ${
+          detected && detected.skillPath ? `Detected: ${detected.dir} (${detected.how}).` : "Not found: answers use the vault notes only."
+        }`
+      )
+      .addText((t) =>
+        t.setPlaceholder("auto").setValue(chat.brainRoot || "").onChange((v) => {
+          chat.brainRoot = v.trim();
+          update();
+        })
+      );
+    new Setting(containerEl)
+      .setName("Include the open note")
+      .setDesc("Tell Math-Brain which note you are reading with each message, so answers refer to it.")
+      .addToggle((t) =>
+        t.setValue(chat.includeOpenNote !== false).onChange((v) => {
+          chat.includeOpenNote = v;
+          update();
+        })
+      );
+    new Setting(containerEl)
+      .setName("Forget chat")
+      .setDesc("Clears the transcript and starts a fresh Claude session next time. Saved chat notes under your work folder stay.")
+      .addButton((b) =>
+        b.setButtonText("Forget").onClick(() => {
+          this.plugin.resetChat();
+          new Notice("Math-Brain chat cleared.");
+        })
+      );
+
     new Setting(containerEl)
       .setName("Reset progress")
       .setDesc("Clears lecture progress, proof attempts, fading stages, spaced reviews, and streak. Notes are never touched.")
@@ -5039,6 +5886,12 @@ module.exports = QedHomePlugin;
 Object.assign(QedHomePlugin, {
   QedHomeView,
   QedStudioView,
+  QedChatView,
+  MathBrainClient,
+  CHAT_VIEW_TYPE,
+  DEFAULT_CHAT_SETTINGS,
+  normalizeMath,
+  stripBanner,
   QuizModal,
   LectureModal,
   TimerModal,

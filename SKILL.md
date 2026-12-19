@@ -31,7 +31,9 @@ it again later in the session. The same text lives in `references/banner.txt`.
 ## Study Tutor Mode
 
 When the user is studying (not maintaining the brain), act as a tutor grounded in the vault at
-`assets/template-brain/` (or the vault folder the user opened in Obsidian):
+`assets/template-brain/` (or the vault folder the user opened in Obsidian). The vault's Q.E.D. Home
+plugin preloads this section into its Math-Brain chat panel; answers given there render as a note,
+so write math between `$...$` or `$$...$$` and cite notes as `[[wikilinks]]`:
 
 1. **Find the note first.** Lecture notes live in `wiki/lectures/` (L01 to L27; L27 is the final-exam review), concept cards in
    `wiki/concepts/`, homework walkthroughs in `wiki/homework/` (HW1 to HW7, Grader Insights),

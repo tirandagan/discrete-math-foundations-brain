@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
+import { EventEmitter } from "node:events";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "..");
 const VAULT_DIR = path.join(REPO_ROOT, "assets", "template-brain");
@@ -15,6 +16,12 @@ const MY_WORK_EXISTED_BEFORE = fs.existsSync(path.join(VAULT_DIR, "my-work"));
 const REQUIRED_EXPORTS = [
   "QedHomeView",
   "QedStudioView",
+  "QedChatView",
+  "MathBrainClient",
+  "CHAT_VIEW_TYPE",
+  "DEFAULT_CHAT_SETTINGS",
+  "normalizeMath",
+  "stripBanner",
   "QuizModal",
   "LectureModal",
   "TimerModal",
@@ -974,6 +981,7 @@ function createHarness(options = {}) {
   let layoutReadyCallbacks = [];
   const homeLeaves = [];
   const studioLeaves = [];
+  const chatLeaves = [];
 
   const vault = {
     getMarkdownFiles: () => allFiles().filter((f) => f.extension === "md"),
@@ -1053,6 +1061,7 @@ function createHarness(options = {}) {
       assertWritablePath(newPath);
     },
     adapter: {
+      getBasePath: () => VAULT_DIR,
       async exists(p) {
         const norm = normalizeVaultPath(p);
         return (
@@ -1099,6 +1108,7 @@ function createHarness(options = {}) {
     getLeavesOfType(type) {
       if (type === "qed-home") return homeLeaves;
       if (type === "qed-studio") return studioLeaves;
+      if (type === "qed-chat") return chatLeaves;
       return [];
     },
     getActiveFile: () => activeFile,
@@ -1159,6 +1169,7 @@ function createHarness(options = {}) {
     MarkdownRenderer,
     Modal,
     Notice,
+    Platform: { isDesktopApp: true, isMobile: false },
     Plugin,
     PluginSettingTab,
     Setting,
@@ -1231,7 +1242,65 @@ function createHarness(options = {}) {
       homeLeaves.push(leaf);
       return view;
     },
+    createChatView() {
+      const leaf = { app, pinned: false, getRoot: () => rootSplit };
+      const view = new PluginClass.QedChatView(leaf, plugin);
+      leaf.view = view;
+      chatLeaves.push(leaf);
+      return view;
+    },
   };
+}
+
+/* ---------- fake Claude Code process for the Math-Brain chat ---------- */
+
+function fakeClaude(script) {
+  const calls = [];
+  const spawn = (file, args, opts) => {
+    const child = new EventEmitter();
+    child.stdout = new EventEmitter();
+    child.stderr = new EventEmitter();
+    child.stdin = {
+      ended: null,
+      end(data) {
+        this.ended = String(data);
+      },
+    };
+    child.killed = false;
+    child.kill = () => {
+      child.killed = true;
+      setImmediate(() => child.emit("close", null));
+    };
+    calls.push({ file, args, opts, child });
+    setImmediate(() => {
+      const step = script(calls.length, child) || {};
+      if (step.spawnError) {
+        child.emit("error", Object.assign(new Error(step.spawnError), { code: step.spawnError }));
+        return;
+      }
+      for (const ev of step.events || []) child.stdout.emit("data", JSON.stringify(ev) + "\n");
+      if (step.stderr) child.stderr.emit("data", step.stderr);
+      child.emit("close", step.code == null ? 0 : step.code);
+    });
+    return child;
+  };
+  return { spawn, calls };
+}
+
+function streamedAnswer(sessionId, text) {
+  const words = text.split(/(?<= )/);
+  return [
+    { type: "system", subtype: "init", session_id: sessionId },
+    { type: "stream_event", event: { type: "content_block_start", content_block: { type: "text" } } },
+    ...words.map((w) => ({ type: "stream_event", event: { type: "content_block_delta", delta: { type: "text_delta", text: w } } })),
+    { type: "assistant", message: { content: [{ type: "text", text }] } },
+    { type: "result", subtype: "success", is_error: false, result: text, session_id: sessionId, total_cost_usd: 0.0123, duration_ms: 1500 },
+  ];
+}
+
+async function settleChat(view, limit = 60) {
+  for (let i = 0; i < limit && view.busy; i++) await flushMicrotasks();
+  return !view.busy;
 }
 
 /* ========================================================================
@@ -1249,14 +1318,17 @@ describe("Contract exports, commands, rubrics & hygiene", () => {
     }
   });
 
-  test("onload registers both views and all 12 commands (8 preserved + 4 new)", async () => {
+  test("onload registers all three views and all 14 commands (12 preserved + 2 chat)", async () => {
     const h = createHarness();
     await h.plugin.onload();
 
     assert.ok(h.views.has("qed-home"), "View qed-home must be registered");
     assert.ok(h.views.has("qed-studio"), "View qed-studio must be registered");
+    assert.ok(h.views.has("qed-chat"), "View qed-chat must be registered");
 
     const requiredCommands = [
+      "ask-brain",
+      "ask-brain-note",
       "open-home",
       "quiz-me",
       "quiz-me-module",
@@ -1307,11 +1379,13 @@ describe("Contract exports, commands, rubrics & hygiene", () => {
     }
   });
 
-  test("DEFAULT_DATA honors Amendment A1 (class sitting default, settingsVersion 3) and plugin sources contain no personal schedule or local paths", async () => {
+  test("DEFAULT_DATA honors Amendment A1 (class sitting default, settingsVersion 4) and plugin sources contain no personal schedule or local paths", async () => {
     const h = createHarness({ savedData: null });
     await h.plugin.loadState();
 
-    assert.equal(h.plugin.data.settingsVersion, 3);
+    assert.equal(h.plugin.data.settingsVersion, 4);
+    assert.deepEqual(h.plugin.data.chat, { sessionId: null, startedAt: null, messages: [] });
+    assert.equal(h.plugin.data.settings.chat.command, "claude");
     assert.equal(h.plugin.data.settings.examAt, "2026-12-15T16:15");
     assert.equal(h.plugin.data.settings.practiceMinutes, 150);
     assert.equal(h.plugin.data.settings.homeMode, "final");
@@ -2290,7 +2364,7 @@ describe("Honest readiness, 4-day spaced queue, Home IA & migrations", () => {
     await hCustom.plugin.loadState();
     assert.equal(hCustom.plugin.data.settings.practiceMinutes, 150);
     assert.equal(hCustom.plugin.data.settings.examAt, "2026-12-19T14:00");
-    assert.equal(hCustom.plugin.data.settingsVersion, 3);
+    assert.equal(hCustom.plugin.data.settingsVersion, 4);
     assert.ok(hCustom.plugin.data.attempts && Array.isArray(hCustom.plugin.data.attemptLog));
     assert.ok(hCustom.plugin.data.reviews && Array.isArray(hCustom.plugin.data.papers));
 
@@ -2307,7 +2381,7 @@ describe("Honest readiness, 4-day spaced queue, Home IA & migrations", () => {
       "2026-12-15T16:15",
       "Migration must NOT rewrite saved 2026-12-15T16:15 (Amendment A1)"
     );
-    assert.equal(hClass.plugin.data.settingsVersion, 3);
+    assert.equal(hClass.plugin.data.settingsVersion, 4);
   });
 });
 
@@ -2472,4 +2546,178 @@ after(() => {
       "Test suite must never write real files into assets/template-brain/my-work/"
     );
   }
+});
+
+/* ========================================================================
+ * 7. Math-Brain chat: Claude Code as a read-only tutor inside Obsidian
+ * ======================================================================== */
+
+describe("Math-Brain chat", () => {
+  function chatHarness(script) {
+    const h = createHarness();
+    const fake = fakeClaude(script);
+    return h.plugin.onload().then(() => {
+      const client = h.plugin.brainClient;
+      client.spawnImpl = fake.spawn;
+      client._resolved = { command: "claude", path: "/fake/bin/claude", env: { PATH: "/fake/bin" } };
+      return { h, fake, client };
+    });
+  }
+
+  test("normalizeMath converts \\( \\) and \\[ \\] to dollar delimiters and leaves $…$ alone; stripBanner drops the ASCII banner", () => {
+    const h = createHarness();
+    const { normalizeMath, stripBanner } = h.PluginClass;
+    assert.equal(normalizeMath("level is \\(d(a,v)\\) and \\[\\sum_i x_i\\]"), "level is $d(a,v)$ and $$\\sum_i x_i$$");
+    assert.equal(normalizeMath("keep $x^2$ and $$y$$"), "keep $x^2$ and $$y$$");
+    const banner = "```\n     .--------------------------------------------------.\n     |   ∀x ∃y  P(x,y)   |\n     Discrete Math Foundations Brain  .  Stevens CS 810-B\n```\nHello";
+    assert.equal(stripBanner(banner), "Hello");
+  });
+
+  test("first turn spawns claude -p read-only with the brain preloaded; second turn resumes the captured session", async () => {
+    const { h, fake, client } = await chatHarness((n) =>
+      n === 1
+        ? { events: streamedAnswer("sess-123", "A **BFS tree** has $\\text{level}(v) = d(a, v)$. See [[Breadth-First Search]].") }
+        : { events: streamedAnswer("sess-123", "With edge $cd$ there are two shortest paths.") }
+    );
+    const view = h.createChatView();
+    await view.drawChat();
+    h.setActiveFile(h.getFile("L18 Graph Traversals"));
+
+    assert.ok(await view.submit("what's a BFS tree?"));
+    assert.ok(await settleChat(view), "turn must finish");
+
+    assert.equal(fake.calls.length, 1);
+    const { file, args, opts, child } = fake.calls[0];
+    assert.equal(file, "/fake/bin/claude");
+    assert.ok(args.includes("-p"));
+    assert.equal(args[args.indexOf("--output-format") + 1], "stream-json");
+    assert.ok(args.includes("--include-partial-messages"));
+    assert.equal(args[args.indexOf("--tools") + 1], "Read,Grep,Glob");
+    assert.equal(args[args.indexOf("--permission-mode") + 1], "dontAsk");
+    assert.ok(args.includes("--add-dir") && args[args.indexOf("--add-dir") + 1] === VAULT_DIR, "vault must be an allowed directory");
+    assert.ok(!args.includes("--resume"), "first turn starts a fresh session");
+    assert.equal(opts.cwd, REPO_ROOT, "the child runs from the brain root so CLAUDE.md loads");
+    assert.ok(client.extraPathDirs().includes("/opt/homebrew/bin"), "PATH probe covers the usual install folders");
+
+    const sys = args[args.indexOf("--append-system-prompt") + 1];
+    assert.ok(sys.includes(VAULT_DIR), "system prompt names the vault");
+    assert.ok(sys.includes("Study Tutor Mode"), "system prompt preloads SKILL.md");
+    assert.ok(sys.includes("$...$"), "system prompt asks for dollar math");
+    assert.ok(!sys.includes("Read.  Picture.  Prove."), "banner stripped from the preloaded skill");
+    assert.ok(!sys.includes("2026-12-2" + "2"), "no personal schedule leaks into the prompt");
+
+    assert.ok(child.stdin.ended.startsWith("what's a BFS tree?"), "the question goes in on stdin");
+    assert.ok(child.stdin.ended.includes("[Context from Obsidian]") && child.stdin.ended.includes("L18 Graph Traversals"), "open note travels as context");
+
+    assert.equal(h.plugin.data.chat.sessionId, "sess-123");
+    const msgs = h.plugin.data.chat.messages;
+    assert.equal(msgs.length, 2);
+    assert.equal(msgs[0].role, "user");
+    assert.equal(msgs[1].role, "assistant");
+    assert.ok(msgs[1].text.includes("$\\text{level}(v) = d(a, v)$"));
+    assert.equal(msgs[1].costUsd, 0.0123);
+    assert.ok(h.renderedMarkdown.some((md) => md.includes("[[Breadth-First Search]]")), "answer rendered through MarkdownRenderer");
+    assert.ok(view.contentEl.querySelector(".qed-chat-msg.is-assistant a.internal-link"), "wikilink is clickable");
+    assert.equal(view.error, null);
+
+    assert.ok(await view.submit("and with edge cd?"));
+    assert.ok(await settleChat(view));
+    const args2 = fake.calls[1].args;
+    assert.equal(args2[args2.indexOf("--resume") + 1], "sess-123", "second turn resumes the session");
+    assert.equal(h.plugin.data.chat.messages.length, 4);
+    assert.ok(client.child === null, "no child left running");
+  });
+
+  test("Proof Studio context says hints-only before commit; stop ends a turn with a partial answer", async () => {
+    const { h, fake } = await chatHarness(() => ({ events: [] , code: 0 }));
+    const view = h.createChatView();
+    await view.drawChat();
+    view.pendingContext = { kind: "studio", id: "Q54", title: "BFS", skill: 3, prompt: "Prove sp(u,v) = …", sourcePath: "wiki/exams/Exam Question Bank.md", committed: false, committedLines: [] };
+    await view.submit("hint please");
+    const sent = fake.calls[0].child.stdin.ended;
+    assert.ok(sent.includes("NOT committed"), "uncommitted attempts get hints only");
+    assert.ok(sent.includes("Q54"));
+    assert.ok(view.busy, "turn in flight");
+    view.liveText = "Think about levels";
+    view.stopTurn();
+    assert.equal(view.busy, false);
+    const last = h.plugin.data.chat.messages.at(-1);
+    assert.equal(last.role, "assistant");
+    assert.equal(last.partial, true);
+    assert.ok(fake.calls[0].child.killed, "child was killed");
+    await settleChat(view);
+    assert.equal(h.plugin.data.chat.messages.length, 2, "late close event does not add a second bubble");
+  });
+
+  test("missing Claude Code, a non-zero exit, a result error and mobile all surface as friendly errors without throwing", async () => {
+    const { h, fake, client, } = await chatHarness((n) => {
+      if (n === 1) return { spawnError: "ENOENT" };
+      if (n === 2) return { code: 127, stderr: "zsh: command not found: claude" };
+      return { events: [{ type: "result", subtype: "error_during_execution", is_error: true, result: "Not logged in. Run claude in Terminal.", session_id: "s-err" }], code: 1 };
+    });
+    const view = h.createChatView();
+    await view.drawChat();
+
+    await view.submit("hello");
+    assert.ok(await settleChat(view));
+    assert.match(view.error, /Claude Code not found/);
+    assert.ok(view.contentEl.querySelector(".qed-chat-error"), "error shown in the panel");
+
+    await view.submit("hello again");
+    assert.ok(await settleChat(view));
+    assert.match(view.error, /exited with code 127/);
+
+    await view.submit("third");
+    assert.ok(await settleChat(view));
+    assert.match(view.error, /Not logged in/);
+    assert.equal(h.plugin.data.chat.messages.filter((m) => m.role === "assistant").length, 0, "errors add no assistant bubbles");
+    assert.equal(fake.calls.length, 3);
+
+    client._resolved = { command: "claude", path: null, env: {} };
+    await view.submit("fourth");
+    assert.match(view.error, /Claude Code not found/);
+    assert.equal(fake.calls.length, 3, "no spawn when the command is unresolved");
+
+    h.obsidianMock.Platform.isDesktopApp = false;
+    try {
+      client._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+      await view.submit("fifth");
+      assert.match(view.error, /desktop/);
+    } finally {
+      h.obsidianMock.Platform.isDesktopApp = true;
+    }
+    assert.ok(view.contentEl.querySelector(".qed-chat-input"), "composer still usable");
+  });
+
+  test("Save writes the transcript only under my-work/chats/ and New chat forgets the session", async () => {
+    const { h } = await chatHarness(() => ({ events: streamedAnswer("sess-9", "Use \\(k = d(u,v)\\) as the level.") }));
+    const view = h.createChatView();
+    await view.drawChat();
+    await view.submit("define k");
+    assert.ok(await settleChat(view));
+
+    const saved = await view.saveTranscript();
+    assert.ok(saved && saved.startsWith("my-work/chats/"), `saved under my-work/chats, got ${saved}`);
+    assert.ok(saved.endsWith("-math-brain-chat.md"));
+    const content = h.virtualFiles.get(saved);
+    assert.ok(content.includes('type: "math-brain-chat"'));
+    assert.ok(content.includes("> [!question] You"));
+    assert.ok(content.includes("$k = d(u,v)$"), "math normalized to dollar delimiters in the saved note");
+    for (const p of h.virtualFiles.keys()) assert.ok(!p.startsWith("wiki/"), "never writes inside wiki/");
+
+    h.plugin.resetChat();
+    assert.deepEqual(h.plugin.data.chat, { sessionId: null, startedAt: null, messages: [] });
+    assert.ok(view.contentEl.querySelector(".qed-chat-chip"), "suggestion chips return on an empty chat");
+  });
+
+  test("settings tab shows the Math-Brain group and the brain folder auto-detects this repo", async () => {
+    const { h, client } = await chatHarness(() => ({}));
+    const root = client.brainRoot();
+    assert.equal(root.dir, REPO_ROOT);
+    assert.equal(root.how, "repo");
+    assert.ok(root.skillPath.endsWith("SKILL.md"));
+    const tab = h.plugin._settingTab;
+    assert.ok(tab, "setting tab registered");
+    assert.doesNotThrow(() => tab.display());
+  });
 });
