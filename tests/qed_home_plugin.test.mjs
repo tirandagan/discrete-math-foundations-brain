@@ -2605,6 +2605,8 @@ describe("Math-Brain chat", () => {
     assert.equal(args[args.indexOf("--permission-mode") + 1], "dontAsk");
     assert.ok(args.includes("--add-dir") && args[args.indexOf("--add-dir") + 1] === VAULT_DIR, "vault must be an allowed directory");
     assert.ok(!args.includes("--resume"), "first turn starts a fresh session");
+    assert.ok(args.includes("--strict-mcp-config") && args.includes("--disable-slash-commands"), "chat sessions load no MCP servers or skills");
+    assert.equal(args[args.indexOf("--setting-sources") + 1], "", "chat sessions ignore user settings (plugins, hooks)");
     assert.equal(opts.cwd, REPO_ROOT, "the child runs from the brain root so CLAUDE.md loads");
     assert.ok(client.extraPathDirs().includes("/opt/homebrew/bin"), "PATH probe covers the usual install folders");
 
@@ -2801,6 +2803,10 @@ describe("Math-Brain review", () => {
     assert.ok(client.reviewMarkdown(partial).includes("◐ 2.5/4"), "partial credit shown on the item");
     const proofPartial = client.normalizeReview({ items: [{ id: "order", earned: 0.9 }] }, { rubric, maxScore: 20 });
     assert.equal(proofPartial.score, 0, "proof rubrics never take fractions");
+    const asPoints = client.normalizeReview({ items: [{ id: "claim", earned: 1.6 }] }, { rubric: h.PluginClass.QUIZ_RUBRIC, maxScore: 10 });
+    assert.equal(asPoints.score, 1.5, "1.6 of 4 points is read as the fraction 0.4");
+    const tooMany = client.normalizeReview({ items: [{ id: "claim", earned: 7 }] }, { rubric: h.PluginClass.QUIZ_RUBRIC, maxScore: 10 });
+    assert.equal(tooMany.score, 0, "a value above the item's points is noise");
     assert.throws(() => client.parseReview("Sorry, I cannot grade this."), /no usable review/);
     assert.equal(client.parseReview("```json\n" + JSON.stringify(PL_REVIEW) + "\n```").items.length, 7, "fenced JSON is accepted");
   });
@@ -2827,12 +2833,22 @@ describe("Math-Brain review", () => {
     assert.equal(args[args.indexOf("--output-format") + 1], "stream-json", "grading streams like the chat; single-JSON mode dies on dead ends");
     assert.ok(args.includes("--no-session-persistence") && !args.includes("--resume"), "grading is one-shot, independent of the chat session");
     assert.equal(args[args.indexOf("--model") + 1], "sonnet", "grading defaults to a fast model");
-    assert.ok(args.includes("--max-turns"), "grading has a turn cap");
-    assert.equal(args[args.indexOf("--tools") + 1], "Read,Grep,Glob");
+    assert.equal(args[args.indexOf("--max-turns") + 1], "2", "fast grading is a single turn");
+    assert.equal(args[args.indexOf("--tools") + 1], "", "fast grading uses no tools");
+    assert.ok(args.includes("--strict-mcp-config") && args.includes("--disable-slash-commands"), "grading sessions load no MCP servers or skills");
+    assert.equal(review.depth, "fast");
     assert.equal(opts.cwd, REPO_ROOT);
     const sys = args[args.indexOf("--append-system-prompt") + 1];
-    for (const note of h.PluginClass.GRADER_PRINCIPLE_NOTES) assert.ok(sys.includes(note), `grader prompt names ${note}`);
+    assert.ok(sys.includes("proof idea") && sys.includes("fully correct") && sys.includes("arbitrary"), "fast grading carries the course conventions inline");
+    assert.ok(!sys.includes("Grader Insights.md"), "fast grading asks for no file reads");
     assert.ok(sys.includes("identical answers must receive identical marks"));
+    // Thorough mode restores the note-reading grader on the same trimmed session
+    const thoroughArgs = h.plugin.brainClient.buildGradeArgs("thorough");
+    assert.equal(thoroughArgs[thoroughArgs.indexOf("--tools") + 1], "Read,Grep,Glob");
+    assert.equal(thoroughArgs[thoroughArgs.indexOf("--max-turns") + 1], "16");
+    assert.ok(thoroughArgs.includes("--add-dir") && thoroughArgs.includes("--strict-mcp-config"));
+    const thoroughSys = thoroughArgs[thoroughArgs.indexOf("--append-system-prompt") + 1];
+    for (const note of h.PluginClass.GRADER_PRINCIPLE_NOTES) assert.ok(thoroughSys.includes(path.join(VAULT_DIR, note)), `thorough grader names ${note} by absolute path`);
     const packet = child.stdin.ended;
     assert.ok(packet.includes("[Rubric] Pumping lemma") || packet.includes("[Rubric]"), "rubric section present");
     for (const id of ["order", "negated-end", "w-choice", "split", "pump-dir", "count-justify"]) assert.ok(packet.includes(`- ${id}:`), `rubric id ${id} in packet`);
@@ -3028,7 +3044,7 @@ describe("Micro-drill feedback", () => {
     assert.ok(packet.includes("MD-D1") && packet.includes("Counting overlapping substrings cleanly"));
     assert.ok(packet.includes(path.join(VAULT_DIR, "wiki/exams/Final Exam Micro-Drills.md")), "source note given as an absolute path");
     const sysPrompt = args[args.indexOf("--append-system-prompt") + 1];
-    assert.ok(sysPrompt.includes(path.join(VAULT_DIR, "wiki/homework/Grader Insights.md")), "principle notes given as absolute paths");
+    assert.ok(sysPrompt.includes("Course grading conventions"), "fast grading inlines the conventions");
     assert.ok(packet.includes("How many copies of $11$ appear in $1^m$"), "drill prompt in packet");
     assert.ok(packet.includes("Review focus: overlapping-substrings"), "drill focus in packet");
     assert.ok(packet.includes("- count-justify:") && packet.includes("- w-choice:"), "pumping-lemma rubric ids in packet");

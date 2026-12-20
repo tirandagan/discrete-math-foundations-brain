@@ -426,9 +426,29 @@ const DEFAULT_CHAT_SETTINGS = {
   includeOpenNote: true,
   linkTarget: "card",
   gradeModel: "sonnet",
+  gradeDepth: "fast",
 };
 const GRADE_TIMEOUT_MS = 3 * 60 * 1000;
+const GRADE_FAST_TIMEOUT_MS = 2 * 60 * 1000;
 const GRADE_MAX_TURNS = 16;
+/* Every claude -p the plugin starts is a fresh session: without these, the student's whole Claude Code
+   setup (MCP servers, plugins, skills) loads into the system prompt on every turn. Measured: 771 tools
+   and about 140K tokens per turn before; a few K after. OAuth is kept (no --bare). */
+const SESSION_TRIM_ARGS = ["--strict-mcp-config", "--disable-slash-commands", "--setting-sources", ""];
+/* Condensed from Grader Insights, the Proof Techniques Toolkit and the review-session slips, so fast
+   grading needs no file reads. Thorough grading reads the notes themselves. */
+const GRADING_CONVENTIONS = [
+  "Course grading conventions (from the instructor's sample solutions, the practice midterm and the final review session):",
+  "- Proof questions split into proof idea (the right technique and its key move) and fully correct (the boilerplate most students skip); induction adds proof structure (a labelled base case at the right start, an IH of the form 'suppose P(k) for some k >= b', a step aimed at P(k+1), a closing 'by induction'). 'Answers without supporting work may not be awarded credit.'",
+  "- Fully correct means: arbitrary elements declared ('Let x be arbitrary'); each definition invoked by name ('by the definition of even'); witnesses named and shown to be integers ('there exists an integer k, namely ...'); integer closure stated; both directions of an iff; one-to-one proved in the right direction; the IH actually used; enough base cases for strong induction; no division by a possibly-zero quantity; negations that flip both connective and quantifier; a conclusion that restates the claim.",
+  "- Formal logic: numbered inference lines with justifications; existential instantiation first, with fresh constants; end on the goal formula exactly; each negation pushed to a single predicate; truth tables show every row.",
+  "- Graphs and algorithms: name every object (f, the cycle, the preimages); say which property of the definition each step uses (onto for preimages, one-to-one for distinctness, edge preservation for edges); the negation of 'if A then B' is 'A and not B'; a chain of >=, =, > gives a strict > overall; a clique may be a small part of the graph.",
+  "- Pumping lemma: for every p, there exists w in L with |w| >= p, for every split with |y| >= 1 and |xy| <= p, there exists i with xy^i z NOT in L; count overlapping substrings (a run of m symbols holds m - 1 pairs); state 'not in L' explicitly before concluding.",
+  "- Kruskal and Prim: Kruskal takes edges by weight and rejects any that close a cycle; Prim takes the lightest edge leaving the whole current tree; ties may be broken either way and can give different trees.",
+  "- Recurrences: the characteristic equation keeps its signs; the general form has one term per root (n^m factors for repeated roots); the particular term copies s^n exactly and uses an arbitrary polynomial of the same degree; what the constants are called does not matter.",
+  "- Citing a class result by name is accepted; typographical slips are tolerated when the logic is complete; an algebra slip that breaks the chain is an error.",
+  "- Short answers: a value given under an equivalent name or notation (min(deg) for delta, |v| for |V|) counts as correct for the answer item; the slip is charged under precision, not twice.",
+].join("\n");
 
 const DEFAULT_DATA = {
   settingsVersion: 4,
@@ -2585,8 +2605,12 @@ class QedHomePlugin extends Plugin {
     btn.disabled = busy || !available;
     btn.addEventListener("click", () => this.requestDrillReview(num, panel));
     const status = row.createSpan({ cls: "qed-drill-status" });
+    if (panel._gradeTick) {
+      panel._gradeTick();
+      panel._gradeTick = null;
+    }
     if (!available) status.setText("Needs Obsidian on the desktop with Claude Code installed.");
-    else if (busy) status.setText("Reading Grader Insights, the Toolkit and your lines…");
+    else if (busy) panel._gradeTick = this.brainClient.startGradeTicker(status);
     else if (work.review) status.setText(`Math-Brain: ${work.review.score}/${work.review.maxScore} · ${new Date(work.at || Date.now()).toLocaleString()}`);
     else status.setText("Graded against this drill's rubric; the score is recomputed from the course split.");
     if (work.review || work.draft) {
@@ -4209,8 +4233,14 @@ class QedStudioView extends ItemView {
       return;
     }
     if (this.grading) {
-      box.createDiv({ cls: "qed-muted", text: "Reading Grader Insights, the Proof Toolkit and your lines…" });
+      const status = box.createDiv({ cls: "qed-muted qed-grade-status" });
+      if (this._gradeTick) this._gradeTick();
+      this._gradeTick = this.plugin.brainClient.startGradeTicker(status);
       return;
+    }
+    if (this._gradeTick) {
+      this._gradeTick();
+      this._gradeTick = null;
     }
     if (this.brainReviewError) box.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.brainReviewError });
     const r = this.brainReview;
@@ -5305,8 +5335,14 @@ class QuizModal extends Modal {
     btn.disabled = this.quizGrading;
     btn.addEventListener("click", () => this.requestQuizReview());
     if (this.quizGrading) {
-      box.createDiv({ cls: "qed-muted", text: "Comparing your answer with the note…" });
+      const status = box.createDiv({ cls: "qed-muted qed-grade-status" });
+      if (this._gradeTick) this._gradeTick();
+      this._gradeTick = this.plugin.brainClient.startGradeTicker(status);
       return;
+    }
+    if (this._gradeTick) {
+      this._gradeTick();
+      this._gradeTick = null;
     }
     if (this.quizReviewError) box.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.quizReviewError });
     if (!this.quizReview) {
@@ -5755,6 +5791,7 @@ class MathBrainClient {
     ];
     if (vault) args.push("--add-dir", vault);
     if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
+    args.push(...SESSION_TRIM_ARGS);
     if (s.model) args.push("--model", s.model);
     if (sessionId) args.push("--resume", sessionId);
     return args;
@@ -6016,18 +6053,32 @@ class MathBrainClient {
     });
   }
 
-  buildGraderPrompt() {
+  gradeDepth() {
+    return this.settings.gradeDepth === "thorough" ? "thorough" : "fast";
+  }
+
+  buildGraderPrompt(depth) {
     const vault = this.vaultPath();
     const abs = (rel) => this.absoluteVaultPath(rel);
     const [insights, toolkit, traps] = GRADER_PRINCIPLE_NOTES;
+    const mode = depth || this.gradeDepth();
+    const sourcing = mode === "thorough"
+      ? [
+          `The vault folder is: ${vault || "(unknown)"}. You may only read files (use the exact absolute paths given); never create, edit or delete anything, and never search the web.`,
+          "",
+          "Before marking, read these two notes with the Read tool and apply them; they are the course's grading conventions:",
+          `- ${abs(insights)}`,
+          `- ${abs(toolkit)}`,
+          `Read the question's source note too when its path is given. Open ${abs(traps)} only if you want to tag a misconception id. Read nothing else: at most four files in all, then answer.`,
+        ]
+      : [
+          "You have no tools: everything you need is in this prompt and the packet. Grade from the rubric, the reference solution and the conventions below.",
+          "",
+          GRADING_CONVENTIONS,
+        ];
     return [
       "You are the grader for Stevens CS 810-B (Logic, Proofs, and Foundational Math), marking a student's practice answer the way the course's instructor grades, inside the student's Obsidian vault.",
-      `The vault folder is: ${vault || "(unknown)"}. You may only read files (use the exact absolute paths given); never create, edit or delete anything, and never search the web.`,
-      "",
-      "Before marking, read these two notes with the Read tool and apply them; they are the course's grading conventions:",
-      `- ${abs(insights)}`,
-      `- ${abs(toolkit)}`,
-      `Read the question's source note too when its path is given. Open ${abs(traps)} only if you want to tag a misconception id. Read nothing else: at most four files in all, then answer.`,
+      ...sourcing,
       "",
       "Grading principles (apply them the same way every time):",
       "- Grade only what is written. A rubric item is earned only when the student's lines do it explicitly: definitions invoked by name, arbitrary elements declared before universal claims, the induction hypothesis stated and then used, both directions of an iff, a negation written as A and not-B, named objects (f, the cycle, the preimages).",
@@ -6040,15 +6091,17 @@ class MathBrainClient {
       "- Write math between $...$ in comments. Mention a misconception id (like M6.2) only when the Misconception Catalog has one that fits.",
       "",
       "Reply with ONE JSON object and nothing else: no prose before or after, no code fences. Schema:",
-      '{"items":[{"id":"<rubric item id>","earned":true|false,"comment":"<why, citing L-numbers>"}],"firstDivergenceLine":<integer>,"verdict":"<one sentence>","strengths":["<at most 3>"],"fixes":["<at most 4, each starting with a verb>"],"misconception":"<id or empty string>","confidence":"high"|"medium"|"low"}',
+      '{"items":[{"id":"<rubric item id>","earned":true|false|<fraction 0-1, only for the claim item of a multi-part short answer>,"comment":"<why, citing L-numbers>"}],"firstDivergenceLine":<integer>,"verdict":"<one sentence>","strengths":["<at most 3>"],"fixes":["<at most 4, each starting with a verb>"],"misconception":"<id or empty string>","confidence":"high"|"medium"|"low"}',
       "Every rubric item id from the packet must appear exactly once in items.",
     ].join("\n");
   }
 
-  buildGradeArgs() {
+  buildGradeArgs(depth) {
     const s = this.settings;
     const vault = this.vaultPath();
     const root = this.brainRoot();
+    const mode = depth || this.gradeDepth();
+    const thorough = mode === "thorough";
     const args = [
       "-p",
       "--output-format",
@@ -6056,16 +6109,19 @@ class MathBrainClient {
       "--verbose",
       "--no-session-persistence",
       "--max-turns",
-      String(GRADE_MAX_TURNS),
+      String(thorough ? GRADE_MAX_TURNS : 2),
       "--tools",
-      CHAT_READ_TOOLS,
+      thorough ? CHAT_READ_TOOLS : "",
       "--permission-mode",
       "dontAsk",
       "--append-system-prompt",
-      this.buildGraderPrompt(),
+      this.buildGraderPrompt(mode),
     ];
-    if (vault) args.push("--add-dir", vault);
-    if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
+    if (thorough) {
+      if (vault) args.push("--add-dir", vault);
+      if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
+    }
+    args.push(...SESSION_TRIM_ARGS);
     const model = String(s.gradeModel == null ? "sonnet" : s.gradeModel).trim();
     if (model) args.push("--model", model);
     return args;
@@ -6087,9 +6143,13 @@ class MathBrainClient {
       "",
       `[Rubric] ${rubric.name} (${rubric.provenance === "course" ? "the course's own split" : "brain-authored checklist"}), total ${packet.maxScore} points`,
     ];
+    const shortAnswer = rubric.id === QUIZ_RUBRIC.id;
     for (const bucket of rubric.buckets) {
       lines.push(`${bucket.name}:`);
-      for (const item of bucket.items) lines.push(`- ${item.id}: ${item.label} (+${item.points})`);
+      for (const item of bucket.items) {
+        const hint = shortAnswer && item.id === "claim" ? " — for a multi-part question, earned is the fraction of parts answered correctly (e.g. 3 of 5 parts = 0.6), as a number" : "";
+        lines.push(`- ${item.id}: ${item.label} (+${item.points})${hint}`);
+      }
     }
     if (packet.focus) lines.push("", `Review focus: ${packet.focus} (the one slip this drill isolates; weigh it first).`);
     lines.push("", `[Student answer] mode: ${packet.mode || "typed"}${packet.fade ? ` · fade ${packet.fade}` : ""}${packet.usedHint ? " · skeleton hint used" : ""}`);
@@ -6123,7 +6183,13 @@ class MathBrainClient {
       const id = String(it.id);
       // Short-answer credit can be a fraction on the answer item; proof rubrics stay boolean.
       const fractional = rubric.id === QUIZ_RUBRIC.id && id === "claim" && typeof it.earned === "number";
-      const fraction = fractional ? Math.min(1, Math.max(0, it.earned)) : it.earned === true ? 1 : 0;
+      let fraction = it.earned === true ? 1 : 0;
+      if (fractional) {
+        const pts = known.get(id).points;
+        const v = it.earned;
+        // A model sometimes answers in points instead of a fraction; above the item's points it is noise.
+        fraction = v >= 0 && v <= 1 ? v : v > 1 && v <= pts ? v / pts : 0;
+      }
       const earned = fraction >= 1;
       if (earned) earnedIds.add(id);
       items.push({ id, label: known.get(id).label, points: known.get(id).points, earned, fraction, comment: String(it.comment || "").trim() });
@@ -6162,10 +6228,30 @@ class MathBrainClient {
 
   /** Grade one attempt. packet: { id, title, skill, prompt, solution, provenance, sourcePath, rubric, maxScore, answerLines, mode, fade, usedHint, scanPath }. */
   async grade(packet) {
-    const result = await this.runOnce(this.buildGradeArgs(), this.composeGradePacket(packet));
+    const depth = this.gradeDepth();
+    const started = Date.now();
+    const result = await this.runOnce(this.buildGradeArgs(depth), this.composeGradePacket(packet), {
+      timeoutMs: depth === "thorough" ? GRADE_TIMEOUT_MS : GRADE_FAST_TIMEOUT_MS,
+    });
     const review = this.normalizeReview(this.parseReview(result.result), packet);
     if (typeof result.total_cost_usd === "number") review.costUsd = result.total_cost_usd;
+    review.depth = depth;
+    review.elapsedMs = Date.now() - started;
     return review;
+  }
+
+  /** "Grading · fast · 4 s" on a status element until stop() is called. */
+  startGradeTicker(el) {
+    const depth = this.gradeDepth();
+    const started = Date.now();
+    const paint = () => {
+      if (el && typeof el.setText === "function") el.setText(`Grading · ${depth} · ${Math.round((Date.now() - started) / 1000)} s`);
+    };
+    paint();
+    const handle = typeof window !== "undefined" && typeof window.setInterval === "function" ? window.setInterval(paint, 1000) : null;
+    return () => {
+      if (handle != null && typeof window.clearInterval === "function") window.clearInterval(handle);
+    };
   }
 
   /** Review as Markdown for cards and saved notes. */
@@ -7067,6 +7153,19 @@ class QedSettingTab extends PluginSettingTab {
           chat.gradeModel = v.trim();
           update();
         })
+      );
+    new Setting(containerEl)
+      .setName("Grading depth")
+      .setDesc("Fast grades from the rubric, the reference solution and the course's grading conventions in one step (about 6 seconds). Thorough reads Grader Insights, the Proof Toolkit and the source note first (about 13 seconds).")
+      .addDropdown((d) =>
+        d
+          .addOption("fast", "Fast")
+          .addOption("thorough", "Thorough")
+          .setValue(chat.gradeDepth === "thorough" ? "thorough" : "fast")
+          .onChange((v) => {
+            chat.gradeDepth = v === "thorough" ? "thorough" : "fast";
+            update();
+          })
       );
     new Setting(containerEl)
       .setName("Brain folder")
