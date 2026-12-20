@@ -2386,9 +2386,18 @@ class QedHomePlugin extends Plugin {
   }
 
   currentLecture() {
-    const file = this.app.workspace.getActiveFile();
+    // A note card is not a file view, so the active file is null while one is in front; fall back to the card's note.
+    const file = this.app.workspace.getActiveFile() || this.activeReaderFile();
     if (!file) return null;
     return this.course.lectures().find((l) => l.file.path === file.path) || null;
+  }
+
+  activeReaderFile() {
+    const leaves = this.app.workspace.getLeavesOfType(READER_VIEW_TYPE) || [];
+    const open = leaves.map((l) => l.view).filter((v) => v instanceof QedReaderView && v.file instanceof TFile);
+    if (!open.length) return null;
+    const last = open.find((v) => v.file.path === this._lastReaderPath);
+    return (last || open[0]).file;
   }
 
   async refreshLectureStatus() {
@@ -4433,8 +4442,9 @@ class QedHomeView extends ItemView {
   }
 
   /* Not named open(): View.open() is Obsidian's own lifecycle hook that calls onOpen(). */
+  // Lecture chips, stations and hub links open the note card; Cmd/Ctrl-click still opens the editor.
   jumpTo(linktext, newLeaf) {
-    this.plugin.openFromHome(linktext, newLeaf);
+    this.plugin.openNoteCard(linktext, { newLeaf });
   }
 
   /* ----- hero ----- */
@@ -6762,6 +6772,9 @@ class QedReaderView extends ItemView {
     this.title = String(this.meta.title || file.basename);
     this.anchor = opts.anchor || null;
     if (this.leaf && typeof this.leaf.updateHeader === "function") this.leaf.updateHeader();
+    // Reading in a card counts as opening the note: visited, Continue, the status bar.
+    this.plugin._lastReaderPath = file.path;
+    await this.plugin.handleFileOpen(file);
     await this.drawCard();
     return true;
   }

@@ -3296,3 +3296,44 @@ describe("Note cards from quizzes and reviews", () => {
     assert.equal(h.openedLinks.length, before + 1, "Cmd-click opens the editor");
   });
 });
+
+describe("Note cards from Q.E.D. Home", () => {
+  test("lecture chips open the card, a card visit counts as opening the note, and the status bar sees the card's lecture", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const ws = h.app.workspace;
+    const leaves = [];
+    const origGetLeaf = ws.getLeaf;
+    ws.getLeaf = (...a) => {
+      const l = origGetLeaf.apply(ws, a);
+      leaves.push(l);
+      return l;
+    };
+    const home = h.createHomeView();
+    await home.onOpen();
+    const chip = home.contentEl.querySelector(".qed-skill-chip");
+    assert.ok(chip, "skills panel renders lecture chips");
+    const before = h.openedLinks.length;
+    chip.click();
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before, "no editor tab");
+    assert.equal(leaves.length, 1);
+    assert.equal(leaves[0].viewState.type, "qed-reader", "chip opens the note card");
+    assert.ok(/^wiki\/lectures\/L\d\d /.test(leaves[0].viewState.state.path), `card shows a lecture: ${leaves[0].viewState.state.path}`);
+
+    // Reading in a card counts as a visit and keeps Continue and the status bar working
+    const l18 = h.getFile("L18 Graph Traversals");
+    h.setActiveFile(null);
+    const reader = h.createReaderView();
+    await reader.showNote(l18);
+    assert.ok(h.plugin.data.lectures[l18.path] && h.plugin.data.lectures[l18.path].visited, "visited recorded from the card");
+    assert.equal(h.plugin.data.last.path, l18.path, "Continue remembers the card's note");
+    assert.equal(h.plugin.currentLecture().file.path, l18.path, "currentLecture resolves through the card when no file view is active");
+    assert.equal(h.plugin.data.activity && Object.keys(h.plugin.data.activity).length, 0, "a card visit never bumps retrieval activity");
+
+    // Cmd-click on a chip still opens the editor
+    for (const fn of chip.listeners.click || []) fn({ metaKey: true, preventDefault() {} });
+    await flushMicrotasks();
+    assert.equal(h.openedLinks.length, before + 1);
+  });
+});
