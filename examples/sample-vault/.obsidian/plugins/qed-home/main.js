@@ -6337,9 +6337,7 @@ class FigureLightbox extends Modal {
 
     this._stage = el.createDiv({ cls: "qed-lightbox-stage", attr: { role: "img", "aria-label": this.label } });
     this._inner = this._stage.createDiv({ cls: "qed-lightbox-inner" });
-    const copy = typeof this.node.cloneNode === "function" ? this.node.cloneNode(true) : null;
-    if (copy) this._inner.appendChild(copy);
-    else if (this.node.innerHTML != null) this._inner.innerHTML = this.node.innerHTML;
+    this.mountFigure(this._inner, this.node);
 
     this._stage.addEventListener("wheel", (evt) => {
       if (evt && evt.preventDefault) evt.preventDefault();
@@ -6372,6 +6370,53 @@ class FigureLightbox extends Modal {
   onClose() {
     this._drag = null;
     this.contentEl.empty();
+  }
+
+  /**
+   * Show the figure as an <img>: an SVG serialised to a data URL, an embedded image re-pointed at its
+   * source. A live clone of an inline SVG inherits the modal's colour and flex sizing, which can leave
+   * it invisible; an image has its own intrinsic size and colours.
+   */
+  mountFigure(inner, node) {
+    const tag = (n) => String((n && (n.tagName || n.nodeName || n.tag)) || "").toLowerCase();
+    const find = (n, sel) => (n && typeof n.querySelector === "function" ? n.querySelector(sel) : null);
+    const svg = tag(node) === "svg" ? node : find(node, "svg");
+    const img = tag(node) === "img" ? node : find(node, "img");
+    const onError = () => {
+      inner.empty();
+      inner.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: "This figure could not be displayed." });
+    };
+    if (svg && typeof XMLSerializer !== "undefined" && typeof svg.cloneNode === "function") {
+      const copy = svg.cloneNode(true);
+      if (!copy.getAttribute("xmlns")) copy.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+      const w = parseFloat(copy.getAttribute("width"));
+      const h = parseFloat(copy.getAttribute("height"));
+      if (!copy.getAttribute("viewBox") && w > 0 && h > 0) copy.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      copy.removeAttribute("width");
+      copy.removeAttribute("height");
+      copy.removeAttribute("role");
+      if (!copy.getAttribute("color")) copy.setAttribute("color", "#222");
+      const xml = new XMLSerializer().serializeToString(copy);
+      const image = inner.createEl("img", {
+        cls: "qed-lightbox-image",
+        attr: { src: `data:image/svg+xml;charset=utf-8,${encodeURIComponent(xml)}`, alt: this.label, draggable: "false" },
+      });
+      image.addEventListener("error", onError);
+      return "svg";
+    }
+    if (img) {
+      const src = img.currentSrc || img.src || (typeof img.getAttribute === "function" ? img.getAttribute("src") : "");
+      if (src) {
+        const image = inner.createEl("img", { cls: "qed-lightbox-image", attr: { src, alt: img.alt || this.label, draggable: "false" } });
+        image.addEventListener("error", onError);
+        return "img";
+      }
+    }
+    // No serializer (tests) or nothing recognisable: fall back to a live clone.
+    const copy = typeof node.cloneNode === "function" ? node.cloneNode(true) : null;
+    if (copy) inner.appendChild(copy);
+    else if (node && node.innerHTML != null) inner.innerHTML = node.innerHTML;
+    return "clone";
   }
 
   zoomBy(factor) {
