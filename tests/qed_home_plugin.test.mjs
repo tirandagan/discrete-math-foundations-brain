@@ -2975,9 +2975,170 @@ describe("Math-Brain review", () => {
  * ======================================================================== */
 
 describe("Math-Brain drawings", () => {
+  function chatHarness(script) {
+    const h = createHarness();
+    const fake = fakeClaude(script);
+    return h.plugin.onload().then(() => {
+      const client = h.plugin.brainClient;
+      client.spawnImpl = fake.spawn;
+      client._resolved = { command: "claude", path: "/fake/bin/claude", env: { PATH: "/fake/bin" } };
+      return { h, fake, client };
+    });
+  }
+
   const STAR_SVG = '<svg viewBox="0 0 200 120" xmlns="http://www.w3.org/2000/svg"><circle cx="100" cy="60" r="8"/><text x="96" y="40" font-size="14">c</text></svg>';
   const DIRTY_SVG =
     '<svg viewBox="0 0 10 10" onload="alert(1)"><script>alert(2)</script><a href="https://evil.example/x"><rect width="5" height="5" onclick="x()"/></a><image href="http://evil.example/p.png"/><use href="#ok"/><foreignObject><div>hi</div></foreignObject><style>@import url(x); .a{fill:red}</style></svg>';
+
+  test("a drawing whose root tag came out as <parameter name=\"svg\"> is repaired and rendered as a figure, in the chat and in the saved note", () => {
+    const h = createHarness();
+    const { repairSvgRoot, sanitizeSvgMarkup, inlineSvgFences, mountSvgFigures } = h.PluginClass;
+    // The shape of the failure seen in the chat on 2026-12-22: the opening tag written as a tool parameter.
+    const slipped =
+      '<parameter name="svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330" font-family="sans-serif" font-size="15">\n  <rect width="640" height="330" fill="#fdfbf5"/>\n  <text x="30" y="24" fill="#222" font-weight="bold">Level k-1</text>\n</svg>';
+    assert.ok(repairSvgRoot(slipped).startsWith('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330"'));
+    const clean = sanitizeSvgMarkup(slipped);
+    assert.ok(clean.startsWith("<svg ") && clean.endsWith("</svg>") && clean.includes("Level k-1"), "the repaired drawing survives sanitising");
+    // A matching </parameter> close is repaired too; a well-formed drawing passes through untouched.
+    const closedSlip = sanitizeSvgMarkup(slipped.replace("</svg>", "</parameter>"));
+    assert.ok(closedSlip.endsWith("</svg>") && !closedSlip.includes("parameter"));
+    const good = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle r="4"/></svg>';
+    assert.equal(repairSvgRoot(good), good);
+    // Any other root tag carrying the SVG namespace is renamed as well.
+    assert.equal(
+      repairSvgRoot('<drawing xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><g/></drawing>'),
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"><g/></svg>'
+    );
+    // Prose that merely mentions such a tag is still not a drawing.
+    assert.equal(sanitizeSvgMarkup('Set <parameter name="svg"> in the config.'), "");
+    // End to end: the fence mounts as a figure in the bubble and inlines as SVG in the saved note.
+    const md = `Levels:\n\n\`\`\`svg\n${slipped}\n\`\`\`\n`;
+    const container = globalThis.createDiv();
+    assert.equal(mountSvgFigures(container, md), 1, "the fence mounts as a figure");
+    assert.ok(container.querySelector(".qed-chat-figure"));
+    const inlined = inlineSvgFences(md);
+    assert.ok(inlined.includes('<div class="qed-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 330"'));
+    assert.ok(!inlined.includes("parameter"));
+  });
+
+  test("a picture pasted into the box shows as a chip, goes to Claude Code as an image block over stream-json input, is saved under the work folder and shows in the bubble", async () => {
+    const { h, fake } = await chatHarness(() => ({
+      events: streamedAnswer("sess-pic", "Yes: every tree edge joins consecutive levels, see [[Breadth-First Search]]."),
+    }));
+    const view = h.createChatView();
+    await h.plugin.brainClient.checkSetup();
+    await view.drawChat();
+    for (let i = 0; i < 4; i++) await flushMicrotasks();
+    const box = view.contentEl.querySelector(".qed-chat-input");
+    const pngBytes = Uint8Array.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0, 0, 13, 73, 72, 68, 82]);
+    const file = {
+      name: "tree.png",
+      type: "image/png",
+      async arrayBuffer() {
+        return pngBytes.buffer.slice(0);
+      },
+    };
+
+    // Plain text on the clipboard is left to the browser; an image is taken over.
+    assert.equal(box.dispatchEvent({ type: "paste", clipboardData: { items: [{ kind: "string", type: "text/plain", getAsFile: () => null }] } }), true);
+    assert.equal(
+      box.dispatchEvent({ type: "paste", clipboardData: { items: [{ kind: "file", type: "image/png", getAsFile: () => file }] } }),
+      false,
+      "the paste is consumed so no file name lands in the box"
+    );
+    for (let i = 0; i < 6; i++) await flushMicrotasks();
+    assert.equal(view.attachments.length, 1);
+    const chip = view.contentEl.querySelector(".qed-chat-attachment");
+    assert.ok(chip, "a chip appears above the box");
+    assert.ok(chip.querySelector("img").getAttribute("src").startsWith("data:image/png;base64,"), "with a thumbnail");
+    assert.equal(chip.querySelector(".qed-chat-attachment-name").textContent, "tree.png");
+    assert.equal(view.contentEl.querySelector(".qed-chat-input"), box, "the box is not redrawn, so focus and typed text stay");
+    chip.querySelector(".qed-chat-attachment-remove").click();
+    assert.equal(view.attachments.length, 0);
+    assert.ok(view.contentEl.querySelector(".qed-chat-attachments").hasClass("is-empty"));
+    assert.equal(await view.addImages([file]), 1);
+
+    view.setDraft("Is this a valid BFS tree?");
+    assert.ok(await view.submit());
+    assert.ok(await settleChat(view), "turn must finish");
+
+    const { args, child } = fake.calls[0];
+    assert.equal(args[args.indexOf("--input-format") + 1], "stream-json", "pictures need streaming input");
+    assert.equal(args[args.indexOf("--output-format") + 1], "stream-json");
+    assert.ok(args.includes("--include-partial-messages") && args[args.indexOf("--tools") + 1] === "Read,Grep,Glob", "the rest of the turn is unchanged");
+    const packet = JSON.parse(child.stdin.ended.trim());
+    assert.equal(packet.type, "user");
+    assert.equal(packet.message.role, "user");
+    const [words, picture, ...rest] = packet.message.content;
+    assert.equal(rest.length, 0);
+    assert.equal(words.type, "text");
+    assert.ok(words.text.startsWith("Is this a valid BFS tree?"), "the student's words come first");
+    assert.ok(/A picture is attached/.test(words.text), "the model is told to look at it");
+    assert.deepEqual(picture, { type: "image", source: { type: "base64", media_type: "image/png", data: Buffer.from(pngBytes).toString("base64") } });
+
+    const msgs = h.plugin.data.chat.messages;
+    assert.equal(msgs.length, 2);
+    assert.equal(msgs[0].images.length, 1);
+    assert.match(msgs[0].images[0].path, /^my-work\/chats\/pictures\/\d{4}-\d{2}-\d{2}-\d{4}-tree\.png$/);
+    assert.ok(h.app.vault.getAbstractFileByPath(msgs[0].images[0].path), "the picture is a vault file");
+    assert.ok(!JSON.stringify(h.plugin.data.chat).includes(Buffer.from(pngBytes).toString("base64")), "data.json keeps the path, not the bytes");
+    assert.equal(view.attachments.length, 0, "the strip is cleared once sent");
+
+    const bubble = view.contentEl.querySelector(".qed-chat-msg.is-user");
+    const img = bubble.querySelector("img.qed-chat-picture");
+    assert.ok(img, "the sent picture shows in the bubble");
+    assert.equal(img.getAttribute("src"), `app://${msgs[0].images[0].path}`);
+    assert.ok(img.hasClass("qed-zoomable"), "click to enlarge");
+    assert.ok(bubble.textContent.includes("Is this a valid BFS tree?"));
+  });
+
+  test("a picture alone can be sent, a words-only turn still goes in as plain text, unsupported files and a fifth picture are refused with a notice, and the saved chat embeds the picture", async () => {
+    const { h, fake } = await chatHarness(() => ({ events: streamedAnswer("sess-pic2", "I see a graph on five vertices.") }));
+    const view = h.createChatView();
+    await view.drawChat();
+    h.notices.length = 0;
+    const mk = (name, type) => ({
+      name,
+      type,
+      async arrayBuffer() {
+        return Uint8Array.from([1, 2, 3]).buffer;
+      },
+    });
+    assert.equal(await view.addImages([mk("notes.pdf", "application/pdf"), mk("vector.svg", "image/svg+xml")]), 0);
+    assert.equal(h.notices.filter((n) => /Only PNG, JPEG, GIF or WebP/.test(n.message)).length, 2);
+    assert.equal(
+      await view.addImages([mk("a.png", "image/png"), mk("b.jpg", "image/jpeg"), mk("c.webp", "image/webp"), mk("d.gif", "image/gif"), mk("e.png", "image/png")]),
+      4,
+      "four pictures per message"
+    );
+    assert.ok(h.notices.some((n) => /Up to 4 pictures/.test(n.message)));
+    assert.equal(view.attachments.map((im) => im.name).join(","), "a.png,b.jpg,c.webp,d.gif");
+    view.removeImage(1);
+    view.removeImage(1);
+    view.removeImage(1);
+    assert.equal(view.attachments.length, 1);
+
+    assert.ok(await view.submit(), "no words needed when a picture is attached");
+    assert.ok(await settleChat(view));
+    const packet = JSON.parse(fake.calls[0].child.stdin.ended.trim());
+    assert.ok(/sent a picture without a message/.test(packet.message.content[0].text));
+    assert.equal(packet.message.content.filter((b) => b.type === "image").length, 1);
+    assert.equal(packet.message.content[1].source.media_type, "image/png");
+    assert.equal(h.plugin.data.chat.messages[0].text, "");
+
+    assert.ok(await view.submit("and now words only"));
+    assert.ok(await settleChat(view));
+    const second = fake.calls[1];
+    assert.ok(!second.args.includes("--input-format"), "a words-only turn keeps plain text input");
+    assert.ok(second.child.stdin.ended.startsWith("and now words only"));
+    assert.ok(second.args.includes("--resume"), "and resumes the same session");
+
+    const saved = await view.saveTranscript();
+    const note = String(h.virtualFiles.get(saved));
+    const picPath = h.plugin.data.chat.messages[0].images[0].path;
+    assert.ok(note.includes(`> [!question] You\n> ![[${picPath}]]`), "the saved note embeds the picture in the question callout");
+    assert.ok(note.includes("> [!question] You\n> and now words only"));
+  });
 
   test("sanitizeSvgMarkup keeps shapes and drops scripts, handlers, external links and embeds; fences are found and inlined", () => {
     const h = createHarness();

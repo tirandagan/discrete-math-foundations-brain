@@ -38,6 +38,11 @@ const NOTE_TYPE_LABELS = {
 const CHAT_MAX_MESSAGES = 200;
 const CHAT_RENDER_THROTTLE_MS = 250;
 const CHAT_READ_TOOLS = "Read,Grep,Glob";
+const CHAT_MAX_IMAGES = 4;
+/* Pictures the Claude API accepts, with the extension each is saved under. */
+const CHAT_IMAGE_TYPES = { "image/png": "png", "image/jpeg": "jpg", "image/gif": "gif", "image/webp": "webp" };
+const CHAT_IMAGE_MAX_BYTES = 5 * 1024 * 1024;
+const CHAT_IMAGE_MAX_EDGE = 1568;
 const BRAIN_SKILL_FOLDER = "discrete-math-foundations-brain";
 /* Notes the grader must read before marking: the course's own grading conventions. */
 const GRADER_PRINCIPLE_NOTES = [
@@ -620,9 +625,34 @@ function svgFenceBlocks(markdown) {
   return out;
 }
 
+/**
+ * Give a drawing back its <svg> root when the model mis-tokenised it. Seen in the chat:
+ * `<parameter name="svg" xmlns="http://www.w3.org/2000/svg" viewBox=…>` in place of `<svg …>`, the
+ * rest of the markup intact, so the fence fell back to a block of XML. Any other root tag that carries
+ * the SVG namespace is renamed the same way. A well-formed drawing passes through untouched.
+ */
+function repairSvgRoot(src) {
+  let s = String(src || "");
+  if (s.includes("<svg")) return s;
+  const slip = /<parameter\s+name\s*=\s*["']svg["']/i.exec(s);
+  if (slip) {
+    s = `${s.slice(0, slip.index)}<svg${s.slice(slip.index + slip[0].length)}`;
+    if (!s.includes("</svg>")) s = s.replace(/<\/parameter\s*>(?![\s\S]*<\/parameter\s*>)/i, "</svg>");
+    return s;
+  }
+  const ns = /<([A-Za-z][\w.:-]*)(\s[^<>]*?\bxmlns\s*=\s*["']http:\/\/www\.w3\.org\/2000\/svg["'][^<>]*)>/.exec(s);
+  if (ns && ns[1].toLowerCase() !== "svg") {
+    const tag = ns[1];
+    s = `${s.slice(0, ns.index)}<svg${ns[2]}>${s.slice(ns.index + ns[0].length)}`;
+    const close = s.lastIndexOf(`</${tag}>`);
+    if (close >= 0 && !s.includes("</svg>")) s = `${s.slice(0, close)}</svg>${s.slice(close + tag.length + 3)}`;
+  }
+  return s;
+}
+
 /** Keep shapes and text; drop anything that can run code or reach outside the vault. Empty string when there is no <svg>. */
 function sanitizeSvgMarkup(src) {
-  let s = String(src || "");
+  let s = repairSvgRoot(src);
   const start = s.indexOf("<svg");
   const end = s.lastIndexOf("</svg>");
   if (start < 0 || end < 0 || end < start) return "";
@@ -1744,20 +1774,37 @@ class WorkStore {
   /** A Math-Brain transcript as an ordinary note, so the math renders in reading view and stays searchable. */
   async saveChat(messages) {
     if (typeof this.app.vault.create !== "function") return null;
-    const turns = Array.isArray(messages) ? messages.filter((m) => m && m.text) : [];
+    const turns = Array.isArray(messages) ? messages.filter((m) => m && (m.text || (Array.isArray(m.images) && m.images.length))) : [];
     if (!turns.length) return null;
     const folder = await this.ensureFolder(`${this.workFolder()}/chats`);
     const now = new Date();
     const filePath = this._uniquePath(`${folder}/${fileStamp(now)}-math-brain-chat`, "md");
     const yaml = ["---", `type: "math-brain-chat"`, `saved_at: "${localIso(now)}"`, `turns: ${turns.length}`, "---"].join("\n");
     const body = turns
-      .map((m) =>
-        m.role === "user"
-          ? `> [!question] You\n> ${String(m.text).split("\n").join("\n> ")}`
-          : inlineSvgFences(normalizeMath(stripBanner(m.text)))
-      )
+      .map((m) => {
+        if (m.role !== "user") return inlineSvgFences(normalizeMath(stripBanner(m.text || "")));
+        const embeds = (Array.isArray(m.images) ? m.images : []).filter((im) => im && im.path).map((im) => `![[${im.path}]]`);
+        const lines = [...embeds, ...(m.text ? String(m.text).split("\n") : [])];
+        return `> [!question] You\n> ${lines.join("\n> ")}`;
+      })
       .join("\n\n");
     await this.app.vault.create(filePath, `${yaml}\n\n# Math-Brain chat\n\n${body}\n`);
+    return filePath;
+  }
+
+  /** A picture sent to Math-Brain, kept beside the saved chats so the transcript can embed it. */
+  async saveChatImage(image) {
+    if (!image || !image.bytes || typeof this.app.vault.createBinary !== "function") return null;
+    const folder = await this.ensureFolder(`${this.workFolder()}/chats/pictures`);
+    const stem = safeSlug(String(image.name || "picture").replace(/\.[^.]+$/, "")).slice(0, 40) || "picture";
+    const ext = CHAT_IMAGE_TYPES[image.mime] || image.ext || "png";
+    const filePath = this._uniquePath(`${folder}/${fileStamp()}-${stem}`, ext);
+    const bytes = image.bytes instanceof Uint8Array ? image.bytes : new Uint8Array(image.bytes);
+    try {
+      await this.app.vault.createBinary(filePath, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength));
+    } catch (_err) {
+      return null;
+    }
     return filePath;
   }
 
@@ -5844,6 +5891,81 @@ class DueReviewModal extends Modal {
 
 /* ---------- Math-Brain chat: Claude Code as a read-only tutor on this vault ---------- */
 
+/** Base64 for an ArrayBuffer or typed array: the form the Claude API takes a picture in. */
+function bytesToBase64(data) {
+  const bytes = data instanceof Uint8Array ? data : new Uint8Array(data || 0);
+  if (typeof Buffer !== "undefined" && typeof Buffer.from === "function") {
+    return Buffer.from(bytes.buffer, bytes.byteOffset, bytes.byteLength).toString("base64");
+  }
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+/**
+ * Decode a picture and, when its long edge is beyond what the model sees anyway, redraw it smaller,
+ * so a 5K screenshot is a quick upload instead of a slow one. GIFs are left alone (redrawing would
+ * drop the animation) and so is anything the runtime cannot decode. Null outside a browser.
+ */
+async function shrinkImage(bytes, mime) {
+  if (typeof createImageBitmap !== "function" || typeof Blob === "undefined" || typeof OffscreenCanvas === "undefined") return null;
+  let bitmap;
+  try {
+    bitmap = await createImageBitmap(new Blob([bytes], { type: mime }));
+  } catch (_err) {
+    return null;
+  }
+  const { width, height } = bitmap;
+  const edge = Math.max(width, height);
+  if (mime === "image/gif" || edge <= CHAT_IMAGE_MAX_EDGE) {
+    if (bitmap.close) bitmap.close();
+    return { bytes, mime, width, height };
+  }
+  const k = CHAT_IMAGE_MAX_EDGE / edge;
+  const w = Math.max(1, Math.round(width * k));
+  const h = Math.max(1, Math.round(height * k));
+  const canvas = new OffscreenCanvas(w, h);
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    if (bitmap.close) bitmap.close();
+    return { bytes, mime, width, height };
+  }
+  ctx.drawImage(bitmap, 0, 0, w, h);
+  if (bitmap.close) bitmap.close();
+  const outMime = mime === "image/png" ? "image/png" : "image/jpeg";
+  const blob = await canvas.convertToBlob(outMime === "image/png" ? { type: outMime } : { type: outMime, quality: 0.9 });
+  return { bytes: new Uint8Array(await blob.arrayBuffer()), mime: outMime, width: w, height: h };
+}
+
+/**
+ * One pasted, dropped or picked picture made ready for a chat turn: an accepted type, shrunk when
+ * huge, under the API's 5 MB cap, with the base64 the request needs. `{ error }` says why not.
+ */
+async function prepareChatImage(file) {
+  const mime = String((file && file.type) || "").toLowerCase();
+  if (!CHAT_IMAGE_TYPES[mime]) return { error: "Only PNG, JPEG, GIF or WebP pictures can be sent to Math-Brain." };
+  if (!file || typeof file.arrayBuffer !== "function") return { error: "That picture could not be read." };
+  let bytes;
+  try {
+    bytes = new Uint8Array(await file.arrayBuffer());
+  } catch (_err) {
+    return { error: "That picture could not be read." };
+  }
+  if (!bytes.byteLength) return { error: "That picture is empty." };
+  let outMime = mime;
+  let width = 0;
+  let height = 0;
+  const shrunk = await shrinkImage(bytes, mime);
+  if (shrunk) ({ bytes, mime: outMime, width, height } = shrunk);
+  if (bytes.byteLength > CHAT_IMAGE_MAX_BYTES) {
+    return { error: "That picture is over 5 MB even after shrinking. Crop it or take a smaller screenshot." };
+  }
+  const ext = CHAT_IMAGE_TYPES[outMime];
+  const rawName = String((file && file.name) || "").trim();
+  const name = rawName ? `${rawName.replace(/\.[^.]+$/, "")}.${ext}` : `pasted.${ext}`;
+  return { name, mime: outMime, ext, bytes, base64: bytesToBase64(bytes), width, height };
+}
+
 /**
  * Runs one `claude -p` process per turn and keeps the conversation going with --resume.
  * Desktop only (needs child_process). The brain is preloaded through the system prompt
@@ -6109,7 +6231,7 @@ class MathBrainClient {
     return lines.join("\n");
   }
 
-  buildArgs({ sessionId } = {}) {
+  buildArgs({ sessionId, withImages } = {}) {
     const s = this.settings;
     const vault = this.vaultPath();
     const root = this.brainRoot();
@@ -6126,6 +6248,7 @@ class MathBrainClient {
       "--append-system-prompt",
       this.buildSystemPrompt(),
     ];
+    if (withImages) args.push("--input-format", "stream-json");
     if (vault) args.push("--add-dir", vault);
     if (root.dir && root.dir !== vault) args.push("--add-dir", root.dir);
     args.push(...SESSION_TRIM_ARGS);
@@ -6140,9 +6263,18 @@ class MathBrainClient {
   }
 
   /** The student's words plus what Obsidian knows: the open note, or the Proof Studio question. */
-  composeMessage(text, context) {
-    const parts = [String(text || "").trim()];
+  composeMessage(text, context, images) {
+    const pics = Array.isArray(images) ? images.length : 0;
+    const words = String(text || "").trim();
+    const parts = [words || (pics ? `(The student sent ${pics === 1 ? "a picture" : `${pics} pictures`} without a message.)` : "")];
     const ctx = [];
+    if (pics) {
+      ctx.push(
+        `${pics === 1 ? "A picture is" : `${pics} pictures are`} attached to this message, pasted into the chat panel. Look at ${
+          pics === 1 ? "it" : "them"
+        } first. If it shows the student's own work, read it line by line exactly as written and respond to what is there; if it shows a problem, a slide or a note, help with that under the usual rules.`
+      );
+    }
     if (MathBrainClient.wantsPicture(text)) {
       ctx.push(
         "This asks for a picture: answer with a drawing, not text art. Either embed a fitting vault infographic with ![[file-name.svg]] (the embed itself, not just its path) or draw an SVG inside a ```svg fenced block. Never use ASCII, box-drawing characters or emoji to draw."
@@ -6171,10 +6303,23 @@ class MathBrainClient {
   }
 
   /**
+   * The stdin line for a turn with pictures: one stream-json user message holding the text and an
+   * image block per picture. Plain text input cannot carry an image, so such turns switch input format.
+   */
+  static imagePacket(text, images) {
+    const content = [{ type: "text", text: String(text || "") }];
+    for (const im of images || []) {
+      if (!im || !im.base64 || !im.mime) continue;
+      content.push({ type: "image", source: { type: "base64", media_type: im.mime, data: im.base64 } });
+    }
+    return `${JSON.stringify({ type: "user", message: { role: "user", content } })}\n`;
+  }
+
+  /**
    * Start one turn. Calls onDelta(fullTextSoFar) while streaming, then exactly one of
    * onDone(state) or onError(err, state). Returns the child, or null if nothing started.
    */
-  send({ text, context, onDelta, onDone, onError }) {
+  send({ text, context, images, onDelta, onDone, onError }) {
     const noop = () => {};
     onDelta = onDelta || noop;
     onDone = onDone || noop;
@@ -6193,7 +6338,8 @@ class MathBrainClient {
       return null;
     }
     const sessionId = (this.plugin.data.chat && this.plugin.data.chat.sessionId) || null;
-    const args = this.buildArgs({ sessionId });
+    const pics = Array.isArray(images) ? images.filter((im) => im && im.base64 && im.mime) : [];
+    const args = this.buildArgs({ sessionId, withImages: pics.length > 0 });
     const cwd = this.brainRoot().dir || this.vaultPath() || undefined;
     const spawn = this.spawnImpl || (this._node("child_process") || {}).spawn;
     if (typeof spawn !== "function") {
@@ -6292,7 +6438,8 @@ class MathBrainClient {
       finish(new Error(`Claude Code exited with code ${code}${tail ? `: ${tail}` : ""}`));
     });
     try {
-      child.stdin.end(this.composeMessage(text, context));
+      const body = this.composeMessage(text, context, pics);
+      child.stdin.end(pics.length ? MathBrainClient.imagePacket(body, pics) : body);
     } catch (err) {
       finish(err);
     }
@@ -6885,6 +7032,7 @@ class QedChatView extends ItemView {
     this.plugin = plugin;
     this.pendingContext = null;
     this.draft = "";
+    this.attachments = [];
     this.busy = false;
     this.error = null;
     this.liveText = "";
@@ -6999,9 +7147,25 @@ class QedChatView extends ItemView {
     if (this.error) this._list.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.error });
 
     const composer = root.createDiv({ cls: "qed-chat-composer" });
+    composer.addEventListener("dragover", (evt) => {
+      if (!evt || !evt.dataTransfer) return;
+      if (evt.preventDefault) evt.preventDefault();
+      composer.addClass("is-dragover");
+    });
+    composer.addEventListener("dragleave", () => composer.removeClass("is-dragover"));
+    composer.addEventListener("drop", (evt) => {
+      composer.removeClass("is-dragover");
+      const files = evt && evt.dataTransfer && evt.dataTransfer.files ? Array.from(evt.dataTransfer.files) : [];
+      if (!files.length) return;
+      if (evt.preventDefault) evt.preventDefault();
+      if (evt.stopPropagation) evt.stopPropagation();
+      this.addImages(files);
+    });
+    this._attachStrip = composer.createDiv({ cls: "qed-chat-attachments", attr: { "aria-label": "Pictures to send with the next message" } });
+    this._renderAttachments();
     this._textarea = composer.createEl("textarea", {
       cls: "qed-chat-input",
-      attr: { rows: "3", placeholder: "Ask Math-Brain… Enter sends, Shift+Enter adds a line", "aria-label": "Message Math-Brain" },
+      attr: { rows: "3", placeholder: "Ask Math-Brain, or paste a picture… Enter sends, Shift+Enter adds a line", "aria-label": "Message Math-Brain" },
     });
     this._textarea.value = this.draft;
     this._textarea.addEventListener("input", () => {
@@ -7013,8 +7177,27 @@ class QedChatView extends ItemView {
         this.submit();
       }
     });
+    this._textarea.addEventListener("paste", (evt) => this._onPaste(evt));
     const row = composer.createDiv({ cls: "qed-chat-row" });
-    row.createSpan({ cls: "qed-chat-hint", text: "Read-only on this vault · uses your Claude Code login" });
+    const left = row.createDiv({ cls: "qed-chat-row-left" });
+    const fileInput = left.createEl("input", {
+      cls: "qed-chat-file",
+      attr: { type: "file", accept: Object.keys(CHAT_IMAGE_TYPES).join(","), multiple: "", tabindex: "-1", "aria-hidden": "true" },
+    });
+    fileInput.addEventListener("change", () => {
+      const files = fileInput.files ? Array.from(fileInput.files) : [];
+      fileInput.value = "";
+      if (files.length) this.addImages(files);
+    });
+    const attachBtn = left.createEl("button", {
+      cls: "qed-chat-tool qed-chat-attach",
+      attr: { type: "button", "aria-label": "Attach a picture", title: "Attach a picture (or paste one into the box)" },
+    });
+    setIcon(attachBtn, "image-plus");
+    attachBtn.addEventListener("click", () => {
+      if (typeof fileInput.click === "function") fileInput.click();
+    });
+    left.createSpan({ cls: "qed-chat-hint", text: "Read-only on this vault · uses your Claude Code login" });
     this._sendBtn = row.createEl("button", {
       cls: `qed-commit-btn qed-chat-send${this.busy ? " is-stop" : ""}`,
       text: this.busy ? "Stop" : "Send",
@@ -7029,7 +7212,7 @@ class QedChatView extends ItemView {
   _appendBubble(m) {
     const wrap = this._list.createDiv({ cls: `qed-chat-msg is-${m.role}${m.live ? " is-live" : ""}${m.partial ? " is-partial" : ""}` });
     const body = wrap.createDiv({ cls: "qed-chat-body" });
-    if (m.role === "user") body.setText(m.text || "");
+    if (m.role === "user") this._renderUser(body, m);
     else this._renderAssistant(body, m.text || "", !!m.live);
     if (m.role === "user" && m.context) {
       wrap.createDiv({ cls: "qed-chat-meta", text: m.context === "studio" ? "with the Proof Studio question" : "with the open note" });
@@ -7106,6 +7289,89 @@ class QedChatView extends ItemView {
     }
   }
 
+  /** An image on the clipboard becomes an attachment; a plain text paste is left to the browser. */
+  _onPaste(evt) {
+    const items = evt && evt.clipboardData && evt.clipboardData.items ? Array.from(evt.clipboardData.items) : [];
+    const files = [];
+    for (const item of items) {
+      if (item && typeof item.type === "string" && item.type.startsWith("image/") && typeof item.getAsFile === "function") {
+        const f = item.getAsFile();
+        if (f) files.push(f);
+      }
+    }
+    if (!files.length) return false;
+    if (evt.preventDefault) evt.preventDefault();
+    this.addImages(files);
+    return true;
+  }
+
+  /** Attach pictures to the next message, up to CHAT_MAX_IMAGES; unsupported or oversized ones get a notice. */
+  async addImages(files) {
+    const list = Array.from(files || []).filter(Boolean);
+    let added = 0;
+    for (const f of list) {
+      if (this.attachments.length >= CHAT_MAX_IMAGES) {
+        new Notice(`Up to ${CHAT_MAX_IMAGES} pictures per message.`);
+        break;
+      }
+      const prepared = await prepareChatImage(f);
+      if (prepared.error) {
+        new Notice(prepared.error);
+        continue;
+      }
+      this.attachments.push(prepared);
+      added++;
+    }
+    if (added) this._renderAttachments();
+    return added;
+  }
+
+  removeImage(index) {
+    this.attachments.splice(index, 1);
+    this._renderAttachments();
+  }
+
+  /** The strip above the box: a thumbnail, name and size per waiting picture, each with a remove button. */
+  _renderAttachments() {
+    const strip = this._attachStrip;
+    if (!strip) return;
+    strip.empty();
+    strip.toggleClass("is-empty", !this.attachments.length);
+    this.attachments.forEach((im, i) => {
+      const chip = strip.createDiv({ cls: "qed-chat-attachment" });
+      chip.createEl("img", { cls: "qed-chat-attachment-thumb", attr: { src: `data:${im.mime};base64,${im.base64}`, alt: "" } });
+      const meta = chip.createDiv({ cls: "qed-chat-attachment-meta" });
+      meta.createDiv({ cls: "qed-chat-attachment-name", text: im.name || "Picture" });
+      meta.createDiv({
+        cls: "qed-chat-attachment-size",
+        text: im.width && im.height ? `${im.width}×${im.height}` : `${Math.max(1, Math.round(im.bytes.byteLength / 1024))} KB`,
+      });
+      const rm = chip.createEl("button", { cls: "qed-chat-attachment-remove", attr: { type: "button", "aria-label": `Remove ${im.name || "picture"}` } });
+      setIcon(rm, "x");
+      rm.addEventListener("click", () => this.removeImage(i));
+    });
+  }
+
+  /** A student turn: the pictures they sent (from the vault, click to enlarge), then their words. */
+  _renderUser(body, m) {
+    const images = Array.isArray(m.images) ? m.images.filter(Boolean) : [];
+    if (!images.length) {
+      body.setText(m.text || "");
+      return;
+    }
+    const pics = body.createDiv({ cls: "qed-chat-pictures" });
+    for (const im of images) {
+      const file = im.path && typeof this.app.vault.getAbstractFileByPath === "function" ? this.app.vault.getAbstractFileByPath(im.path) : null;
+      if (file && typeof file.path === "string" && !Array.isArray(file.children) && typeof this.app.vault.getResourcePath === "function") {
+        pics.createEl("img", { cls: "qed-chat-picture", attr: { src: this.app.vault.getResourcePath(file), alt: im.name || "Picture you sent", draggable: "false" } });
+      } else {
+        pics.createDiv({ cls: "qed-chat-picture-missing", text: `${im.name || "Picture"} (no longer in the vault)` });
+      }
+    }
+    bindFigureLightbox(this.app, pics, "Your picture");
+    if (m.text) body.createDiv({ cls: "qed-chat-user-text", text: m.text });
+  }
+
   _pushMessage(m) {
     const list = this.transcript;
     list.push(m);
@@ -7115,7 +7381,8 @@ class QedChatView extends ItemView {
 
   async submit(textOverride) {
     const text = String(textOverride != null ? textOverride : this.draft || "").trim();
-    if (!text || this.busy) return false;
+    const images = this.attachments.slice();
+    if ((!text && !images.length) || this.busy) return false;
     const setup = await this.plugin.brainClient.checkSetup();
     if (!setup.ok) {
       await this.drawChat();
@@ -7124,7 +7391,18 @@ class QedChatView extends ItemView {
     const context = this.pendingContext || (this.includeOpenNote() ? this.plugin.activeNoteContext() : null);
     this.pendingContext = null;
     this.error = null;
-    this._pushMessage({ role: "user", text, at: Date.now(), context: context ? context.kind : null });
+    const saved = [];
+    for (const im of images) {
+      let path = null;
+      try {
+        path = await this.plugin.workStore.saveChatImage(im);
+      } catch (_err) {
+        path = null;
+      }
+      saved.push({ path, name: im.name, mime: im.mime, width: im.width || undefined, height: im.height || undefined });
+    }
+    this._pushMessage({ role: "user", text, at: Date.now(), context: context ? context.kind : null, images: saved.length ? saved : undefined });
+    this.attachments = [];
     this.draft = "";
     this.busy = true;
     this.liveText = "";
@@ -7132,6 +7410,7 @@ class QedChatView extends ItemView {
     this.plugin.brainClient.send({
       text,
       context,
+      images,
       onDelta: (full) => {
         this.liveText = full;
         this._scheduleLiveRender();
@@ -7805,6 +8084,10 @@ Object.assign(QedHomePlugin, {
   openMathStart,
   holdOpenTableRow,
   trimDanglingTail,
+  repairSvgRoot,
+  bytesToBase64,
+  shrinkImage,
+  prepareChatImage,
   FigureLightbox,
   bindFigureLightbox,
   QedReaderView,
