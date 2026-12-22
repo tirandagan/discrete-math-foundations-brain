@@ -2119,6 +2119,11 @@
   align-self: flex-end;
 }
 
+/* An answer renders in a hidden stage and is shown whole once Markdown and math are done. */
+.qed-chat-stage.is-staging {
+  display: none;
+}
+
 .qed-chat-cursor {
   display: inline-block;
   width: 0.55em;
@@ -2202,8 +2207,20 @@
 
 @media (prefers-reduced-motion: reduce) {
   .qed-chat-dot.is-busy,
-  .qed-chat-cursor {
+  .qed-chat-cursor,
+  .qed-chat-drawing .qed-sketch-line,
+  .qed-chat-drawing .qed-sketch-dot,
+  .qed-chat-drawing .qed-chat-drawing-icon {
     animation: none;
+  }
+
+  /* Without motion the sketch is simply complete; the label still says a drawing is coming. */
+  .qed-chat-drawing.is-live .qed-sketch-line {
+    stroke-dashoffset: 0;
+  }
+
+  .qed-chat-drawing.is-live .qed-sketch-dot {
+    opacity: 1;
   }
 }
 
@@ -2307,6 +2324,218 @@
   padding: 10px 12px;
   border-radius: var(--qed-r-md);
   background: var(--qed-paper);
+}
+
+/* ----- a drawing still streaming in: a paper card whose sketch draws itself until the fence closes ----- */
+
+.qed-chat-drawing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 132px;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: var(--qed-r-md);
+  background: var(--qed-paper);
+  border: 1px dashed rgba(20, 32, 27, 0.35);
+  color: #222;
+}
+
+.qed-chat-drawing-sketch svg {
+  display: block;
+  width: 132px;
+  height: 70px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.qed-chat-drawing .qed-sketch-line {
+  stroke-dasharray: 270;
+  stroke-dashoffset: 270;
+}
+
+.qed-chat-drawing .qed-sketch-dot {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.qed-chat-drawing.is-live .qed-sketch-line {
+  animation: qed-sketch-draw 3.2s linear infinite;
+}
+
+.qed-chat-drawing.is-live .qed-sketch-dot:nth-of-type(1) {
+  animation: qed-sketch-pop-1 3.2s ease-out infinite;
+}
+
+.qed-chat-drawing.is-live .qed-sketch-dot:nth-of-type(2) {
+  animation: qed-sketch-pop-2 3.2s ease-out infinite;
+}
+
+.qed-chat-drawing.is-live .qed-sketch-dot:nth-of-type(3) {
+  animation: qed-sketch-pop-3 3.2s ease-out infinite;
+}
+
+.qed-chat-drawing.is-live .qed-sketch-dot:nth-of-type(4) {
+  animation: qed-sketch-pop-4 3.2s ease-out infinite;
+}
+
+/* A stopped answer: the sketch stays half drawn. */
+.qed-chat-drawing.is-cut .qed-sketch-line {
+  stroke-dashoffset: 120;
+  opacity: 0.55;
+}
+
+.qed-chat-drawing.is-cut .qed-sketch-dot:nth-of-type(-n + 3) {
+  opacity: 0.55;
+}
+
+.qed-chat-drawing-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--qed-hand);
+  font-size: var(--qed-fs-lg);
+  line-height: 1.2;
+  color: #3a4a42;
+}
+
+.qed-chat-drawing-icon {
+  display: inline-flex;
+}
+
+.qed-chat-drawing-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.qed-chat-drawing.is-live .qed-chat-drawing-icon {
+  animation: qed-sketch-scribble 0.5s ease-in-out infinite alternate;
+}
+
+/* The path is drawn over the first 70% of the cycle, held, then wiped for the next pass. */
+@keyframes qed-sketch-draw {
+  0% {
+    stroke-dashoffset: 270;
+    opacity: 1;
+  }
+  70% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  88% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  96%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+/* Each node pops when the pencil reaches it: 0%, 13%, 29% and 40% of the cycle along the trail. */
+@keyframes qed-sketch-pop-1 {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  5% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  9%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes qed-sketch-pop-2 {
+  0%,
+  13% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes qed-sketch-pop-3 {
+  0%,
+  29% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  38%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes qed-sketch-pop-4 {
+  0%,
+  40% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  49%,
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  96%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes qed-sketch-scribble {
+  from {
+    transform: rotate(-10deg) translateY(0);
+  }
+  to {
+    transform: rotate(8deg) translateY(-1px);
+  }
 }
 
 /* ----- micro-drill answer box (inside the Final Exam Micro-Drills note, theme colours) ----- */

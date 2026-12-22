@@ -3027,6 +3027,149 @@ describe("Math-Brain drawings", () => {
     const note = h.virtualFiles.get(saved);
     assert.ok(note.includes('<div class="qed-figure"><svg') && !note.includes("```svg"), "saved note carries inline SVG for reading view");
   });
+
+  test("a drawing still streaming shows an animated placeholder, is not re-rendered while only the SVG grows, and the figure takes its place when the fence closes", async () => {
+    const h = createHarness();
+    const fake = fakeClaude(() => ({ events: [], code: 0 }));
+    await h.plugin.onload();
+    const client = h.plugin.brainClient;
+    client.spawnImpl = fake.spawn;
+    client._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+    const { openSvgFenceStart } = h.PluginClass;
+
+    // The detector: only an unclosed ```svg fence counts, wherever it starts.
+    assert.equal(openSvgFenceStart("plain text"), -1);
+    assert.equal(openSvgFenceStart("Here:\n\n```svg\n<svg viewBox"), 7);
+    assert.equal(openSvgFenceStart("```js\nx\n```\n```svg\n<svg"), 12, "a closed fence before it does not confuse the count");
+    assert.equal(openSvgFenceStart("```svg\n<svg/>\n```\nafter"), -1, "closed svg fence");
+    assert.equal(openSvgFenceStart("```python\nprint(1)"), -1, "an open non-svg fence is left to the renderer");
+    assert.equal(openSvgFenceStart("```js\n```svg\n<svg"), -1, "a ```svg line inside an open js fence is content");
+    assert.equal(openSvgFenceStart("```svg"), 0, "the opener alone, before its newline, already counts");
+
+    const view = h.createChatView();
+    await view.drawChat();
+    await view.submit("Draw $K_4$ for me.");
+    assert.ok(view.busy && view._liveBubble, "turn in flight with a live bubble");
+    const body = view._liveBubble.querySelector(".qed-chat-body");
+    const microtasks = async () => {
+      for (let i = 0; i < 8; i++) await Promise.resolve();
+    };
+    const fireTimers = () => {
+      for (const tm of [...h.pendingTimeouts.values()]) {
+        h.pendingTimeouts.delete(tm.id);
+        tm.fn();
+      }
+    };
+
+    const partial = "Here is $K_4$:\n\n```svg\n<svg viewBox=\"0 0 100 100\"><circle cx=\"10\" cy=\"10\" r=\"5\"/>";
+    await view._renderAssistant(body, partial, true);
+    assert.equal(h.renderedMarkdown.at(-1), "Here is $K_4$:", "only the text before the open fence goes to the renderer");
+    const card = body.querySelector(".qed-chat-drawing.is-live");
+    assert.ok(card, "a placeholder card stands where the drawing will be");
+    assert.ok(card.querySelector(".qed-chat-drawing-sketch"), "with the sketch the CSS animates");
+    assert.equal(card.querySelector(".qed-chat-drawing-icon").dataset.icon, "pencil");
+    assert.match(card.textContent, /Drawing the figure/);
+    assert.equal(card.getAttribute("role"), "status");
+    assert.ok(!body.querySelector(".qed-chat-figure") && !card.hasClass("qed-zoomable"), "the placeholder is not a lightbox target");
+
+    // More SVG arrives: the visible part is unchanged, so the bubble is left alone and the animation never restarts.
+    const rendersBefore = h.renderedMarkdown.length;
+    view.liveText = partial + "<circle cx=\"50\" cy=\"50\" r=\"5\"/>";
+    view._scheduleLiveRender();
+    fireTimers();
+    await microtasks();
+    assert.equal(h.renderedMarkdown.length, rendersBefore, "no re-render while only the drawing grows");
+    assert.equal(body.querySelector(".qed-chat-drawing"), card, "the same placeholder element is kept");
+
+    // The fence closes and the answer continues: the figure is mounted in its place, the placeholder is gone.
+    view.liveText += "</svg>\n```\n\nEvery pair of vertices is adjacent.";
+    view._scheduleLiveRender();
+    fireTimers();
+    await microtasks();
+    assert.ok(!body.querySelector(".qed-chat-drawing"), "placeholder removed");
+    assert.ok(body.querySelector(".qed-chat-figure"), "figure mounted");
+    assert.ok(h.renderedMarkdown.at(-1).includes("Every pair of vertices is adjacent."), "the whole answer is rendered again");
+
+    // Stopped mid-drawing: the stored bubble shows a quiet cut-off card, not the raw XML and not the animation.
+    view.liveText = partial;
+    view.stopTurn();
+    await flushMicrotasks();
+    const cut = view.contentEl.querySelector(".qed-chat-msg.is-assistant .qed-chat-drawing.is-cut");
+    assert.ok(cut, "cut-off card on the partial answer");
+    assert.match(cut.textContent, /cut off/);
+    assert.equal(cut.querySelector(".qed-chat-drawing-icon").dataset.icon, "pencil-off");
+    assert.ok(!view.contentEl.querySelector(".qed-chat-drawing.is-live"));
+    assert.ok(!h.renderedMarkdown.at(-1).includes("<svg"), "raw SVG never reaches the renderer");
+    await settleChat(view);
+  });
+
+  test("math still open at the tail is held back while streaming, a finished answer is never cut, and every render swaps in whole", async () => {
+    const h = createHarness();
+    const fake = fakeClaude(() => ({ events: [], code: 0 }));
+    await h.plugin.onload();
+    const client = h.plugin.brainClient;
+    client.spawnImpl = fake.spawn;
+    client._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
+    const { openMathStart, trimDanglingTail } = h.PluginClass;
+
+    assert.equal(openMathStart("Count: ones $= p + k \\ge"), 12);
+    assert.equal(openMathStart("Count: $p+1$ zeros"), -1);
+    assert.equal(openMathStart("so $$\\sum_{i} x_i"), 3);
+    assert.equal(openMathStart("a $$x$$ b"), -1);
+    assert.equal(openMathStart("see \\(d(a,v)"), 4);
+    assert.equal(openMathStart("\\(x\\) and \\[y"), 10);
+    assert.equal(openMathStart("costs \\$5 now"), -1, "an escaped dollar is text");
+    assert.equal(openMathStart("`$HOME` is set"), -1, "inline code is skipped");
+    assert.equal(openMathStart("```sh\necho $PATH\n```\nok"), -1, "code fences are skipped");
+    assert.equal(openMathStart("x $"), 2, "an opener that has just arrived counts");
+    assert.equal(openMathStart("$a " + "b".repeat(300)), -1, "a dollar that ran on for 300 characters is not math");
+    assert.equal(openMathStart("$a\n\nnext paragraph"), -1, "inline math never crosses a blank line");
+    assert.equal(trimDanglingTail("Rubric:\n\n| a | b |\n|---|---|\n| "), "Rubric:\n\n| a | b |\n|---|---|");
+    assert.equal(trimDanglingTail("Steps:\n\n1. "), "Steps:");
+    assert.equal(trimDanglingTail("Count: ones "), "Count: ones");
+    const { holdOpenTableRow } = h.PluginClass;
+    assert.equal(holdOpenTableRow("T:\n\n| a | b |\n|---|---|\n| c | d"), "T:\n\n| a | b |\n|---|---|", "open row held, delimiter kept");
+    assert.equal(holdOpenTableRow("T:\n\n| a | b |"), "T:", "a header without its delimiter row is held");
+    assert.equal(holdOpenTableRow("T:\n\n| a | b |\n|---|--"), "T:", "header and half delimiter are held together");
+    assert.equal(holdOpenTableRow("T:\n\n| a | b |\n|---|---|"), "T:\n\n| a | b |\n|---|---|", "header plus delimiter shows");
+    assert.equal(holdOpenTableRow("|w| = p + 1 by construction.\nNext line."), "|w| = p + 1 by construction.\nNext line.", "a prose line starting with a bar is only held while it is the last line");
+
+    const view = h.createChatView();
+    await view.drawChat();
+    await view.submit("count the ones");
+    const body = view._liveBubble.querySelector(".qed-chat-body");
+
+    await view._renderAssistant(body, "Count: ones $= p + k \\ge", true);
+    assert.equal(h.renderedMarkdown.at(-1), "Count: ones", "the open math is held back");
+    const renders = h.renderedMarkdown.length;
+    await view._renderAssistant(body, "Count: ones $= p + k \\ge p + 1", true);
+    assert.equal(h.renderedMarkdown.length, renders, "still held: nothing re-rendered while the TeX grows");
+    await view._renderAssistant(body, "Count: ones $= p + k \\ge p + 1$, zeros", true);
+    assert.equal(h.renderedMarkdown.at(-1), "Count: ones $= p + k \\ge p + 1$, zeros", "closed math renders with the text after it");
+    await view._renderAssistant(body, "Rubric:\n\n| Component | Points |\n|---|---|\n| $|w|", true);
+    assert.equal(h.renderedMarkdown.at(-1), "Rubric:\n\n| Component | Points |\n|---|---|", "no half table row while its math is open");
+    await view._renderAssistant(body, "Rubric:\n\n| Component | Points |", true);
+    assert.equal(h.renderedMarkdown.at(-1), "Rubric:", "a header line waits for its delimiter row so it never shows as plain text");
+    await view._renderAssistant(body, "Rubric:\n\n| Component | Points |\n|---|---|\n| $w$ shown in $L_B$ | 4", true);
+    assert.equal(h.renderedMarkdown.at(-1), "Rubric:\n\n| Component | Points |\n|---|---|", "a row waits for its closing pipe so columns do not jump");
+    await view._renderAssistant(body, "Rubric:\n\n| Component | Points |\n|---|---|\n| $w$ shown in $L_B$ | 4 |", true);
+    assert.ok(h.renderedMarkdown.at(-1).endsWith("| $w$ shown in $L_B$ | 4 |"), "the whole row appears at once");
+    await view._renderAssistant(body, "Total: $5", false);
+    assert.equal(h.renderedMarkdown.at(-1), "Total: $5", "a finished answer is never cut");
+    await view._renderAssistant(body, "| a | b |\n|---|---|\n| c | d", false);
+    assert.equal(h.renderedMarkdown.at(-1), "| a | b |\n|---|---|\n| c | d", "nor is a finished answer's last row");
+
+    const swap = view._renderAssistant(body, "Second answer $x$", true);
+    assert.ok(body.textContent.includes("| c | d"), "the old content stays on screen while the new one renders");
+    assert.ok(body.querySelector(".qed-chat-stage.is-staging"), "the new content builds in a hidden stage");
+    await swap;
+    assert.ok(!body.querySelector(".is-staging"), "stage revealed");
+    assert.equal(body.children.length, 1, "old content gone");
+    assert.ok(body.textContent.includes("Second answer") && !body.textContent.includes("| c | d"));
+
+    view.stopTurn();
+    await settleChat(view);
+  });
 });
 
 /* ========================================================================

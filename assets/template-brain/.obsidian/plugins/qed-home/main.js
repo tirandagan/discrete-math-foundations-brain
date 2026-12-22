@@ -693,6 +693,167 @@ function mountSvgFigures(container, markdown) {
   return mounted;
 }
 
+/**
+ * Where an unclosed ```svg fence starts, or -1 when every fence is closed. While an answer streams,
+ * the drawing arrives as raw XML inside an open fence; rendering that tail as a growing code block
+ * is what made the bubble flicker, so the chat shows a placeholder from this index onward instead.
+ */
+function openSvgFenceStart(markdown) {
+  const text = String(markdown || "");
+  let pos = 0;
+  let open = -1;
+  let isSvg = false;
+  for (const line of text.split("\n")) {
+    const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line);
+    if (m) {
+      const info = m[2].trim();
+      if (open < 0) {
+        open = pos;
+        isSvg = /^svg\b/i.test(info);
+      } else if (!info) {
+        open = -1;
+        isSvg = false;
+      }
+    }
+    pos += line.length + 1;
+  }
+  return open >= 0 && isSvg ? open : -1;
+}
+
+/**
+ * A small graph sketch the CSS draws stroke by stroke while a figure is still streaming. The path is
+ * one Euler trail with no mid-path move (Chrome restarts the dash pattern at every subpath, which
+ * would draw two strokes at once); the circles are listed in the order the pencil reaches them.
+ */
+const DRAWING_SKETCH = [
+  ["path", { class: "qed-sketch-line", d: "M44 12 L14 52 L74 52 L106 30 L44 12 L74 52" }],
+  ["circle", { class: "qed-sketch-dot", cx: "44", cy: "12", r: "4" }],
+  ["circle", { class: "qed-sketch-dot", cx: "14", cy: "52", r: "4" }],
+  ["circle", { class: "qed-sketch-dot", cx: "74", cy: "52", r: "4" }],
+  ["circle", { class: "qed-sketch-dot", cx: "106", cy: "30", r: "4" }],
+];
+
+/**
+ * The paper card that stands in for a drawing until its ```svg fence closes: an animated sketch and
+ * a "Drawing the figure…" line while the answer is live, a quiet "cut off" note on a stopped answer.
+ * It is not a .qed-chat-figure, so the lightbox never binds to it.
+ */
+function appendDrawingPlaceholder(container, live) {
+  if (!container || typeof container.createDiv !== "function") return null;
+  const card = container.createDiv({
+    cls: `qed-chat-drawing ${live ? "is-live" : "is-cut"}`,
+    attr: { role: "status", "aria-live": "polite" },
+  });
+  const stage = card.createDiv({ cls: "qed-chat-drawing-sketch" });
+  const svgAttr = { viewBox: "0 0 120 64", "aria-hidden": "true", focusable: "false" };
+  if (typeof stage.createSvg === "function") {
+    const svg = stage.createSvg("svg", { attr: svgAttr });
+    for (const [tag, attr] of DRAWING_SKETCH) svg.createSvg(tag, { attr });
+  } else {
+    const attrs = (o) => Object.entries(o).map(([k, v]) => `${k}="${v}"`).join(" ");
+    stage.innerHTML = `<svg ${attrs(svgAttr)}>${DRAWING_SKETCH.map(([tag, attr]) => `<${tag} ${attrs(attr)}/>`).join("")}</svg>`;
+  }
+  const label = card.createDiv({ cls: "qed-chat-drawing-label" });
+  const icon = label.createSpan({ cls: "qed-chat-drawing-icon", attr: { "aria-hidden": "true" } });
+  setIcon(icon, live ? "pencil" : "pencil-off");
+  label.createSpan({ cls: "qed-chat-drawing-text", text: live ? "Drawing the figure…" : "This drawing was cut off before it finished." });
+  return card;
+}
+
+/**
+ * Where a math span that is still open starts at the tail of a streaming answer, or -1. Covers $…$,
+ * $$…$$, \(…\) and \[…\]; skips code fences, inline code and escaped dollars. Rendering the open
+ * span would show raw TeX that flips to typeset math a tick later, so the chat holds it back until
+ * it closes. A span that has run on too long to be math (a stray dollar sign) is not held back, and
+ * inline math never crosses a blank line.
+ */
+function openMathStart(markdown) {
+  const text = String(markdown || "");
+  let inFence = false;
+  let open = -1;
+  let kind = "";
+  let pos = 0;
+  for (const line of text.split("\n")) {
+    if (open < 0 && /^ {0,3}(`{3,}|~{3,})/.test(line)) {
+      inFence = !inFence;
+    } else if (!inFence) {
+      let inCode = false;
+      for (let j = 0; j < line.length; j++) {
+        const ch = line[j];
+        const next = line[j + 1];
+        if (ch === "\\") {
+          if (open < 0 && !inCode && (next === "(" || next === "[")) {
+            open = pos + j;
+            kind = next === "(" ? "\\(" : "\\[";
+          } else if (open >= 0 && ((kind === "\\(" && next === ")") || (kind === "\\[" && next === "]"))) {
+            open = -1;
+            kind = "";
+          }
+          j++;
+          continue;
+        }
+        if (ch === "`" && open < 0) {
+          inCode = !inCode;
+          continue;
+        }
+        if (inCode || ch !== "$") continue;
+        if (open < 0) {
+          if (next === "$") {
+            open = pos + j;
+            kind = "$$";
+            j++;
+          } else if (next === undefined ? pos + j === text.length - 1 : !/\s/.test(next)) {
+            open = pos + j;
+            kind = "$";
+          }
+        } else if (kind === "$$" && next === "$") {
+          open = -1;
+          kind = "";
+          j++;
+        } else if (kind === "$" && j > 0 && !/\s/.test(line[j - 1])) {
+          open = -1;
+          kind = "";
+        }
+      }
+    }
+    pos += line.length + 1;
+  }
+  if (open < 0) return -1;
+  const span = text.slice(open);
+  const inline = kind === "$" || kind === "\\(";
+  if (span.length > (inline ? 300 : 4000)) return -1;
+  if (inline && /\n[ \t]*\n/.test(span)) return -1;
+  return open;
+}
+
+/**
+ * While streaming, a table row that has not reached its closing pipe is held back, so columns do not
+ * jump as its cells land; a header line whose delimiter row has not arrived is held too, so it never
+ * shows as plain text before it becomes a table.
+ */
+function holdOpenTableRow(markdown) {
+  let s = String(markdown || "").replace(/\s+$/, "");
+  for (let i = 0; i < 2; i++) {
+    const nl = s.lastIndexOf("\n");
+    const last = s.slice(nl + 1);
+    if (!/^\s*\|/.test(last)) break;
+    const prev = nl < 0 ? "" : s.slice(s.lastIndexOf("\n", nl - 1) + 1, nl);
+    const complete = /\|\s*$/.test(last);
+    const loneHeader = !/^\s*\|/.test(prev);
+    if (complete && !loneHeader) break;
+    s = s.slice(0, Math.max(nl, 0)).replace(/\s+$/, "");
+  }
+  return s;
+}
+
+/** After a cut: drop trailing whitespace and a last line that is only markup (a bullet, a table pipe, a heading hash), so no half row or empty bullet shows. */
+function trimDanglingTail(markdown) {
+  const s = String(markdown || "").replace(/\s+$/, "");
+  const nl = s.lastIndexOf("\n");
+  const last = s.slice(nl + 1);
+  return /^[\s>*+\-|#:.\d]*$/.test(last) ? s.slice(0, Math.max(nl, 0)).replace(/\s+$/, "") : s;
+}
+
 /** SKILL.md asks the terminal tutor to print an ASCII banner once; the chat panel never shows it. */
 function stripBanner(text) {
   return String(text || "")
@@ -6869,24 +7030,50 @@ class QedChatView extends ItemView {
     const wrap = this._list.createDiv({ cls: `qed-chat-msg is-${m.role}${m.live ? " is-live" : ""}${m.partial ? " is-partial" : ""}` });
     const body = wrap.createDiv({ cls: "qed-chat-body" });
     if (m.role === "user") body.setText(m.text || "");
-    else this._renderAssistant(body, m.text || "");
+    else this._renderAssistant(body, m.text || "", !!m.live);
     if (m.role === "user" && m.context) {
       wrap.createDiv({ cls: "qed-chat-meta", text: m.context === "studio" ? "with the Proof Studio question" : "with the open note" });
     }
     return wrap;
   }
 
-  _renderAssistant(body, text) {
-    body.empty();
-    const md = normalizeMath(stripBanner(text));
-    if (!md) {
+  /**
+   * Render one assistant answer without flashing. While the answer is live, an unclosed ```svg fence
+   * is replaced by a placeholder card and math that is still open at the tail is held back until it
+   * closes, so raw TeX never flips to typeset math on screen. Each render is built in a hidden stage
+   * and swapped in whole once Markdown and math are done, so a half-built answer is never visible,
+   * and a body whose visible content has not changed since the last call is left alone, which also
+   * keeps the sketch animation from restarting on the 250 ms live tick.
+   */
+  _renderAssistant(body, text, live) {
+    const full = normalizeMath(stripBanner(text));
+    const svgCut = openSvgFenceStart(full);
+    let md = svgCut >= 0 ? full.slice(0, svgCut) : full;
+    const mathCut = live ? openMathStart(md) : -1;
+    if (mathCut >= 0) md = md.slice(0, mathCut);
+    if (svgCut >= 0 || mathCut >= 0) md = trimDanglingTail(md);
+    if (live) md = holdOpenTableRow(md);
+    const key = `${live ? "live" : "done"}|${svgCut >= 0 ? "drawing" : "whole"}|${md}`;
+    if (body._qedRenderKey === key) return Promise.resolve();
+    body._qedRenderKey = key;
+    if (!md && svgCut < 0) {
+      body.empty();
       body.createSpan({ cls: "qed-chat-cursor", attr: { "aria-hidden": "true" } });
       return Promise.resolve();
     }
-    return renderMarkdown(this.app, md, body, "", this.renderChild).then(() => {
-      mountSvgFigures(body, md);
-      bindFigureLightbox(this.app, body, "Math-Brain figure");
-      bindInternalLinks(body, (link, newLeaf) => this.plugin.openNoteCard(link, { newLeaf, sourcePath: "" }));
+    const stage = body.createDiv({ cls: "qed-chat-stage is-staging" });
+    const rendered = md ? renderMarkdown(this.app, md, stage, "", this.renderChild) : Promise.resolve();
+    return rendered.then(() => {
+      if (body._qedRenderKey !== key) {
+        stage.remove();
+        return;
+      }
+      mountSvgFigures(stage, md);
+      if (svgCut >= 0) appendDrawingPlaceholder(stage, !!live);
+      bindFigureLightbox(this.app, stage, "Math-Brain figure");
+      bindInternalLinks(stage, (link, newLeaf) => this.plugin.openNoteCard(link, { newLeaf, sourcePath: "" }));
+      for (const child of Array.from(body.children || [])) if (child !== stage) child.remove();
+      stage.removeClass("is-staging");
     });
   }
 
@@ -6896,7 +7083,7 @@ class QedChatView extends ItemView {
       this._liveTimer = null;
       if (!this.busy || !this._liveBubble) return;
       const body = this._liveBubble.querySelector ? this._liveBubble.querySelector(".qed-chat-body") : null;
-      if (body) this._renderAssistant(body, this.liveText).then(() => this._scrollToEnd(false));
+      if (body) this._renderAssistant(body, this.liveText, true).then(() => this._scrollToEnd(false));
     }, CHAT_RENDER_THROTTLE_MS);
   }
 
@@ -7613,6 +7800,11 @@ Object.assign(QedHomePlugin, {
   sanitizeSvgMarkup,
   inlineSvgFences,
   mountSvgFigures,
+  openSvgFenceStart,
+  appendDrawingPlaceholder,
+  openMathStart,
+  holdOpenTableRow,
+  trimDanglingTail,
   FigureLightbox,
   bindFigureLightbox,
   QedReaderView,
