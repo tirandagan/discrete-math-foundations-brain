@@ -2598,6 +2598,30 @@ describe("Math-Brain chat", () => {
     assert.equal(stripBanner(banner), "Hello");
   });
 
+  test("normalizeMath keeps table rows whole: bare pipes inside math on a table row become \\vert, escaped pipes, prose and currency stay", () => {
+    const h = createHarness();
+    const { normalizeMath, protectTablePipes } = h.PluginClass;
+    // The rubric table that split "$|w| \ge p$" into three cells (chat bug, 2026-12-22).
+    assert.equal(
+      normalizeMath("| $w$ depends on $p$, shown in $L_B$, $|w| \\ge p$ | 4 | Step 1 |"),
+      "| $w$ depends on $p$, shown in $L_B$, $\\vert w\\vert \\ge p$ | 4 | Step 1 |"
+    );
+    assert.equal(normalizeMath("| split | $|xy| \\le p$ |"), "| split | $\\vert xy\\vert \\le p$ |");
+    // \( \) delimiters are converted first, so they get the same protection.
+    assert.equal(normalizeMath("| a | \\(|x|\\) |"), "| a | $\\vert x\\vert$ |");
+    // Display math, \left|…\right|, a pipe before a digit, and the LaTeX double bar \| (left alone).
+    assert.equal(
+      protectTablePipes("| $$|a|$$ | $\\left| x \\right|$ | $a|3$ | $\\|v\\|$ |"),
+      "| $$\\vert a\\vert$$ | $\\left\\vert x \\right\\vert$ | $a\\vert3$ | $\\|v\\|$ |"
+    );
+    // Not a table row: math pipes are kept as written, so saved notes stay faithful.
+    const prose = "Then $|A \\cup B| = |A| + |B| - |A \\cap B|$ and $\\{x \\mid x > 0\\}$.";
+    assert.equal(protectTablePipes(prose), prose);
+    // Obsidian does not treat "$5 | sells $" as math (space before the closing $), and neither do we.
+    assert.equal(protectTablePipes("| costs $5 | sells $10 |"), "| costs $5 | sells $10 |");
+    assert.equal(protectTablePipes(""), "");
+  });
+
   test("first turn spawns claude -p read-only with the brain preloaded; second turn resumes the captured session", async () => {
     const { h, fake, client } = await chatHarness((n) =>
       n === 1

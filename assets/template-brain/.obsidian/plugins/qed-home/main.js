@@ -580,9 +580,37 @@ async function renderMarkdown(app, markdown, el, sourcePath, component) {
 
 /** Obsidian renders only $…$ and $$…$$; models often answer with \( \) and \[ \]. */
 function normalizeMath(text) {
-  return String(text || "")
+  const md = String(text || "")
     .replace(/\\\[([\s\S]*?)\\\]/g, (_m, inner) => `$$${inner}$$`)
     .replace(/\\\(([\s\S]*?)\\\)/g, (_m, inner) => `$${inner}$`);
+  return protectTablePipes(md);
+}
+
+/**
+ * Obsidian's table parser splits a row on every `|`, even inside math, so `| $|w| \ge p$ |`
+ * becomes three cells and the math never closes. On table rows, a bare pipe inside $…$ or $$…$$
+ * becomes \vert, which renders as the same bar. Escaped pipes (\|, the LaTeX double bar) and
+ * lines with no pipe outside math are left alone.
+ */
+function protectTablePipes(text) {
+  return String(text || "")
+    .split("\n")
+    .map((line) => {
+      if (!line.includes("|") || !line.includes("$")) return line;
+      const spans = [];
+      const rest = line.replace(/\$\$[^$\n]+?\$\$|\$(?=\S)[^$\n]*?(?<=\S)\$/g, (m) => {
+        spans.push(m);
+        return "\u0000";
+      });
+      if (!spans.length || !rest.includes("|")) return line;
+      let i = 0;
+      return rest.replace(/\u0000/g, () =>
+        spans[i++].replace(/(\\*)\|([A-Za-z]?)/g, (m, slashes, next) =>
+          slashes.length % 2 ? m : `${slashes}\\vert${next ? ` ${next}` : ""}`
+        )
+      );
+    })
+    .join("\n");
 }
 
 /** The SVG sources inside ```svg fences, in document order (only complete fences count, so streaming never mounts half a drawing). */
@@ -7579,6 +7607,7 @@ Object.assign(QedHomePlugin, {
   QUIZ_RUBRIC,
   GRADER_PRINCIPLE_NOTES,
   normalizeMath,
+  protectTablePipes,
   stripBanner,
   svgFenceBlocks,
   sanitizeSvgMarkup,
