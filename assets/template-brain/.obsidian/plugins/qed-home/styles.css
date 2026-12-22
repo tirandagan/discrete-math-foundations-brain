@@ -3187,3 +3187,131 @@
   font-size: var(--qed-fs-xl);
   letter-spacing: 0.01em;
 }
+
+/* ----- setup guide: what Math-Brain needs and how to get it ----- */
+
+.qed-setup {
+  border: 1px solid rgba(242, 209, 107, 0.45);
+  background: rgba(242, 209, 107, 0.06);
+  border-radius: var(--qed-r-md);
+  padding: 14px 16px;
+  color: var(--qed-chalk);
+  line-height: 1.5;
+}
+
+.qed-setup.is-compact {
+  margin-top: 10px;
+  padding: 12px 14px;
+}
+
+.qed-setup-title {
+  font-family: var(--qed-hand);
+  font-size: var(--qed-fs-xl);
+  color: var(--qed-yellow);
+  letter-spacing: 0.01em;
+}
+
+.qed-setup-lede,
+.qed-setup-p {
+  font-size: var(--qed-fs-body-sm);
+  color: var(--qed-chalk-dim);
+  margin: 6px 0;
+}
+
+.qed-setup-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 8px;
+}
+
+.qed-setup-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: var(--qed-fs-body-sm);
+  color: var(--qed-chalk-dim);
+}
+
+.qed-setup-step.is-done {
+  color: var(--qed-chalk);
+}
+
+.qed-setup-step.is-current {
+  color: var(--qed-yellow);
+}
+
+.qed-setup-mark {
+  display: inline-flex;
+  margin-top: 3px;
+  flex-shrink: 0;
+}
+
+.qed-setup-mark svg {
+  width: 15px;
+  height: 15px;
+}
+
+.qed-setup-step.is-done .qed-setup-mark {
+  color: var(--qed-green);
+}
+
+.qed-setup-cmd {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "label label" "code copy";
+  gap: 2px 8px;
+  align-items: center;
+  margin: 6px 0;
+}
+
+.qed-setup-cmd-label {
+  grid-area: label;
+  font-size: var(--qed-fs-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--qed-chalk-dim);
+}
+
+.qed-setup-cmd code {
+  grid-area: code;
+  display: block;
+  background: var(--qed-board);
+  border: 1px solid var(--qed-line);
+  border-radius: var(--qed-r-sm);
+  padding: 6px 10px;
+  font-size: var(--qed-fs-md);
+  overflow-x: auto;
+  white-space: nowrap;
+  user-select: all;
+}
+
+.qed-setup-copy {
+  grid-area: copy;
+  width: 32px;
+  height: 32px;
+  padding: 0 !important;
+}
+
+.qed-setup-faint {
+  font-size: var(--qed-fs-xs);
+  color: var(--qed-chalk-faint);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+
+.qed-setup-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.qed-setup-link {
+  margin-left: auto;
+  font-size: var(--qed-fs-sm);
+  color: var(--qed-blue);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--qed-blue);
+}

@@ -1265,8 +1265,23 @@ function createHarness(options = {}) {
 
 function fakeClaude(script) {
   const calls = [];
+  const probes = [];
+  const fake = { calls, probes, loggedIn: true, version: "2.1.293 (Claude Code)" };
   const spawn = (file, args, opts) => {
     const child = new EventEmitter();
+    const isVersion = Array.isArray(args) && args.includes("--version");
+    const isAuth = Array.isArray(args) && args[0] === "auth" && args[1] === "status";
+    if (isVersion || isAuth) {
+      child.stdout = new EventEmitter();
+      child.stderr = new EventEmitter();
+      child.kill = () => {};
+      probes.push({ args });
+      setImmediate(() => {
+        child.stdout.emit("data", isVersion ? fake.version + "\n" : JSON.stringify({ loggedIn: fake.loggedIn, authMethod: fake.loggedIn ? "claude.ai" : "" }) + "\n");
+        child.emit("close", 0);
+      });
+      return child;
+    }
     child.stdout = new EventEmitter();
     child.stderr = new EventEmitter();
     child.stdin = {
@@ -1293,7 +1308,8 @@ function fakeClaude(script) {
     });
     return child;
   };
-  return { spawn, calls };
+  fake.spawn = spawn;
+  return fake;
 }
 
 function streamedAnswer(sessionId, text) {
@@ -2673,17 +2689,23 @@ describe("Math-Brain chat", () => {
     assert.ok(await settleChat(view));
     assert.match(view.error, /Claude Code not found/);
     assert.ok(view.contentEl.querySelector(".qed-chat-error"), "error shown in the panel");
+    assert.equal(client.setup.stage, "command", "a missing command flips the setup status");
+    assert.ok(view.contentEl.querySelector(".qed-setup"), "and the guide appears");
+    client.setup = null; // the user fixed it; the next check passes through the fake probes
 
     await view.submit("hello again");
     assert.ok(await settleChat(view));
     assert.match(view.error, /exited with code 127/);
 
+    client.setup = null;
     await view.submit("third");
     assert.ok(await settleChat(view));
     assert.match(view.error, /Not logged in/);
     assert.equal(h.plugin.data.chat.messages.filter((m) => m.role === "assistant").length, 0, "errors add no assistant bubbles");
     assert.equal(fake.calls.length, 3);
 
+    assert.equal(client.setup.stage, "login", "a 'not logged in' result flips the status to the guide");
+    client.setup = { ok: true, stage: "ok" }; // pretend the check passed, so the send path itself reports the missing command
     client._resolved = { command: "claude", path: null, env: {} };
     await view.submit("fourth");
     assert.match(view.error, /Claude Code not found/);
@@ -2692,10 +2714,14 @@ describe("Math-Brain chat", () => {
     h.obsidianMock.Platform.isDesktopApp = false;
     try {
       client._resolved = { command: "claude", path: "/fake/bin/claude", env: {} };
-      await view.submit("fifth");
-      assert.match(view.error, /desktop/);
+      client.setup = null;
+      const sent = await view.submit("fifth");
+      assert.equal(sent, false, "nothing is sent on a phone");
+      const card = view.contentEl.querySelector(".qed-setup");
+      assert.ok(card && /desktop/i.test(card.textContent), "the guide explains the desktop requirement");
     } finally {
       h.obsidianMock.Platform.isDesktopApp = true;
+      client.setup = null;
     }
     assert.ok(view.contentEl.querySelector(".qed-chat-input"), "composer still usable");
   });
@@ -2882,7 +2908,7 @@ describe("Math-Brain review", () => {
   test("grading errors stay in the card; quiz typed answers get a 10-point review after the reveal", async () => {
     const { h, fake } = await reviewHarness((n) =>
       n === 1
-        ? { code: 1, stderr: "Not logged in" }
+        ? { code: 1, stderr: "model overloaded" }
         : jsonResult({ items: [{ id: "claim", earned: true, comment: "Correct." }, { id: "definition", earned: true, comment: "Names BFS levels." }, { id: "reasoning", earned: false, comment: "No argument given." }, { id: "notation", earned: false, comment: "Writes d(v) for d(a,v)." }], firstDivergenceLine: 2, verdict: "Right answer, thin reasoning.", strengths: [], fixes: ["Say why the level equals the distance."], misconception: "", confidence: "medium" })
     );
     const qs = await h.plugin.course.practicePaperQuestions("Practice Final Walkthrough");
@@ -3335,5 +3361,109 @@ describe("Note cards from Q.E.D. Home", () => {
     for (const fn of chip.listeners.click || []) fn({ metaKey: true, preventDefault() {} });
     await flushMicrotasks();
     assert.equal(h.openedLinks.length, before + 1);
+  });
+});
+
+
+/* ========================================================================
+ * 13. Setup guide: what to do when Claude Code is missing or signed out
+ * ======================================================================== */
+
+describe("Math-Brain setup guide", () => {
+  async function setupHarness(opts = {}) {
+    const h = createHarness();
+    const fake = fakeClaude(() => ({ events: streamedAnswer("sess-x", "ok") }));
+    if (opts.loggedIn === false) fake.loggedIn = false;
+    await h.plugin.onload();
+    const client = h.plugin.brainClient;
+    client.spawnImpl = fake.spawn;
+    client._resolved = { command: "claude", path: opts.missing ? null : "/fake/bin/claude", env: {} };
+    return { h, fake, client };
+  }
+
+  test("checkSetup stages: missing command, signed out, ready; probes never count as turns", async () => {
+    const missing = await setupHarness({ missing: true });
+    const s1 = await missing.client.checkSetup();
+    assert.equal(s1.ok, false);
+    assert.equal(s1.stage, "command");
+    assert.ok(s1.probeDirs.includes("/opt/homebrew/bin"));
+    assert.equal(missing.fake.probes.length, 0, "no probes when the command is not even found");
+
+    const out = await setupHarness({ loggedIn: false });
+    const s2 = await out.client.checkSetup();
+    assert.equal(s2.stage, "login");
+    assert.equal(s2.loggedIn, false);
+    assert.equal(s2.version, "2.1.293 (Claude Code)");
+    assert.equal(out.fake.probes.length, 2, "version and auth status were asked");
+    assert.equal(out.fake.calls.length, 0, "no model turn was spent");
+
+    const ready = await setupHarness();
+    const s3 = await ready.client.checkSetup();
+    assert.equal(s3.ok, true);
+    assert.equal(s3.stage, "ok");
+    assert.equal(s3.authMethod, "claude.ai");
+    assert.strictEqual(await ready.client.checkSetup(), s3, "cached until forced");
+    assert.notStrictEqual(await ready.client.checkSetup({ force: true }), s3, "force re-checks");
+
+    // A runtime login failure flips the cached status back to the guide
+    assert.ok(ready.client.noteRuntimeError(new Error("Not logged in · Please run /login")));
+    assert.equal(ready.client.setup.stage, "login");
+    assert.ok(!ready.client.noteRuntimeError(new Error("Claude Code exited with code 1: something else")));
+  });
+
+  test("the chat shows the guide with install commands and disables Send when Claude Code is missing; sending spawns nothing", async () => {
+    const { h, fake } = await setupHarness({ missing: true });
+    const view = h.createChatView();
+    await view.drawChat();
+    await flushMicrotasks();
+    await view.drawChat();
+    const card = view.contentEl.querySelector(".qed-setup");
+    assert.ok(card, "guide shown");
+    const text = card.textContent;
+    assert.ok(text.includes("Math-Brain needs Claude Code"));
+    assert.ok(text.includes("curl -fsSL https://claude.ai/install.sh | bash"), "install command offered");
+    assert.ok(text.includes("Claude Code command"), "points at the command setting");
+    assert.ok(card.querySelector(".qed-setup-recheck"), "Check again available");
+    assert.ok(card.querySelectorAll(".qed-setup-step").length === 3);
+    assert.ok(view.contentEl.querySelector(".qed-chat-send").disabled, "Send disabled");
+    assert.equal(await view.submit("hello"), false);
+    assert.equal(fake.calls.length, 0, "nothing spawned");
+    assert.equal(h.plugin.data.chat.messages.length, 0, "no message recorded");
+  });
+
+  test("signed out: the guide says to run claude auth login; ready: composer works and no guide", async () => {
+    const out = await setupHarness({ loggedIn: false });
+    await out.client.checkSetup();
+    const v1 = out.h.createChatView();
+    await v1.drawChat();
+    const card = v1.contentEl.querySelector(".qed-setup");
+    assert.ok(card && card.textContent.includes("claude auth login"));
+    assert.ok(card.textContent.includes("Claude Code found: /fake/bin/claude"), "the found step is reported as done");
+
+    const ready = await setupHarness();
+    await ready.client.checkSetup();
+    const v2 = ready.h.createChatView();
+    await v2.drawChat();
+    assert.equal(v2.contentEl.querySelector(".qed-setup"), null, "no guide when ready");
+    assert.ok(!v2.contentEl.querySelector(".qed-chat-send").disabled);
+    assert.ok(ready.h.commands.has("check-brain-setup"), "setup command registered");
+  });
+
+  test("Proof Studio feedback shows the compact guide instead of grading when Claude Code is missing", async () => {
+    const { h, fake } = await setupHarness({ missing: true });
+    const qs = await h.plugin.course.practicePaperQuestions("Practice Final Walkthrough");
+    const view = h.createStudioView();
+    await view.loadQuestion(qs[0], { fade: "F3" });
+    const confPills = view.contentEl.querySelectorAll(".qed-confidence-pill");
+    (confPills.find((p) => /shaky/i.test(p.textContent)) || confPills[0]).click();
+    view.contentEl.querySelector(".qed-blank-editor").setInputValue("Line one.\nLine two.");
+    await view.commitAttempt();
+    const r = await view.requestBrainReview();
+    assert.equal(r, null);
+    assert.equal(fake.calls.length, 0, "no grading turn spawned");
+    const card = view.contentEl.querySelector(".qed-review .qed-setup.is-compact");
+    assert.ok(card, "compact guide inside the review box");
+    assert.ok(card.textContent.includes("Install Claude Code"));
+    assert.ok(!view.brainReviewError, "no error recorded; the guide is the message");
   });
 });

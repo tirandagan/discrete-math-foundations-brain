@@ -1,0 +1,191 @@
+/* CS 810-B final notes sheet: print design tokens. US Letter, two sides, white paper.
+   Edit index.html for content; edit the tokens here for look. The type floors (7.5 pt) are hard. */
+
+@page { size: letter; margin: 0; }
+
+:root {
+  /* page box: the margin lives on .side so screen and print lay out the same */
+  --page-w: 8.5in;
+  --page-h: 11in;
+  --margin: 0.4in;            /* printer-safe on every edge */
+  --gutter: 0.16in;           /* between the template and example columns */
+  --col-left: 7fr;            /* 7:5 = 4.40 in : 3.14 in of the 7.7 in text width */
+  --col-right: 5fr;
+
+  /* type: a condensed technical text face; KaTeX supplies the math face */
+  --font-text: "IBM Plex Sans Condensed", "Helvetica Neue", Arial, sans-serif;
+  --fs-body: 8pt;             /* template lines (left) */
+  --fs-ex: 7.5pt;             /* example lines (right), strips */
+  --fs-tag: 7.5pt;            /* chips, traps, notes, legend, footer: the floor */
+  --fs-head: 8.5pt;           /* band titles */
+  --fs-title: 9.5pt;          /* side title */
+  --lh: 1.15;
+
+  /* ink on paper */
+  --ink: #15181d;
+  --ink-2: #3b4350;
+  --muted: #5b6472;
+  --rule: #cfd4db;
+  --rule-strong: #15181d;
+  --paper: #ffffff;
+
+  /* one hue per area; every value is at least 5:1 on white, so it works as text and under white chip text */
+  --c-G: #4338ca;  /* graph proofs, trees, families */
+  --c-I: #7e22ce;  /* isomorphism */
+  --c-T: #0369a1;  /* BFS / DFS */
+  --c-M: #0f766e;  /* MST */
+  --c-C: #b45309;  /* counting */
+  --c-R: #be123c;  /* recurrences */
+  --c-P: #15803d;  /* regular or not (PL) */
+  --c-F: #334155;  /* foundations */
+  --c-A: #a21caf;  /* algebra */
+  --c-trap: #b91c1c;
+
+  /* drawn icons, 24-unit grid, one stroke weight; used as masks so they take the area color */
+  --i-G: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'><circle cx='5' cy='18' r='2.6'/><circle cx='19' cy='18' r='2.6'/><circle cx='12' cy='5' r='2.6'/><path d='M6.3 15.6 10.6 7.4M13.4 7.4l4.3 8.2M7.6 18h8.8'/></svg>");
+  --i-I: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8h16l-4-4M21 16H5l4 4'/></svg>");
+  --i-T: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'><path d='M10 4h4M6.5 12h11M3 20h18'/></svg>");
+  --i-M: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M12 22V12M12 12 4.5 3.5M12 12l7.5-8.5M8.3 7.8l-4.8 1'/></svg>");
+  --i-C: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round'><path d='M9 3v18M15 3v18M3 9h18M3 15h18'/></svg>");
+  --i-R: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><path d='M20 12a8 8 0 1 1-2.4-5.7M20 3.5v4h-4'/></svg>");
+  --i-P: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='16' r='5.5'/><path d='M8.6 11.7C6 4 18 4 15.4 11.7M15.4 11.7l.4-3.4M15.4 11.7l-3-1.4'/></svg>");
+  --i-F: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><path d='M4 3.5l8 17 8-17M7.6 11h8.8'/></svg>");
+  --i-A: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round'><path d='M12 3.5v10M7 8.5h10M7 19.5h10'/></svg>");
+  --i-trap: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2 23 21H1Z' fill='black'/><path d='M12 9v5.5M12 17.6v.4' stroke='white' stroke-width='2.6' stroke-linecap='round'/></svg>");
+  --i-tip: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'><path d='M8 4l8 8-8 8'/></svg>");
+  --i-arrow: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'><path d='M3 12h17M14 6l6 6-6 6'/></svg>");
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; background: #d9dde3; color: var(--ink); font-family: var(--font-text);
+       font-size: var(--fs-body); line-height: var(--lh); font-kerning: normal;
+       font-variant-numeric: tabular-nums; text-rendering: geometricPrecision; }
+::selection { background: #fde68a; color: var(--ink); }
+@media print { body { background: none; } }
+
+/* ---------- one side = one page ---------- */
+.side { width: var(--page-w); height: var(--page-h); padding: var(--margin);
+        margin: 0 auto; background: var(--paper); overflow: hidden;
+        display: flex; flex-direction: column; break-after: page; }
+.side:last-of-type { break-after: auto; }
+@media screen { .side { margin: 0.3in auto; box-shadow: 0 2px 12px rgba(21, 24, 29, .22); } }
+
+.side > header { display: grid; grid-template-columns: auto 1fr; column-gap: 10pt; align-items: baseline;
+                 padding-bottom: 1.2pt; margin-bottom: 1pt; border-bottom: 0.9pt solid var(--rule-strong); }
+.side > header h1 { grid-column: 1; font-size: var(--fs-title); font-weight: 700; margin: 0; letter-spacing: -0.01em; white-space: nowrap; }
+.side > header .side-name { font-weight: 400; color: var(--ink-2); }
+.side > header .legend { grid-column: 2; justify-self: end; margin: 0; font-size: var(--fs-tag); color: var(--ink-2);
+                         display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; column-gap: 5pt; row-gap: 1pt; }
+.side > header .legend .ref { margin-right: -2.5pt; }
+.side > header .motto { grid-column: 1 / -1; margin: 0; font-size: var(--fs-tag); color: var(--muted); }
+.legend .sep { color: var(--rule); }
+.trap-key::before, .arrow-key::before { content: ""; display: inline-block; vertical-align: -0.8pt; width: 7pt; height: 7pt; margin-right: 1.5pt; }
+.trap-key::before { background: var(--c-trap); -webkit-mask: var(--i-trap) center / contain no-repeat; mask: var(--i-trap) center / contain no-repeat; }
+.arrow-key { display: inline-flex; align-items: center; gap: 1pt; }
+.arrow-key::before { display: none; }
+
+.side > footer { margin-top: auto; padding-top: 1pt; font-size: var(--fs-tag); color: var(--muted);
+                 border-top: 0.5pt solid var(--rule); }
+.flow { display: flex; flex-direction: column; }
+
+/* ---------- a band: template on the left, examples on the right, traps under the examples ---------- */
+.tpl { --c: var(--ink-2); display: grid;
+       grid-template-columns: minmax(0, var(--col-left)) minmax(0, var(--col-right));   /* minmax: a long formula may not widen its column */
+       grid-template-rows: auto 1fr;
+       grid-template-areas: "left right" "left traps";
+       column-gap: var(--gutter);
+       padding: 1.3pt 0 1.5pt; border-top: 0.5pt solid var(--rule); }
+.tpl:first-child, .flow > .tpl:first-of-type { border-top: 0; }
+.tpl > .left  { grid-area: left; }
+.tpl > .right { grid-area: right; font-size: var(--fs-ex); counter-reset: example; }
+.tpl > .traps { grid-area: traps; align-self: start; margin-top: 1pt; }
+
+[data-area="G"] { --c: var(--c-G); --icon: var(--i-G); }
+[data-area="I"] { --c: var(--c-I); --icon: var(--i-I); }
+[data-area="T"] { --c: var(--c-T); --icon: var(--i-T); }
+[data-area="M"] { --c: var(--c-M); --icon: var(--i-M); }
+[data-area="C"] { --c: var(--c-C); --icon: var(--i-C); }
+[data-area="R"] { --c: var(--c-R); --icon: var(--i-R); }
+[data-area="P"] { --c: var(--c-P); --icon: var(--i-P); }
+[data-area="F"] { --c: var(--c-F); --icon: var(--i-F); }
+[data-area="A"] { --c: var(--c-A); --icon: var(--i-A); }
+
+.tpl h2, .strip h2 { display: flex; align-items: baseline; gap: 3pt; margin: 0 0 0.5pt;
+                     font-size: var(--fs-head); line-height: var(--lh); font-weight: 700; color: var(--c); letter-spacing: -0.005em; }
+.tpl h2 .ref, .strip h2 .ref { align-self: center; }
+.pts { margin-left: auto; font-size: var(--fs-tag); font-weight: 600; color: var(--muted); white-space: nowrap; }
+.nobr { white-space: nowrap; }   /* math + trailing punctuation, glued by sheet.js */
+p, ol, ul { margin: 0; }
+.left p + p, .strip p + p { margin-top: 0.3pt; }
+.left ol { padding-left: 11pt; counter-reset: step; list-style: none; }
+.left ol > li { position: relative; counter-increment: step; }
+.left ol > li::before { content: counter(step); position: absolute; left: -11pt; top: 1pt; width: 8pt; height: 8pt; border-radius: 50%;
+                        background: var(--c); color: #fff; font-size: 6pt; font-weight: 700; line-height: 8pt; text-align: center; }
+.say  { font-style: italic; }                       /* the instructor's wording: copy it */
+.slot { border-bottom: 0.6pt dotted var(--c); padding: 0 1.5pt; color: var(--c); }   /* a blank to fill in */
+.tip  { color: var(--ink-2); padding-left: 7pt; position: relative; }
+.tip::before { content: ""; position: absolute; left: 0; top: 2.2pt; width: 5.5pt; height: 5.5pt; background: var(--c);
+               -webkit-mask: var(--i-tip) center / contain no-repeat; mask: var(--i-tip) center / contain no-repeat; }
+
+/* examples: a small numeral in the area color, no chip (adjacency says which template they belong to) */
+.right > p { position: relative; padding-left: 9.5pt; }
+.right > p + p, .right > table + p, .right > p + table { margin-top: 0.5pt; }
+.right > p::before { counter-increment: example; content: counter(example); position: absolute; left: 0; top: 1.3pt;
+                     width: 7.5pt; height: 7.5pt; border-radius: 50%; border: 0.7pt solid var(--c); color: var(--c);
+                     font-size: 5.6pt; font-weight: 700; line-height: 6.3pt; text-align: center; font-style: normal; }
+
+/* ---------- id chips and cross-reference arrows ---------- */
+/* <a class="ref" href="#R2">R2</a>: the color and the icon follow the id's first letter */
+.ref { --c: var(--ink-2); --icon: none;
+       display: inline-flex; align-items: center; gap: 1.3pt; vertical-align: 0.4pt;
+       padding: 0 2.4pt 0 1.8pt; border-radius: 2pt; background: var(--c); color: #fff;
+       font-size: var(--fs-tag); font-weight: 700; line-height: 1.2; text-decoration: none; font-style: normal;
+       letter-spacing: 0.02em; white-space: nowrap; }
+.ref::before { content: ""; width: 6.4pt; height: 6.4pt; background: currentColor;
+               -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; }
+.to { display: inline-block; width: 0.95em; height: 0.7em; margin: 0 0.1em 0 0.15em; vertical-align: -0.02em; color: transparent; overflow: hidden;
+      background: var(--c, var(--ink-2)); -webkit-mask: var(--i-arrow) center / contain no-repeat; mask: var(--i-arrow) center / contain no-repeat; }
+.arrow-key .to { --c: var(--ink-2); }
+.ref[href^="#G"] { --c: var(--c-G); --icon: var(--i-G); }
+.ref[href^="#I"] { --c: var(--c-I); --icon: var(--i-I); }
+.ref[href^="#T"] { --c: var(--c-T); --icon: var(--i-T); }
+.ref[href^="#M"] { --c: var(--c-M); --icon: var(--i-M); }
+.ref[href^="#C"] { --c: var(--c-C); --icon: var(--i-C); }
+.ref[href^="#R"] { --c: var(--c-R); --icon: var(--i-R); }
+.ref[href^="#P"] { --c: var(--c-P); --icon: var(--i-P); }
+.ref[href^="#F"] { --c: var(--c-F); --icon: var(--i-F); }
+.ref[href^="#A"] { --c: var(--c-A); --icon: var(--i-A); }
+
+/* ---------- traps: a drawn warning triangle, red ---------- */
+.traps { list-style: none; padding: 0; font-size: var(--fs-tag); color: var(--ink-2); }
+.traps li { padding-left: 9pt; position: relative; }
+.traps li::before { content: ""; position: absolute; left: 0; top: 1.5pt; width: 7pt; height: 7pt;
+                    background: var(--c-trap); -webkit-mask: var(--i-trap) center / contain no-repeat;
+                    mask: var(--i-trap) center / contain no-repeat; }
+
+/* ---------- full-width reference strips ---------- */
+.strip { --c: var(--ink-2); padding: 1.3pt 0 1.5pt; border-top: 0.5pt solid var(--rule); font-size: var(--fs-ex); }
+.strip .cols { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); column-gap: var(--gutter); }
+.strip .cols > div { min-width: 0; }
+.note { color: var(--ink-2); font-size: var(--fs-tag); margin-top: 0.8pt; }
+
+/* tables: hairlines only, headings in the area color */
+table { border-collapse: collapse; width: 100%; font-size: var(--fs-ex); }
+th, td { padding: 0.3pt 3pt 0.3pt 0; border-bottom: 0.4pt solid var(--rule); text-align: left; vertical-align: top; }
+tr:last-child > th, tr:last-child > td { border-bottom: 0; }
+th { color: var(--c); font-weight: 700; }
+table.fam th:first-child { width: 9%; }
+table.grid td { padding: 1.2pt 4pt 1.2pt 0; }
+table.grid th { width: 12%; }
+table.mini { font-size: var(--fs-tag); margin-top: 1pt; }
+table.mini th, table.mini td { padding-right: 4pt; }
+
+/* ---------- math ---------- */
+.katex { font-size: 1.1em; }                         /* KaTeX's default is 1.2em; 1.1em keeps rows tight and math no smaller than the text */
+.katex-display { margin: 1pt 0; }
+.katex-display > .katex { font-size: 1.1em; }
+
+/* ---------- build machinery, never printed when the build passes ---------- */
+#unchecked { align-items: center; justify-content: center; color: var(--c-trap); font-size: 14pt; text-align: center; }
+#build-report { display: none; }

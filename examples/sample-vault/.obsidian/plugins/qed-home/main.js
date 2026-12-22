@@ -2249,6 +2249,21 @@ class QedHomePlugin extends Plugin {
     return leaf;
   }
 
+  openSettings() {
+    const setting = this.app.setting;
+    if (!setting) return;
+    if (typeof setting.open === "function") setting.open();
+    if (typeof setting.openTabById === "function") setting.openTabById((this.manifest && this.manifest.id) || "qed-home");
+  }
+
+  async checkBrainSetup() {
+    const status = await this.brainClient.checkSetup({ force: true });
+    if (status.ok) new Notice(`Math-Brain is ready: Claude Code ${status.version || ""}${status.authMethod ? `, signed in via ${status.authMethod}` : ""}.`.replace(/\s+/g, " "));
+    await this.activateChat();
+    for (const leaf of this.app.workspace.getLeavesOfType(CHAT_VIEW_TYPE) || []) if (leaf.view instanceof QedChatView) leaf.view.drawChat();
+    return status;
+  }
+
   resetChat() {
     if (this.brainClient) this.brainClient.stop();
     this.data.chat = { sessionId: null, startedAt: null, messages: [] };
@@ -2611,8 +2626,12 @@ class QedHomePlugin extends Plugin {
       text: busy ? "Grading…" : work.review ? "Grade again" : "Get Math-Brain feedback",
       attr: { type: "button", "aria-busy": busy ? "true" : "false", "aria-label": `Get Math-Brain feedback on D${num}` },
     });
-    btn.disabled = busy || !available;
+    btn.disabled = busy;
     btn.addEventListener("click", () => this.requestDrillReview(num, panel));
+    if (panel._setup && !panel._setup.ok) {
+      renderSetupHelp(panel, panel._setup, { compact: true, onRecheck: () => this.requestDrillReview(num, panel), onSettings: () => this.openSettings() });
+      return;
+    }
     const status = row.createSpan({ cls: "qed-drill-status" });
     if (panel._gradeTick) {
       panel._gradeTick();
@@ -2649,6 +2668,11 @@ class QedHomePlugin extends Plugin {
       return null;
     }
     if (panel._grading) return null;
+    panel._setup = await this.brainClient.checkSetup({ force: !!panel._setup });
+    if (!panel._setup.ok) {
+      this._paintDrillPanel(panel, num);
+      return null;
+    }
     const drills = await this.course.microDrills();
     const d = drills.find((x) => x.num === num);
     if (!d) {
@@ -2678,6 +2702,7 @@ class QedHomePlugin extends Plugin {
       work.at = Date.now();
     } catch (err) {
       work.error = (err && err.message) || String(err);
+      if (this.brainClient.noteRuntimeError(err)) panel._setup = this.brainClient.setup;
     }
     panel._grading = false;
     this.saveProgress();
@@ -2920,6 +2945,7 @@ class QedHomePlugin extends Plugin {
       callback: () => this.openFromHome("Final Exam Micro-Drills"),
     });
     this.addCommand({ id: "ask-brain", name: "Ask Math-Brain", callback: () => this.activateChat({ focus: true }) });
+    this.addCommand({ id: "check-brain-setup", name: "Check Math-Brain setup (Claude Code)", callback: () => this.checkBrainSetup() });
     this.addCommand({
       id: "open-note-card",
       name: "Open this note as a card",
@@ -4195,6 +4221,11 @@ class QedStudioView extends ItemView {
 
   async requestBrainReview() {
     if (this.phase !== "grade" || !this.question || this.grading) return null;
+    this.brainSetup = await this.plugin.brainClient.checkSetup({ force: !!this.brainSetup });
+    if (!this.brainSetup.ok) {
+      await this.render();
+      return null;
+    }
     this.grading = true;
     this.brainReviewError = null;
     await this.render();
@@ -4202,6 +4233,7 @@ class QedStudioView extends ItemView {
       this.brainReview = await this.plugin.brainClient.grade(this.gradePacket());
     } catch (err) {
       this.brainReviewError = (err && err.message) || String(err);
+      if (this.plugin.brainClient.noteRuntimeError(err)) this.brainSetup = this.plugin.brainClient.setup;
     }
     this.grading = false;
     await this.render();
@@ -4229,16 +4261,15 @@ class QedStudioView extends ItemView {
     const box = panel.createDiv({ cls: "qed-review" });
     const head = box.createDiv({ cls: "qed-review-head" });
     head.createSpan({ cls: "qed-panel-title", text: "Math-Brain review" });
-    const available = this.plugin.brainClient && this.plugin.brainClient.isAvailable();
     const btn = head.createEl("button", {
       cls: "qed-icon-btn qed-review-btn",
       text: this.grading ? "Grading…" : this.brainReview ? "Grade again" : "Get Math-Brain feedback",
       attr: { type: "button", "aria-busy": this.grading ? "true" : "false" },
     });
-    btn.disabled = this.grading || !available;
+    btn.disabled = this.grading;
     btn.addEventListener("click", () => this.requestBrainReview());
-    if (!available) {
-      box.createDiv({ cls: "qed-muted", text: "Needs Obsidian on the desktop with Claude Code installed." });
+    if (this.brainSetup && !this.brainSetup.ok) {
+      renderSetupHelp(box, this.brainSetup, { compact: true, onRecheck: () => this.requestBrainReview(), onSettings: () => this.plugin.openSettings() });
       return;
     }
     if (this.grading) {
@@ -5318,6 +5349,11 @@ class QuizModal extends Modal {
 
   async requestQuizReview() {
     if (!this.currentItem || this.quizGrading || !String(this.typedAnswer || "").trim()) return null;
+    this.quizSetup = await this.plugin.brainClient.checkSetup({ force: !!this.quizSetup });
+    if (!this.quizSetup.ok) {
+      this._drawQuizReview();
+      return null;
+    }
     this.quizGrading = true;
     this.quizReviewError = null;
     this._drawQuizReview();
@@ -5325,6 +5361,7 @@ class QuizModal extends Modal {
       this.quizReview = await this.plugin.brainClient.grade(this.quizGradePacket());
     } catch (err) {
       this.quizReviewError = (err && err.message) || String(err);
+      if (this.plugin.brainClient.noteRuntimeError(err)) this.quizSetup = this.plugin.brainClient.setup;
     }
     this.quizGrading = false;
     this._drawQuizReview();
@@ -5344,6 +5381,10 @@ class QuizModal extends Modal {
     });
     btn.disabled = this.quizGrading;
     btn.addEventListener("click", () => this.requestQuizReview());
+    if (this.quizSetup && !this.quizSetup.ok) {
+      renderSetupHelp(box, this.quizSetup, { compact: true, onRecheck: () => this.requestQuizReview(), onSettings: () => this.plugin.openSettings() });
+      return;
+    }
     if (this.quizGrading) {
       const status = box.createDiv({ cls: "qed-muted qed-grade-status" });
       if (this._gradeTick) this._gradeTick();
@@ -5736,6 +5777,103 @@ class MathBrainClient {
 
   forgetResolved() {
     this._resolved = null;
+  }
+
+  /** Run the resolved command briefly (no prompt, no model) and collect its output. */
+  _runQuick(args, timeoutMs = 10000) {
+    return new Promise((resolve) => {
+      const resolved = this.resolveCommand();
+      const spawn = this.spawnImpl || (this._node("child_process") || {}).spawn;
+      if (!resolved.path || typeof spawn !== "function") return resolve({ code: -1, stdout: "", stderr: "" });
+      let child;
+      try {
+        child = spawn(resolved.path, args, { env: resolved.env, stdio: ["ignore", "pipe", "pipe"] });
+      } catch (err) {
+        return resolve({ code: -1, stdout: "", stderr: String((err && err.message) || err) });
+      }
+      let out = "";
+      let errText = "";
+      let settled = false;
+      const finish = (code) => {
+        if (settled) return;
+        settled = true;
+        if (timer) clearTimeout(timer);
+        resolve({ code, stdout: out, stderr: errText });
+      };
+      const timer = typeof setTimeout === "function" ? setTimeout(() => {
+        try {
+          child.kill();
+        } catch (_err) {
+          // gone
+        }
+        finish(-2);
+      }, timeoutMs) : null;
+      if (child.stdout && child.stdout.on) child.stdout.on("data", (c) => (out += String(c)));
+      if (child.stderr && child.stderr.on) child.stderr.on("data", (c) => (errText += String(c)));
+      child.on("error", () => finish(-1));
+      child.on("close", (code) => finish(code == null ? -1 : code));
+    });
+  }
+
+  /**
+   * What Math-Brain needs, checked in order: Obsidian on the desktop, Claude Code on this computer,
+   * a signed-in account. Cached until force: true, a settings change, or a runtime "not logged in".
+   */
+  async checkSetup(opts = {}) {
+    if (this.setup && !opts.force) return this.setup;
+    if (opts.force) this.forgetResolved();
+    const status = { ok: false, stage: "desktop", command: this.settings.command || "claude", path: null, version: "", loggedIn: null, authMethod: "", probeDirs: this.extraPathDirs(), checkedAt: Date.now() };
+    if (!this.isAvailable()) return (this.setup = status);
+    const resolved = this.resolveCommand();
+    status.command = resolved.command;
+    status.path = resolved.path;
+    if (!resolved.path) {
+      status.stage = "command";
+      return (this.setup = status);
+    }
+    const ver = await this._runQuick(["--version"], 8000);
+    status.version = (ver.stdout || "").trim().split("\n")[0] || "";
+    if (ver.code !== 0 && !status.version) {
+      status.stage = "command";
+      status.detail = (ver.stderr || "").trim().split("\n").slice(-1)[0] || "";
+      return (this.setup = status);
+    }
+    const auth = await this._runQuick(["auth", "status"], 8000);
+    let parsed = null;
+    try {
+      const text = auth.stdout || "";
+      parsed = JSON.parse(text.slice(text.indexOf("{"), text.lastIndexOf("}") + 1));
+    } catch (_err) {
+      parsed = null;
+    }
+    if (parsed && typeof parsed.loggedIn === "boolean") {
+      status.loggedIn = parsed.loggedIn;
+      status.authMethod = String(parsed.authMethod || parsed.apiProvider || "");
+      if (!parsed.loggedIn) {
+        status.stage = "login";
+        return (this.setup = status);
+      }
+    } else {
+      // Older Claude Code without `auth status`: do not block; a real turn will report a login problem.
+      status.loggedIn = null;
+    }
+    status.stage = "ok";
+    status.ok = true;
+    return (this.setup = status);
+  }
+
+  /** A runtime error that means the login lapsed flips the cached status so the guide reappears. */
+  noteRuntimeError(err) {
+    const msg = String((err && err.message) || err || "");
+    if (/not logged in|please run \/login|invalid api key|authentication/i.test(msg)) {
+      this.setup = Object.assign({}, this.setup || {}, { ok: false, stage: "login", loggedIn: false, checkedAt: Date.now() });
+      return true;
+    }
+    if (/not found/i.test(msg) && /Claude Code/.test(msg)) {
+      this.setup = Object.assign({}, this.setup || {}, { ok: false, stage: "command", path: null, checkedAt: Date.now() });
+      return true;
+    }
+    return false;
   }
 
   notFoundMessage(command) {
@@ -6462,6 +6600,96 @@ function bindFigureLightbox(app, container, label) {
   return n;
 }
 
+const SETUP_DOCS_URL = "https://docs.claude.com/en/docs/claude-code/setup";
+const SETUP_INSTALL = [
+  { label: "macOS or Linux (Terminal)", cmd: "curl -fsSL https://claude.ai/install.sh | bash" },
+  { label: "Windows (PowerShell)", cmd: "irm https://claude.ai/install.ps1 | iex" },
+  { label: "or with Homebrew", cmd: "brew install --cask claude-code" },
+  { label: "or with npm (Node 18+)", cmd: "npm install -g @anthropic-ai/claude-code" },
+];
+
+function copyToClipboard(text) {
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text);
+  } catch (_err) {
+    // fall through
+  }
+  return Promise.resolve();
+}
+
+/**
+ * The setup guide: three steps with their state, and for the first failing step exactly what to do.
+ * Shown in the chat panel, in a review box when feedback is requested, and in settings.
+ */
+function renderSetupHelp(el, status, opts = {}) {
+  const st = status || { stage: "desktop" };
+  const box = el.createDiv({ cls: `qed-setup${opts.compact ? " is-compact" : ""}`, attr: { role: "region", "aria-label": "Math-Brain setup" } });
+  box.createDiv({ cls: "qed-setup-title", text: st.ok ? "Math-Brain is ready" : "Math-Brain needs Claude Code" });
+  if (!st.ok) {
+    box.createDiv({
+      cls: "qed-setup-lede",
+      text: "Math-Brain answers and grading run Claude Code on your own computer with your own Claude account. Nothing is sent anywhere by this plugin itself.",
+    });
+  }
+  const stageRank = { desktop: 0, command: 1, login: 2, ok: 3 };
+  const rank = stageRank[st.stage] == null ? 0 : stageRank[st.stage];
+  const steps = [
+    { key: "desktop", text: "Obsidian on a computer (macOS, Windows or Linux)" },
+    { key: "command", text: st.path ? `Claude Code found: ${st.path}${st.version ? ` (${st.version})` : ""}` : `Claude Code installed and reachable as “${st.command || "claude"}”` },
+    { key: "login", text: st.loggedIn ? `Signed in${st.authMethod ? ` via ${st.authMethod}` : ""}` : "Signed in to Claude (Pro, Max or an API key)" },
+  ];
+  const list = box.createDiv({ cls: "qed-setup-steps" });
+  steps.forEach((step, i) => {
+    const done = st.ok || i < rank;
+    const current = !st.ok && i === rank;
+    const row = list.createDiv({ cls: `qed-setup-step${done ? " is-done" : current ? " is-current" : ""}` });
+    const mark = row.createSpan({ cls: "qed-setup-mark", attr: { "aria-hidden": "true" } });
+    if (done) setIcon(mark, "check");
+    else if (current) setIcon(mark, "circle-alert");
+    else setIcon(mark, "circle");
+    row.createSpan({ cls: "qed-setup-text", text: step.text });
+  });
+
+  const how = box.createDiv({ cls: "qed-setup-how" });
+  const codeRow = (label, cmd) => {
+    const r = how.createDiv({ cls: "qed-setup-cmd" });
+    if (label) r.createSpan({ cls: "qed-setup-cmd-label", text: label });
+    r.createEl("code", { text: cmd });
+    const b = r.createEl("button", { cls: "qed-icon-btn qed-setup-copy", attr: { type: "button", "aria-label": `Copy: ${cmd}` } });
+    setIcon(b, "copy");
+    b.addEventListener("click", () => {
+      copyToClipboard(cmd).then(() => new Notice("Copied."));
+    });
+  };
+  if (st.stage === "desktop") {
+    how.createDiv({ cls: "qed-setup-p", text: "On a phone or tablet the notes, drills and Proof Studio work; the chat and Math-Brain feedback need the desktop app." });
+  } else if (st.stage === "command") {
+    how.createDiv({ cls: "qed-setup-p", text: "1. Install Claude Code, then quit and reopen Obsidian so it sees the new command:" });
+    for (const it of SETUP_INSTALL) codeRow(it.label, it.cmd);
+    how.createDiv({ cls: "qed-setup-p", text: "2. If it is already installed somewhere unusual, paste its full path (from `which claude` or `where claude`) into Settings → Q.E.D. Home → Claude Code command." });
+    if (Array.isArray(st.probeDirs) && st.probeDirs.length) how.createDiv({ cls: "qed-setup-faint", text: `Looked in your login shell’s PATH and in: ${st.probeDirs.join(", ")}` });
+    if (st.detail) how.createDiv({ cls: "qed-setup-faint", text: st.detail });
+  } else if (st.stage === "login") {
+    how.createDiv({ cls: "qed-setup-p", text: "Sign in once in Terminal; it opens a browser page for your Claude account:" });
+    codeRow("", "claude auth login");
+    how.createDiv({ cls: "qed-setup-p", text: "Then come back and check again. An API key set as ANTHROPIC_API_KEY also works." });
+  } else if (st.ok) {
+    how.createDiv({ cls: "qed-setup-p", text: "Ask a question in the chat, or press Get Math-Brain feedback after committing an answer." });
+  }
+  const actions = box.createDiv({ cls: "qed-setup-actions" });
+  if (typeof opts.onRecheck === "function") {
+    const again = actions.createEl("button", { cls: "qed-commit-btn qed-setup-recheck", text: "Check again", attr: { type: "button" } });
+    again.addEventListener("click", () => opts.onRecheck());
+  }
+  if (typeof opts.onSettings === "function") {
+    const settings = actions.createEl("button", { cls: "qed-chat-tool", text: "Plugin settings", attr: { type: "button" } });
+    settings.addEventListener("click", () => opts.onSettings());
+  }
+  const docs = actions.createEl("a", { cls: "qed-setup-link", text: "Claude Code setup guide", attr: { href: SETUP_DOCS_URL, target: "_blank", rel: "noopener" } });
+  void docs;
+  return box;
+}
+
 class QedChatView extends ItemView {
   constructor(leaf, plugin) {
     super(leaf);
@@ -6554,10 +6782,14 @@ class QedChatView extends ItemView {
       this._stickToBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
     });
 
-    if (!this.plugin.brainClient.isAvailable()) {
-      this._list.createDiv({
-        cls: "qed-chat-note",
-        text: "Math-Brain chat runs Claude Code on your computer, so it needs Obsidian on the desktop. The notes, drills and Proof Studio work everywhere.",
+    const setup = this.plugin.brainClient.setup;
+    if (!setup) {
+      this._list.createDiv({ cls: "qed-chat-note", text: "Checking Claude Code…" });
+      this.plugin.brainClient.checkSetup().then(() => this.drawChat());
+    } else if (!setup.ok) {
+      renderSetupHelp(this._list, setup, {
+        onRecheck: () => this.plugin.brainClient.checkSetup({ force: true }).then(() => this.drawChat()),
+        onSettings: () => this.plugin.openSettings(),
       });
     } else if (!this.transcript.length) {
       const intro = this._list.createDiv({ cls: "qed-chat-intro" });
@@ -6599,6 +6831,7 @@ class QedChatView extends ItemView {
       text: this.busy ? "Stop" : "Send",
       attr: { type: "button" },
     });
+    this._sendBtn.disabled = !this.busy && !!setup && !setup.ok;
     this._sendBtn.addEventListener("click", () => (this.busy ? this.stopTurn() : this.submit()));
 
     this._scrollToEnd(true);
@@ -6668,6 +6901,11 @@ class QedChatView extends ItemView {
   async submit(textOverride) {
     const text = String(textOverride != null ? textOverride : this.draft || "").trim();
     if (!text || this.busy) return false;
+    const setup = await this.plugin.brainClient.checkSetup();
+    if (!setup.ok) {
+      await this.drawChat();
+      return false;
+    }
     const context = this.pendingContext || (this.includeOpenNote() ? this.plugin.activeNoteContext() : null);
     this.pendingContext = null;
     this.error = null;
@@ -6713,6 +6951,7 @@ class QedChatView extends ItemView {
       });
     }
     this.error = err ? err.message || String(err) : null;
+    if (err) this.plugin.brainClient.noteRuntimeError(err);
     this.busy = false;
     this.liveText = "";
     this.plugin.saveProgress();
@@ -7184,13 +7423,36 @@ class QedSettingTab extends PluginSettingTab {
     const client = this.plugin.brainClient;
     const detected = client ? client.brainRoot() : null;
     new Setting(containerEl).setName("Math-Brain chat").setHeading();
+    const setupNow = client ? client.setup : null;
+    const setupDesc = !setupNow
+      ? "Not checked yet. Checks that Obsidian is on the desktop, that Claude Code is installed, and that you are signed in."
+      : setupNow.ok
+        ? `Ready: Claude Code ${setupNow.version || ""}${setupNow.authMethod ? `, signed in via ${setupNow.authMethod}` : ""}.`
+        : setupNow.stage === "login"
+          ? "Claude Code is installed but not signed in. Run `claude auth login` in Terminal, then check again."
+          : setupNow.stage === "command"
+            ? "Claude Code was not found. Install it, or set its full path below, then check again."
+            : "Needs Obsidian on the desktop.";
+    new Setting(containerEl)
+      .setName("Setup status")
+      .setDesc(setupDesc)
+      .addButton((b) =>
+        b.setButtonText("Check now").onClick(async () => {
+          if (!client) return;
+          await client.checkSetup({ force: true });
+          this.display();
+        })
+      );
     new Setting(containerEl)
       .setName("Claude Code command")
       .setDesc("The chat runs Claude Code on this vault, read-only. Install Claude Code and run it once in Terminal to log in; each answer uses your own login.")
       .addText((t) =>
         t.setPlaceholder("claude").setValue(chat.command === "claude" ? "" : chat.command || "").onChange((v) => {
           chat.command = v.trim() || "claude";
-          if (client) client.forgetResolved();
+          if (client) {
+            client.forgetResolved();
+            client.setup = null;
+          }
           update();
         })
       );
@@ -7326,6 +7588,8 @@ Object.assign(QedHomePlugin, {
   bindFigureLightbox,
   QedReaderView,
   READER_VIEW_TYPE,
+  renderSetupHelp,
+  SETUP_INSTALL,
   QuizModal,
   LectureModal,
   TimerModal,

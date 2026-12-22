@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>CS 810-B final notes sheet</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:ital,wght@0,400;0,600;0,700;1,400&display=block">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css"
+        integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.js"
+          integrity="sha384-a1WQdjRj162i159OYq041X6I4K8NenkrI09LlPmiHg0YOb7CR+wJOraXwK9abpnE" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/contrib/auto-render.min.js"
+          integrity="sha384-bjyGPfbij8/NDKJhSGZNP/khQVgtHUE5exjm4Ydllo42FwIgYsdLO2lXGmRBf5Mz" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="sheet.css">
+  <script defer src="sheet.js"></script>
+</head>
+<body>
+
+<!-- ============================ SIDE A: GRAPHS ============================ -->
+<article class="side" id="side-a">
+  <header>
+    <h1>CS 810-B final <span class="side-name">side A · graphs</span></h1>
+    <p class="legend">
+      <a class="ref" href="#G1">G</a> graph proofs
+      <a class="ref" href="#I1">I</a> isomorphism
+      <a class="ref" href="#T1">T</a> BFS / DFS
+      <a class="ref" href="#M1">M</a> MST
+      <span class="trap-key">trap</span>
+      <span class="arrow-key"><span class="to">→</span> feeds</span>
+      <span class="sep">·</span> F foundations and A algebra: side B
+    </p>
+  </header>
+  <div class="flow">
+
+  <section class="tpl" id="G1" data-area="G" style="--col-left:7fr;--col-right:5fr">
+    <div class="left">
+      <h2><a class="ref" href="#G1">G1</a> Degree sequence: can it exist?</h2>
+      <p><b>Yes:</b> label $v_1,\dots,v_n$ and list the edges (a drawing is the proof).
+         <b>No, by contradiction:</b> <span class="say">Suppose a simple graph $G$ has degree sequence <span class="slot">…</span>. Then $G$ has $n=$ <span class="slot">…</span> vertices.</span>
+         Find one obstruction: (1) odd degree sum, contradicting $\sum\deg v = 2|E|$ <span class="to">→</span><a class="ref" href="#G9">G9</a>;
+         (2) a degree above $n-1$; (3) $j$ vertices of degree $n-1$ touch everyone, so every other vertex has degree $\ge j$.
+         <span class="say"><span class="slot">…</span> contradicts <span class="slot">…</span>. So no such graph exists.</span> ∎</p>
+    </div>
+    <div class="right">
+      <p>$5,5,4,3,2,1$: sum 20 is even (the trap). $n=6$: the two degree-5 vertices touch all others, so every other degree is $\ge2$; one is 1. ⇒⇐</p>
+      <p>$3,2,1$: no ($n=3$, max degree 2) · $4,4,4,1,1$: no (even sum, but a degree 1 beside three degree-4 vertices).</p>
+    </div>
+    <ul class="traps">
+      <li>Even sum is necessary, not sufficient · two degree-$(n-1)$ vertices force $\delta\ge2$</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="G2" data-area="G" style="--col-left:6.5fr;--col-right:5.5fr">
+    <div class="left">
+      <h2><a class="ref" href="#G2">G2</a> Graph claim or bound, by contradiction <span class="pts">idea 10 · fully correct 10</span></h2>
+      <p><span class="say">Suppose, for contradiction, that <span class="slot">…</span></span> [for "if $A$ then $B$": $A$ <b>and not</b> $B$ <span class="to">→</span><a class="ref" href="#F1">F1</a>].
+         <span class="say">Then there is <span class="slot">…</span></span> [a clique $W$ with <b>at least</b> <span class="slot">…</span> vertices / a path $p_0,\dots,p_k$]. <b>Name everything.</b>
+         <span class="say">Let $w\in W$ be arbitrary. By the definition of <span class="slot">…</span>, $\deg w \ge$ <span class="slot">…</span>.</span>
+         Chain: $\deg w \ge |W|-1 = \ldots \gt \ldots = \Delta$; one strict link makes the chain strict.
+         <span class="say">This contradicts <span class="slot">…</span></span> [$\Delta$ is the maximum degree]. <span class="say">Hence <span class="slot">…</span>.</span> ∎</p>
+    </div>
+    <div class="right">
+      <p>$\omega(G)\le\Delta+1$: suppose $\omega(G)\gt\Delta+1$; $W$ = $\omega(G)$ pairwise adjacent vertices, $w\in W$ arbitrary: $\deg w\ge|W|-1=\omega(G)-1\gt\Delta$. ⇒⇐</p>
+      <p>Tree, $n\ge2$, has $\ge2$ leaves: suppose at most one; no degree 0, so $\sum\deg\ge1+2(n-1)\gt2(n-1)$. ⇒⇐</p>
+    </div>
+    <ul class="traps">
+      <li>"$\omega\gt\Delta+1$" means at least $\Delta+2$ · bound $|W|-1$ · arbitrary $G$, not the drawn one</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="G3" data-area="G">
+    <div class="left">
+      <h2><a class="ref" href="#G3">G3</a> Induction on graphs: shrink, never grow <span class="pts">structure 5</span></h2>
+      <p><span class="say">(Base case $n=$ <span class="slot">…</span>)</span>
+         <span class="say">(Inductive step) Suppose every tree with $k$ vertices has <span class="slot">…</span>, for some $k\ge$ <span class="slot">…</span>. Let $T$ be an <b>arbitrary</b> tree with $k+1$ vertices.</span>
+         Remove a leaf $v$ (exists since $k+1\ge2$): $T-v$ is a tree on $k$ vertices (still connected, a leaf is never inside a path; still acyclic).
+         <span class="say">By the induction hypothesis, <span class="slot">…</span> holds for $T-v$. Put $v$ and its edge back: <span class="slot">…</span>. Therefore <span class="slot">…</span> for every tree, by induction.</span> ∎ <span class="to">→</span><a class="ref" href="#F3">F3</a></p>
+    </div>
+    <div class="right">
+      <p>$n-1$ edges: base $n=1$, 0 edges. Step: $T$ on $k+1\ge2$ vertices has a leaf $v$; $T-v$ has $k-1$ edges (IH); $v$ adds one: $k$. ∎</p>
+      <p>$\sum_v\deg_2(v)=2-2|V|+\sum_v\deg(v)^2$ ($\deg_2 v$ = vertices at distance 2): put leaf $u$ back at $x$, $d=\deg_T x$; both sides gain $2d-2$. ∎</p>
+    </div>
+    <ul class="traps">
+      <li>"Add a vertex to a $k$-graph" misses graphs (L14's false proof) · say why $T-v$ is still a tree</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="I1" data-area="I" style="--col-left:8fr;--col-right:4fr">
+    <div class="left">
+      <h2><a class="ref" href="#I1">I1</a> Isomorphic or not</h2>
+      <p>$G_1\cong G_2$ iff some <b>bijection</b> $f:V_1\to V_2$ preserves <b>edges both ways</b>: $uv\in E_1 \iff f(u)f(v)\in E_2$.</p>
+      <p><b>Not isomorphic:</b> check (1) $|V|$, $|E|$ (2) degree sequence (3) connectivity; then triangles and cycle lengths (odd cycle ⇒ not bipartite), diameter, neighbours' degrees <span class="to">→</span><a class="ref" href="#G9">G9</a>.
+         <span class="say">"Isomorphisms preserve <span class="slot">…</span>; $G_1$ has <span class="slot">…</span> but $G_2$ has <span class="slot">…</span>, so $G_1\not\cong G_2$."</span></p>
+      <p><b>Isomorphic:</b> give $f$ as a table (each vertex of $V_2$ once ⇒ bijection); check every edge $uv\in E_1$ lands in $E_2$; equal edge counts ⇒ non-edges match too.</p>
+    </div>
+    <div class="right">
+      <p>$C_5$ as pentagon $1..5$ and pentagram $a..e$ (edges $ac,ce,eb,bd,da$): $1,2,3,4,5\mapsto a,c,e,b,d$; edges $12,23,34,45,51\mapsto ac,ce,eb,bd,da$, all five ⇒ $\cong$.</p>
+      <p>$C_6$ vs two triangles: 6 vertices, 6 edges, all degree 2 in both; $C_6$ connected, the other not ⇒ $\not\cong$.</p>
+    </div>
+    <ul class="traps">
+      <li>Equal invariants never prove $\cong$: give $f$ · check edges both ways, or count · drawings prove nothing</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="I2" data-area="I" style="--col-left:8fr;--col-right:4fr">
+    <div class="left">
+      <h2><a class="ref" href="#I2">I2</a> A property transfers through $f$, by contradiction <span class="pts">structure 5 · idea 10 · fully correct 5</span></h2>
+      <p><span class="say">Suppose, for contradiction, that $G$ is <span class="slot">…</span> and $G\cong H$, but $H$ is not <span class="slot">…</span>.</span> [$A$ and not $B$ <span class="to">→</span><a class="ref" href="#F1">F1</a>]
+         <span class="say">Let ${f:V(G)\to V(H)}$ be an isomorphism. Let <span class="slot">…</span> be the</span> [cycle $c_1,\dots,c_k,c_1$ / pair with no path] <span class="say">in $H$.
+         Since $f$ is <b>onto</b>, each $c_i$ has a preimage $d_i=f^{-1}(c_i)$. Since $f$ is <b>one-to-one</b>, the $d_i$ are distinct. Since $f$ is <b>edge-preserving</b>, $c_ic_{i+1}\in E(H)$ gives $d_id_{i+1}\in E(G)$</span> (and $c_kc_1$ gives $d_kd_1$).
+         <span class="say">So <span class="slot">…</span> is a <span class="slot">…</span> in $G$, contradicting $G$ being <span class="slot">…</span>. Hence $H$ is <span class="slot">…</span>.</span> ∎</p>
+    </div>
+    <div class="right">
+      <p>Connected: suppose $x,y\in V(H)$ have no path. $G$ is connected: path $f^{-1}(x)=u_0,\dots,u_m=f^{-1}(y)$ ($f$ onto); $f(u_0),\dots,f(u_m)$ is an $x$–$y$ walk in $H$ ($f$ edge-preserving), and a walk contains a path. ⇒⇐</p>
+    </div>
+    <ul class="traps">
+      <li>"Not acyclic" means "$H$ has a cycle" · the object lives in $H$: pull it back through $f^{-1}$ · the last 5 points cite onto, one-to-one, edge-preserving</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="T1" data-area="T" style="--col-left:7.5fr;--col-right:4.5fr">
+    <div class="left">
+      <h2><a class="ref" href="#T1">T1</a> BFS and DFS: what a trace shows</h2>
+      <p><b>BFS</b> = queue: all neighbours, then neighbours of neighbours. <b>Level of $v$ = $d(\text{root},v)$.</b> Non-tree edges are <b>cross edges</b>, within the same or adjacent levels (never skipping one). Use for unweighted distance.</p>
+      <p><b>DFS</b> = stack or recursion: as deep as possible, then backtrack. Non-tree edges are <b>back edges</b>, to an ancestor. Use for cycles, cut edges, topological order.</p>
+      <p><b>A trace shows:</b> the tie rule, visiting order, each vertex's level (BFS), tree edges, each non-tree edge's type.</p>
+    </div>
+    <div class="right">
+      <p>Edges $ab,ac,bd,be,ce,cg,df,ef,fg$, from $a$, alphabetical. BFS: $a,b,c,d,e,g,f$; levels $\{a\},\{b,c\},\{d,e,g\},\{f\}$; tree $ab,ac,bd,be,cg,df$; cross $ce,ef,fg$.</p>
+      <p>DFS: $a,b,d,f,e,c,g$; back edges $ac,be,fg$; $g$ at depth 6, but $d(a,g)=2$.</p>
+    </div>
+    <ul class="traps">
+      <li>DFS depth is not distance · BFS non-tree edges are cross edges, not back edges</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="T2" data-area="T" style="--col-left:8fr;--col-right:4fr">
+    <div class="left">
+      <h2><a class="ref" href="#T2">T2</a> Counting shortest paths by BFS level</h2>
+      <p>$sp(u,v)$ = number of shortest $u$–$v$ paths. BFS from $u$; $v$ sits on level $k=d(u,v)$ <span class="to">→</span><a class="ref" href="#T1">T1</a>. Then ${sp(u,u)=1}$ and, for $v\ne u$, $sp(u,v)=\sum sp(u,w)$ over the neighbours $w$ of $v$ on level $k-1$ (parent and cross-edge neighbours one level up).</p>
+      <p><b>Proof, two cases.</b> $v=u$: only the empty path. $v\ne u$: the vertex $w$ before $v$ on a shortest path has ${d(u,w)=k-1}$ (closer shortens, farther lengthens), so $w$ is a level-$(k-1)$ neighbour; sum rule. ∎</p>
+    </div>
+    <div class="right">
+      <p>Edges $ua,ub,ab,ac,bc,bd,cv,dv$: levels $\{u\},\{a,b\},\{c,d\},\{v\}$. $sp(a)=sp(b)=1$ ($ab$ is same-level, ignored); $sp(c)=1+1=2$; $sp(d)=1$; $sp(v)=sp(c)+sp(d)=3$: $uacv$, $ubcv$, $ubdv$.</p>
+    </div>
+    <ul class="traps">
+      <li>The slide never defines $k$: it is $d(u,v)$ · state the $v=u$ case even though it is easy</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="M1" data-area="M" style="--col-left:8fr;--col-right:4fr">
+    <div class="left">
+      <h2><a class="ref" href="#M1">M1</a> Minimum spanning tree: Kruskal, Prim, what to write</h2>
+      <p><b>Kruskal:</b> sort all edges by weight; take the lightest unprocessed edge and <b>accept it unless its ends are already connected</b> (a cycle). Stop at $n-1$ edges.</p>
+      <p><b>Prim:</b> start anywhere; repeatedly add <b>the lightest edge with one end in the tree and one out</b> (not just at the newest vertex). Stop at $n$ vertices.</p>
+      <p><b>Ties:</b> either order; another tie-break can give another MST of equal weight: say "an MST". <b>"Sketch / find":</b> thicken the tree on the figure <b>and</b> list the edges in order accepted with weights, each rejected edge and its cycle, the count $n-1$, the total.</p>
+    </div>
+    <div class="right">
+      <p>Kruskal on AB 2, BC 3, AC 4, CD 5, BD 6, DE 7, EF 8, CE 9, DF 10: accept AB, BC; reject AC (cycle ABC); accept CD; reject BD (cycle BCD); accept DE, EF: 5 edges, total 25.</p>
+      <p>Prim from A on AB 2, BC 3, AD 4, DE 5, EF 6, BE 8, CD 9, CE 10, CF 11: AB, BC, then AD (lightest edge leaving {A, B, C}, not CD at the newest vertex), DE, EF. Total 20.</p>
+    </div>
+    <ul class="traps">
+      <li>Prim is not "the lightest edge anywhere" (that is Kruskal) · "both ends seen" is not "already connected"</li>
+    </ul>
+  </section>
+
+  <section class="strip" id="G9" data-area="G">
+    <h2><a class="ref" href="#G9">G9</a> Graph vocabulary, trees and families</h2>
+    <div class="cols" style="grid-template-columns: minmax(0,1fr) minmax(0,1fr)">
+      <div>
+        <p>$G=(V,E)$, $n=|V|$, $m=|E|$. $\deg v=|N(v)|$, $0\le\deg v\le n-1$; $\Delta$ max, $\delta$ min. <b>Handshake:</b> $\sum_v\deg v=2|E|$, so the number of odd-degree vertices is even. <b>Walk:</b> consecutive vertices adjacent; <b>path:</b> no repeated vertex; <b>cycle:</b> closed path, $\ge3$ vertices. Every walk contains a path. <b>Connected:</b> a path between every pair; $d(u,v)$ = shortest-path length. <b>Complement</b> $\overline G$: $\binom n2-|E|$ edges, degrees $n-1-\deg v$; $G$ disconnected ⇒ $\overline G$ connected, diam $\le2$. <b>Tree</b> = connected + acyclic; any two of {connected, acyclic, $n-1$ edges} make a tree; unique path between any two vertices.</p>
+      </div>
+      <div>
+        <table class="fam">
+          <tr><th></th><th>path $P_n$</th><th>cycle $C_n$</th><th>complete $K_n$</th><th>$K_{m,n}$</th><th>cube $Q_n$</th></tr>
+          <tr><th>$|V|$</th><td>$n$</td><td>$n$ ($n\ge3$)</td><td>$n$</td><td>$m+n$</td><td>$2^n$</td></tr>
+          <tr><th>$|E|$</th><td>$n-1$</td><td>$n$</td><td>$n(n-1)/2$</td><td>$mn$</td><td>$n\,2^{n-1}$</td></tr>
+          <tr><th>degrees</th><td>ends 1, inside 2</td><td>all 2</td><td>all $n-1$</td><td>$m$-side $n$, $n$-side $m$</td><td>all $n$</td></tr>
+          <tr><th>bipartite</th><td>yes</td><td>iff $n$ even</td><td>only $n\le2$</td><td>yes</td><td>yes</td></tr>
+        </table>
+        <p class="note">Trees: $n\ge2$ ⇒ at least 2 leaves · tree minus a leaf is a tree · every edge is a cut edge · forest with $c$ components: $n-c$ edges · a connected graph has a spanning tree.</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+  <footer>Write the opening and closing lines first · name everything · justify every answer. &nbsp; Print at 100% (no "fit to page"), two-sided, flip on the long edge.</footer>
+</article>
+
+<!-- ============================ SIDE B: RECURRENCES, REGULARITY, COUNTING ============================ -->
+<article class="side" id="side-b">
+  <header>
+    <h1>CS 810-B final <span class="side-name">side B · recurrences · regular or not · counting</span></h1>
+    <p class="legend">
+      <a class="ref" href="#R1">R</a> recurrences
+      <a class="ref" href="#PL1">PL</a> regular?
+      <a class="ref" href="#C2">C</a> counting
+      <a class="ref" href="#F">F</a> foundations
+      <a class="ref" href="#A">A</a> algebra
+      <span class="trap-key">trap</span>
+      <span class="arrow-key"><span class="to">→</span> feeds</span>
+    </p>
+  </header>
+  <div class="flow">
+
+  <section class="tpl" id="R1" data-area="R" style="--col-left:7.6fr;--col-right:4.4fr">
+    <div class="left">
+      <h2><a class="ref" href="#R1">R1</a> Linear recurrence: the recipe <span class="pts">char. eq. 5 · homog. 10 · nonhomog. form 5</span></h2>
+      <ol>
+        <li><b>Characteristic equation (5).</b> For $a_n=c_1a_{n-1}+\dots+c_ka_{n-k}+F(n)\,s^n$, drop $F(n)s^n$: $x^k-c_1x^{k-1}-\dots-c_k=0$ (signs flip; a missing term is $0$).</li>
+        <li><b>Roots.</b> Factor (exam roots factor cleanly) <span class="to">→</span><a class="ref" href="#A">A</a>. Keep each root's sign.</li>
+        <li><b>Homogeneous general form (10).</b> A root $r$ of multiplicity $t$ gives $r^n(d_1+d_2n+\dots+d_tn^{t-1})$; write $(-1)^n$ for root $-1$.</li>
+        <li><b>Nonhomogeneous general form (5).</b> <b>Copy $s^n$ exactly</b> (no exponential ⇒ $s=1$). <b>Replace $F$ by an arbitrary polynomial of the same degree</b>, $e_0+e_1n+\dots+e_jn^j$ (all lower powers; the given numbers do not carry over). <b>Multiply by $n^m$</b>, $m$ = multiplicity of $s$ as a root ($0$ if not a root).</li>
+        <li><b>Initial conditions, solve.</b> Plug $n=0,1,\dots$ into the <b>full</b> form, one equation per unknown (missing values from the recurrence); solve the $d$'s and $e$'s together. Verify by induction if asked <span class="to">→</span><a class="ref" href="#F3">F3</a>.</li>
+      </ol>
+    </div>
+    <div class="right">
+      <p>$a_n=a_{n-1}+2a_{n-2}+(9.5-n)2^n$: ① ${x^2-x-2=(x-2)(x+1)}$ ② $2,-1$ ③ ${h_n=d_1(-1)^n+d_2 2^n}$ ④ $s=2$ is a root, $m=1$, degree 1: $a_n=d_1(-1)^n+d_2 2^n+n(e_0+e_1n)2^n$.</p>
+      <table class="mini">
+        <tr><th>forcing term</th><th>roots</th><th>$s$, $m$</th><th>particular part</th></tr>
+        <tr><td>$4n+1$</td><td>$1,2$</td><td>$1$, $1$</td><td>$n(e_0+e_1n)$</td></tr>
+        <tr><td>$(2n-1)3^n$</td><td>$2,3$</td><td>$3$, $1$</td><td>$n(e_0+e_1n)3^n$</td></tr>
+        <tr><td>$(2-5n)3^n$</td><td>$3,3$</td><td>$3$, $2$</td><td>$n^2(e_0+e_1n)3^n$</td></tr>
+      </table>
+    </div>
+    <ul class="traps">
+      <li>Repeated root needs $(d_1+d_2n)r^n$ · forgot $n^m$ when $s$ is a root (also $s=1$) · a "general form" question stops after ④</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="PL1" data-area="P" style="--col-left:7fr;--col-right:5fr">
+    <div class="left">
+      <h2><a class="ref" href="#PL1">PL1</a> Not regular: the pumping lemma <span class="pts">regular instead? <span class="to">→</span><a class="ref" href="#PL2">PL2</a></span></h2>
+      <p><b>Order:</b> ∀$p$ ∃$w$ ∀ splits $xyz$ ∃$i$. You pick only $w$ and $i$; $|y|\ge1$, $|xy|\le p$ never flip.</p>
+      <p><span class="say">Let $L=$ <span class="slot">…</span>. Suppose $L$ is regular. Then there is a pumping length $p$ for $L$</span> [$p$ is unknown: <b>arbitrary</b>].
+         <span class="say">Choose $w=$ <span class="slot">…</span>, with $|w|\ge p$ and $w\in L$</span>.
+         <span class="say">Consider an <b>arbitrary</b> decomposition $w=xyz$ with $|xy|\le p$ and $|y|\ge1$. Since the first $p$ symbols of $w$ are all <span class="slot">…</span>, $y=$ <span class="slot">…</span>$^{k}$ with $1\le k\le p$.
+         Pick $i=$ <span class="slot">…</span></span> [2 up, 0 down]. <span class="say">Then $xy^iz=$ <span class="slot">…</span>, which has <span class="slot">…</span>, so $xy^iz\notin L$. Contradiction, so $L$ is not regular.</span> ∎ <span class="to">→</span><a class="ref" href="#F2">F2</a></p>
+      <p class="tip"><b>Choosing $w$:</b> $p$ copies of one symbol first ($y$ is forced into that block); keep $w$ <b>just inside</b> $L$ (changing $k\ge1$ symbols pushes it out). Pumping up stays in $L$? Pump down.</p>
+    </div>
+    <div class="right">
+      <p>$\{0^n1^n\}$: $w=0^p1^p$; $y=0^k$; $i=2$: $0^{p+k}1^p$ has more 0s than 1s ⇒ $\notin L$ ($i=0$ works too).</p>
+      <p>"11 more often than 01" (overlaps count): $w=1^{p+2}(01)^p$, $p+1$ of 11 vs $p$ of 01 ⇒ $w\in L$; $y=1^k$; $i=0$: $1^{p+2-k}(01)^p$ has ${p+1-k}\le p$ of 11 vs $p$ of 01 ⇒ $\notin L$.</p>
+      <p>More 0s than 1s: $0^{p+1}1^p$, $i=0$ · palindromes: $0^p10^p$, $i=2$.</p>
+    </div>
+    <ul class="traps">
+      <li>You never choose $p$ or the split · a fixed $w$ like $1110$ proves nothing · $1^m$ holds $m-1$ copies of 11</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="PL2" data-area="P" style="--col-left:7.5fr;--col-right:4.5fr">
+    <div class="left">
+      <h2><a class="ref" href="#PL2">PL2</a> Regular: build a DFA</h2>
+      <p>DFA $M=\langle\Sigma,Q,\delta,q_0,Q_{acc}\rangle$, $\delta:Q\times\Sigma\to Q$ <b>defined for every state and symbol</b> (use a trap state). $M$ accepts $w$ iff the state after the last symbol is in $Q_{acc}$; $\varepsilon\in L(M)$ iff $q_0\in Q_{acc}$. $L$ is regular iff ${L=L(M)}$ for some DFA; every finite language is regular.</p>
+      <p><b>Answer:</b> what each state remembers; a table or diagram with every arrow; start and accepting states. <b>Prove $L=L(M)$</b> both ways: $w\in L$ ⇒ the run ends accepting; $w\notin L$ ⇒ rejecting.</p>
+    </div>
+    <div class="right">
+      <p>"At least two 1s and one 0": state = (1s seen, capped at 2; 0 seen?), 6 states; accept only (2, seen), which absorbs.</p>
+      <p>"Ends in 01": $s_0$: 0→$s_1$, 1→$s_0$ · $s_1$: 0→$s_1$, 1→$s_2$ · $s_2$: 0→$s_1$, 1→$s_0$; start $s_0$, accept $\{s_2\}$.</p>
+    </div>
+    <ul class="traps">
+      <li>Missing arrows · passing through an accept state mid-string means nothing · the pumping lemma never proves regularity</li>
+    </ul>
+  </section>
+
+  <section class="tpl" id="C2" data-area="C" style="--col-left:7.5fr;--col-right:4.5fr">
+    <div class="left">
+      <h2><a class="ref" href="#C2">C2</a> "At least" counts and inclusion–exclusion</h2>
+      <p><b>At least $j$ of type A:</b> complement (total minus exactly $0$, …, exactly $j-1$) or disjoint cases $\dbinom{a}{i}\dbinom{b}{k-i}$ summed over $i\ge j$ <span class="to">→</span><a class="ref" href="#C1">C1</a>. Never "pick the required $j$, then fill freely": that overcounts.</p>
+      <p><b>Inclusion–exclusion:</b> $|A\cup B|=|A|+|B|-|A\cap B|$; ${|A\cup B\cup C|=|A|+|B|+|C|}$ ${-\,|A\cap B|-|A\cap C|-|B\cap C|}$ ${+\,|A\cap B\cap C|}$. "None of them" $=N-|A\cup B\cup C|$. Multiples of $k$ in $1..N$: $\lfloor N/k\rfloor$ <span class="to">→</span><a class="ref" href="#A">A</a>; "divisible by $a$ and $b$" means by $\mathrm{lcm}(a,b)$.</p>
+    </div>
+    <div class="right">
+      <p>Teams of 10 from 10 men + 3 women, $\ge1$ woman: $\binom{13}{10}-\binom{10}{10}=286-1=285$.</p>
+      <p>Below $10^6$, by neither 4 nor 6: $999999-249999-166666+83333=666{,}667$ (lcm 12).</p>
+      <p>$1..10^4$, none of 3, 5, 7: $10000-(3333+2000+1428)$ $+\,(666+476+285)-95=4571$.</p>
+    </div>
+    <ul class="traps">
+      <li>"Pick 2 then fill" overcounts · subtract every pairwise overlap, add the triple back · lcm, not the product</li>
+    </ul>
+  </section>
+
+  <section class="strip" id="C1" data-area="C">
+    <h2><a class="ref" href="#C1">C1</a> Counting grid: choose $k$ from $n$. Ask first: does order matter? are repeats allowed?</h2>
+    <div class="cols" style="--n:2">
+      <div>
+        <table class="grid">
+          <tr><th></th><th>repeats allowed</th><th>no repeats</th></tr>
+          <tr><th>ordered</th><td>$n^k$</td><td>$P(n,k)=\dfrac{n!}{(n-k)!}$</td></tr>
+          <tr><th>unordered</th><td>$\dbinom{n+k-1}{k}$</td><td>$\dbinom{n}{k}=\dfrac{n!}{k!\,(n-k)!}$</td></tr>
+        </table>
+      </div>
+      <div>
+        <p><b>Sum rule:</b> disjoint options add. <b>Product rule:</b> independent stages multiply. <b>Complement:</b> total minus unwanted. <b>Division:</b> each outcome counted $d$ times ⇒ divide by $d$ (round table: $(n-1)!$). <b>Multinomial</b>, identical copies: $n!/(n_1!\cdots n_r!)$. Stars and bars: $k$ stars, $n-1$ bars; the course writes "$r$ objects into $k$ kinds: $\dbinom{r+k-1}{k-1}$", same count, roles swapped.</p>
+        <p class="note">Podium from 8: $P(8,3)=336$, not $\binom83=56$ · 5 balls, 3 colours: $\binom72=21$ · BOOKKEEPER: $10!/(2!\,2!\,3!)=151{,}200$</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" id="F" data-area="F">
+    <h2><a class="ref" href="#F">F</a> Foundations every proof uses</h2>
+    <div class="cols" style="--n:3">
+      <div id="F1">
+        <p><b>F1 Negate.</b> $P\to Q\equiv\neg P\lor Q\equiv\neg Q\to\neg P$ (contrapositive) · $\neg(P\to Q)\equiv P\land\neg Q$: "$A$ and not $B$" · De Morgan: $\neg(P\land Q)\equiv\neg P\lor\neg Q$, $\neg(P\lor Q)\equiv\neg P\land\neg Q$ · $\neg\forall x\,P\equiv\exists x\,\neg P$, $\neg\exists x\,P\equiv\forall x\,\neg P$: flip every quantifier, then negate the inside.</p>
+        <p class="note">Negated, "every tree with $n$ vertices has $n-1$ edges" is "some $n$-vertex tree does not".</p>
+      </div>
+      <div id="F2">
+        <p><b>F2 Openers</b> (the magic word is <i>arbitrary</i>). <b>Direct:</b> <span class="say">Let $x$ be arbitrary with $P(x)$. By the definition of …, … Therefore $Q(x)$.</span> <b>Contrapositive:</b> <span class="say">We prove the contrapositive: if not $Q$ then not $P$. Suppose not $Q$ …</span> <b>Contradiction:</b> <span class="say">Suppose, for contradiction, that …</span> [$P$ and not $Q$] <span class="say">… This contradicts …, ⇒⇐. Hence …</span> <b>Cases:</b> <span class="say">(Case 1) … (Case 2) … In every case …</span> (say why the cases cover everything). <b>Iff:</b> <span class="say">(⇒) Suppose $P$ … so $Q$. (⇐) Suppose $Q$ … so $P$.</span></p>
+      </div>
+      <div id="F3">
+        <p><b>F3 Induction</b> (structure earns 5). <span class="say">(Base case $n=b$) … (Inductive step) Suppose $P(k)$ for some $k\ge b$, and consider $P(k+1)$. … by the induction hypothesis … Therefore $P(n)$ for all $n\ge b$, by induction.</span>
+           <b>Strong:</b> <span class="say">(Base cases $n=b,\dots,b+s-1$) (Inductive step) Suppose $P(j)$ for all $b\le j\le k$, for some $k\ge b+s-1$; consider $P(k+1)$ … by strong induction.</span> Reaching back $s$ values needs $s$ base cases. Graphs <span class="to">→</span><a class="ref" href="#G3">G3</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="strip" id="A" data-area="A">
+    <h2><a class="ref" href="#A">A</a> Algebra tools</h2>
+    <div class="cols" style="--n:2">
+      <div>
+        <p><b>A1 Factoring.</b> $x^2+bx+c=(x-r)(x-s)$ with $r+s=-b$, $rs=c$; roots of $x^2-c_1x-c_2$ add to $c_1$, multiply to $-c_2$: $x^2-x-2$ ⇒ $(x-2)(x+1)$. <b>AC method</b> for $ax^2+bx+c$: find $p,q$ with $pq=ac$, $p+q=b$; split $bx$; group: $6x^2+11x-10$: $ac=-60=15(-4)$, $15-4=11$; $6x^2+15x-4x-10$ $=3x(2x+5)-2(2x+5)$ $=(3x-2)(2x+5)$.</p>
+        <p><b>Quadratic formula:</b> $x=\dfrac{-b\pm\sqrt{b^2-4ac}}{2a}$.</p>
+        <p><b>A4 Integers.</b> $\lfloor N/k\rfloor$ = multiples of $k$ in $1..N$ · $n!$: 1, 1, 2, 6, 24, 120, 720, 5040 · $\binom n2=n(n-1)/2$.</p>
+      </div>
+      <div>
+        <p><b>Cubic:</b> integer roots divide the constant term; synthetic division, $0$ for a missing power: $x^3-7x+6$, try 1: $1\mid 1\ 0\ {-7}\ 6 \to 1\ 1\ {-6}\ 0$, so $(x-1)(x^2+x-6)$ $=(x-1)(x-2)(x+3)$.</p>
+        <p><b>A2 Exponents, logs.</b> $a^ma^n=a^{m+n}$ · $a^m/a^n=a^{m-n}$ · $(a^m)^n=a^{mn}$ · $2\cdot2^n=2^{n+1}$ · $(-2)^n\ne-2^n$ · $\log(xy)=\log x+\log y$ · $\log x^r=r\log x$.</p>
+        <p><b>A3 Sums.</b> $\sum_{i=1}^n i=n(n+1)/2$ · $\sum_{i=1}^n i^2=n(n+1)(2n+1)/6$ · $\sum_{i=0}^n r^i=(r^{n+1}-1)/(r-1)$, $r\ne1$ (so $\sum_{i=0}^n 2^i=2^{n+1}-1$).</p>
+      </div>
+    </div>
+  </section>
+
+  </div>
+</article>
+
+<!-- Removed by sheet.js only when every check passes in the run that prints: a 3-page PDF is a failed build. -->
+<article class="side" id="unchecked"><h1>Build check did not run or failed. Do not print this copy.</h1></article>
+
+<pre id="build-report">pending</pre>
+</body>
+</html>
