@@ -5,6 +5,7 @@
   "showAttachments": false,
   "hideUnresolved": false,
   "showOrphans": true,
+  "collapse-color-groups": true,
   "colorGroups": [
     {
       "query": "tag:#domain/logic-proofs-and-foundational-discrete-mathematics-at-the-gradua",
@@ -70,11 +71,16 @@
       }
     }
   ],
+  "collapse-display": true,
   "showArrow": true,
   "textFadeMultiplier": 0.2,
   "nodeSizeMultiplier": 1.25,
   "lineSizeMultiplier": 1.25,
+  "collapse-forces": true,
   "centerStrength": 0.5,
   "repelStrength": 11,
-  "linkDistance": 155
+  "linkStrength": 1,
+  "linkDistance": 155,
+  "scale": 1.1445955422842518,
+  "close": false
 }

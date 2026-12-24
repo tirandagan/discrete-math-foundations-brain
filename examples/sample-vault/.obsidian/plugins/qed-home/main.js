@@ -37,6 +37,8 @@ const NOTE_TYPE_LABELS = {
 };
 const CHAT_MAX_MESSAGES = 200;
 const CHAT_RENDER_THROTTLE_MS = 250;
+/* How close to the end of the chat still counts as "at the bottom", so new text keeps following. */
+const CHAT_STICK_PX = 48;
 const CHAT_READ_TOOLS = "Read,Grep,Glob";
 const CHAT_MAX_IMAGES = 4;
 /* Pictures the Claude API accepts, with the extension each is saved under. */
@@ -7038,6 +7040,7 @@ class QedChatView extends ItemView {
     this.liveText = "";
     this._liveTimer = null;
     this._stickToBottom = true;
+    this._resizeObserver = null;
     this.renderChild = null;
   }
 
@@ -7059,6 +7062,7 @@ class QedChatView extends ItemView {
 
   async onClose() {
     this._cancelLiveRender();
+    this._disconnectResize();
     this.contentEl.empty();
   }
 
@@ -7074,6 +7078,10 @@ class QedChatView extends ItemView {
 
   // Not named render()/open(): those are Obsidian's own View hooks.
   async drawChat() {
+    // A redraw keeps the reader where they were: at the end if they were following, else at the same
+    // offset once the answers (which render asynchronously) have filled in.
+    const prev = this._list && typeof this._list.scrollTop === "number" ? this._list.scrollTop : null;
+    this._disconnectResize();
     if (this.renderChild) this.removeChild(this.renderChild);
     this.renderChild = this.addChild(new Component());
     this.contentEl.empty();
@@ -7082,9 +7090,9 @@ class QedChatView extends ItemView {
 
     const head = root.createDiv({ cls: "qed-chat-head" });
     const title = head.createDiv({ cls: "qed-chat-title" });
-    title.createSpan({ cls: `qed-chat-dot is-${this.busy ? "busy" : this.error ? "error" : "idle"}`, attr: { "aria-hidden": "true" } });
+    this._dot = title.createSpan({ cls: "qed-chat-dot", attr: { "aria-hidden": "true" } });
     title.createSpan({ cls: "qed-chat-name", text: "Math-Brain" });
-    title.createSpan({ cls: "qed-chat-status", text: this.busy ? "thinking…" : this.transcript.length ? "" : "ready" });
+    this._status = title.createSpan({ cls: "qed-chat-status" });
 
     const tools = head.createDiv({ cls: "qed-chat-tools" });
     const noteOn = this.includeOpenNote();
@@ -7112,12 +7120,22 @@ class QedChatView extends ItemView {
     });
     newBtn.addEventListener("click", () => this.plugin.resetChat());
 
-    this._list = root.createDiv({ cls: "qed-chat-list", attr: { role: "log", "aria-live": "polite" } });
-    this._list.addEventListener("scroll", () => {
-      const el = this._list;
-      if (typeof el.scrollHeight !== "number") return;
-      this._stickToBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
+    const listWrap = root.createDiv({ cls: "qed-chat-list-wrap" });
+    this._list = listWrap.createDiv({ cls: "qed-chat-list", attr: { role: "log", "aria-live": "polite" } });
+    this._list.addEventListener("scroll", () => this._onListScroll());
+    // A hand on the wheel or the screen cancels an in-flight jump, so the reader can stop it.
+    for (const type of ["wheel", "touchstart"]) this._list.addEventListener(type, () => (this._jumping = false));
+    this._jumpBtn = listWrap.createEl("button", {
+      cls: "qed-chat-jump",
+      attr: { type: "button", "aria-label": "Jump to the latest message", title: "Jump to the latest message" },
     });
+    setIcon(this._jumpBtn.createSpan({ cls: "qed-chat-jump-icon" }), "arrow-down");
+    this._jumpBtn.createSpan({ cls: "qed-chat-jump-text", text: "Latest" });
+    this._jumpBtn.addEventListener("click", () => this.jumpToLatest());
+    if (typeof ResizeObserver === "function") {
+      // MathJax, images and the staged swap all change a bubble's height after it is drawn.
+      this._resizeObserver = new ResizeObserver(() => this._contentChanged());
+    }
 
     const setup = this.plugin.brainClient.setup;
     if (!setup) {
@@ -7203,17 +7221,91 @@ class QedChatView extends ItemView {
       text: this.busy ? "Stop" : "Send",
       attr: { type: "button" },
     });
-    this._sendBtn.disabled = !this.busy && !!setup && !setup.ok;
     this._sendBtn.addEventListener("click", () => (this.busy ? this.stopTurn() : this.submit()));
+    this._syncChrome();
 
-    this._scrollToEnd(true);
+    const follow = this._stickToBottom || prev == null;
+    this._scrollToEnd(follow);
+    const settled = Promise.all(this._pending || []).then(() => {
+      if (follow) this._scrollToEnd(true);
+      else if (this._list && typeof this._list.scrollTop === "number") this._list.scrollTop = prev;
+      this._syncJump();
+    });
+    this._pending = [];
+    return settled;
+  }
+
+  /** Header dot and status, and the Send/Stop button, for the current state; no list rebuild. */
+  _syncChrome() {
+    if (this._dot) this._dot.className = `qed-chat-dot is-${this.busy ? "busy" : this.error ? "error" : "idle"}`;
+    if (this._status) this._status.setText(this.busy ? "thinking…" : this.transcript.length ? "" : "ready");
+    if (this._sendBtn) {
+      const setup = this.plugin.brainClient.setup;
+      this._sendBtn.setText(this.busy ? "Stop" : "Send");
+      this._sendBtn.toggleClass("is-stop", !!this.busy);
+      this._sendBtn.disabled = !this.busy && !!setup && !setup.ok;
+    }
+  }
+
+  _distanceFromEnd() {
+    const el = this._list;
+    if (!el || typeof el.scrollHeight !== "number") return 0;
+    return el.scrollHeight - el.scrollTop - el.clientHeight;
+  }
+
+  _onListScroll() {
+    if (!this._list || typeof this._list.scrollHeight !== "number") return;
+    const atEnd = this._distanceFromEnd() < CHAT_STICK_PX;
+    // During a smooth jump the in-between positions are not the reader scrolling away.
+    if (this._jumping && !atEnd) return;
+    this._jumping = false;
+    this._stickToBottom = atEnd;
+    if (this._stickToBottom && this._jumpBtn) this._jumpBtn.removeClass("has-new");
+    this._syncJump();
+  }
+
+  /** Something in the list grew: follow it when the reader is at the end, otherwise flag it on the button. */
+  _contentChanged() {
+    if (this._jumping) {
+      const el = this._list;
+      if (el && typeof el.scrollTo === "function") el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+    } else if (this._stickToBottom) this._scrollToEnd(true);
+    else if (this._jumpBtn && this._distanceFromEnd() >= CHAT_STICK_PX) this._jumpBtn.addClass("has-new");
+    this._syncJump();
+  }
+
+  /** The jump button shows only while the reader is scrolled away from the end. */
+  _syncJump() {
+    if (!this._jumpBtn) return;
+    const away = !this._stickToBottom && this._distanceFromEnd() >= CHAT_STICK_PX;
+    this._jumpBtn.toggleClass("is-visible", away);
+    if (!away) this._jumpBtn.removeClass("has-new");
+    this._jumpBtn.setAttr("tabindex", away ? null : "-1");
+    this._jumpBtn.setAttr("aria-hidden", away ? null : "true");
+  }
+
+  jumpToLatest() {
+    const el = this._list;
+    this._stickToBottom = true;
+    if (el && typeof el.scrollHeight === "number") {
+      this._jumping = typeof el.scrollTo === "function";
+      if (this._jumping) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
+      else el.scrollTop = el.scrollHeight;
+    }
+    this._syncJump();
+  }
+
+  _disconnectResize() {
+    if (this._resizeObserver && typeof this._resizeObserver.disconnect === "function") this._resizeObserver.disconnect();
+    this._resizeObserver = null;
   }
 
   _appendBubble(m) {
     const wrap = this._list.createDiv({ cls: `qed-chat-msg is-${m.role}${m.live ? " is-live" : ""}${m.partial ? " is-partial" : ""}` });
     const body = wrap.createDiv({ cls: "qed-chat-body" });
     if (m.role === "user") this._renderUser(body, m);
-    else this._renderAssistant(body, m.text || "", !!m.live);
+    else this._track(this._renderAssistant(body, m.text || "", !!m.live));
+    if (this._resizeObserver) this._resizeObserver.observe(wrap);
     if (m.role === "user" && m.context) {
       wrap.createDiv({ cls: "qed-chat-meta", text: m.context === "studio" ? "with the Proof Studio question" : "with the open note" });
     }
@@ -7266,13 +7358,20 @@ class QedChatView extends ItemView {
       this._liveTimer = null;
       if (!this.busy || !this._liveBubble) return;
       const body = this._liveBubble.querySelector ? this._liveBubble.querySelector(".qed-chat-body") : null;
-      if (body) this._renderAssistant(body, this.liveText, true).then(() => this._scrollToEnd(false));
+      if (body) this._renderAssistant(body, this.liveText, true).then(() => this._contentChanged());
     }, CHAT_RENDER_THROTTLE_MS);
   }
 
   _cancelLiveRender() {
     if (this._liveTimer && typeof window !== "undefined") window.clearTimeout(this._liveTimer);
     this._liveTimer = null;
+  }
+
+  /** Collect a render so drawChat can place the scroll once every answer has filled in. */
+  _track(promise) {
+    if (!this._pending) this._pending = [];
+    if (promise && typeof promise.then === "function") this._pending.push(promise.catch(() => {}));
+    return promise;
   }
 
   _scrollToEnd(force) {
@@ -7372,11 +7471,22 @@ class QedChatView extends ItemView {
     if (m.text) body.createDiv({ cls: "qed-chat-user-text", text: m.text });
   }
 
+  /** Returns true when older messages were dropped to stay under the cap (the list then needs a redraw). */
   _pushMessage(m) {
     const list = this.transcript;
     list.push(m);
-    if (list.length > CHAT_MAX_MESSAGES) list.splice(0, list.length - CHAT_MAX_MESSAGES);
+    let trimmed = false;
+    if (list.length > CHAT_MAX_MESSAGES) {
+      list.splice(0, list.length - CHAT_MAX_MESSAGES);
+      trimmed = true;
+    }
     this.plugin.saveProgress();
+    return trimmed;
+  }
+
+  /** The list on screen still belongs to this view and can be updated without a rebuild. */
+  _canUpdateInPlace() {
+    return !!(this._list && this._list.parentElement && this.contentEl && this.renderChild);
   }
 
   async submit(textOverride) {
@@ -7401,12 +7511,29 @@ class QedChatView extends ItemView {
       }
       saved.push({ path, name: im.name, mime: im.mime, width: im.width || undefined, height: im.height || undefined });
     }
-    this._pushMessage({ role: "user", text, at: Date.now(), context: context ? context.kind : null, images: saved.length ? saved : undefined });
+    const userMsg = { role: "user", text, at: Date.now(), context: context ? context.kind : null, images: saved.length ? saved : undefined };
+    const trimmed = this._pushMessage(userMsg);
     this.attachments = [];
     this.draft = "";
     this.busy = true;
     this.liveText = "";
-    await this.drawChat();
+    if (trimmed || !this._canUpdateInPlace()) {
+      await this.drawChat();
+    } else {
+      // Add the question and the live bubble to the list already on screen: a rebuild would lose the
+      // scroll position while the old answers re-render.
+      for (const el of Array.from(this._list.children || [])) {
+        if (hasClass(el, "qed-chat-intro") || hasClass(el, "qed-chat-error")) el.remove();
+      }
+      if (this._textarea) this._textarea.value = "";
+      this._renderAttachments();
+      this._stickToBottom = true;
+      this._appendBubble(userMsg);
+      this._liveBubble = this._appendBubble({ role: "assistant", text: "", live: true });
+      this._syncChrome();
+      this._scrollToEnd(true);
+      this._syncJump();
+    }
     this.plugin.brainClient.send({
       text,
       context,
@@ -7435,21 +7562,41 @@ class QedChatView extends ItemView {
       chat.sessionId = state.sessionId;
       if (!chat.startedAt) chat.startedAt = Date.now();
     }
+    let answer = null;
+    let trimmed = false;
     if (text.trim()) {
-      this._pushMessage({
+      answer = {
         role: "assistant",
         text,
         at: Date.now(),
         costUsd: state && typeof state.costUsd === "number" ? state.costUsd : undefined,
         partial: !!(err || (state && state.stopped)),
-      });
+      };
+      trimmed = this._pushMessage(answer);
     }
     this.error = err ? err.message || String(err) : null;
     if (err) this.plugin.brainClient.noteRuntimeError(err);
     this.busy = false;
     this.liveText = "";
     this.plugin.saveProgress();
-    return this.drawChat();
+    const setup = this.plugin.brainClient.setup;
+    const live = this._liveBubble;
+    if (trimmed || (setup && !setup.ok) || !live || !live.parentElement || !this._canUpdateInPlace()) return this.drawChat();
+    // Finish the live bubble where it is, so the reader's scroll position is untouched.
+    this._liveBubble = null;
+    let done = Promise.resolve();
+    if (answer) {
+      live.removeClass("is-live");
+      live.toggleClass("is-partial", !!answer.partial);
+      const body = live.querySelector ? live.querySelector(".qed-chat-body") : null;
+      if (body) done = this._renderAssistant(body, text, false).then(() => this._contentChanged());
+    } else {
+      live.remove();
+    }
+    if (this.error) this._list.createDiv({ cls: "qed-chat-error", attr: { role: "alert" }, text: this.error });
+    this._syncChrome();
+    this._contentChanged();
+    return done;
   }
 
   async saveTranscript() {

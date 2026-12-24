@@ -2622,6 +2622,111 @@ describe("Math-Brain chat", () => {
     assert.equal(protectTablePipes(""), "");
   });
 
+  test("a new answer follows the reader at the bottom, never jumps to the top, and a reader who scrolled up stays put with a Latest button", async () => {
+    const h = createHarness();
+    await h.plugin.onload();
+    const client = h.plugin.brainClient;
+    client._resolved = { command: "claude", path: "/fake/bin/claude", env: { PATH: "/fake/bin" } };
+    const children = [];
+    const spawnTurn = (file, args) => {
+      const child = new EventEmitter();
+      child.stdout = new EventEmitter();
+      child.stderr = new EventEmitter();
+      child.stdin = { ended: null, end(d) { this.ended = String(d); } };
+      child.kill = () => setImmediate(() => child.emit("close", null));
+      if (!args.includes("--version") && !(args[0] === "auth")) children.push(child);
+      else setImmediate(() => {
+        child.stdout.emit("data", args.includes("--version") ? "2.1.293 (Claude Code)\n" : JSON.stringify({ loggedIn: true }) + "\n");
+        child.emit("close", 0);
+      });
+      return child;
+    };
+    client.spawnImpl = spawnTurn;
+    const emit = (child, ev) => child.stdout.emit("data", JSON.stringify(ev) + "\n");
+    const delta = (child, text) => emit(child, { type: "stream_event", event: { type: "content_block_delta", delta: { type: "text_delta", text } } });
+    const tick = async () => {
+      for (const [id, t] of [...h.pendingTimeouts]) {
+        h.pendingTimeouts.delete(id);
+        t.fn();
+      }
+      for (let i = 0; i < 4; i++) await flushMicrotasks();
+    };
+
+    const view = h.createChatView();
+    await client.checkSetup();
+    await view.drawChat();
+    const list = view._list;
+    // The fake DOM has no layout: give the list a viewport of 400 px and a content height we control.
+    const geom = { h: 400 };
+    Object.defineProperty(list, "scrollHeight", { get: () => geom.h, configurable: true });
+    Object.defineProperty(list, "clientHeight", { get: () => 400, configurable: true });
+    list.scrollTop = 0;
+    const scroll = (top) => {
+      list.scrollTop = top;
+      list.dispatchEvent({ type: "scroll" });
+    };
+    const jump = view.contentEl.querySelector(".qed-chat-jump");
+    assert.ok(jump && !jump.hasClass("is-visible"), "no button while at the end");
+
+    // Turn 1, following: the question and live bubble are added to the same list, which follows the text.
+    assert.ok(await view.submit("explain BFS levels"));
+    assert.equal(view._list, list, "starting a turn does not rebuild the list");
+    const t1 = children[0];
+    emit(t1, { type: "system", subtype: "init", session_id: "s-scroll" });
+    delta(t1, "Level $k$ holds the vertices at distance $k$. ");
+    geom.h = 900;
+    await tick();
+    assert.equal(list.scrollTop, 900, "at the bottom, new text is followed");
+
+    // The reader scrolls up to re-read: they stay there and the button appears.
+    scroll(120);
+    assert.ok(jump.hasClass("is-visible"), "scrolled up: the Latest button shows");
+    delta(t1, "Every tree edge joins consecutive levels. ");
+    geom.h = 1400;
+    await tick();
+    assert.equal(list.scrollTop, 120, "scrolled up: new text does not move the reader");
+    assert.ok(jump.hasClass("has-new"), "and the button flags the new text below");
+
+    // The answer finishes: the bubble is finished in place, nothing jumps to the top.
+    emit(t1, { type: "result", subtype: "success", is_error: false, result: "", session_id: "s-scroll" });
+    t1.emit("close", 0);
+    for (let i = 0; i < 6; i++) await flushMicrotasks();
+    assert.equal(view.busy, false);
+    assert.equal(view._list, list, "finishing a turn does not rebuild the list");
+    assert.equal(list.scrollTop, 120, "the reader is still where they were");
+    assert.equal(view.contentEl.querySelectorAll(".qed-chat-msg.is-live").length, 0);
+    assert.equal(view.contentEl.querySelectorAll(".qed-chat-msg.is-assistant").length, 1);
+    assert.equal(view.contentEl.querySelector(".qed-chat-send").textContent, "Send");
+    assert.ok(jump.hasClass("is-visible"));
+
+    // Latest jumps to the end and following resumes.
+    jump.click();
+    assert.equal(list.scrollTop, 1400);
+    assert.ok(!jump.hasClass("is-visible") && !jump.hasClass("has-new"));
+
+    // Turn 2 while at the end: it follows again, including after the answer completes.
+    assert.ok(await view.submit("and the cross edges?"));
+    const t2 = children[1];
+    delta(t2, "Cross edges stay within a level or go one level up.");
+    geom.h = 1900;
+    await tick();
+    assert.equal(list.scrollTop, 1900);
+    emit(t2, { type: "result", subtype: "success", is_error: false, result: "", session_id: "s-scroll" });
+    geom.h = 2000;
+    t2.emit("close", 0);
+    for (let i = 0; i < 6; i++) await flushMicrotasks();
+    assert.equal(list.scrollTop, 2000, "the finished answer is followed to its end");
+
+    // A full redraw (for example the Open note toggle) keeps a scrolled-up reader's place.
+    scroll(300);
+    const redraw = view.drawChat();
+    Object.defineProperty(view._list, "scrollHeight", { get: () => geom.h, configurable: true });
+    Object.defineProperty(view._list, "clientHeight", { get: () => 400, configurable: true });
+    view._list.scrollTop = 0; // a fresh list starts at the top, as in the browser
+    await redraw;
+    assert.equal(view._list.scrollTop, 300, "a redraw restores the reader's offset instead of the top");
+  });
+
   test("first turn spawns claude -p read-only with the brain preloaded; second turn resumes the captured session", async () => {
     const { h, fake, client } = await chatHarness((n) =>
       n === 1

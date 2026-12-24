@@ -93,8 +93,8 @@ Scaffolded with [Brainstein](https://github.com/AI-Marketing-Hub/Brainstein) 3.0
 
 ```bash
 python3 scripts/lint_vault.py --vault assets/template-brain
-brainstein eval . --json
-brainstein audit-brain . --json
+knows eval . --json
+knows audit-brain . --json
 ```
 
 ## Boundaries

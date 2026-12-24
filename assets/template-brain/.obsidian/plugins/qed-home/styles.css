@@ -2133,6 +2133,75 @@
   animation: qed-chat-pulse 0.9s steps(2, start) infinite;
 }
 
+/* ----- the message list and its "jump to latest" button ----- */
+.qed-chat-list-wrap {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.qed-chat-jump {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px 5px 9px !important;
+  border-radius: 999px !important;
+  border: 1px solid var(--qed-line) !important;
+  background: var(--qed-board-2) !important;
+  color: var(--qed-chalk-dim) !important;
+  font-size: var(--qed-fs-sm);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35) !important;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity 0.15s ease, transform 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.qed-chat-jump.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, 0);
+}
+
+.qed-chat-jump:hover {
+  color: var(--qed-chalk) !important;
+  border-color: var(--qed-yellow) !important;
+}
+
+.qed-chat-jump.has-new {
+  color: var(--qed-yellow) !important;
+  border-color: var(--qed-yellow) !important;
+}
+
+.qed-chat-jump-icon {
+  display: inline-flex;
+}
+
+.qed-chat-jump-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.qed-chat-jump.has-new .qed-chat-jump-icon {
+  animation: qed-chat-jump-nudge 1.2s ease-in-out infinite;
+}
+
+@keyframes qed-chat-jump-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qed-chat-jump { transition: none; }
+  .qed-chat-jump.has-new .qed-chat-jump-icon { animation: none; }
+}
+
 .qed-chat-error {
   color: var(--qed-pink);
   border: 1px solid rgba(240, 138, 126, 0.6);
